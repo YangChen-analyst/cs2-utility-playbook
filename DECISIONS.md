@@ -12,7 +12,7 @@
   - 在线访问（GitHub Pages，免费）：`https://yangchen-analyst.github.io/cs2-utility-playbook/`
   - GitHub 仓库：`https://github.com/YangChen-analyst/cs2-utility-playbook`
   - 桌面快捷方式：`C:\Users\cheny\Desktop\CS2 道具手册.lnk`（直指 `index.html`，改完自动生效）
-  - 分享给朋友：`CS2-Utility-Playbook.zip`（**每次更新网页或图片后必须同步重打 ZIP**）
+  - ~~分享给朋友：`CS2-Utility-Playbook.zip`~~（已停用 ZIP 打包，统一使用免费的 GitHub Pages 在线链接分享，推送即自动同步）
 
 ---
 
@@ -71,17 +71,21 @@
 
 ## 五、当前资产与变更记录
 
-- **资产规模（2026-12-20）**：8 张地图、**77** 个道具条目
+- **资产规模（2026-12-20）**：8 张地图、**84** 个道具条目
   - `assets/nades/`：68 张本地高清图（66 张 `nades.ai` 官方暗色 1920×1080 + 2 张由 `nades.ai` 职业单点实拍合成的遗迹 A 区回防/自助闪三联图）
   - `assets/setpos/`：30 张 `setpos.gg` 1920px 一图流
-  - `assets/douyin/`：1 张抖音收藏精选静态一图流（遗迹不白队友闪）
+  - `assets/douyin/`：8 张抖音收藏精选静态一图流（遗迹 1 张 + 沙二 7 张：CT 防守端 3 单向烟、T A大过点+中门补警家烟、CT L位+B1补中门烟、T A大蓝车满烧火、T A大门房单人自助闪、CT B点回防不白队友+B门自助闪、CT A包圆弧高容错反清A大闪）
   - `assets/radars/` & `assets/icons/`：7 张官方雷达 SVG + 8 张地图图标
 
 ### 迭代日志
 1. **V1**：搭建单文件 CS2 快烟速查网页，本地化拉取 36 张 `nades.ai` + 30 张 `setpos.gg` 快烟大图及雷达图。
 2. **V2 扩充**：升级为通用 `utilities` 架构，为 **Ancient / Dust II / Anubis** 扩充 30 张 `nades.ai` 闪/火/雷/常规烟本地大图，接入个人位置与 `P0` 必学。
-3. **V2 精简**：移除熟练度 4 态、身位打卡、Playbook、抽卡复习与 JSON 备份，回归极简速查体验；创建桌面快捷方式与分享 ZIP。
+3. **V2 精简**：移除熟练度 4 态、身位打卡、Playbook、抽卡复习与 JSON 备份，回归极简速查体验；创建桌面快捷方式。
 4. **V2.1 遗迹专项补强**：新增遗迹 A 区警家回防辅助闪、大殿/A CT 反清自助闪（`nades.ai` 职业点位实拍三联图），以及抖音收藏筛选入库的《天梯不白队友闪》；主动剔除 2 条靠静态图不好扔的抖音视频。
+5. **V2.2 沙二抖音精选 + 左侧地图栏**：
+   - 将地图切换移至**左侧常驻边栏**（支持 `0 / 1-8` 快捷键，窄屏自动折叠为顶部横栏），顶栏收紧释放纵向空间，选图更顺手。
+   - 完整扫描抖音收藏夹中全部 7 条沙二相关视频，按「看静态图能稳扔 + 补齐缺口」标准合成入库 **7 张 1920×1080 一图流**（3 套烟 + 1 套清点火 + 3 套闪），主动剔除跑动时机类与低优先级假打视频。
+   - 开启 GitHub Pages 在线分享并停用本地 ZIP 重打流程。
 
 ---
 
@@ -90,5 +94,4 @@
 1. 增删图片至 `assets/` 并更新 `index.html` 中的 `MAPS[*].utilities`。
 2. 校验 JS 语法、确认全部图片路径非空且无孤儿文件。
 3. 同步更新本 `DECISIONS.md` 的资产计数与变更日志。
-4. 重打 `CS2-Utility-Playbook.zip`（确保朋友拿到最新版本）。
-5. 提交一次清晰的 Git commit。
+4. 提交清晰的 Git commit 并 `git push` 至 `origin/main`（GitHub Pages 自动构建上线）。
