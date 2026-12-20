@@ -9,6 +9,8 @@
 - **目标**：做一款**极简、轻快、纯离线可用**的 CS2 全图一图流道具速查网页（`index.html` + `assets/`），局中/热身 2 秒找到对应点位并直接打开 1920px 高清大图。
 - **部署方式**：单文件 `index.html` 搭配本地 `assets/` 目录，零后端、零依赖，浏览器双击即开。
 - **快捷入口**：
+  - 在线访问（GitHub Pages，免费）：`https://yangchen-analyst.github.io/cs2-utility-playbook/`
+  - GitHub 仓库：`https://github.com/YangChen-analyst/cs2-utility-playbook`
   - 桌面快捷方式：`C:\Users\cheny\Desktop\CS2 道具手册.lnk`（直指 `index.html`，改完自动生效）
   - 分享给朋友：`CS2-Utility-Playbook.zip`（**每次更新网页或图片后必须同步重打 ZIP**）
 
