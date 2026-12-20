@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 全图道具一图流 · 本地高清版 (nades.ai 优先)</title>
+  <style>
+    :root {
+      --bg: #080c12;
+      --bg-elev: #0f1622;
+      --bg-card: #131c2b;
+      --bg-card-hover: #192538;
+      --border: #223047;
+      --border-strong: #354b6e;
+      --text: #eef3fb;
+      --text-muted: #93a4be;
+      --text-dim: #647794;
+
+      --t-color: #f59e0b;
+      --t-bg: rgba(245, 158, 11, 0.16);
+      --t-border: rgba(245, 158, 11, 0.44);
+
+      --ct-color: #38bdf8;
+      --ct-bg: rgba(56, 189, 248, 0.16);
+      --ct-border: rgba(56, 189, 248, 0.44);
+
+      --p0-color: #fb923c;
+      --p0-bg: rgba(249, 115, 22, 0.2);
+      --p0-border: rgba(249, 115, 22, 0.52);
+
+      --nades: #34d399;
+      --nades-bg: rgba(16, 185, 129, 0.16);
+      --nades-border: rgba(52, 211, 153, 0.46);
+
+      --setpos: #60a5fa;
+      --setpos-bg: rgba(59, 130, 246, 0.16);
+      --setpos-border: rgba(96, 165, 250, 0.44);
+
+      --type-insta: #93c5fd;
+      --type-smoke: #cbd5e1;
+      --type-flash: #fde047;
+      --type-molly: #f87171;
+      --type-he: #c084fc;
+
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 12, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-row {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+      margin-right: 4px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981 0%, #3b82f6 55%, #f59e0b 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #080c12;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    .brand-title { font-size: 14.5px; font-weight: 800; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--nades); display: block; margin-top: -2px; font-weight: 600; }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      max-width: 320px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 12.5px;
+      padding: 6px 28px 6px 30px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0 5px;
+      pointer-events: none;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .seg button, .pill-btn, .sel-ctl {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.13s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .seg button:hover, .pill-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .seg button.active { background: var(--bg-card-hover); color: #fff; border-color: var(--border-strong); }
+    .seg button.active-t { background: var(--t-bg); color: var(--t-color); border-color: var(--t-border); }
+    .seg button.active-ct { background: var(--ct-bg); color: var(--ct-color); border-color: var(--ct-border); }
+    .seg button.active-nades { background: var(--nades-bg); color: var(--nades); border-color: var(--nades-border); }
+    .seg button.active-setpos { background: var(--setpos-bg); color: var(--setpos); border-color: var(--setpos-border); }
+
+    .pill-btn {
+      background: var(--bg-elev);
+      border-color: var(--border);
+      padding: 5px 10px;
+    }
+
+    .pill-btn.active-p0 { background: var(--p0-bg); color: var(--p0-color); border-color: var(--p0-border); }
+    .pill-btn.active-zone { background: var(--nades-bg); color: var(--nades); border-color: var(--nades-border); }
+
+    .sel-ctl {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      color: var(--text-muted);
+      outline: none;
+    }
+    .sel-ctl:focus { border-color: var(--accent); color: var(--text); }
+    .sel-ctl option { background: #101725; color: var(--text); }
+
+    .topbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Map Strip */
+    .mapbar {
+      background: var(--bg-elev);
+      border-top: 1px solid rgba(34, 48, 71, 0.55);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mapbar-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .map-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+
+    .map-tab:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .map-tab.active {
+      color: #fff;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+
+    .map-tab img { width: 17px; height: 17px; border-radius: 4px; object-fit: cover; }
+
+    .pri-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+      line-height: 1.45;
+    }
+    .pri-S { color: var(--p0-color); background: var(--p0-bg); }
+    .pri-A { color: var(--nades); background: var(--nades-bg); }
+    .pri-B { color: var(--text-dim); background: rgba(255,255,255,0.06); }
+
+    .map-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.07);
+      color: var(--text-dim);
+    }
+    .map-tab.active .map-badge { background: rgba(59,130,246,0.34); color: #dbeafe; }
+
+    /* Compact Filter Bar */
+    .filterbar {
+      background: rgba(11, 16, 25, 0.92);
+      border-bottom: 1px solid rgba(34, 48, 71, 0.7);
+    }
+
+    .filterbar-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 7px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Main */
+    .main {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 14px 16px 52px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 13px;
+      margin-bottom: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Split layout with radar */
+    .map-split {
+      display: grid;
+      grid-template-columns: 375px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .map-split.no-radar { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1060px) { .map-split { grid-template-columns: minmax(0, 1fr); } }
+
+    .radar-panel {
+      position: sticky;
+      top: 152px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 1060px) { .radar-panel { position: static; } }
+
+    .radar-head {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .radar-title { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13.5px; }
+    .radar-title img { width: 20px; height: 20px; border-radius: 5px; }
+
+    .radar-role-note {
+      padding: 7px 13px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(34,48,71,0.65);
+    }
+
+    .radar-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at center, #131d2d 0%, #0a0f18 100%);
+      overflow: hidden;
+    }
+
+    .radar-stage img.radar-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0.92;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .radar-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, z-index 0.14s;
+    }
+    .radar-pin:hover, .radar-pin.highlighted {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 20;
+    }
+
+    .pin-dot {
+      width: 21px;
+      height: 21px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #080c12;
+      border: 2px solid #080c12;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      position: relative;
+    }
+    .radar-pin.side-t .pin-dot { background: var(--t-color); }
+    .radar-pin.side-ct .pin-dot { background: var(--ct-color); }
+    .radar-pin.is-p0 .pin-dot::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 99px;
+      border: 1.5px solid var(--p0-color);
+      opacity: 0.8;
+    }
+
+    .pin-label {
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(8, 12, 18, 0.9);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .radar-pin:hover .pin-label, .radar-pin.highlighted .pin-label {
+      background: var(--accent);
+      border-color: #93c5fd;
+    }
+
+    .radar-foot {
+      padding: 8px 13px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Map Section (Overview) */
+    .map-section {
+      margin-bottom: 20px;
+      background: rgba(15, 22, 34, 0.52);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+    }
+
+    .map-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(34, 48, 71, 0.7);
+    }
+
+    .map-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex-wrap: wrap;
+    }
+    .map-section-title img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
+    .map-section-title h2 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .map-section-title .en { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+
+    /* Cards Grid */
+    .util-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 12px;
+    }
+
+    .util-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.13s ease, border-color 0.14s, box-shadow 0.14s;
+    }
+    .util-card:hover, .util-card.highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transform: translateY(-2px);
+    }
+    .util-card.is-p0 { border-top: 2px solid var(--p0-color); }
+
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #06090f;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .util-card:hover .thumb-wrap img { transform: scale(1.03); }
+
+    .thumb-overlay-top {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .thumb-hover-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 18, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      pointer-events: none;
+    }
+    .thumb-wrap:hover .thumb-hover-hint { opacity: 1; }
+
+    .hint-pill {
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(8, 12, 18, 0.9);
+      border: 1px solid rgba(147, 197, 253, 0.65);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badges { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      line-height: 1.3;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge-t { color: var(--t-color); background: rgba(15,22,34,0.88); border-color: var(--t-border); }
+    .badge-ct { color: var(--ct-color); background: rgba(15,22,34,0.88); border-color: var(--ct-border); }
+    .badge-p0 { color: var(--p0-color); background: rgba(25,14,8,0.92); border-color: var(--p0-border); }
+    .badge-nades { color: var(--nades); background: rgba(6,28,22,0.9); border-color: var(--nades-border); }
+    .badge-setpos { color: var(--setpos); background: rgba(10,22,42,0.9); border-color: var(--setpos-border); }
+    .badge-douyin { color: #f472b6; background: rgba(42,10,28,0.92); border-color: rgba(244,114,182,0.5); }
+    .badge-type-insta { color: var(--type-insta); background: rgba(15,22,34,0.88); border-color: rgba(147,197,253,0.4); }
+    .badge-type-smoke { color: var(--type-smoke); background: rgba(15,22,34,0.88); border-color: rgba(203,213,225,0.35); }
+    .badge-type-flash { color: var(--type-flash); background: rgba(26,22,8,0.9); border-color: rgba(253,224,71,0.45); }
+    .badge-type-molotov { color: var(--type-molly); background: rgba(30,12,14,0.9); border-color: rgba(248,113,113,0.48); }
+    .badge-type-he { color: var(--type-he); background: rgba(22,12,32,0.9); border-color: rgba(192,132,252,0.48); }
+    .badge-map { color: #cbd5e1; background: rgba(255,255,255,0.06); border-color: var(--border); }
+
+    /* Card Body */
+    .card-body {
+      padding: 9px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .card-title:hover { color: #93c5fd; }
+    .card-title .en-call { font-size: 11px; font-weight: 600; color: var(--text-dim); margin-left: 5px; }
+
+    .fav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      padding: 1px 3px;
+      transition: color 0.14s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .fav-btn:hover, .fav-btn.is-fav { color: #fbbf24; }
+    .fav-btn:hover { transform: scale(1.15); }
+
+    .card-note { font-size: 12px; color: var(--text-muted); }
+
+    /* Compact Tactical Hint (Flash / Molotov) */
+    .tactical-tip {
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.03);
+      border-left: 2px solid var(--border-strong);
+      padding: 4px 8px;
+      border-radius: 0 5px 5px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .tactical-tip.flash-tip { border-left-color: var(--type-flash); }
+    .tactical-tip.molly-tip { border-left-color: var(--type-molly); }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 5px;
+      align-items: center;
+    }
+
+    .meta-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+    .meta-pill.pro { color: #6ee7b7; background: rgba(16,185,129,0.1); border-color: rgba(52,211,153,0.28); }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid rgba(34, 48, 71, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-act {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.13s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-act:hover { color: #fff; border-color: var(--border-strong); background: rgba(255,255,255,0.09); }
+    .btn-act.primary { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.48); color: #bfdbfe; }
+    .btn-act.primary:hover { background: rgba(59,130,246,0.34); border-color: #60a5fa; color: #fff; }
+    .btn-act.nades { background: var(--nades-bg); border-color: var(--nades-border); color: #6ee7b7; }
+    .btn-act.nades:hover { background: rgba(16,185,129,0.3); color: #fff; }
+    .btn-act.p0-on { background: var(--p0-bg); border-color: var(--p0-border); color: var(--p0-color); }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 11, 0.9);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    /* Fullscreen Lightbox */
+    .lb-backdrop {
+      padding: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+
+    .lb-header {
+      flex: 0 0 auto;
+      padding: 9px 16px;
+      background: rgba(15, 22, 34, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lb-title { font-size: 14.5px; font-weight: 800; }
+    .lb-sub { font-size: 11.5px; color: var(--text-muted); }
+    .lb-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .lb-stage {
+      flex: 1 1 auto;
+      position: relative;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      user-select: none;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 82px);
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.75);
+      cursor: zoom-in;
+    }
+    .lb-stage.zoomed { align-items: flex-start; justify-content: flex-start; }
+    .lb-stage.zoomed img { max-width: none; max-height: none; width: 1920px; cursor: zoom-out; }
+
+    .lb-nav {
+      position: fixed;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 110;
+      width: 40px;
+      height: 54px;
+      border-radius: 10px;
+      background: rgba(15, 22, 34, 0.85);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lb-nav:hover { background: var(--accent); }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+
+    /* Positions Dialog */
+    .dialog-card {
+      width: min(740px, 96vw);
+      max-height: 88vh;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+    }
+
+    .dialog-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dialog-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+
+    .dialog-body {
+      padding: 13px 16px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+
+    .dialog-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pos-map-row {
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 9px;
+    }
+    .pos-map-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .pos-side-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .zone-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .zone-chk input { margin: 0; accent-color: var(--nades); }
+    .zone-chk.checked { background: var(--nades-bg); border-color: var(--nades-border); color: #d1fae5; }
+
+    @media (max-width: 680px) {
+      .topbar-right { margin-left: 0; }
+      .brand-sub { display: none; }
+      .util-grid { grid-template-columns: 1fr; }
+      .lb-nav { width: 32px; height: 42px; font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <!-- Row 1: Brand + Search + Personal Positions + Open Mode -->
+    <div class="topbar-row">
+      <div class="brand" id="brandHome" title="回到全图总览">
+        <div class="brand-icon">烟</div>
+        <div>
+          <span class="brand-title">CS2 全图道具一图流</span>
+          <span class="brand-sub">本地 1920px 高清大图 · nades.ai 优先</span>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜点位/起点/类型：红屋、自助闪、B洞、水下..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+      </div>
+
+      <div class="topbar-right">
+        <button id="openPosBtn" class="pill-btn" title="自定义每张图你常打的位置">⚙ 我的位置</button>
+        <div class="seg" role="group" aria-label="点图打开方式">
+          <button data-click="newtab" class="active" title="点击图片/雷达直接在新标签页打开 1920px 本地大图">↗ 新标签大图</button>
+          <button data-click="lightbox" title="点击图片在页内全屏放大，支持 1:1 缩放和左右翻图">🔍 页内全屏</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Maps ordered by personal priority S -> A -> B -->
+    <nav class="mapbar" aria-label="地图切换">
+      <div class="mapbar-inner" id="mapBar"></div>
+    </nav>
+
+    <!-- Row 3: Lightweight Practical Filters -->
+    <div class="filterbar">
+      <div class="filterbar-inner">
+        <button id="myZonesBtn" class="pill-btn" title="只看你在每张图常打位置的道具">☐ 仅我的位置</button>
+        <button id="p0OnlyBtn" class="pill-btn" title="只看「个人必学 P0」核心道具">★ 仅个人必学</button>
+
+        <div class="seg" role="group" aria-label="阵营">
+          <button data-side="all" class="active">全阵营</button>
+          <button data-side="t">T 进攻</button>
+          <button data-side="ct">CT 防守</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="道具类型">
+          <button data-type="all" class="active">全部</button>
+          <button data-type="insta-smoke">快烟</button>
+          <button data-type="smoke">常规烟</button>
+          <button data-type="flash">闪光</button>
+          <button data-type="molotov">火</button>
+          <button data-type="he">雷</button>
+        </div>
+
+        <select id="fromZoneSelect" class="sel-ctl" title="按投掷起点区域筛选（我现在站在这里，能丢什么）"></select>
+
+        <div class="seg" style="margin-left:auto;" role="group" aria-label="图源优先">
+          <button data-src="nades-first" class="active-nades">nades 优先</button>
+          <button data-src="nades-only">仅 nades</button>
+          <button data-src="setpos-first">切 setpos</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="status-strip" id="statusStrip"></div>
+    <div id="contentRoot"></div>
+  </main>
+
+  <!-- Fullscreen Big Image Lightbox -->
+  <div class="modal-backdrop lb-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <span id="lbBadges" class="badges"></span>
+        <span id="lbTitle" class="lb-title"></span>
+        <span id="lbSub" class="lb-sub"></span>
+      </div>
+      <div class="lb-controls">
+        <button id="lbToggleSource" class="btn-act" style="display:none;"></button>
+        <button id="lbZoomBtn" class="btn-act">🔎 1:1 原始像素</button>
+        <a id="lbNewTabImg" class="btn-act primary" href="#" target="_blank" rel="noopener noreferrer">↗ 新标签纯图</a>
+        <a id="lbSourcePage" class="btn-act" href="#" target="_blank" rel="noopener noreferrer">原页 ↗</a>
+        <button id="lbClose" class="btn-act">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="一图流大图" title="点击切换 1:1 原始像素放大" />
+    </div>
+    <button class="lb-nav lb-prev" id="lbPrev" title="上一张 (←)">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" title="下一张 (→)">›</button>
+  </div>
+
+  <!-- Personal Positions Modal -->
+  <div class="modal-backdrop" id="posModal" role="dialog" aria-modal="true">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3>⚙ 我的常用位置配置（全图生效）</h3>
+        <button class="btn-act" id="closePosBtn">✕ 关闭</button>
+      </div>
+      <div class="dialog-body" id="posModalBody"></div>
+      <div class="dialog-foot">
+        <span style="font-size:11.5px;color:var(--text-muted);">开启「☑ 仅我的位置」后自动按以下勾选过滤。</span>
+        <div style="display:flex;gap:6px;">
+          <button id="resetPosBtn" class="btn-act">恢复默认</button>
+          <button class="btn-act primary" id="donePosBtn">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER: Universal `utilities` Schema (Zero fabricated counts/dates)
+    // - 66 local nades.ai 1920x1080 dark WebP + 30 local setpos.gg 1920px JPG
+    // - Stats source captured: 2026-12-20
+    // =========================================================================
+    const STATS_CAPTURED_AT = '2026-12-20';
+
+    const MAPS = [
+      // ===================== S-TIER MAIN MAPS =====================
+      {
+        slug: 'ancient',
+        zh: '远古遗迹',
+        en: 'Ancient',
+        priority: 'S',
+        roleSummary: 'CT步枪：中路/B坡｜CT狙：B坡/甜甜圈/A轮换｜T控图：中路/黑屋',
+        allZones: ['中路', '黑屋', 'B坡', '甜甜圈', 'A区'],
+        defaultMyZones: { t: ['中路', '黑屋'], ct: ['中路', 'B坡', '甜甜圈', 'A区'] },
+        icon: 'assets/icons/ancient.png',
+        radar: 'assets/radars/ancient.svg',
+        nadesHub: 'https://nades.ai/zh/ancient/sheets',
+        setposHub: 'https://setpos.gg/zh/ancient/cheat-sheet',
+        utilities: [
+          {
+            id: 'ancient-red-room',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: '中路红屋快烟', shortLabel: '红屋', en: 'Red Room Insta',
+            proCount: 3810, statsSource: 'nades.ai',
+            note: 'T 方第一必学！1-5 全身位覆盖，开局直封 CT 抢中路通道。',
+            spawns: [1, 2, 3, 4, 5], tech: 'W跳投 / 蹲走W跳投',
+            land: { x: 0.4802, y: 0.3784 },
+            nadesImg: 'assets/nades/ancient__red-room-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/red-room-insta-smokes-t',
+            setposImg: 'assets/setpos/ancient__red-room.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/red-room'
+          },
+          {
+            id: 'ancient-elbow',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT出生点',
+            zh: '中路拐角快烟', shortLabel: '拐角', en: 'Elbow Insta',
+            proCount: 3035, statsSource: 'nades.ai',
+            note: 'CT 反抢中路核心烟！封死 T 进中路跳台拐角，配合火雷直接控中。',
+            spawns: [2, 3, 4, 5], tech: '静步跳投',
+            land: { x: 0.3643, y: 0.5822 },
+            nadesImg: 'assets/nades/ancient__elbow-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/elbow-insta-smokes-ct',
+            setposImg: 'assets/setpos/ancient__elbow.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/elbow'
+          },
+          {
+            id: 'ancient-b-doors',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['B坡'], fromZone: 'CT出生点',
+            zh: 'B 门快烟', shortLabel: 'B门', en: 'B Doors Insta',
+            proCount: 1258, statsSource: 'nades.ai',
+            note: 'CT 1-5 全身位必学！开局封死 B 门，阻止 T 提速抢黑屋与 B 坡。',
+            spawns: [1, 2, 3, 4, 5], tech: '跑动W跳投',
+            land: { x: 0.7863, y: 0.6098 },
+            nadesImg: 'assets/nades/ancient__b-doors-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/b-doors-insta-smokes-ct',
+            setposImg: 'assets/setpos/ancient__b-doors.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/b-doors'
+          },
+          {
+            id: 'ancient-mid-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T中路/拐角',
+            zh: '中路自助 / 控图闪', shortLabel: '中路闪', en: 'Mid Flashes (T)',
+            proCount: 6328, statsSource: 'nades.ai',
+            note: '极高频！单人控中路主动 Peek 前弹出，压制红屋与甜甜圈近点架枪。',
+            flashMeta: { solo: '单人/双人均可', timing: '红屋烟落后清中路前', followUp: '爆闪瞬间切枪拉出清近点' },
+            nadesImg: 'assets/nades/ancient__mid-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/mid-flashes-t'
+          },
+          {
+            id: 'ancient-cave-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'A', phase: 'midround',
+            zones: ['黑屋'], fromZone: '中路/B坡',
+            zh: '黑屋清点 / 自助闪', shortLabel: '黑屋闪', en: 'Cave Flashes (T)',
+            proCount: 436, statsSource: 'nades.ai',
+            note: 'T 进黑屋抢控制权核心闪，白掉黑屋架过点与小台防守位。',
+            flashMeta: { solo: '支持单人切入', timing: '控中转黑屋或 B 坡夹黑屋', followUp: '紧贴墙体进黑屋优先清右角' },
+            nadesImg: 'assets/nades/ancient__cave-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/cave-flashes-t'
+          },
+          {
+            id: 'ancient-ramp-flashes-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['B坡'], fromZone: 'B区/黑屋',
+            zh: 'B 坡反清闪', shortLabel: 'B坡反清闪', en: 'Ramp Flashes (CT)',
+            proCount: 554, statsSource: 'nades.ai',
+            note: 'CT B 坡步枪/狙击反清神闪！配合 B 门烟或丢控后重新拿回 B 坡信息。',
+            flashMeta: { solo: '步枪/狙击反清', timing: '听见 B 坡脚步或准备前压', followUp: '爆闪即拉出架 B 门/近点坡' },
+            nadesImg: 'assets/nades/ancient__ramp-flashes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/ramp-flashes-ct'
+          },
+          {
+            id: 'ancient-heaven-flashes-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路'], fromZone: '红屋/甜甜圈',
+            zh: '红屋 / 中路反清闪', shortLabel: '中路反清闪', en: 'Heaven Flashes (CT)',
+            proCount: 367, statsSource: 'nades.ai',
+            note: '中路丢失后从红屋或甜甜圈反清中路，创造再拿中路的对枪机会。',
+            flashMeta: { solo: '单人/配合均可', timing: '中路烟快散或对手摸近点', followUp: '配红屋/甜甜圈同步反拉' },
+            nadesImg: 'assets/nades/ancient__heaven-flashes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/heaven-flashes-ct'
+          },
+          {
+            id: 'ancient-a-retake-support-flashes-ct',
+            type: 'flash', subType: '回防辅助闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'retake',
+            zones: ['A区', '甜甜圈'], fromZone: 'CT出生点',
+            zh: 'A 区警家回防辅助闪（W跳投 / 原地跳投）', shortLabel: 'A回防辅助闪', en: 'A Site Retake Flashes (CT Spawn)',
+            proCount: 7, statsSource: 'nades.ai',
+            note: '警家过墙高爆回防闪（NAVI Aleksib / Astralis siuhy 实测两套），配合大殿与甜甜圈队友同步回防 A 点。',
+            flashMeta: { solo: '队友辅助回防', timing: '队友准备从大殿/甜甜圈同步出枪前', followUp: '抛出后立刻跟进 A CT 补枪或架大殿' },
+            tech: 'W跳投 / 原地跳投',
+            nadesImg: 'assets/nades/ancient__a-retake-support-flashes-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/flash/a-site-from-ct-spawn'
+          },
+          {
+            id: 'ancient-a-main-self-flashes-ct',
+            type: 'flash', subType: '回防/自助闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'retake',
+            zones: ['A区'], fromZone: '大殿/A CT',
+            zh: 'A 大反清 / 回防闪（大殿辅助&自助 + A CT 自助）', shortLabel: 'A大反清闪', en: 'A Main Flashes (Temple & A CT)',
+            proCount: 48, statsSource: 'nades.ai',
+            note: '大殿 Temple 反清闪（职业 44 次 · 0 次白己方，辅助/自助皆可）+ A CT 口单人自助反清 A 大闪（Jame 同款）。',
+            flashMeta: { solo: '辅助 + 单人自助', timing: '守 A 反清 A 大或回防清 A 大口前', followUp: '大殿闪 0 误伤可接探头；A CT 闪爆瞬间切枪拉出' },
+            tech: '原地投',
+            nadesImg: 'assets/nades/ancient__a-main-self-flashes-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/flash/a-main-from-temple'
+          },
+          {
+            id: 'ancient-dy-teammate-safe-flashes',
+            type: 'flash', subType: '辅助闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', 'B坡'], fromZone: 'CT中路/B门',
+            zh: '天梯不白队友闪（CT 抢中路匪口瞬爆 + T B坡双闪）', shortLabel: '不白队友闪', en: 'Teammate-Safe Flashes (Douyin)',
+            proCount: null, statsSource: '抖音收藏 · 琪亚cs2',
+            note: '纯静态站位+放大瞄点一眼会！① CT 抵柱子瞄砖块黑渍左键跳投（不白凹槽队友）；② 附 T 抵 B 门凹槽瞄字母 B 左边 W 跳投。',
+            flashMeta: { solo: '辅助队友 0 误伤', timing: 'CT 开局帮凹槽队友抢中 / T 提速冲 B 坡', followUp: '队友无需背身直接顺着闪光拉出对枪' },
+            tech: '左键跳投 / W跳投',
+            douyinImg: 'assets/douyin/ancient__dy-teammate-safe-flashes.jpg',
+            douyinPage: 'https://www.douyin.com/video/7719360177656417587'
+          },
+          {
+            id: 'ancient-heaven-molotovs-ct',
+            type: 'molotov', subType: '控图火', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT中路/红屋',
+            zh: '中路开局控图火', shortLabel: '中路火', en: 'Mid / Heaven Molotovs (CT)',
+            proCount: 3133, statsSource: 'nades.ai',
+            note: 'CT 抢中路核心火！逼退拐角与中路近点敌人，配合拐角烟+雷直接打残。',
+            mollyMeta: { role: '控图火 / 清点火', checkLeft: '仍需防对方借灭火烟强出拐角' },
+            nadesImg: 'assets/nades/ancient__heaven-molotovs-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/heaven-molotovs-ct'
+          },
+          {
+            id: 'ancient-pillar-molotovs-t',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: false, tier: 'A', phase: 'execute',
+            zones: ['B坡', '黑屋'], fromZone: 'B坡/B外',
+            zh: 'B 柱子 / 近点清点火', shortLabel: 'B柱子火', en: 'Pillar Molotovs (T)',
+            proCount: 1080, statsSource: 'nades.ai',
+            note: '打 B 或清 B 坡近点常用清点火，逼出柱子后与近角架枪 CT。',
+            mollyMeta: { role: '清点火', checkLeft: '扔完仍需清黑屋口与短道反架' },
+            nadesImg: 'assets/nades/ancient__pillar-molotovs-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/pillar-molotovs-t'
+          },
+          {
+            id: 'ancient-most-molotovs',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路', '黑屋', '甜甜圈', 'B坡'], fromZone: '常规站位',
+            zh: '全图高频清点 / 控图火汇总', shortLabel: '高频火总览', en: 'Most Thrown Molotovs',
+            proCount: 8040, statsSource: 'nades.ai',
+            note: '一图覆盖遗迹最高频的中路、黑屋、甜甜圈与包点清点火参考。',
+            mollyMeta: { role: '清点/控图汇总', checkLeft: '实战按对位挑 2~3 颗练成肌肉记忆' },
+            nadesImg: 'assets/nades/ancient__most-thrown-molotovs.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/most-thrown-molotovs'
+          },
+          {
+            id: 'ancient-heaven-hes-ct',
+            type: 'he', subType: '消耗雷', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT中路/红屋',
+            zh: '中路开局消耗雷', shortLabel: '中路雷', en: 'Mid / Heaven HE (CT)',
+            proCount: 2986, statsSource: 'nades.ai',
+            note: '开局高回报消耗雷！惩罚抢中路的 T 步枪手，极易形成固定习惯。',
+            nadesImg: 'assets/nades/ancient__heaven-hes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/heaven-hes-ct'
+          },
+          {
+            id: 'ancient-elbow-hes-t',
+            type: 'he', subType: '消耗雷', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['中路'], fromZone: 'T中路/拐角',
+            zh: '中路拐角 / 反炸烟雷', shortLabel: 'T中路雷', en: 'Elbow HE (T)',
+            proCount: 106, statsSource: 'nades.ai',
+            note: '炸散 CT 拐角烟抢视野，或消耗前压中路近点的 CT。',
+            nadesImg: 'assets/nades/ancient__elbow-hes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/elbow-hes-t'
+          },
+          {
+            id: 'ancient-jaguar-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['黑屋', '中路'], fromZone: 'T中路/B外',
+            zh: '黑屋 / Jaguar 常规控图烟', shortLabel: '黑屋常规烟', en: 'Jaguar Smokes (T)',
+            proCount: 1831, statsSource: 'nades.ai',
+            note: '中后期控图/补烟必备，封死黑屋视野掩护转点或夹 B。',
+            nadesImg: 'assets/nades/ancient__jaguar-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/jaguar-smokes-t'
+          },
+          {
+            id: 'ancient-donut-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路', '甜甜圈'], fromZone: 'T中路/拐角',
+            zh: '甜甜圈常规控图烟', shortLabel: '甜甜圈常规烟', en: 'Donut Smokes (T)',
+            proCount: 1781, statsSource: 'nades.ai',
+            note: '中后期控中路或打黑屋前补甜甜圈烟，彻底切断 A 区协防。',
+            nadesImg: 'assets/nades/ancient__donut-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/donut-smokes-t'
+          },
+          {
+            id: 'ancient-cave',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['黑屋'], fromZone: 'T出生点',
+            zh: '黑屋口开局快烟', shortLabel: '黑屋快烟', en: 'Jaguar (Cave) Insta',
+            proCount: 110, statsSource: 'nades.ai',
+            note: '开局直接封死黑屋入口视野，掩护队友抢中路或静音摸黑屋。',
+            spawns: [1, 4, 5], tech: '原地跳投',
+            land: { x: 0.6140, y: 0.5657 },
+            nadesImg: 'assets/nades/ancient__jaguar-cave-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/jaguar-cave-insta-smokes-t',
+            setposImg: 'assets/setpos/ancient__cave.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/cave'
+          },
+          {
+            id: 'ancient-donut',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['中路', '甜甜圈'], fromZone: 'T出生点',
+            zh: '甜甜圈开局快烟', shortLabel: '甜甜圈快烟', en: 'Donut Insta',
+            proCount: 24, statsSource: 'nades.ai',
+            note: '配合红屋快烟双封中路，切断甜甜圈狙击与协防。',
+            spawns: [1, 4, 5], tech: 'W跳投 / 原地跳投',
+            land: { x: 0.4200, y: 0.4615 },
+            nadesImg: 'assets/nades/ancient__donut-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/donut-insta-smokes-t',
+            setposImg: 'assets/setpos/ancient__donut.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/donut'
+          },
+          {
+            id: 'ancient-block-molly-jungle',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT出生点',
+            zh: 'CT 灭中路火快烟', shortLabel: '灭中路火', en: 'Block Molly Jungle',
+            proCount: 39, statsSource: 'nades.ai',
+            note: '开局灭火烟，瞬间扑灭 T 方中路前压火，支持强抢中路。',
+            spawns: [], tech: '灭火快烟',
+            land: { x: 0.455, y: 0.460 },
+            nadesImg: 'assets/nades/ancient__block-molly-jungle-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/block-molly-jungle-insta-smokes-ct'
+          },
+          {
+            id: 'ancient-deep-ramp',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['B坡'], fromZone: 'CT出生点',
+            zh: 'B 深坡快烟', shortLabel: 'B深坡', en: 'Deep Ramp Insta',
+            proCount: 14, statsSource: 'nades.ai',
+            note: '比 B 门更深的落点，适合 CT 激进反清 B 外斜坡。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.725, y: 0.640 },
+            nadesImg: 'assets/nades/ancient__deep-ramp-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/deep-ramp-insta-smokes-ct'
+          },
+          {
+            id: 'ancient-block-molly-heaven',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: 'T 灭拐角火快烟', shortLabel: 'T灭火烟', en: 'Block Molly Heaven',
+            proCount: 11, statsSource: 'nades.ai',
+            note: '扑灭 CT 控中路火，配合提速直接强冲中路。',
+            spawns: [], tech: '灭火快烟',
+            land: { x: 0.405, y: 0.540 },
+            nadesImg: 'assets/nades/ancient__block-molly-heaven-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/block-molly-heaven-insta-smokes-t'
+          },
+          {
+            id: 'ancient-shallow-elbow',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT出生点',
+            zh: '浅拐角快烟', shortLabel: '浅拐角', en: 'Shallow Elbow Insta',
+            proCount: 10, statsSource: 'nades.ai',
+            note: '更靠外的浅拐角封锁烟，用于中路前压单向偷人。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.400, y: 0.605 },
+            nadesImg: 'assets/nades/ancient__shallow-elbow-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/ancient/sheets/shallow-elbow-insta-smokes-ct'
+          },
+          {
+            id: 'ancient-construction',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['B坡'], fromZone: 'T出生点',
+            zh: 'B 外长廊 / 蓝布烟', shortLabel: '蓝布', en: 'Construction Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '提速 B 坡时封锁 B 长廊/工地视野（setpos.gg 补充）。',
+            spawns: [3, 4, 5], tech: '原地跳投',
+            land: { x: 0.6871, y: 0.5733 },
+            setposImg: 'assets/setpos/ancient__construction.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/construction'
+          },
+          {
+            id: 'ancient-mid-cubby',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT出生点',
+            zh: '中路凹槽烟', shortLabel: '中路槽', en: 'Mid Cubby Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '1/2 号位特定身位烟，封锁中路右侧凹槽（setpos.gg 补充）。',
+            spawns: [1, 2], tech: '原地跳投',
+            land: { x: 0.5644, y: 0.4722 },
+            setposImg: 'assets/setpos/ancient__mid-cubby.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/mid-cubby'
+          },
+          {
+            id: 'ancient-catwalk',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['B坡'], fromZone: 'CT出生点',
+            zh: 'B 外跳台烟', shortLabel: 'B跳台', en: 'Catwalk Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '1/5 号位特定身位，封死 B 坡衔接跳台视野（setpos.gg 补充）。',
+            spawns: [1, 5], tech: '静步跳投',
+            land: { x: 0.6475, y: 0.5918 },
+            setposImg: 'assets/setpos/ancient__catwalk.jpg',
+            setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/catwalk'
+          }
+        ]
+      },
+
+      // ===================== S-TIER MAIN MAP 2: DUST II =====================
+      {
+        slug: 'dust2',
+        zh: '炙热沙城 II',
+        en: 'Dust II',
+        priority: 'S',
+        roleSummary: 'CT：待确定（默认全显，可在「我的位置」自选）｜T控图：B洞、中路',
+        allZones: ['B洞', '中路', 'A小', 'A大'],
+        defaultMyZones: { t: ['B洞', '中路'], ct: ['B洞', '中路', 'A小', 'A大'] },
+        icon: 'assets/icons/dust2.png',
+        radar: 'assets/radars/dust2.svg',
+        nadesHub: 'https://nades.ai/zh/dust2/sheets',
+        setposHub: 'https://setpos.gg/zh/dust2/cheat-sheet',
+        utilities: [
+          {
+            id: 'dust2-mid-doors',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: '中门开局快烟', shortLabel: '中门快烟', en: 'Mid Doors Insta',
+            proCount: 391, statsSource: 'nades.ai',
+            note: 'T 方控中路/抢 B 洞外必学！屏蔽中门狙击视野。',
+            spawns: [3, 11, 12, 14, 15], tech: '原地跳投 / W跳投',
+            land: { x: 0.4574, y: 0.3563 },
+            nadesImg: 'assets/nades/dust2__mid-doors-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/mid-doors-insta-smokes-t',
+            setposImg: 'assets/setpos/dust2__mid-doors.jpg',
+            setposPage: 'https://setpos.gg/zh/dust2/cheat-sheet/mid-doors'
+          },
+          {
+            id: 'dust2-xbox',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', 'A小'], fromZone: 'T出生点',
+            zh: 'XBOX 开局快烟', shortLabel: 'XBOX快烟', en: 'XBOX Insta',
+            proCount: 7, statsSource: 'nades.ai',
+            note: '13/14 号位直接出手，让队友零伤上 A 小与控中路。',
+            spawns: [13, 14], tech: 'W跳投 / 原地跳投',
+            land: { x: 0.4830, y: 0.4022 },
+            nadesImg: 'assets/nades/dust2__xbox-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/xbox-insta-smokes-t',
+            setposImg: 'assets/setpos/dust2__xbox.jpg',
+            setposPage: 'https://setpos.gg/zh/dust2/cheat-sheet/xbox'
+          },
+          {
+            id: 'dust2-b-close-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['B洞'], fromZone: 'B洞',
+            zh: 'B 洞出口自助 / 清点闪', shortLabel: 'B洞自助闪', en: 'B Close Flashes (T)',
+            proCount: 1069, statsSource: 'nades.ai',
+            note: 'B 洞单人控图核心闪！白掉 B 包点近角、狗洞与车位直架，创造出洞对枪优势。',
+            flashMeta: { solo: '单人自助出洞', timing: '准备出 B 洞拿信息或提速前', followUp: '爆闪后立刻预瞄近点/包点车位' },
+            nadesImg: 'assets/nades/dust2__b-close-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/b-close-flashes-t'
+          },
+          {
+            id: 'dust2-top-mid-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T中路',
+            zh: '中路控图自助闪', shortLabel: '中路自助闪', en: 'Top Mid Flashes (T)',
+            proCount: 196, statsSource: 'nades.ai',
+            note: 'T 抢中路主动对枪核心闪，压制中门狙位与 A 小前压步枪手。',
+            flashMeta: { solo: '单人可用', timing: '准备拉中路或配合队友进中', followUp: '闪爆后清 A 小楼梯与中门左侧' },
+            nadesImg: 'assets/nades/dust2__top-mid-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/top-mid-flashes-t'
+          },
+          {
+            id: 'dust2-a-short-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['中路', 'A小'], fromZone: '中路/A小',
+            zh: 'A 小推进自助闪', shortLabel: 'A小自助闪', en: 'A Short Flashes (T)',
+            proCount: 1635, statsSource: 'nades.ai',
+            note: '从 XBOX 上 A 小后必学！白掉楼梯口、鹅卵石与 A 平台架枪。',
+            flashMeta: { solo: '单人/双人推进', timing: '刚上 A 小楼梯准备清近点', followUp: '爆闪拉出清楼梯近角再看 A 平台' },
+            nadesImg: 'assets/nades/dust2__a-short-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/a-short-flashes-t'
+          },
+          {
+            id: 'dust2-a-short-molotovs-t',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['A小', '中路'], fromZone: '中路/A小',
+            zh: 'A 小近点清点火', shortLabel: 'A小清点火', en: 'A Short Molotovs (T)',
+            proCount: 3506, statsSource: 'nades.ai',
+            note: '沙二最高频清点火之一！逼出 A 小楼梯死角与近点架枪 CT。',
+            mollyMeta: { role: '清点火', checkLeft: '仍需预瞄忍者位与 A 平台高点' },
+            nadesImg: 'assets/nades/dust2__a-short-molotovs-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/a-short-molotovs-t'
+          },
+          {
+            id: 'dust2-ct-mid-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['中路', 'B洞'], fromZone: 'T中路/XBOX',
+            zh: '中路警家 / Mid B 烟', shortLabel: '警家烟', en: 'Mid B Smokes (T)',
+            proCount: 3194, statsSource: 'nades.ai',
+            note: '中路夹 B（Split B）灵魂烟！封死警家回防，直接配合 B 洞夹击 B 区。',
+            nadesImg: 'assets/nades/dust2__ct-mid-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/ct-mid-smokes-t'
+          },
+          {
+            id: 'dust2-close-mid-doors-molotovs-t',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路', 'B洞'], fromZone: 'T中路/B洞外',
+            zh: '中门近点清点火', shortLabel: '中门近点火', en: 'Close Mid Doors Molotovs (T)',
+            proCount: 371, statsSource: 'nades.ai',
+            note: '夹 B 进中门前清掉门后近角藏人，防止被近点双杀。',
+            mollyMeta: { role: '清点火', checkLeft: '仍需小心 B 门内与狗洞架枪' },
+            nadesImg: 'assets/nades/dust2__close-mid-doors-molotovs-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/close-mid-doors-molotovs-t'
+          },
+          {
+            id: 'dust2-b-doors-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'execute',
+            zones: ['B洞'], fromZone: 'B洞',
+            zh: 'B 门常规控图烟', shortLabel: 'B门常规烟', en: 'B Doors Smokes (T)',
+            proCount: 857, statsSource: 'nades.ai',
+            note: '从 B 洞内直接封死 B 门，配合闪光打 B 或防门内狙击。',
+            nadesImg: 'assets/nades/dust2__b-doors-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/b-doors-smokes-t'
+          },
+          {
+            id: 'dust2-xbox-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路', 'A小'], fromZone: 'T家/中路',
+            zh: 'XBOX 常规补烟', shortLabel: 'XBOX常规烟', en: 'XBOX Smokes (T)',
+            proCount: 625, statsSource: 'nades.ai',
+            note: '非 13/14 出生位或中后期重新控 A 小时的常规 XBOX 烟。',
+            nadesImg: 'assets/nades/dust2__xbox-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/xbox-smokes-t'
+          },
+          {
+            id: 'dust2-mid-doors-hes-ct',
+            type: 'he', subType: '消耗雷', side: 'ct',
+            personalCore: true, tier: 'A', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT中门',
+            zh: 'CT 中门消耗雷', shortLabel: '中门雷', en: 'Mid Doors HE (CT)',
+            proCount: 604, statsSource: 'nades.ai',
+            note: '炸散 T 中门烟或消耗抢中路/下 B 洞的敌人，简单好用。',
+            nadesImg: 'assets/nades/dust2__mid-doors-hes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/mid-doors-hes-ct'
+          },
+          {
+            id: 'dust2-mid-flashes-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路', 'B洞'], fromZone: 'CT中门',
+            zh: 'CT 中路反清闪', shortLabel: '中路反清闪', en: 'Mid Flashes (CT)',
+            proCount: 180, statsSource: 'nades.ai',
+            note: 'CT 从中门反清中路与下 B 洞入口，夺回中路信息。',
+            flashMeta: { solo: '单人/狙击反清', timing: '中路静默或对面控 XBOX 时', followUp: '爆闪拉中门清暗道与 XBOX' },
+            nadesImg: 'assets/nades/dust2__mid-flashes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/mid-flashes-ct'
+          },
+          {
+            id: 'dust2-long-doors',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'S', phase: 'opening',
+            zones: ['A大'], fromZone: 'CT出生点',
+            zh: 'A 大门开局快烟', shortLabel: 'A大门', en: 'Long Doors Insta',
+            proCount: null, statsSource: 'nades.ai',
+            note: 'CT 1-5 全身位覆盖，开局封死 A 大门拖延抢 A 大。',
+            spawns: [1, 2, 3, 4, 5], tech: '跑动跳投 / 原地跳投',
+            land: { x: 0.6906, y: 0.5602 },
+            nadesImg: 'assets/nades/dust2__long-doors-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/long-doors-insta-smokes-ct',
+            setposImg: 'assets/setpos/dust2__long-doors.jpg',
+            setposPage: 'https://setpos.gg/zh/dust2/cheat-sheet/long-doors'
+          },
+          {
+            id: 'dust2-long-corner',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['A大'], fromZone: 'T出生点',
+            zh: 'A 大拐角快烟', shortLabel: 'A大拐角', en: 'Long Corner Insta',
+            proCount: 172, statsSource: 'nades.ai',
+            note: 'T 抢 A 大辅助烟，遮挡蓝箱/A 平台视野掩护队友进坑。',
+            spawns: [11, 12, 13, 14, 15], tech: 'W跳投',
+            land: { x: 0.8181, y: 0.4606 },
+            nadesImg: 'assets/nades/dust2__long-corner-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/dust2/sheets/long-corner-insta-smokes-t',
+            setposImg: 'assets/setpos/dust2__long-corner.jpg',
+            setposPage: 'https://setpos.gg/zh/dust2/cheat-sheet/long-corner'
+          }
+        ]
+      },
+
+      // ===================== A-TIER MAIN MAP: ANUBIS =====================
+      {
+        slug: 'anubis',
+        zh: '阿努比斯',
+        en: 'Anubis',
+        priority: 'A',
+        roleSummary: 'CT步枪/狙：中路｜T控图：中路、水下',
+        allZones: ['中路', '水下', 'A区', 'B外'],
+        defaultMyZones: { t: ['中路', '水下'], ct: ['中路'] },
+        icon: 'assets/icons/anubis.png',
+        radar: 'assets/radars/anubis.svg',
+        nadesHub: 'https://nades.ai/zh/anubis/sheets',
+        setposHub: 'https://setpos.gg/zh/anubis/cheat-sheet',
+        utilities: [
+          {
+            id: 'anubis-conn',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['水下'], fromZone: 'T出生点',
+            zh: '水下连接 / 小黑屋快烟', shortLabel: '连接快烟', en: 'Con Water Side Insta',
+            proCount: 213, statsSource: 'nades.ai',
+            note: '阿努比斯 T 方控水下第一核心快烟！10 个身位覆盖，切断 CT 水下支援。',
+            spawns: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11], tech: '原地跳投 / W跳投',
+            land: { x: 0.3918, y: 0.6119 },
+            nadesImg: 'assets/nades/anubis__con-water-side-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/con-water-side-insta-smokes-t',
+            setposImg: 'assets/setpos/anubis__conn.jpg',
+            setposPage: 'https://setpos.gg/zh/anubis/cheat-sheet/conn'
+          },
+          {
+            id: 'anubis-mid',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: '中门 / Window 开局快烟', shortLabel: '中路快烟', en: 'Window / Mid Insta',
+            proCount: 13, statsSource: 'nades.ai',
+            note: '开局直封中门狙位，掩护队友过桥控中路与下水。',
+            spawns: [2, 4, 5, 6, 7, 8, 11], tech: '原地跳投',
+            land: { x: 0.5088, y: 0.4635 },
+            nadesImg: 'assets/nades/anubis__window-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/window-insta-smokes-t',
+            setposImg: 'assets/setpos/anubis__mid.jpg',
+            setposPage: 'https://setpos.gg/zh/anubis/cheat-sheet/mid'
+          },
+          {
+            id: 'anubis-water-flashes-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', '水下'], fromZone: '中路/连接',
+            zh: 'CT 水下反清闪', shortLabel: '水下反清闪', en: 'Water Flashes (CT)',
+            proCount: 807, statsSource: 'nades.ai',
+            note: '阿努比斯 CT 最高频闪！从中路/连接反清跳水 T，主动抢回水下控制。',
+            flashMeta: { solo: '单人/双人反清', timing: '听见跳水声或配合连接前压', followUp: '爆闪拉水下台阶直架运河与桥下' },
+            nadesImg: 'assets/nades/anubis__water-flashes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/water-flashes-ct'
+          },
+          {
+            id: 'anubis-mid-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T中路/桥',
+            zh: 'T 中路自助 / 控图闪', shortLabel: 'T中路闪', en: 'Mid Flashes (T)',
+            proCount: 526, statsSource: 'nades.ai',
+            note: 'T 过桥抢中路核心自助闪，压制中门与双门 CT 对枪。',
+            flashMeta: { solo: '单人控中可用', timing: '准备过桥抢中路前', followUp: '闪爆后清双门近点与中门' },
+            nadesImg: 'assets/nades/anubis__mid-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/mid-flashes-t'
+          },
+          {
+            id: 'anubis-mid-flashes-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['中路'], fromZone: 'CT中门/A连',
+            zh: 'CT 中路反清闪', shortLabel: 'CT中路闪', en: 'Mid Flashes (CT)',
+            proCount: 236, statsSource: 'nades.ai',
+            note: 'CT 守中路步枪/狙击必学！丢控后反清过桥 T 或掩护前压拿信息。',
+            flashMeta: { solo: '步枪/狙击适用', timing: '中门烟快散或听见桥上脚步', followUp: '爆闪瞬间从门边/柱子拉出' },
+            nadesImg: 'assets/nades/anubis__mid-flashes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/mid-flashes-ct'
+          },
+          {
+            id: 'anubis-con-flashes-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['水下'], fromZone: '水下',
+            zh: 'T 水下连接自助闪', shortLabel: '连接闪', en: 'Con Flashes (T)',
+            proCount: 145, statsSource: 'nades.ai',
+            note: '水下进攻连接/小黑屋前清点闪，压制黑屋近角防守位。',
+            flashMeta: { solo: '单人摸黑屋可用', timing: '下水后准备抢连接控制权', followUp: '紧贴水下墙进门先清两侧近角' },
+            nadesImg: 'assets/nades/anubis__con-flashes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/con-flashes-t'
+          },
+          {
+            id: 'anubis-con-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['水下'], fromZone: '水下/中路',
+            zh: '水下连接常规控图烟', shortLabel: '连接常规烟', en: 'Con Smokes (T)',
+            proCount: 1008, statsSource: 'nades.ai',
+            note: '中后期重夺水下或二次补连接烟，1,008 次职业高频使用。',
+            nadesImg: 'assets/nades/anubis__con-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/con-smokes-t'
+          },
+          {
+            id: 'anubis-window-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路'], fromZone: 'T中路/水下',
+            zh: '中门常规控图烟', shortLabel: '中门常规烟', en: 'Window Smokes (T)',
+            proCount: 326, statsSource: 'nades.ai',
+            note: '中后期从桥下/水下补封中门，配合夹 A 或控双门。',
+            nadesImg: 'assets/nades/anubis__window-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/window-smokes-t'
+          },
+          {
+            id: 'anubis-gap-molotovs-t',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: false, tier: 'S', phase: 'execute',
+            zones: ['水下', 'B外'], fromZone: '水下/B主',
+            zh: 'B 夹缝 / 近点清点火', shortLabel: '夹缝清点火', en: 'Gap Molotovs (T)',
+            proCount: 1428, statsSource: 'nades.ai',
+            note: '阿努比斯最高频清点火！逼出包点缝隙与近点柱子架枪 CT。',
+            mollyMeta: { role: '清点火', checkLeft: '扔后仍需搜死角与宫殿/连接回防' },
+            nadesImg: 'assets/nades/anubis__gap-molotovs-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/gap-molotovs-t'
+          },
+          {
+            id: 'anubis-most-molotovs',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: false, tier: 'A', phase: 'midround',
+            zones: ['中路', '水下'], fromZone: '常规站位',
+            zh: '全图高频清点 / 控图火汇总', shortLabel: '高频火总览', en: 'Most Thrown Molotovs',
+            proCount: 2790, statsSource: 'nades.ai',
+            note: '一图汇总阿努比斯中路近点、连接与包点最高频清点火。',
+            mollyMeta: { role: '清点/控图汇总', checkLeft: '优先掌握中路近点与连接口两颗' },
+            nadesImg: 'assets/nades/anubis__most-thrown-molotovs.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/most-thrown-molotovs'
+          },
+          {
+            id: 'anubis-heaven-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'execute',
+            zones: ['中路', 'A区'], fromZone: '中路/A主',
+            zh: 'A 天堂 / 警家夹 A 烟', shortLabel: 'A天堂烟', en: 'Heaven Smokes (T)',
+            proCount: 445, statsSource: 'nades.ai',
+            note: '控完中路转 A 爆弹核心烟，封死 A 高台/天堂协防视野。',
+            nadesImg: 'assets/nades/anubis__heaven-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/heaven-smokes-t'
+          },
+          {
+            id: 'anubis-stairs',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'S', phase: 'opening',
+            zones: ['水下'], fromZone: 'CT出生点',
+            zh: '水下楼梯快烟', shortLabel: '楼梯', en: 'T Stairs Insta',
+            proCount: 769, statsSource: 'nades.ai',
+            note: 'CT 抢水下高频快烟，开局封死 T 进水下台阶视野。',
+            spawns: [2, 3, 4, 5], tech: '原地跳投',
+            land: { x: 0.6778, y: 0.6476 },
+            nadesImg: 'assets/nades/anubis__t-stairs-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/t-stairs-insta-smokes-ct',
+            setposImg: 'assets/setpos/anubis__stairs.jpg',
+            setposPage: 'https://setpos.gg/zh/anubis/cheat-sheet/stairs'
+          },
+          {
+            id: 'anubis-shallow-stairs',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['水下'], fromZone: 'CT出生点',
+            zh: '近拱门 / 浅楼梯快烟', shortLabel: '浅楼梯', en: 'Close Arches Insta',
+            proCount: 212, statsSource: 'nades.ai',
+            note: '落点更靠拱门，配合 CT 单人前压抢水下极稳。',
+            spawns: [2, 3, 4, 5], tech: '原地跳投 / 蹲跳投',
+            land: { x: 0.6601, y: 0.6115 },
+            nadesImg: 'assets/nades/anubis__t-stairs-close-arches-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/t-stairs-close-arches-insta-smokes-ct',
+            setposImg: 'assets/setpos/anubis__shallow-stairs.jpg',
+            setposPage: 'https://setpos.gg/zh/anubis/cheat-sheet/shallow-stairs'
+          },
+          {
+            id: 'anubis-outside-conn',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['水下', '中路'], fromZone: 'T出生点',
+            zh: '连接近中路 / 外口烟', shortLabel: '连接外', en: 'Close Mid Con Insta',
+            proCount: 123, statsSource: 'nades.ai',
+            note: '落点偏外口近中路，防止 CT 借连接烟混出反清。',
+            spawns: [1, 2, 5, 6, 8, 11], tech: '原地跳投',
+            land: { x: 0.4440, y: 0.6079 },
+            nadesImg: 'assets/nades/anubis__con-water-side-close-mid-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/anubis/sheets/con-water-side-close-mid-insta-smokes-t',
+            setposImg: 'assets/setpos/anubis__outside-conn.jpg',
+            setposPage: 'https://setpos.gg/zh/anubis/cheat-sheet/outside-conn'
+          }
+        ]
+      },
+
+      // ===================== B-TIER MAPS =====================
+      {
+        slug: 'mirage',
+        zh: '荒漠迷城',
+        en: 'Mirage',
+        priority: 'B',
+        roleSummary: 'CT步枪：拱门｜CT狙：VIP｜T控图：下水道（中路）',
+        allZones: ['中路', 'VIP', '拱门', 'B小', '下水道'],
+        defaultMyZones: { t: ['下水道', '中路', 'VIP'], ct: ['拱门', 'VIP'] },
+        icon: 'assets/icons/mirage.png',
+        radar: 'assets/radars/mirage.svg',
+        nadesHub: 'https://nades.ai/zh/mirage/sheets',
+        setposHub: 'https://setpos.gg/zh/mirage/cheat-sheet',
+        utilities: [
+          {
+            id: 'mirage-window',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['VIP', '中路', '下水道'], fromZone: 'T出生点',
+            zh: 'VIP / 窗口快烟', shortLabel: 'VIP', en: 'Window Insta',
+            proCount: 3937, statsSource: 'nades.ai',
+            note: '荒漠迷城第一必学！开局封死中路 VIP 狙位，安全进中路与下水道。',
+            spawns: [1, 4, 6, 8, 10], tech: 'W跳投 / 静步跳投',
+            land: { x: 0.3990, y: 0.4641 },
+            nadesImg: 'assets/nades/mirage__window-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/mirage/sheets/window-insta-smokes-t',
+            setposImg: 'assets/setpos/mirage__window.jpg',
+            setposPage: 'https://setpos.gg/zh/mirage/cheat-sheet/window'
+          },
+          {
+            id: 'mirage-top-mid',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', '下水道'], fromZone: 'T出生点',
+            zh: '中路近点 / Top Mid 快烟', shortLabel: '中路近点', en: 'Top Mid Insta',
+            proCount: 1349, statsSource: 'nades.ai',
+            note: '下水道控图绝配！开局掩护安全过中路箱子直接下水道。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.565, y: 0.435 },
+            nadesImg: 'assets/nades/mirage__top-mid-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/mirage/sheets/top-mid-insta-smokes-t'
+          },
+          {
+            id: 'mirage-catwalk',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['B小', '中路', '拱门'], fromZone: 'T出生点',
+            zh: 'B 小 / 过点快烟', shortLabel: 'B小', en: 'Catwalk Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '配合 VIP 烟双封中路，防 B 小与拱门近点架枪（setpos.gg 补充）。',
+            spawns: [1, 4, 6, 8, 9, 10], tech: '站立直投 / W跳投',
+            land: { x: 0.6307, y: 0.4264 },
+            setposImg: 'assets/setpos/mirage__catwalk.jpg',
+            setposPage: 'https://setpos.gg/zh/mirage/cheat-sheet/catwalk'
+          }
+        ]
+      },
+      {
+        slug: 'inferno',
+        zh: '炼狱小镇',
+        en: 'Inferno',
+        priority: 'B',
+        roleSummary: 'CT步枪：A大｜CT狙：中路、香蕉道｜T控图：侧道、二楼',
+        allZones: ['中路', '香蕉道', 'A大', '侧道', '二楼'],
+        defaultMyZones: { t: ['侧道', '二楼'], ct: ['A大', '中路', '香蕉道'] },
+        icon: 'assets/icons/inferno.png',
+        radar: 'assets/radars/inferno.svg',
+        nadesHub: 'https://nades.ai/zh/inferno/sheets',
+        setposHub: 'https://setpos.gg/zh/inferno/cheat-sheet',
+        utilities: [
+          {
+            id: 'inferno-mid',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', 'A大'], fromZone: 'CT出生点',
+            zh: '中路底部快烟', shortLabel: '中路', en: 'Bottom Mid Insta',
+            proCount: 283, statsSource: 'nades.ai',
+            note: 'CT 1-6 全身位必学！开局直封中路拖慢 T 控图并屏蔽中路狙击。',
+            spawns: [1, 2, 3, 4, 5, 6], tech: '原地跳投 / W跳投',
+            land: { x: 0.4957, y: 0.6536 },
+            nadesImg: 'assets/nades/inferno__bottom-mid-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/inferno/sheets/bottom-mid-insta-smokes-ct',
+            setposImg: 'assets/setpos/inferno__mid.jpg',
+            setposPage: 'https://setpos.gg/zh/inferno/cheat-sheet/mid'
+          },
+          {
+            id: 'inferno-banana',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['香蕉道'], fromZone: 'CT出生点',
+            zh: '香蕉道深烟', shortLabel: '香蕉道', en: 'Deep Banana Insta',
+            proCount: 33, statsSource: 'nades.ai',
+            note: 'CT 狙/控香蕉道核心快烟！开局封死木桶前打断 T 抢香蕉道。',
+            spawns: [2, 4, 5], tech: '静步跳投 / 蹲走W跳投',
+            land: { x: 0.4425, y: 0.4599 },
+            nadesImg: 'assets/nades/inferno__deep-banana-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/inferno/sheets/deep-banana-insta-smokes-ct',
+            setposImg: 'assets/setpos/inferno__banana.jpg',
+            setposPage: 'https://setpos.gg/zh/inferno/cheat-sheet/banana'
+          },
+          {
+            id: 'inferno-half-wall',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['香蕉道'], fromZone: 'CT出生点',
+            zh: '香蕉道半墙烟', shortLabel: '半墙', en: 'Half Wall Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '落点靠石板/半墙，适合 CT 前压反清或卡点打闪（setpos.gg 补充）。',
+            spawns: [3, 5], tech: '原地跳投',
+            land: { x: 0.4855, y: 0.4074 },
+            setposImg: 'assets/setpos/inferno__half-wall.jpg',
+            setposPage: 'https://setpos.gg/zh/inferno/cheat-sheet/half-wall'
+          },
+          {
+            id: 'inferno-ramp',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['中路', '侧道'], fromZone: 'CT出生点',
+            zh: '侧道 / 匪坡烟', shortLabel: '匪坡', en: 'Ramp Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '封锁 T 斜坡进中路/侧道衔接位，用于激进控中（setpos.gg 补充）。',
+            spawns: [4, 5], tech: '静步跳投',
+            land: { x: 0.4223, y: 0.6295 },
+            setposImg: 'assets/setpos/inferno__ramp.jpg',
+            setposPage: 'https://setpos.gg/zh/inferno/cheat-sheet/ramp'
+          }
+        ]
+      },
+      {
+        slug: 'nuke',
+        zh: '核子危机',
+        en: 'Nuke',
+        priority: 'B',
+        roleSummary: 'CT步枪：三楼｜CT狙：铁板、外场｜T控图：外场',
+        allZones: ['外场', '三楼', '铁板', '管道', '铁门'],
+        defaultMyZones: { t: ['外场'], ct: ['三楼', '铁板', '外场'] },
+        icon: 'assets/icons/nuke.png',
+        radar: 'assets/radars/nuke.svg',
+        nadesHub: 'https://nades.ai/zh/nuke/sheets',
+        setposHub: 'https://setpos.gg/zh/nuke/cheat-sheet',
+        utilities: [
+          {
+            id: 'nuke-outside-main',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['外场'], fromZone: 'T出生点',
+            zh: '外场近正门 / 一线快烟', shortLabel: '外场正门', en: 'Close Main Outside',
+            proCount: 150, statsSource: 'nades.ai',
+            note: 'T 外场控图第一必学！封死正门/大仓视野，安全推进下 K1 秘道。',
+            spawns: [5, 6, 7, 8], tech: '跑动W跳投',
+            land: { x: 0.6153, y: 0.6568 },
+            nadesImg: 'assets/nades/nuke__outside-close-main-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/nuke/sheets/outside-close-main-insta-smokes-t',
+            setposImg: 'assets/setpos/nuke__outside-main.jpg',
+            setposPage: 'https://setpos.gg/zh/nuke/cheat-sheet/outside-main'
+          },
+          {
+            id: 'nuke-t-red',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'A', phase: 'opening',
+            zones: ['外场'], fromZone: 'T出生点',
+            zh: '外场红箱快烟', shortLabel: '红箱', en: 'T Red Insta',
+            proCount: 13, statsSource: 'nades.ai',
+            note: '封死外场红箱前点，防 CT 狙击手开局前压红箱。',
+            spawns: [1, 4, 7], tech: '原地跳投',
+            land: { x: 0.5234, y: 0.7064 },
+            nadesImg: 'assets/nades/nuke__t-red-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/nuke/sheets/t-red-insta-smokes-t',
+            setposImg: 'assets/setpos/nuke__t-red.jpg',
+            setposPage: 'https://setpos.gg/zh/nuke/cheat-sheet/t-red'
+          },
+          {
+            id: 'nuke-squeaky',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'S', phase: 'opening',
+            zones: ['铁门'], fromZone: 'T出生点',
+            zh: '铁门 / 绕后快烟', shortLabel: '铁门', en: 'Squeaky Lurk',
+            proCount: 76, statsSource: 'nades.ai',
+            note: '配合破门静音摸 A 门或快速切通风口管道。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.520, y: 0.530 },
+            nadesImg: 'assets/nades/nuke__squeaky-lurk-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/nuke/sheets/squeaky-lurk-insta-smokes-t'
+          },
+          {
+            id: 'nuke-vent',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'S', phase: 'opening',
+            zones: ['管道'], fromZone: 'T出生点',
+            zh: '管道 / 通风口快烟', shortLabel: '管道', en: 'Vent Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '提速下管道切 B 区快烟（setpos.gg 补充）。',
+            spawns: [3, 5, 6, 7, 8], tech: '跑动W跳投',
+            land: { x: 0.5484, y: 0.5739 },
+            setposImg: 'assets/setpos/nuke__vent.jpg',
+            setposPage: 'https://setpos.gg/zh/nuke/cheat-sheet/vent'
+          },
+          {
+            id: 'nuke-outside',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['外场'], fromZone: 'T出生点',
+            zh: '外场深一线快烟', shortLabel: '外场深', en: 'Outside Insta',
+            proCount: 7, statsSource: 'nades.ai',
+            note: '外场另一侧一线烟落点，配合组成双烟墙下秘道。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.655, y: 0.715 },
+            nadesImg: 'assets/nades/nuke__outside-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/nuke/sheets/outside-insta-smokes-t'
+          }
+        ]
+      },
+      {
+        slug: 'cache',
+        zh: '死城之谜',
+        en: 'Cache',
+        priority: 'B',
+        roleSummary: 'CT步枪：中路｜CT狙：中路、A点｜T控图：中路',
+        allZones: ['中路', 'A点', 'B厅', 'B区'],
+        defaultMyZones: { t: ['中路'], ct: ['中路', 'A点'] },
+        icon: 'assets/icons/cache.png',
+        radar: 'assets/radars/cache.svg',
+        nadesHub: 'https://nades.ai/zh/cache/sheets',
+        setposHub: 'https://setpos.gg/zh/cache/cheat-sheet',
+        utilities: [
+          {
+            id: 'cache-garage',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'CT出生点',
+            zh: '中路车库快烟', shortLabel: '车库', en: 'Garage Insta',
+            proCount: 1383, statsSource: 'nades.ai',
+            note: 'Cache CT 1-5 全身位最核心快烟！开局封车库，抢占中路主动权。',
+            spawns: [1, 2, 3, 4, 5], tech: '跑动直投',
+            land: { x: 0.5271, y: 0.5363 },
+            nadesImg: 'assets/nades/cache__garage-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/cache/sheets/garage-insta-smokes-ct',
+            setposImg: 'assets/setpos/cache__garage.jpg',
+            setposPage: 'https://setpos.gg/zh/cache/cheat-sheet/garage'
+          },
+          {
+            id: 'cache-connector',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: 'Z 字 / 连接快烟', shortLabel: 'Z字连接', en: 'Z / Connector Insta',
+            proCount: 66, statsSource: 'nades.ai',
+            note: 'T 抢中路第一必学！8 个出生位覆盖，封死 CT 中路 Z 字狙位。',
+            spawns: [1, 2, 4, 5, 7, 8, 9, 10], tech: '跑动W跳投',
+            land: { x: 0.2917, y: 0.5791 },
+            nadesImg: 'assets/nades/cache__z-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/cache/sheets/z-insta-smokes-t',
+            setposImg: 'assets/setpos/cache__connector.jpg',
+            setposPage: 'https://setpos.gg/zh/cache/cheat-sheet/connector'
+          },
+          {
+            id: 'cache-boost',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: '中路双架位快烟', shortLabel: '双架', en: 'Mid Boost Insta',
+            proCount: 3, statsSource: 'nades.ai',
+            note: '封死中路右侧高台双架位，防 CT 开局双架偷车库。',
+            spawns: [2, 5, 9], tech: 'W跳投',
+            land: { x: 0.5152, y: 0.4923 },
+            nadesImg: 'assets/nades/cache__mid-boost-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/cache/sheets/mid-boost-insta-smokes-t',
+            setposImg: 'assets/setpos/cache__boost.jpg',
+            setposPage: 'https://setpos.gg/zh/cache/cheat-sheet/boost'
+          },
+          {
+            id: 'cache-b-main',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'S', phase: 'opening',
+            zones: ['B厅'], fromZone: 'T出生点',
+            zh: 'B 厅 / B Main 快烟', shortLabel: 'B厅', en: 'B Main Insta',
+            proCount: 344, statsSource: 'nades.ai',
+            note: 'T 方高频开局烟，抢 B 厅防 CT 狙击前压抽人。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.545, y: 0.775 },
+            nadesImg: 'assets/nades/cache__b-main-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/cache/sheets/b-main-insta-smokes-t'
+          },
+          {
+            id: 'cache-z2',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['中路'], fromZone: 'T出生点',
+            zh: 'Z 字 2 号深烟', shortLabel: 'Z字2', en: 'Z 2 Insta',
+            proCount: 2, statsSource: 'nades.ai',
+            note: 'Z 字位另一落点变体，适合特定中路配合。',
+            spawns: [], tech: '开局快烟',
+            land: { x: 0.340, y: 0.555 },
+            nadesImg: 'assets/nades/cache__z-2-insta-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/cache/sheets/z-2-insta-smokes-t'
+          },
+          {
+            id: 'cache-tree-room',
+            type: 'insta-smoke', subType: '快烟', side: 't',
+            personalCore: false, tier: 'B', phase: 'opening',
+            zones: ['B区'], fromZone: 'T出生点',
+            zh: 'B 树位烟', shortLabel: '树位', en: 'Tree Room Insta',
+            proCount: null, statsSource: 'setpos.gg',
+            note: '4/7 号位特定快烟，中路夹 B 时切断树位回防（setpos.gg 补充）。',
+            spawns: [4, 7], tech: '跑动W跳投',
+            land: { x: 0.2352, y: 0.7416 },
+            setposImg: 'assets/setpos/cache__tree-room.jpg',
+            setposPage: 'https://setpos.gg/zh/cache/cheat-sheet/tree-room'
+          }
+        ]
+      },
+      {
+        slug: 'overpass',
+        zh: '死亡游乐园',
+        en: 'Overpass',
+        priority: 'B',
+        roleSummary: '常用控图参考：怪物洞 / 厕所 / B二楼 / A区（可在「我的位置」自选）',
+        allZones: ['怪物洞', '厕所', 'B区', 'A区'],
+        defaultMyZones: { t: ['厕所', 'B区', 'A区'], ct: ['怪物洞'] },
+        icon: 'assets/icons/overpass.webp',
+        radar: null,
+        nadesHub: 'https://nades.ai/zh/overpass/sheets',
+        setposHub: null,
+        utilities: [
+          {
+            id: 'overpass-monster',
+            type: 'insta-smoke', subType: '快烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['怪物洞'], fromZone: 'CT出生点',
+            zh: 'B 怪物洞快烟', shortLabel: '怪物洞', en: 'Monster Insta',
+            proCount: 1501, statsSource: 'nades.ai',
+            note: 'CT 方核心开局快烟，瞬间封死怪物洞口阻止 T 提速 B 区。',
+            spawns: [], tech: 'CT 开局快烟',
+            nadesImg: 'assets/nades/overpass__monster-insta-smokes-ct.webp',
+            nadesPage: 'https://nades.ai/zh/overpass/sheets/monster-insta-smokes-ct'
+          },
+          {
+            id: 'overpass-heaven',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'S', phase: 'execute',
+            zones: ['B区'], fromZone: '工地/水下',
+            zh: 'B 二楼 / Heaven 烟', shortLabel: 'B二楼', en: 'Heaven Smokes',
+            proCount: 2036, statsSource: 'nades.ai',
+            note: '打 B 区必学常规烟，封死二楼高台狙击与回防。',
+            nadesImg: 'assets/nades/overpass__heaven-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/overpass/sheets/heaven-smokes-t'
+          },
+          {
+            id: 'overpass-toilets',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'S', phase: 'midround',
+            zones: ['厕所'], fromZone: '游乐场',
+            zh: '厕所 / Toilets 控图烟', shortLabel: '厕所', en: 'Toilets Smokes',
+            proCount: 1539, statsSource: 'nades.ai',
+            note: '控游乐场与中路关键烟，切断厕所 CT 前压。',
+            nadesImg: 'assets/nades/overpass__toilets-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/overpass/sheets/toilets-smokes-t'
+          },
+          {
+            id: 'overpass-bins',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'execute',
+            zones: ['A区'], fromZone: '厕所/A大',
+            zh: 'A 垃圾箱 / Bins 烟', shortLabel: '垃圾箱', en: 'Bins Smokes',
+            proCount: 1479, statsSource: 'nades.ai',
+            note: 'A 区标准爆弹必备，封锁垃圾箱与包点左侧交叉火力。',
+            nadesImg: 'assets/nades/overpass__bins-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/overpass/sheets/bins-smokes-t'
+          },
+          {
+            id: 'overpass-bank',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'A', phase: 'execute',
+            zones: ['A区'], fromZone: '厕所/A大',
+            zh: 'A 银行 / Bank 烟', shortLabel: '银行', en: 'Bank Smokes',
+            proCount: 599, statsSource: 'nades.ai',
+            note: '配合垃圾箱烟封死银行与警家回防路线。',
+            nadesImg: 'assets/nades/overpass__bank-smokes-t.webp',
+            nadesPage: 'https://nades.ai/zh/overpass/sheets/bank-smokes-t'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE (Lightweight, remembers filters & V1 favorites)
+    // =========================================================================
+    const STORE_V2 = 'cs2_playbook_v2';
+    const OLD_FAVS = 'cs2_local_smokes_favs_v2';
+    const OLD_PREFS = 'cs2_local_smokes_prefs_v2';
+
+    const TYPE_META = {
+      'insta-smoke': { label: '快烟', cls: 'badge-type-insta' },
+      'smoke':       { label: '常规烟', cls: 'badge-type-smoke' },
+      'flash':       { label: '闪光', cls: 'badge-type-flash' },
+      'molotov':     { label: '火', cls: 'badge-type-molotov' },
+      'he':          { label: '雷', cls: 'badge-type-he' }
+    };
+    const TIER_ORDER = { S: 0, A: 1, B: 2 };
+
+    function buildDefaultMyZones() {
+      const res = {};
+      for (const m of MAPS) {
+        res[m.slug] = { t: [...m.defaultMyZones.t], ct: [...m.defaultMyZones.ct] };
+      }
+      return res;
+    }
+
+    function loadState() {
+      const defaults = {
+        activeMap: 'ancient',
+        side: 'all',
+        typeFilter: 'all',
+        fromZone: 'all',
+        myZonesOnly: false,
+        p0Only: false,
+        srcMode: 'nades-first',
+        clickMode: 'newtab',
+        query: '',
+        favs: [],
+        p0Overrides: {},
+        myZones: buildDefaultMyZones()
+      };
+
+      const raw = localStorage.getItem(STORE_V2);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaults, ...parsed };
+          const defZones = buildDefaultMyZones();
+          merged.myZones = { ...defZones, ...(parsed.myZones || {}) };
+          for (const m of MAPS) {
+            if (!merged.myZones[m.slug]) merged.myZones[m.slug] = defZones[m.slug];
+          }
+          return merged;
+        } catch (e) {}
+      }
+
+      try {
+        const oldFavs = JSON.parse(localStorage.getItem(OLD_FAVS) || '[]');
+        const oldPrefs = JSON.parse(localStorage.getItem(OLD_PREFS) || '{}');
+        if (Array.isArray(oldFavs) && oldFavs.length) defaults.favs = oldFavs;
+        if (oldPrefs.srcMode) defaults.srcMode = oldPrefs.srcMode;
+        if (oldPrefs.clickMode) defaults.clickMode = oldPrefs.clickMode;
+      } catch (e) {}
+
+      return defaults;
+    }
+
+    let state = loadState();
+    let cardSourceOverride = {};
+    let currentVisibleList = [];
+    let lbIndex = -1;
+
+    const UTIL_INDEX = new Map();
+    for (const m of MAPS) {
+      for (const u of m.utilities) UTIL_INDEX.set(u.id, { util: u, map: m });
+    }
+
+    function saveState() {
+      const toSave = { ...state };
+      delete toSave.query;
+      localStorage.setItem(STORE_V2, JSON.stringify(toSave));
+    }
+
+    function isFav(id) { return state.favs.includes(id); }
+    function isP0(u) {
+      return Object.prototype.hasOwnProperty.call(state.p0Overrides, u.id)
+        ? Boolean(state.p0Overrides[u.id])
+        : Boolean(u.personalCore);
+    }
+
+    function getActiveSource(u) {
+      if (u.douyinImg && !u.nadesImg && !u.setposImg) return 'douyin';
+      const ov = cardSourceOverride[u.id];
+      if (ov === 'nades' && u.nadesImg) return 'nades';
+      if (ov === 'setpos' && u.setposImg) return 'setpos';
+      if (state.srcMode === 'setpos-first') return u.setposImg ? 'setpos' : 'nades';
+      return u.nadesImg ? 'nades' : 'setpos';
+    }
+    function getActiveImg(u) {
+      const s = getActiveSource(u);
+      return s === 'douyin' ? u.douyinImg : s === 'nades' ? u.nadesImg : u.setposImg;
+    }
+    function getActivePage(u) {
+      const s = getActiveSource(u);
+      return s === 'douyin' ? u.douyinPage : s === 'nades' ? u.nadesPage : u.setposPage;
+    }
+
+    function matchesMyZones(u, map) {
+      const cfg = state.myZones[map.slug];
+      if (!cfg) return true;
+      const selected = cfg[u.side] || [];
+      if (!selected.length) return false;
+      return (u.zones || []).some(z => selected.includes(z));
+    }
+
+    function getSortedUtilities(map) {
+      return [...map.utilities].sort((a, b) => {
+        const p0Diff = (isP0(b) ? 1 : 0) - (isP0(a) ? 1 : 0);
+        if (p0Diff !== 0) return p0Diff;
+        const favDiff = (isFav(b.id) ? 1 : 0) - (isFav(a.id) ? 1 : 0);
+        if (favDiff !== 0) return favDiff;
+        const tDiff = (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9);
+        if (tDiff !== 0) return tDiff;
+        const nDiff = (b.nadesImg ? 1 : 0) - (a.nadesImg ? 1 : 0);
+        if (nDiff !== 0) return nDiff;
+        return (b.proCount ?? -1) - (a.proCount ?? -1);
+      });
+    }
+
+    function matchesFilter(u, map, ignoreFromZone = false) {
+      if (state.activeMap === 'fav' && !isFav(u.id)) return false;
+      if (state.side !== 'all' && u.side !== state.side) return false;
+      if (state.typeFilter !== 'all' && u.type !== state.typeFilter) return false;
+      if (state.p0Only && !isP0(u)) return false;
+      if (state.myZonesOnly && !matchesMyZones(u, map)) return false;
+      if (!ignoreFromZone && state.fromZone !== 'all' && u.fromZone !== state.fromZone) return false;
+      if (state.srcMode === 'nades-only' && !u.nadesImg) return false;
+
+      if (state.query.trim()) {
+        const q = state.query.trim().toLowerCase();
+        const hay = [
+          map.zh, map.en, map.slug,
+          u.zh, u.en, u.shortLabel, u.subType, u.note, u.fromZone, u.side,
+          ...(u.zones || [])
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // RENDER: MAP BAR + FROM-ZONE SELECT + STATUS STRIP
+    // =========================================================================
+    function renderMapBar() {
+      const bar = document.getElementById('mapBar');
+      const totalAll = MAPS.reduce((s, m) => s + m.utilities.filter(u => matchesFilter(u, m)).length, 0);
+
+      let html = `
+        <button class="map-tab ${state.activeMap === 'all' ? 'active' : ''}" data-map="all" title="快捷键 0">
+          <span>🔥 全图</span>
+          <span class="map-badge">${totalAll}</span>
+        </button>
+        <button class="map-tab ${state.activeMap === 'fav' ? 'active' : ''}" data-map="fav">
+          <span>⭐ 收藏</span>
+          <span class="map-badge">${state.favs.length}</span>
+        </button>
+      `;
+
+      MAPS.forEach((m, idx) => {
+        const count = m.utilities.filter(u => {
+          if (state.side !== 'all' && u.side !== state.side) return false;
+          if (state.typeFilter !== 'all' && u.type !== state.typeFilter) return false;
+          if (state.p0Only && !isP0(u)) return false;
+          if (state.myZonesOnly && !matchesMyZones(u, m)) return false;
+          if (state.srcMode === 'nades-only' && !u.nadesImg) return false;
+          return true;
+        }).length;
+
+        html += `
+          <button class="map-tab ${state.activeMap === m.slug ? 'active' : ''}" data-map="${m.slug}" title="快捷键 ${idx + 1} · ${esc(m.roleSummary)}">
+            <img src="${m.icon}" alt="" />
+            <span class="pri-tag pri-${m.priority}">${m.priority}</span>
+            <span>${m.zh}</span>
+            <span class="map-badge">${count}</span>
+          </button>
+        `;
+      });
+
+      bar.innerHTML = html;
+      bar.querySelectorAll('.map-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeMap = btn.dataset.map;
+          state.fromZone = 'all';
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderFromZoneSelect() {
+      const sel = document.getElementById('fromZoneSelect');
+      const mapsScope = (state.activeMap === 'all' || state.activeMap === 'fav')
+        ? MAPS
+        : MAPS.filter(m => m.slug === state.activeMap);
+
+      const zoneCounts = new Map();
+      for (const m of mapsScope) {
+        for (const u of m.utilities) {
+          if (!matchesFilter(u, m, true)) continue;
+          const fz = u.fromZone || '未分组';
+          zoneCounts.set(fz, (zoneCounts.get(fz) || 0) + 1);
+        }
+      }
+
+      if (state.fromZone !== 'all' && !zoneCounts.has(state.fromZone)) {
+        state.fromZone = 'all';
+      }
+
+      let opts = `<option value="all">📍 全部起点区域</option>`;
+      [...zoneCounts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([z, cnt]) => {
+          opts += `<option value="${esc(z)}" ${state.fromZone === z ? 'selected' : ''}>起点：${esc(z)} (${cnt})</option>`;
+        });
+      sel.innerHTML = opts;
+    }
+
+    function renderStatusStrip() {
+      document.getElementById('statusStrip').innerHTML = `
+        <div>当前显示 <strong>${currentVisibleList.length}</strong> 个道具 · 本地高清 1920px 离线秒开 · <span style="color:var(--text-dim);">图源统计抓取：${STATS_CAPTURED_AT}</span></div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);"><kbd>/</kbd> 搜索 · <kbd>1-8</kbd> 切图 · <kbd>0</kbd> 全图 · 点图即开大图</div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: UTILITY CARD
+    // =========================================================================
+    function renderCard(u, map) {
+      const src = getActiveSource(u);
+      const imgPath = getActiveImg(u);
+      const hasBoth = Boolean(u.nadesImg && u.setposImg);
+      const fav = isFav(u.id);
+      const p0 = isP0(u);
+      const tMeta = TYPE_META[u.type] || TYPE_META.smoke;
+
+      const sideCls = u.side === 't' ? 'badge-t' : 'badge-ct';
+      const sideTxt = u.side === 't' ? 'T' : 'CT';
+      const srcBadge = src === 'douyin'
+        ? `<span class="badge badge-douyin">抖音收藏</span>`
+        : src === 'nades'
+          ? `<span class="badge badge-nades">nades.ai</span>`
+          : `<span class="badge badge-setpos">setpos.gg</span>`;
+
+      const hoverText = state.clickMode === 'newtab' ? '↗ 新标签开 1920px 大图' : '🔍 页内全屏查看大图';
+      const thumbOpen = state.clickMode === 'newtab'
+        ? `<a class="thumb-wrap" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer">`
+        : `<div class="thumb-wrap" data-lb-open="${esc(u.id)}">`;
+      const thumbClose = state.clickMode === 'newtab' ? `</a>` : `</div>`;
+
+      let tipHtml = '';
+      if (u.flashMeta) {
+        tipHtml = `
+          <div class="tactical-tip flash-tip">
+            <span>⚡ ${esc(u.flashMeta.solo)}</span>
+            <span>时机：${esc(u.flashMeta.timing)}</span>
+            <span>后续：${esc(u.flashMeta.followUp)}</span>
+          </div>
+        `;
+      } else if (u.mollyMeta) {
+        tipHtml = `
+          <div class="tactical-tip molly-tip">
+            <span>🔥 ${esc(u.mollyMeta.role)}</span>
+            <span>注意：${esc(u.mollyMeta.checkLeft)}</span>
+          </div>
+        `;
+      }
+
+      const proTxt = typeof u.proCount === 'number'
+        ? `职业 ${u.proCount.toLocaleString()} 次 · ${u.statsSource}`
+        : `来源 ${u.statsSource}`;
+      const spawnTxt = u.spawns && u.spawns.length ? `身位 ${u.spawns.join(',')}` : '';
+
+      return `
+        <article class="util-card ${p0 ? 'is-p0' : ''}" data-util-id="${esc(u.id)}">
+          ${thumbOpen}
+            <img src="${esc(imgPath)}" alt="${esc(map.zh)} ${esc(u.zh)}" loading="lazy" />
+            <div class="thumb-overlay-top">
+              <div class="badges">
+                ${p0 ? `<span class="badge badge-p0">★ 个人必学</span>` : ''}
+                <span class="badge ${sideCls}">${sideTxt}</span>
+                <span class="badge ${tMeta.cls}">${esc(u.subType || tMeta.label)}</span>
+              </div>
+              ${srcBadge}
+            </div>
+            <div class="thumb-hover-hint"><span class="hint-pill">${hoverText}</span></div>
+          ${thumbClose}
+
+          <div class="card-body">
+            <div class="card-title-row">
+              ${state.clickMode === 'newtab'
+                ? `<a class="card-title" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer">${esc(u.zh)}<span class="en-call">${esc(u.en)}</span></a>`
+                : `<div class="card-title" data-lb-open="${esc(u.id)}">${esc(u.zh)}<span class="en-call">${esc(u.en)}</span></div>`
+              }
+              <button class="fav-btn ${fav ? 'is-fav' : ''}" data-fav="${esc(u.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+            </div>
+
+            <div class="card-note">${esc(u.note)}</div>
+            ${tipHtml}
+
+            <div class="card-meta">
+              <span class="meta-pill">起点:${esc(u.fromZone)} → ${esc((u.zones || []).join('/'))}</span>
+              <span class="meta-pill ${typeof u.proCount === 'number' ? 'pro' : ''}" title="数据抓取日期：${STATS_CAPTURED_AT}">${proTxt}</span>
+              ${spawnTxt ? `<span class="meta-pill">${esc(spawnTxt)}</span>` : ''}
+              ${u.tech ? `<span class="meta-pill">${esc(u.tech)}</span>` : ''}
+            </div>
+
+            <div class="card-actions">
+              <a class="btn-act primary" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer">↗ 新标签大图</a>
+              <button class="btn-act" data-lb-open="${esc(u.id)}">🔍 全屏</button>
+              ${hasBoth ? `
+                <button class="btn-act" data-swap-src="${esc(u.id)}" title="切换 nades.ai / setpos.gg 两套本地大图">
+                  ⇄ ${src === 'nades' ? 'setpos' : 'nades'}
+                </button>
+              ` : ''}
+              <button class="btn-act ${p0 ? 'p0-on' : ''}" data-toggle-p0="${esc(u.id)}" title="加入/移出「个人必学 P0」">P0</button>
+              <a class="btn-act" style="margin-left:auto;" href="${esc(getActivePage(u))}" target="_blank" rel="noopener noreferrer" title="打开原网站看视频">原页 ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: BROWSE VIEW
+    // =========================================================================
+    function renderBrowse() {
+      const root = document.getElementById('contentRoot');
+      currentVisibleList = [];
+
+      if (state.activeMap !== 'all' && state.activeMap !== 'fav') {
+        const map = MAPS.find(m => m.slug === state.activeMap);
+        if (!map) return;
+
+        const filtered = getSortedUtilities(map).filter(u => matchesFilter(u, map));
+        filtered.forEach(u => currentVisibleList.push({ util: u, map }));
+
+        const radarItems = filtered.filter(u => u.land && typeof u.land.x === 'number');
+        let radarHtml = '';
+
+        if (map.radar) {
+          const pinsHtml = radarItems.map((u, idx) => {
+            const left = (u.land.x * 100).toFixed(2);
+            const top = (u.land.y * 100).toFixed(2);
+            const imgPath = getActiveImg(u);
+            const p0Cls = isP0(u) ? 'is-p0' : '';
+            if (state.clickMode === 'newtab') {
+              return `
+                <a class="radar-pin side-${u.side} ${p0Cls}" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer"
+                   data-util-id="${esc(u.id)}" style="left:${left}%;top:${top}%;" title="${esc(u.zh)} — 新标签开大图">
+                  <span class="pin-dot">${isP0(u) ? '★' : (idx + 1)}</span>
+                  <span class="pin-label">${esc(u.shortLabel || u.zh)}</span>
+                </a>
+              `;
+            }
+            return `
+              <div class="radar-pin side-${u.side} ${p0Cls}" data-util-id="${esc(u.id)}" data-lb-open="${esc(u.id)}"
+                   style="left:${left}%;top:${top}%;" title="${esc(u.zh)} — 全屏查看大图">
+                <span class="pin-dot">${isP0(u) ? '★' : (idx + 1)}</span>
+                <span class="pin-label">${esc(u.shortLabel || u.zh)}</span>
+              </div>
+            `;
+          }).join('');
+
+          radarHtml = `
+            <aside class="radar-panel">
+              <div class="radar-head">
+                <div class="radar-title">
+                  <img src="${map.icon}" alt="" />
+                  <span>${map.zh} · ${map.en}</span>
+                  <span class="pri-tag pri-${map.priority}">${map.priority}</span>
+                </div>
+                <span style="font-size:11px;color:var(--text-muted);">${radarItems.length} 个精确落点</span>
+              </div>
+              <div class="radar-role-note">${esc(map.roleSummary)}</div>
+              <div class="radar-stage">
+                <img class="radar-svg" src="${map.radar}" alt="${map.en} 雷达图" />
+                ${pinsHtml}
+              </div>
+              <div class="radar-foot">
+                <span>点击标点直接开大图</span>
+                <div style="display:flex;gap:4px;">
+                  <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades ↗</a>
+                  ${map.setposHub ? `<a class="btn-act" href="${map.setposHub}" target="_blank" rel="noopener noreferrer">setpos ↗</a>` : ''}
+                </div>
+              </div>
+            </aside>
+          `;
+        }
+
+        const headerWhenNoRadar = !map.radar ? `
+          <div class="map-section-head">
+            <div class="map-section-title">
+              <img src="${map.icon}" alt="" />
+              <h2>${map.zh}</h2><span class="en">${map.en}</span>
+              <span style="font-size:12px;color:var(--text-muted);">${esc(map.roleSummary)}</span>
+            </div>
+            <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades.ai ↗</a>
+          </div>
+        ` : '';
+
+        const cardsHtml = filtered.length
+          ? `<div class="util-grid">${filtered.map(u => renderCard(u, map)).join('')}</div>`
+          : `<div class="empty-state">当前筛选条件下暂无道具，试试关闭「仅我的位置 / 仅个人必学」或切换类型。</div>`;
+
+        root.innerHTML = `
+          <div class="map-split ${map.radar ? '' : 'no-radar'}">
+            ${radarHtml}
+            <section>
+              ${headerWhenNoRadar}
+              ${cardsHtml}
+            </section>
+          </div>
+        `;
+      } else {
+        const sections = [];
+        for (const map of MAPS) {
+          const filtered = getSortedUtilities(map).filter(u => matchesFilter(u, map));
+          if (!filtered.length) continue;
+          filtered.forEach(u => currentVisibleList.push({ util: u, map }));
+
+          sections.push(`
+            <section class="map-section">
+              <div class="map-section-head">
+                <div class="map-section-title" data-jump-map="${map.slug}" title="进入 ${map.zh} 单图雷达视图">
+                  <img src="${map.icon}" alt="" />
+                  <span class="pri-tag pri-${map.priority}">${map.priority}</span>
+                  <h2>${map.zh}</h2>
+                  <span class="en">${map.en}</span>
+                  <span class="badge badge-map">${filtered.length} 个道具</span>
+                  <span style="font-size:11.5px;color:var(--text-dim);">${esc(map.roleSummary)}</span>
+                </div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${map.radar ? `<button class="btn-act" data-jump-map="${map.slug}">🗺 雷达视图</button>` : ''}
+                  <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades.ai ↗</a>
+                </div>
+              </div>
+              <div class="util-grid">${filtered.map(u => renderCard(u, map)).join('')}</div>
+            </section>
+          `);
+        }
+
+        if (!sections.length) {
+          root.innerHTML = `<div class="empty-state">${
+            state.activeMap === 'fav'
+              ? '还没有收藏道具，点击卡片右上角的 ☆ 即可收藏。'
+              : '没有匹配当前筛选条件的道具，请尝试放宽筛选或清空搜索词。'
+          }</div>`;
+        } else {
+          root.innerHTML = sections.join('');
+        }
+      }
+    }
+
+    // =========================================================================
+    // DYNAMIC EVENTS
+    // =========================================================================
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.fav;
+          if (isFav(id)) state.favs = state.favs.filter(x => x !== id);
+          else state.favs.push(id);
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-p0]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.toggleP0;
+          const entry = UTIL_INDEX.get(id);
+          if (!entry) return;
+          state.p0Overrides[id] = !isP0(entry.util);
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-swap-src]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.swapSrc;
+          const entry = UTIL_INDEX.get(id);
+          if (!entry) return;
+          cardSourceOverride[id] = getActiveSource(entry.util) === 'nades' ? 'setpos' : 'nades';
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-lb-open]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = el.dataset.lbOpen;
+          const idx = currentVisibleList.findIndex(x => x.util.id === id);
+          if (idx >= 0) openLightbox(idx);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-map]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.activeMap = el.dataset.jumpMap;
+          state.fromZone = 'all';
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const syncHover = (id, active) => {
+        document.querySelectorAll(`[data-util-id="${CSS.escape(id)}"]`).forEach(el => {
+          el.classList.toggle('highlighted', active);
+        });
+      };
+      document.querySelectorAll('.util-card[data-util-id], .radar-pin[data-util-id]').forEach(el => {
+        el.addEventListener('mouseenter', () => syncHover(el.dataset.utilId, true));
+        el.addEventListener('mouseleave', () => syncHover(el.dataset.utilId, false));
+      });
+    }
+
+    // =========================================================================
+    // FULLSCREEN LIGHTBOX
+    // =========================================================================
+    const lbModal = document.getElementById('lightboxModal');
+    const lbStage = document.getElementById('lbStage');
+    const lbImg = document.getElementById('lbImg');
+
+    function renderLightbox() {
+      if (lbIndex < 0 || lbIndex >= currentVisibleList.length) return;
+      const { util: u, map } = currentVisibleList[lbIndex];
+      const src = getActiveSource(u);
+      const imgPath = getActiveImg(u);
+      const tMeta = TYPE_META[u.type] || TYPE_META.smoke;
+
+      const lbSrcCls = src === 'douyin' ? 'badge-douyin' : src === 'nades' ? 'badge-nades' : 'badge-setpos';
+      const lbSrcTxt = src === 'douyin' ? '抖音收藏' : src === 'nades' ? 'nades.ai' : 'setpos.gg';
+      document.getElementById('lbBadges').innerHTML = `
+        ${isP0(u) ? `<span class="badge badge-p0">★ P0</span>` : ''}
+        <span class="badge ${u.side === 't' ? 'badge-t' : 'badge-ct'}">${u.side === 't' ? 'T' : 'CT'}</span>
+        <span class="badge ${tMeta.cls}">${esc(u.subType || tMeta.label)}</span>
+        <span class="badge ${lbSrcCls}">${lbSrcTxt}</span>
+      `;
+      document.getElementById('lbTitle').textContent = `${map.zh} · ${u.zh} (${u.en})`;
+      const parts = [`起点:${u.fromZone}`];
+      if (u.spawns?.length) parts.push(`身位:${u.spawns.join(',')}`);
+      if (typeof u.proCount === 'number') parts.push(`职业 ${u.proCount.toLocaleString()} 次`);
+      parts.push(`${lbIndex + 1} / ${currentVisibleList.length}`);
+      document.getElementById('lbSub').textContent = parts.join(' · ');
+
+      const togSrc = document.getElementById('lbToggleSource');
+      if (u.nadesImg && u.setposImg) {
+        togSrc.style.display = 'inline-flex';
+        togSrc.textContent = src === 'nades' ? '⇄ 切 setpos.gg' : '⇄ 切 nades.ai';
+      } else {
+        togSrc.style.display = 'none';
+      }
+
+      lbStage.classList.remove('zoomed');
+      document.getElementById('lbZoomBtn').textContent = '🔎 1:1 原始像素';
+      lbImg.src = imgPath;
+      document.getElementById('lbNewTabImg').href = imgPath;
+      document.getElementById('lbSourcePage').href = getActivePage(u);
+    }
+
+    function openLightbox(idx) {
+      lbIndex = idx;
+      renderLightbox();
+      lbModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lbModal.classList.remove('open');
+      document.body.style.overflow = '';
+      lbIndex = -1;
+    }
+
+    document.getElementById('lbToggleSource').addEventListener('click', () => {
+      if (lbIndex < 0) return;
+      const u = currentVisibleList[lbIndex].util;
+      cardSourceOverride[u.id] = getActiveSource(u) === 'nades' ? 'setpos' : 'nades';
+      renderLightbox();
+      render();
+    });
+
+    function toggleZoom() {
+      const z = lbStage.classList.toggle('zoomed');
+      document.getElementById('lbZoomBtn').textContent = z ? '🔎 适应屏幕' : '🔎 1:1 原始像素';
+    }
+    lbImg.addEventListener('click', toggleZoom);
+    document.getElementById('lbZoomBtn').addEventListener('click', toggleZoom);
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lbStage.addEventListener('click', e => { if (e.target === lbStage) closeLightbox(); });
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      if (!currentVisibleList.length) return;
+      lbIndex = (lbIndex - 1 + currentVisibleList.length) % currentVisibleList.length;
+      renderLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      if (!currentVisibleList.length) return;
+      lbIndex = (lbIndex + 1) % currentVisibleList.length;
+      renderLightbox();
+    });
+
+    // =========================================================================
+    // PERSONAL POSITIONS CONFIG MODAL
+    // =========================================================================
+    const posModal = document.getElementById('posModal');
+
+    function renderPosModal() {
+      const body = document.getElementById('posModalBody');
+      body.innerHTML = MAPS.map(m => {
+        const cfg = state.myZones[m.slug] || m.defaultMyZones;
+        const mkRow = (side, label, badgeCls) => `
+          <div class="pos-side-row">
+            <span class="badge ${badgeCls}" style="min-width:52px;text-align:center;">${label}</span>
+            ${m.allZones.map(z => {
+              const checked = (cfg[side] || []).includes(z);
+              return `
+                <label class="zone-chk ${checked ? 'checked' : ''}">
+                  <input type="checkbox" data-pos-map="${m.slug}" data-pos-side="${side}" data-pos-zone="${esc(z)}" ${checked ? 'checked' : ''} />
+                  ${esc(z)}
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return `
+          <div class="pos-map-row">
+            <div class="pos-map-top">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <img src="${m.icon}" alt="" style="width:20px;height:20px;border-radius:4px;" />
+                <span class="pri-tag pri-${m.priority}">${m.priority}</span>
+                <strong>${m.zh}</strong>
+                <span style="font-size:11.5px;color:var(--text-dim);">${m.en}</span>
+              </div>
+              <span style="font-size:11px;color:var(--text-muted);">${esc(m.roleSummary)}</span>
+            </div>
+            ${mkRow('t', 'T 进攻', 'badge-t')}
+            ${mkRow('ct', 'CT 防守', 'badge-ct')}
+          </div>
+        `;
+      }).join('');
+
+      body.querySelectorAll('input[data-pos-map]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const { posMap, posSide, posZone } = inp.dataset;
+          const set = new Set(state.myZones[posMap][posSide] || []);
+          if (inp.checked) set.add(posZone);
+          else set.delete(posZone);
+          state.myZones[posMap][posSide] = [...set];
+          inp.closest('.zone-chk').classList.toggle('checked', inp.checked);
+          saveState();
+          render();
+        });
+      });
+    }
+
+    document.getElementById('openPosBtn').addEventListener('click', () => {
+      renderPosModal();
+      posModal.classList.add('open');
+    });
+    document.getElementById('closePosBtn').addEventListener('click', () => posModal.classList.remove('open'));
+    document.getElementById('donePosBtn').addEventListener('click', () => posModal.classList.remove('open'));
+    posModal.addEventListener('click', e => { if (e.target === posModal) posModal.classList.remove('open'); });
+    document.getElementById('resetPosBtn').addEventListener('click', () => {
+      state.myZones = buildDefaultMyZones();
+      saveState();
+      renderPosModal();
+      render();
+    });
+
+    // =========================================================================
+    // TOPBAR & FILTER CONTROLS + SHORTCUTS
+    // =========================================================================
+    const searchInput = document.getElementById('searchInput');
+    const myZonesBtn = document.getElementById('myZonesBtn');
+    const p0OnlyBtn = document.getElementById('p0OnlyBtn');
+    const fromZoneSelect = document.getElementById('fromZoneSelect');
+
+    function syncTopControls() {
+      myZonesBtn.classList.toggle('active-zone', state.myZonesOnly);
+      myZonesBtn.textContent = state.myZonesOnly ? '☑ 仅我的位置' : '☐ 仅我的位置';
+      p0OnlyBtn.classList.toggle('active-p0', state.p0Only);
+
+      document.querySelectorAll('.seg button[data-side]').forEach(b => {
+        b.className = '';
+        if (b.dataset.side === state.side) {
+          b.classList.add(state.side === 't' ? 'active-t' : state.side === 'ct' ? 'active-ct' : 'active');
+        }
+      });
+
+      document.querySelectorAll('.seg button[data-type]').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === state.typeFilter);
+      });
+
+      document.querySelectorAll('.seg button[data-src]').forEach(b => {
+        b.className = '';
+        if (b.dataset.src === state.srcMode) {
+          b.classList.add(state.srcMode === 'setpos-first' ? 'active-setpos' : 'active-nades');
+        }
+      });
+
+      document.querySelectorAll('.seg button[data-click]').forEach(b => {
+        b.classList.toggle('active', b.dataset.click === state.clickMode);
+      });
+    }
+
+    searchInput.addEventListener('input', e => { state.query = e.target.value; render(); });
+
+    myZonesBtn.addEventListener('click', () => {
+      state.myZonesOnly = !state.myZonesOnly;
+      saveState(); syncTopControls(); render();
+    });
+
+    p0OnlyBtn.addEventListener('click', () => {
+      state.p0Only = !state.p0Only;
+      saveState(); syncTopControls(); render();
+    });
+
+    document.querySelectorAll('.seg button[data-side]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.side = btn.dataset.side;
+        state.fromZone = 'all';
+        saveState(); syncTopControls(); render();
+      });
+    });
+
+    document.querySelectorAll('.seg button[data-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.typeFilter = btn.dataset.type;
+        state.fromZone = 'all';
+        saveState(); syncTopControls(); render();
+      });
+    });
+
+    fromZoneSelect.addEventListener('change', () => {
+      state.fromZone = fromZoneSelect.value;
+      saveState(); render();
+    });
+
+    document.querySelectorAll('.seg button[data-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.srcMode = btn.dataset.src;
+        cardSourceOverride = {};
+        saveState(); syncTopControls(); render();
+      });
+    });
+
+    document.querySelectorAll('.seg button[data-click]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.clickMode = btn.dataset.click;
+        saveState(); syncTopControls(); render();
+      });
+    });
+
+    document.getElementById('brandHome').addEventListener('click', () => {
+      state.activeMap = 'all';
+      state.query = '';
+      searchInput.value = '';
+      saveState(); render();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (lbModal.classList.contains('open')) {
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowLeft') { document.getElementById('lbPrev').click(); return; }
+        if (e.key === 'ArrowRight') { document.getElementById('lbNext').click(); return; }
+        return;
+      }
+      if (e.key === 'Escape') {
+        posModal.classList.remove('open');
+        if (document.activeElement === searchInput) searchInput.blur();
+        return;
+      }
+      const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+      if (e.key === '/' && !inInput) {
+        e.preventDefault(); searchInput.focus(); searchInput.select(); return;
+      }
+      if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key >= '1' && e.key <= '8') {
+          const idx = Number(e.key) - 1;
+          if (MAPS[idx]) {
+            state.activeMap = MAPS[idx].slug;
+            state.fromZone = 'all';
+            saveState(); render();
+          }
+        } else if (e.key === '0') {
+          state.activeMap = 'all';
+          state.fromZone = 'all';
+          saveState(); render();
+        }
+      }
+    });
+
+    function render() {
+      renderMapBar();
+      renderFromZoneSelect();
+      renderBrowse();
+      renderStatusStrip();
+      bindDynamicEvents();
+    }
+
+    syncTopControls();
+    render();
+  </script>
+</body>
+</html>

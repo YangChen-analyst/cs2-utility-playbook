@@ -1,0 +1,9 @@
+# Shareable bundle artifact (rebuilt after each update)
+*.zip
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
