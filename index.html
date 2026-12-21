@@ -738,6 +738,131 @@
     }
     .tactical-tip.flash-tip { border-left-color: var(--type-flash); }
     .tactical-tip.molly-tip { border-left-color: var(--type-molly); }
+    .tactical-tip.smoke-tip { border-left-color: #38bdf8; }
+
+    /* Advanced Filter Drawer */
+    .adv-drawer {
+      display: none;
+      background: rgba(9, 14, 22, 0.96);
+      border-top: 1px solid rgba(34, 48, 71, 0.55);
+    }
+    .adv-drawer.open { display: block; }
+    .adv-drawer-inner {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 6px 16px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill-btn.active-more { background: rgba(59,130,246,0.18); color: #93c5fd; border-color: rgba(59,130,246,0.52); }
+
+    /* Inline Tactical Combo Bar (Per-Map) */
+    .combo-strip {
+      margin-bottom: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+    }
+    .combo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .combo-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .combo-pill:hover { color: #fff; border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .combo-pill.active {
+      color: #fff;
+      background: rgba(59, 130, 246, 0.22);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
+    }
+    .combo-kind {
+      font-size: 10px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .kind-same { color: #e9d5ff; background: rgba(147,51,234,0.38); }
+    .kind-area { color: #bae6fd; background: rgba(14,165,233,0.28); }
+    .kind-solo { color: #fde68a; background: rgba(217,119,6,0.34); }
+    .kind-seq  { color: #cbd5e1; background: rgba(100,116,139,0.34); }
+    .combo-detail {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(15, 23, 38, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .combo-detail-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .combo-detail-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .tag-flow { color: #a7f3d0; background: rgba(16,185,129,0.2); }
+    .tag-risk { color: #fecaca; background: rgba(239,68,68,0.2); }
+
+    /* Same-Landing Variant Switcher Inside Card */
+    .variant-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 4px 6px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(53, 75, 110, 0.55);
+    }
+    .variant-bar-lbl { font-size: 10.5px; color: var(--text-dim); font-weight: 700; margin-right: 2px; }
+    .var-chip {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .var-chip:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .var-chip.active { color: #fff; background: rgba(59,130,246,0.28); border-color: rgba(96,165,250,0.6); }
+
+    .badge-step { color: #080c12; background: #60a5fa; border-color: #93c5fd; font-family: var(--mono); font-weight: 900; }
 
     .card-meta {
       display: flex;
@@ -988,7 +1113,6 @@
       </div>
 
       <div class="topbar-right">
-        <button id="openPosBtn" class="pill-btn" title="自定义每张图你常打的位置">⚙ 我的位置</button>
         <div class="seg" role="group" aria-label="点图打开方式">
           <button data-click="newtab" class="active" title="点击图片/雷达直接在新标签页打开 1920px 本地大图">↗ 新标签大图</button>
           <button data-click="lightbox" title="点击图片在页内全屏放大，支持 1:1 缩放和左右翻图">🔍 页内全屏</button>
@@ -996,15 +1120,13 @@
       </div>
     </div>
 
-    <!-- Row 2: Lightweight Practical Filters -->
+    <!-- Row 2: Clean Core Filters (Low-frequency controls folded into "⚙ 更多") -->
     <div class="filterbar">
       <div class="filterbar-inner">
-        <button id="myZonesBtn" class="pill-btn" title="只看你在每张图常打位置的道具">☐ 仅我的位置</button>
-        <button id="p0OnlyBtn" class="pill-btn" title="只看「个人必学 P0」核心道具">★ 仅个人必学</button>
-        <div class="seg" role="group" aria-label="S-D 实用等级">
-          <button data-tier="sa" class="active-tier-sa" title="默认仅显示 S-A 天梯单双排必学实用道具，自动隐藏 B/C/D 低频与冷门快烟">🔥 S-A 必学</button>
-          <button data-tier="s" title="只看 S 级天梯/双排最核心必会道具">S 核心</button>
-          <button data-tier="all" title="展开全部 S-D 等级（含 C/D 冷门快烟）">全 S-D</button>
+        <div class="seg" role="group" aria-label="视图档位">
+          <button data-tier="quick" title="每图精选 ≤6 颗（不挑身位、优先实用），不熟的图默认开此档">⚡ 速成</button>
+          <button data-tier="common" class="active-tier-sa" title="主图核心实用道具（隐藏冷门出生位快烟）">🔥 常用</button>
+          <button data-tier="all" title="展开全部道具（含 C/D 冷门快烟）">全部</button>
         </div>
 
         <div class="seg" role="group" aria-label="阵营">
@@ -1029,8 +1151,17 @@
           <button data-type="he">雷</button>
         </div>
 
-        <select id="fromZoneSelect" class="sel-ctl" title="按投掷起点区域筛选（我现在站在这里，能丢什么）"></select>
+        <button id="toggleMoreBtn" class="pill-btn" style="margin-left:auto;" title="展开我的位置、个人必学、起点区域与图源切换">⚙ 更多筛选</button>
+      </div>
+    </div>
 
+    <!-- Collapsible Advanced Filters -->
+    <div class="adv-drawer" id="advDrawer">
+      <div class="adv-drawer-inner">
+        <button id="myZonesBtn" class="pill-btn" title="只看你在每张图常打位置的道具">☐ 仅我的位置</button>
+        <button id="p0OnlyBtn" class="pill-btn" title="只看「个人必学 P0」核心道具">★ 仅个人必学</button>
+        <button id="openPosBtn" class="pill-btn" title="自定义每张图你常打的位置">⚙ 配置我的位置</button>
+        <select id="fromZoneSelect" class="sel-ctl" title="按投掷起点区域筛选（我现在站在这里，能丢什么）"></select>
         <div class="seg" style="margin-left:auto;" role="group" aria-label="图源优先">
           <button data-src="nades-first" class="active-nades">nades 优先</button>
           <button data-src="nades-only">仅 nades</button>
@@ -1127,7 +1258,7 @@
             zones: ['中路'], fromZone: 'T出生点',
             zh: '中路红屋快烟', shortLabel: '红屋', en: 'Red Room Insta',
             proCount: 3810, statsSource: 'nades.ai',
-            note: 'T 方第一必学！1-5 全身位覆盖，开局直封 CT 抢中路通道。',
+            note: 'T 方高频基础烟，1-5 全身位覆盖，开局直封 CT 抢中路通道。',
             spawns: [1, 2, 3, 4, 5], tech: 'W跳投 / 蹲走W跳投',
             land: { x: 0.4802, y: 0.3784 },
             nadesImg: 'assets/nades/ancient__red-room-insta-smokes-t.webp',
@@ -1142,7 +1273,7 @@
             zones: ['中路'], fromZone: 'CT出生点',
             zh: '中路拐角快烟', shortLabel: '拐角', en: 'Elbow Insta',
             proCount: 3035, statsSource: 'nades.ai',
-            note: 'CT 反抢中路核心烟！封死 T 进中路跳台拐角，配合火雷直接控中。',
+            note: 'CT 反抢中路核心烟！遮挡 T 进中路跳台拐角，配合火雷直接控中。',
             spawns: [2, 3, 4, 5], tech: '静步跳投',
             land: { x: 0.3643, y: 0.5822 },
             nadesImg: 'assets/nades/ancient__elbow-insta-smokes-ct.webp',
@@ -1157,7 +1288,7 @@
             zones: ['B坡'], fromZone: 'CT出生点',
             zh: 'B 门快烟', shortLabel: 'B门', en: 'B Doors Insta',
             proCount: 1258, statsSource: 'nades.ai',
-            note: 'CT 1-5 全身位必学！开局封死 B 门，阻止 T 提速抢黑屋与 B 坡。',
+            note: 'CT 1-5 全身位常用！开局遮挡 B 门，阻止 T 提速抢黑屋与 B 坡。',
             spawns: [1, 2, 3, 4, 5], tech: '跑动W跳投',
             land: { x: 0.7863, y: 0.6098 },
             nadesImg: 'assets/nades/ancient__b-doors-insta-smokes-ct.webp',
@@ -1172,7 +1303,7 @@
             zones: ['B坡', '黑屋'], fromZone: 'B门',
             zh: 'T 打 B 核心烟：B 小 / B Short 烟', shortLabel: 'B小烟', en: 'B Short Smoke (B Doors)',
             proCount: 2460, statsSource: 'nades.ai',
-            note: '遗迹打 B 第一必会！B 门贴墙原地左键直扔稳封 B 小柱后（2,460× 职业投掷，占 T 回合 10%），超大高清放大瞄点 + 投法高亮。',
+            note: '遗迹打 B 高频基础烟，B 门贴墙原地左键直扔遮挡 B 小柱后（2,460× 职业投掷，占 T 回合 10%），超大高清放大瞄点 + 投法高亮。',
             tech: '原地左键',
             land: { x: 0.705, y: 0.315 },
             nadesImg: 'assets/nades/ancient__b-short-smoke-t.jpg',
@@ -1185,7 +1316,7 @@
             zones: ['B坡', '黑屋'], fromZone: 'B外',
             zh: 'T 打 B 核心烟：B 长 / B Long 烟', shortLabel: 'B长烟', en: 'B Long Smoke (Outside B)',
             proCount: 1437, statsSource: 'nades.ai',
-            note: 'B 外墙角原地跳投稳封 B 长廊（1,437× 职业投掷），配合 B 小烟轻松封死 B 包回防视野。',
+            note: 'B 外墙角原地跳投遮挡 B 长廊（1,437× 职业投掷），配合 B 小烟轻松遮挡 B 包回防视野。',
             tech: '原地跳投',
             land: { x: 0.835, y: 0.315 },
             nadesImg: 'assets/nades/ancient__b-long-smoke-t.jpg',
@@ -1198,7 +1329,7 @@
             zones: ['A区'], fromZone: 'T台阶',
             zh: 'T 打 A 核心烟：A 警家 CT 烟', shortLabel: 'A警家烟', en: 'A CT Smoke (T Steps)',
             proCount: 238, statsSource: 'nades.ai',
-            note: '遗迹打 A 第一必会！T 台阶近点原地跳投封死 A 警家（3月 A CT 合计 973×），超大高清放大瞄点 + 投法高亮。',
+            note: '遗迹打 A 高频基础烟，T 台阶近点原地跳投遮挡 A 警家（3月 A CT 合计 973×），超大高清放大瞄点 + 投法高亮。',
             tech: '原地跳投',
             land: { x: 0.365, y: 0.240 },
             nadesImg: 'assets/nades/ancient__a-ct-smoke-t.jpg',
@@ -1211,7 +1342,7 @@
             zones: ['A区', '甜甜圈'], fromZone: 'A外',
             zh: 'T 打 A 核心烟：A 外封甜甜圈烟', shortLabel: 'A外甜甜圈烟', en: 'Donut Smoke (Outside A)',
             proCount: 546, statsSource: 'nades.ai',
-            note: 'A 外墙角蹲下 W 跳投封死甜甜圈（546× 职业投掷），打 A 爆弹切断中路协防。',
+            note: 'A 外墙角蹲下 W 跳投遮挡甜甜圈（546× 职业投掷），打 A 爆弹切断中路协防。',
             tech: '蹲下W跳投',
             land: { x: 0.310, y: 0.355 },
             nadesImg: 'assets/nades/ancient__a-donut-smoke-t.jpg',
@@ -1396,7 +1527,7 @@
             zones: ['黑屋', '中路'], fromZone: 'T中路/B外',
             zh: '黑屋 / Jaguar 常规控图烟', shortLabel: '黑屋常规烟', en: 'Jaguar Smokes (T)',
             proCount: 1831, statsSource: 'nades.ai',
-            note: '中后期控图/补烟必备，封死黑屋视野掩护转点或夹 B。',
+            note: '中后期控图/补烟必备，遮挡黑屋视野掩护转点或夹 B。',
             land: { x: 0.600, y: 0.540 },
             nadesImg: 'assets/nades/ancient__jaguar-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/jaguar-smokes-t'
@@ -1408,7 +1539,7 @@
             zones: ['中路', '甜甜圈'], fromZone: 'T中路/拐角',
             zh: '甜甜圈常规控图烟', shortLabel: '甜甜圈常规烟', en: 'Donut Smokes (T)',
             proCount: 1781, statsSource: 'nades.ai',
-            note: '中后期控中路或打黑屋前补甜甜圈烟，彻底切断 A 区协防。',
+            note: '中后期控中路或打黑屋前补甜甜圈烟，隔断 A 区协防。',
             land: { x: 0.395, y: 0.460 },
             nadesImg: 'assets/nades/ancient__donut-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/donut-smokes-t'
@@ -1420,7 +1551,7 @@
             zones: ['黑屋'], fromZone: 'T出生点',
             zh: '黑屋口开局快烟', shortLabel: '黑屋快烟', en: 'Jaguar (Cave) Insta',
             proCount: 110, statsSource: 'nades.ai',
-            note: '开局直接封死黑屋入口视野，掩护队友抢中路或静音摸黑屋。',
+            note: '开局直接遮挡黑屋入口视野，掩护队友抢中路或静音摸黑屋。',
             spawns: [1, 4, 5], tech: '原地跳投',
             land: { x: 0.6140, y: 0.5657 },
             nadesImg: 'assets/nades/ancient__jaguar-cave-insta-smokes-t.webp',
@@ -1528,7 +1659,7 @@
             zones: ['B坡'], fromZone: 'CT出生点',
             zh: 'B 外跳台烟', shortLabel: 'B跳台', en: 'Catwalk Insta',
             proCount: null, statsSource: 'setpos.gg',
-            note: '1/5 号位特定身位，封死 B 坡衔接跳台视野（setpos.gg 补充）。',
+            note: '1/5 号位特定身位，遮挡 B 坡衔接跳台视野（setpos.gg 补充）。',
             spawns: [1, 5], tech: '静步跳投',
             land: { x: 0.6475, y: 0.5918 },
             setposImg: 'assets/setpos/ancient__catwalk.jpg',
@@ -1558,7 +1689,7 @@
             zones: ['中路'], fromZone: 'T出生点',
             zh: '中门开局快烟', shortLabel: '中门快烟', en: 'Mid Doors Insta',
             proCount: 391, statsSource: 'nades.ai',
-            note: 'T 方控中路/抢 B 洞外必学！屏蔽中门狙击视野。',
+            note: 'T 方控中路/抢 B 洞外常用！屏蔽中门狙击视野。',
             spawns: [3, 11, 12, 14, 15], tech: '原地跳投 / W跳投',
             land: { x: 0.4574, y: 0.3563 },
             nadesImg: 'assets/nades/dust2__mid-doors-insta-smokes-t.webp',
@@ -1573,7 +1704,7 @@
             zones: ['中路', 'A小'], fromZone: 'T出生点',
             zh: 'XBOX 开局快烟', shortLabel: 'XBOX快烟', en: 'XBOX Insta',
             proCount: 7, statsSource: 'nades.ai',
-            note: '13/14 号位直接出手，让队友零伤上 A 小与控中路。',
+            note: '13/14 号位直接出手，让队友降低上 A 小被中门狙击风险与控中路。',
             spawns: [13, 14], tech: 'W跳投 / 原地跳投',
             land: { x: 0.4830, y: 0.4022 },
             nadesImg: 'assets/nades/dust2__xbox-insta-smokes-t.webp',
@@ -1588,7 +1719,7 @@
             zones: ['中路'], fromZone: '暗道',
             zh: 'T 暗道中门常规烟（沙二第一高频 · 不挑身位）', shortLabel: '暗道中门烟', en: 'Mid Doors Smoke (Suicide)',
             proCount: 4158, statsSource: 'nades.ai',
-            note: '沙二第一高频烟！暗道木箱贴位原地左键随时稳封中门（4,158× 职业投掷，占 T 回合 16%），超大高清放大瞄点。',
+            note: '沙二第一高频烟！暗道木箱贴位原地左键随时遮挡中门（4,158× 职业投掷，占 T 回合 16%），超大高清放大瞄点。',
             tech: '原地左键',
             land: { x: 0.450, y: 0.345 },
             nadesImg: 'assets/nades/dust2__mid-doors-suicide-t.jpg',
@@ -1601,7 +1732,7 @@
             zones: ['中路'], fromZone: 'T出生点',
             zh: 'T 匪家固定点中门烟（全出生位通用）', shortLabel: '匪家中门烟', en: 'Mid Doors Smoke (T Spawn)',
             proCount: 3156, statsSource: 'nades.ai',
-            note: '无需记出生身位！匪家卷帘门固定点蹲下跳投稳封中门（3,156× 职业投掷），中后期补中门一样好用。',
+            note: '无需记出生身位！匪家卷帘门固定点蹲下跳投遮挡中门（3,156× 职业投掷），中后期补中门一样好用。',
             tech: '蹲下跳投',
             land: { x: 0.465, y: 0.345 },
             nadesImg: 'assets/nades/dust2__mid-doors-tspawn-t.jpg',
@@ -1614,7 +1745,7 @@
             zones: ['B洞'], fromZone: 'B洞',
             zh: 'T B 洞近点单摸 / 绕后神烟（B1层左侧）', shortLabel: 'B洞近点烟', en: 'B Close Lurk Smoke (Upper Tunnels)',
             proCount: 3086, statsSource: 'nades.ai',
-            note: '沙二 T 方单控 B 洞神烟！B1 层左侧原地左键直扔封出洞口近点（3,086× 职业投掷，占 T 回合 15%）。',
+            note: '沙二 T 方单控 B 洞实用烟！B1 层左侧原地左键直扔封出洞口近点（3,086× 职业投掷，占 T 回合 15%）。',
             tech: '原地左键',
             land: { x: 0.175, y: 0.275 },
             nadesImg: 'assets/nades/dust2__b-close-lurk-t.jpg',
@@ -1640,7 +1771,7 @@
             zones: ['A小', '中路'], fromZone: 'A小',
             zh: 'T A 小打 A 过点烟（封警家 / A 坡双架）', shortLabel: 'A小过点烟', en: 'A Boost Cross Smoke (A Short)',
             proCount: 1611, statsSource: 'nades.ai',
-            note: 'A 小推 A 必会过点烟！铁门箱角左右键同时扔封死警家与 A 坡双架狙击（1,611× 职业投掷）。',
+            note: 'A 小推 A 常用过点烟！铁门箱角左右键同时扔遮挡警家与 A 坡双架狙击（1,611× 职业投掷）。',
             tech: '左右键同时扔',
             land: { x: 0.675, y: 0.205 },
             nadesImg: 'assets/nades/dust2__a-short-boost-cross-t.jpg',
@@ -1718,7 +1849,7 @@
             zones: ['中路', 'A小'], fromZone: '中路/A小',
             zh: 'A 小推进自助闪', shortLabel: 'A小自助闪', en: 'A Short Flashes (T)',
             proCount: 1635, statsSource: 'nades.ai',
-            note: '从 XBOX 上 A 小后必学！白掉楼梯口、鹅卵石与 A 平台架枪。',
+            note: '从 XBOX 上 A 小后常用！白掉楼梯口、鹅卵石与 A 平台架枪。',
             flashMeta: { solo: '单人/双人推进', timing: '刚上 A 小楼梯准备清近点', followUp: '爆闪拉出清楼梯近角再看 A 平台' },
             land: { x: 0.635, y: 0.310 },
             nadesImg: 'assets/nades/dust2__a-short-flashes-t.webp',
@@ -1744,7 +1875,7 @@
             zones: ['中路', 'B洞'], fromZone: 'T中路/XBOX',
             zh: '中路警家 / Mid B 烟', shortLabel: '警家烟', en: 'Mid B Smokes (T)',
             proCount: 3194, statsSource: 'nades.ai',
-            note: '中路夹 B（Split B）灵魂烟！封死警家回防，直接配合 B 洞夹击 B 区。',
+            note: '中路夹 B（Split B）关键夹 B 烟，遮挡警家回防，直接配合 B 洞夹击 B 区。',
             land: { x: 0.535, y: 0.215 },
             nadesImg: 'assets/nades/dust2__ct-mid-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/dust2/sheets/ct-mid-smokes-t'
@@ -1769,7 +1900,7 @@
             zones: ['B洞'], fromZone: 'B洞',
             zh: 'B 门常规控图烟', shortLabel: 'B门常规烟', en: 'B Doors Smokes (T)',
             proCount: 857, statsSource: 'nades.ai',
-            note: '从 B 洞内直接封死 B 门，配合闪光打 B 或防门内狙击。',
+            note: '从 B 洞内直接遮挡 B 门，配合闪光打 B 或防门内狙击。',
             land: { x: 0.255, y: 0.245 },
             nadesImg: 'assets/nades/dust2__b-doors-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/dust2/sheets/b-doors-smokes-t'
@@ -1818,7 +1949,7 @@
             zones: ['A大'], fromZone: 'CT出生点',
             zh: 'A 大门开局快烟', shortLabel: 'A大门', en: 'Long Doors Insta',
             proCount: null, statsSource: 'nades.ai',
-            note: 'CT 1-5 全身位覆盖，开局封死 A 大门拖延抢 A 大。',
+            note: 'CT 1-5 全身位覆盖，开局遮挡 A 大门拖延抢 A 大。',
             spawns: [1, 2, 3, 4, 5], tech: '跑动跳投 / 原地跳投',
             land: { x: 0.6906, y: 0.5602 },
             nadesImg: 'assets/nades/dust2__long-doors-insta-smokes-ct.webp',
@@ -1872,7 +2003,7 @@
             zones: ['中路', 'B洞'], fromZone: 'CT中门/B1层',
             zh: 'CT 中后期补中门烟（L位 + B1层双点位）', shortLabel: 'CT补中门烟', en: 'CT Mid Doors Re-Smokes (L & B1)',
             proCount: null, statsSource: '抖音收藏',
-            note: '中后期稳健控中路必学，均为静态左键直扔！①L位抵卷帘门角瞄光斑尖；②B1层垂直抵墙边瞄门框圆点反弹封中门。',
+            note: '中后期稳健控中路常用，均为静态左键直扔！①L位抵卷帘门角瞄光斑尖；②B1层垂直抵墙边瞄门框圆点反弹封中门。',
             land: { x: 0.435, y: 0.355 },
             douyinImg: 'assets/douyin/dust2__dy-ct-mid-resmokes.jpg',
             douyinPage: 'https://www.douyin.com/video/7669347520922032293'
@@ -1884,7 +2015,7 @@
             zones: ['A大'], fromZone: 'A大',
             zh: 'T 方 A 大蓝车满烧清点火（固定蓝桶位）', shortLabel: '蓝车清点火', en: 'A Long Car Molotov (T)',
             proCount: null, statsSource: '抖音收藏',
-            note: '推 A 大必学清点火！站上 A 门外蓝桶抵住墙角，瞄对面木门把手 W+左键跳投，满烧蓝车位逼出架枪 CT。',
+            note: '推 A 大常用清点火！站上 A 门外蓝桶抵住墙角，瞄对面木门把手 W+左键跳投，满烧蓝车位逼出架枪 CT。',
             mollyMeta: { role: '清点火', checkLeft: '仍需预瞄 A 平台高点、斜坡与大坑反清' },
             land: { x: 0.915, y: 0.265 },
             douyinImg: 'assets/douyin/dust2__dy-t-along-car-molotov.jpg',
@@ -1910,7 +2041,7 @@
             zones: ['B洞', '中路'], fromZone: 'CT中门/B外',
             zh: 'CT B 点回防不白队友闪 + B 门自助闪', shortLabel: 'B区回防闪', en: 'CT B Retake Support & Self Flashes',
             proCount: null, statsSource: '抖音收藏',
-            note: '回防 B 区双神器：①抵卡车车尾瞄第二尖顶抬电线左键扔，B包除死点全白且不白队友、无出手声；②抵两箱夹角瞄线中点右键跳投单向自助进 B 门。',
+            note: '回防 B 区双实用道具：①抵卡车车尾瞄第二尖顶抬电线左键扔，B包除死点全白且不白队友、无出手声；②抵两箱夹角瞄线中点右键跳投单向自助进 B 门。',
             flashMeta: { solo: '辅助不白队友 + 单人自助', timing: 'CT 回防 B 区准备进 B 门/狗洞前', followUp: '队友闪爆同步拉出清包点、车位与狗洞' },
             land: { x: 0.220, y: 0.165 },
             douyinImg: 'assets/douyin/dust2__dy-ct-b-retake-flashes.jpg',
@@ -1953,7 +2084,7 @@
             zones: ['水下'], fromZone: 'T出生点',
             zh: '水下连接 / 小黑屋快烟', shortLabel: '连接快烟', en: 'Con Water Side Insta',
             proCount: 213, statsSource: 'nades.ai',
-            note: '阿努比斯 T 方控水下第一核心快烟！10 个身位覆盖，切断 CT 水下支援。',
+            note: '阿努比斯 T 方控水下高频开局快烟，10 个身位覆盖，切断 CT 水下支援。',
             spawns: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11], tech: '原地跳投 / W跳投',
             land: { x: 0.3918, y: 0.6119 },
             nadesImg: 'assets/nades/anubis__con-water-side-insta-smokes-t.webp',
@@ -2009,7 +2140,7 @@
             zones: ['中路'], fromZone: 'CT中门/A连',
             zh: 'CT 中路反清闪', shortLabel: 'CT中路闪', en: 'Mid Flashes (CT)',
             proCount: 236, statsSource: 'nades.ai',
-            note: 'CT 守中路步枪/狙击必学！丢控后反清过桥 T 或掩护前压拿信息。',
+            note: 'CT 守中路步枪/狙击常用！丢控后反清过桥 T 或掩护前压拿信息。',
             flashMeta: { solo: '步枪/狙击适用', timing: '中门烟快散或听见桥上脚步', followUp: '爆闪瞬间从门边/柱子拉出' },
             land: { x: 0.545, y: 0.440 },
             nadesImg: 'assets/nades/anubis__mid-flashes-ct.webp',
@@ -2072,7 +2203,7 @@
             zones: ['B外', '水下'], fromZone: 'B外废墟',
             zh: 'T 打 B 核心烟：黑屋 / 神庙 Temple 烟', shortLabel: 'B黑屋烟', en: 'B Temple Smoke (Ruins)',
             proCount: 430, statsSource: 'nades.ai',
-            note: '阿努比斯打 B 第一必会！B 外废墟蹲下左键直扔封死黑屋神庙（3月 430×，占回合 4.6%），超大高清放大瞄点。',
+            note: '阿努比斯打 B 高频基础烟，B 外废墟蹲下左键直扔遮挡黑屋神庙（3月 430×，占回合 4.6%），超大高清放大瞄点。',
             tech: '蹲下左键',
             land: { x: 0.365, y: 0.415 },
             nadesImg: 'assets/nades/anubis__b-temple-smoke-t.jpg',
@@ -2085,7 +2216,7 @@
             zones: ['B外', '水下'], fromZone: '水下栈道',
             zh: 'T 打 B 核心烟：B 警家左侧 Left Side 烟', shortLabel: 'B警家左烟', en: 'B Left Side Smoke (Catwalk)',
             proCount: 339, statsSource: 'nades.ai',
-            note: '水下栈道原地跳投稳封 B 警家左侧通道（3月 339×，占回合 4.4%），配合神庙烟夹 B 极稳。',
+            note: '水下栈道原地跳投遮挡 B 警家左侧通道（3月 339×，占回合 4.4%），配合神庙烟夹 B 极稳。',
             tech: '原地跳投',
             land: { x: 0.305, y: 0.410 },
             nadesImg: 'assets/nades/anubis__b-left-ct-smoke-t.jpg',
@@ -2098,7 +2229,7 @@
             zones: ['A区', '中路'], fromZone: 'A外小船',
             zh: 'T 打 A 核心烟：A 天堂 Heaven 烟（小船固定点）', shortLabel: '小船天堂烟', en: 'A Heaven Smoke (Boat)',
             proCount: 676, statsSource: 'nades.ai',
-            note: 'A 外小船固定点原地跳投封死 A 天堂狙位（676× 职业投掷，占 T 回合 6.7%）。',
+            note: 'A 外小船固定点原地跳投遮挡 A 天堂狙位（676× 职业投掷，占 T 回合 6.7%）。',
             tech: '原地跳投',
             land: { x: 0.655, y: 0.255 },
             nadesImg: 'assets/nades/anubis__a-heaven-smoke-t.jpg',
@@ -2111,7 +2242,7 @@
             zones: ['A区'], fromZone: 'A外落差位',
             zh: 'T 打 A 核心烟：摄像头 Camera 烟（落差位）', shortLabel: 'A摄像头烟', en: 'A Camera Smoke (Drop)',
             proCount: 391, statsSource: 'nades.ai',
-            note: 'A 外落差位原地左键直扔封死摄像头（3月 391×，占回合 3.2%），打 A 爆弹切断连接协防。',
+            note: 'A 外落差位原地左键直扔遮挡摄像头（3月 391×，占回合 3.2%），打 A 爆弹切断连接协防。',
             tech: '原地左键',
             land: { x: 0.675, y: 0.325 },
             nadesImg: 'assets/nades/anubis__a-camera-smoke-t.jpg',
@@ -2124,7 +2255,7 @@
             zones: ['中路', 'A区'], fromZone: '中路/A主',
             zh: 'A 天堂 / 警家夹 A 烟', shortLabel: 'A天堂烟', en: 'Heaven Smokes (T)',
             proCount: 445, statsSource: 'nades.ai',
-            note: '控完中路转 A 爆弹核心烟，封死 A 高台/天堂协防视野。',
+            note: '控完中路转 A 爆弹核心烟，遮挡 A 高台/天堂协防视野。',
             land: { x: 0.675, y: 0.240 },
             nadesImg: 'assets/nades/anubis__heaven-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/anubis/sheets/heaven-smokes-t'
@@ -2136,7 +2267,7 @@
             zones: ['水下'], fromZone: 'CT出生点',
             zh: '水下楼梯快烟', shortLabel: '楼梯', en: 'T Stairs Insta',
             proCount: 769, statsSource: 'nades.ai',
-            note: 'CT 抢水下高频快烟，开局封死 T 进水下台阶视野。',
+            note: 'CT 抢水下高频快烟，开局遮挡 T 进水下台阶视野。',
             spawns: [2, 3, 4, 5], tech: '原地跳投',
             land: { x: 0.6778, y: 0.6476 },
             nadesImg: 'assets/nades/anubis__t-stairs-insta-smokes-ct.webp',
@@ -2198,7 +2329,7 @@
             zones: ['A区'], fromZone: 'A1坡',
             zh: 'T 打 A 必会烟：警家票亭 CT 烟', shortLabel: 'A警家烟', en: 'A CT Smoke (Ramp)',
             proCount: 675, statsSource: 'nades.ai',
-            note: '迷城天梯打 A 第一核心烟！A1 坡墙边原地跳投封死警家票亭大狙（675× 职业投掷），超大高清放大瞄点。',
+            note: '迷城天梯打 A 高频常规烟，A1 坡墙边原地跳投遮挡警家票亭大狙（675× 职业投掷），超大高清放大瞄点。',
             tech: '原地跳投',
             land: { x: 0.435, y: 0.770 },
             nadesImg: 'assets/nades/mirage__a-ct-smoke-t.jpg',
@@ -2211,7 +2342,7 @@
             zones: ['A区', '拱门'], fromZone: 'T出生点',
             zh: 'T 打 A 必会烟：跳台 Stairs 烟', shortLabel: 'A跳台烟', en: 'A Stairs Smoke (T Spawn)',
             proCount: 508, statsSource: 'nades.ai',
-            note: '匪家固定角落原地跳投稳封 A 跳台（508× 职业投掷，占回合 4.1%），配合拱门烟封死 A 区高台交叉火力。',
+            note: '匪家固定角落原地跳投遮挡 A 跳台（508× 职业投掷，占回合 4.1%），配合拱门烟遮挡 A 区高台交叉火力。',
             tech: '原地跳投',
             land: { x: 0.538, y: 0.628 },
             nadesImg: 'assets/nades/mirage__a-stairs-smoke-t.jpg',
@@ -2224,7 +2355,7 @@
             zones: ['拱门', 'A区'], fromZone: 'T屋顶',
             zh: 'T 打 A 必会烟：拱门 Jungle 烟（T 屋顶）', shortLabel: '拱门Jungle烟', en: 'A Jungle Smoke (T Roof)',
             proCount: 1615, statsSource: 'nades.ai',
-            note: '全段位必会！T 屋顶原地跳投封死拱门与 Jungle 狙位（1,615× 职业投掷，占 T 回合 8.0%）。',
+            note: '全段位常用！T 屋顶原地跳投遮挡拱门与 Jungle 狙位（1,615× 职业投掷，占 T 回合 8.0%）。',
             tech: '原地跳投',
             land: { x: 0.465, y: 0.615 },
             nadesImg: 'assets/nades/mirage__a-jungle-smoke-t.jpg',
@@ -2237,7 +2368,7 @@
             zones: ['中路', '下水道'], fromZone: 'T出生点',
             zh: 'T 中路近点 Top Mid 常规烟（不挑身位）', shortLabel: '中路常规烟', en: 'Regular Top Mid Smoke (T Spawn)',
             proCount: 4208, statsSource: 'nades.ai',
-            note: '单排控中路/下水道第一神烟！匪家固定点原地左键直扔不挑身位（4,208× 职业投掷，占 T 回合 15%）。',
+            note: '单排控中路/下水道第一实用烟！匪家固定点原地左键直扔不挑身位（4,208× 职业投掷，占 T 回合 15%）。',
             tech: '原地左键',
             land: { x: 0.580, y: 0.435 },
             nadesImg: 'assets/nades/mirage__top-mid-regular-t.jpg',
@@ -2250,7 +2381,7 @@
             zones: ['VIP', '中路', '下水道'], fromZone: '中路货车',
             zh: 'T 中路货车常规补 VIP 烟（无需记身位）', shortLabel: '货车VIP烟', en: 'Regular Window Smoke (Top Mid Cart)',
             proCount: 605, statsSource: 'nades.ai',
-            note: '背不下出生位快烟时的最佳替代！中路货车安全位原地左键稳封 VIP 窗口（3月 605×，占 T 回合 10%）。',
+            note: '背不下出生位快烟时的最佳替代！中路货车安全位原地左键遮挡 VIP 窗口（3月 605×，占 T 回合 10%）。',
             tech: '原地左键',
             land: { x: 0.410, y: 0.468 },
             nadesImg: 'assets/nades/mirage__vip-cart-regular-t.jpg',
@@ -2263,7 +2394,7 @@
             zones: ['拱门', '中路', '下水道'], fromZone: 'T出生点',
             zh: 'T 匪家封拱门 Connector 烟（控中 / 夹 A）', shortLabel: '匪家拱门烟', en: 'Connector Smoke (T Spawn)',
             proCount: 595, statsSource: 'nades.ai',
-            note: '匪家固定点原地跳投稳封拱门（3月 595×，占 T 回合 10%），配合中路烟轻松下水道或中路夹 B。',
+            note: '匪家固定点原地跳投遮挡拱门（3月 595×，占 T 回合 10%），配合中路烟轻松下水道或中路夹 B。',
             tech: '原地跳投',
             land: { x: 0.495, y: 0.538 },
             nadesImg: 'assets/nades/mirage__connector-tspawn-t.jpg',
@@ -2276,7 +2407,7 @@
             zones: ['B区'], fromZone: 'B二楼',
             zh: 'T 打 B 爆弹必会烟：超市窗口 Market Window', shortLabel: 'B超市窗烟', en: 'B Market Window Smoke (B Apts)',
             proCount: 1438, statsSource: 'nades.ai',
-            note: '打 B 第一核心烟！B 二楼安全位原地跳投封死超市窗口狙击（1,438× 职业投掷，占 T 回合 7.2%）。',
+            note: '打 B 高频常规烟，B 二楼安全位原地跳投遮挡超市窗口狙击（1,438× 职业投掷，占 T 回合 7.2%）。',
             tech: '原地跳投',
             land: { x: 0.300, y: 0.405 },
             nadesImg: 'assets/nades/mirage__b-market-window-t.jpg',
@@ -2289,7 +2420,7 @@
             zones: ['A区', '拱门'], fromZone: 'CT警家',
             zh: 'CT 警家补 A1 坡烟（守 A 拖延必会）', shortLabel: 'CT A1坡补烟', en: 'CT A Ramp Smoke (CT)',
             proCount: 289, statsSource: 'nades.ai',
-            note: '守 A 步枪必会！警家侧安全位原地左键稳补 A1 坡烟（3月 289×，占 CT 回合 4.8%），零风险拖延进攻。',
+            note: '守 A 步枪常用！警家侧安全位原地左键稳补 A1 坡烟（3月 289×，占 CT 回合 4.8%），低暴露风险拖延进攻。',
             tech: '原地左键',
             land: { x: 0.655, y: 0.720 },
             nadesImg: 'assets/nades/mirage__ct-a-ramp-smoke.jpg',
@@ -2302,7 +2433,7 @@
             zones: ['A区', 'VIP'], fromZone: '超市外',
             zh: 'CT 超市外远程补 A2 楼烟（轮换补烟）', shortLabel: 'CT远程A2烟', en: 'CT Palace Re-Smoke (Outside Market)',
             proCount: 825, statsSource: 'nades.ai',
-            note: 'B/VIP 协防 A 区神烟！超市外原地跳投远程封死 A2 楼出口（825× 职业投掷，占 CT 回合 3.5%）。',
+            note: 'B/VIP 协防 A 区实用烟！超市外原地跳投远程遮挡 A2 楼出口（825× 职业投掷，占 CT 回合 3.5%）。',
             tech: '原地跳投',
             land: { x: 0.650, y: 0.785 },
             nadesImg: 'assets/nades/mirage__ct-a-palace-smoke.jpg',
@@ -2315,7 +2446,7 @@
             zones: ['VIP', '中路', '下水道'], fromZone: 'T出生点',
             zh: 'VIP / 窗口快烟', shortLabel: 'VIP', en: 'Window Insta',
             proCount: 3937, statsSource: 'nades.ai',
-            note: '荒漠迷城第一必学！开局封死中路 VIP 狙位，安全进中路与下水道。',
+            note: '荒漠迷城高频基础烟，开局遮挡中路 VIP 狙位，安全进中路与下水道。',
             spawns: [1, 4, 6, 8, 10], tech: 'W跳投 / 静步跳投',
             land: { x: 0.3990, y: 0.4641 },
             nadesImg: 'assets/nades/mirage__window-insta-smokes-t.webp',
@@ -2371,7 +2502,7 @@
             zones: ['香蕉道', 'B区'], fromZone: '香蕉道车位',
             zh: 'T 打 B 必会烟：棺材 Coffins 烟（车位）', shortLabel: 'B棺材烟', en: 'B Coffins Smoke (Car)',
             proCount: 1028, statsSource: 'nades.ai',
-            note: '炼狱小镇打 B 核心烟！香蕉道车位左右键跳投稳封棺材（1,028× 职业投掷，占 T 回合 5.7%），超大高清放大瞄点。',
+            note: '炼狱小镇打 B 核心烟！香蕉道车位左右键跳投遮挡棺材（1,028× 职业投掷，占 T 回合 5.7%），超大高清放大瞄点。',
             tech: '左右键跳投',
             land: { x: 0.560, y: 0.135 },
             nadesImg: 'assets/nades/inferno__b-coffins-smoke-t.jpg',
@@ -2384,7 +2515,7 @@
             zones: ['香蕉道', 'B区'], fromZone: '香蕉道',
             zh: 'T 打 B 必会烟：警家防双架 CT Boost 烟', shortLabel: 'B警家防双架烟', en: 'B CT Boost Smoke (Banana)',
             proCount: 927, statsSource: 'nades.ai',
-            note: '一颗封死警家与 CT 双架！香蕉道红门前 W + 左右键跳投（3月 927×，占 T 回合 9.3%）。',
+            note: '一颗遮挡警家与 CT 双架！香蕉道红门前 W + 左右键跳投（3月 927×，占 T 回合 9.3%）。',
             tech: 'W+左右键跳投',
             land: { x: 0.605, y: 0.225 },
             nadesImg: 'assets/nades/inferno__b-ct-boost-smoke-t.jpg',
@@ -2397,7 +2528,7 @@
             zones: ['中路', '侧道', 'A大', '二楼'], fromZone: '侧道墙角',
             zh: 'T 打 A 核心烟：链接 / A 长烟（侧道墙角）', shortLabel: 'A长链接烟', en: 'A Long Smoke (Alt Mid Corner)',
             proCount: 1377, statsSource: 'nades.ai',
-            note: '纯原地左键直扔！侧道墙角稳封链接/A 长（3月 1,377× 热门落点，占回合 7.7%），侧道/二楼控图必会。',
+            note: '纯原地左键直扔！侧道墙角遮挡链接/A 长（3月 1,377× 热门落点，占回合 7.7%），侧道/二楼控图常用。',
             tech: '原地左键',
             land: { x: 0.680, y: 0.545 },
             nadesImg: 'assets/nades/inferno__a-long-smoke-t.jpg',
@@ -2410,7 +2541,7 @@
             zones: ['中路', 'A大', '二楼'], fromZone: '中路',
             zh: 'T 打 A 核心烟：马棚 Moto 烟（中路安全位）', shortLabel: 'A马棚烟', en: 'A Moto Smoke (Mid)',
             proCount: 249, statsSource: 'nades.ai',
-            note: '中路安全位纯原地左键直扔稳封马棚 Moto（3月 249×，占 T 回合 5.5%），掩护 A1/二楼推进。',
+            note: '中路安全位纯原地左键直扔遮挡马棚 Moto（3月 249×，占 T 回合 5.5%），掩护 A1/二楼推进。',
             tech: '原地左键',
             land: { x: 0.845, y: 0.565 },
             nadesImg: 'assets/nades/inferno__a-moto-smoke-t.jpg',
@@ -2423,7 +2554,7 @@
             zones: ['香蕉道'], fromZone: 'CT警家',
             zh: 'CT 警家深香蕉道常规烟（不挑身位）', shortLabel: 'CT深香蕉烟', en: 'CT Deep Banana Regular Smoke',
             proCount: 2220, statsSource: 'nades.ai',
-            note: '不看出生位随时稳封！警家固定点原地跳投深香蕉道（2,220× 职业投掷，占 CT 回合 16%）。',
+            note: '不看出生位随时遮挡！警家固定点原地跳投深香蕉道（2,220× 职业投掷，占 CT 回合 16%）。',
             tech: '原地跳投',
             land: { x: 0.452, y: 0.445 },
             nadesImg: 'assets/nades/inferno__ct-deep-banana-smoke.jpg',
@@ -2449,7 +2580,7 @@
             zones: ['中路', 'A大'], fromZone: 'CT出生点',
             zh: '中路底部快烟', shortLabel: '中路', en: 'Bottom Mid Insta',
             proCount: 283, statsSource: 'nades.ai',
-            note: 'CT 1-6 全身位必学！开局直封中路拖慢 T 控图并屏蔽中路狙击。',
+            note: 'CT 1-6 全身位常用！开局直封中路拖慢 T 控图并屏蔽中路狙击。',
             spawns: [1, 2, 3, 4, 5, 6], tech: '原地跳投 / W跳投',
             land: { x: 0.4957, y: 0.6536 },
             nadesImg: 'assets/nades/inferno__bottom-mid-insta-smokes-ct.webp',
@@ -2464,7 +2595,7 @@
             zones: ['香蕉道'], fromZone: 'CT出生点',
             zh: '香蕉道深烟', shortLabel: '香蕉道', en: 'Deep Banana Insta',
             proCount: 33, statsSource: 'nades.ai',
-            note: 'CT 狙/控香蕉道核心快烟！开局封死木桶前打断 T 抢香蕉道。',
+            note: 'CT 狙/控香蕉道核心快烟！开局遮挡木桶前打断 T 抢香蕉道。',
             spawns: [2, 4, 5], tech: '静步跳投 / 蹲走W跳投',
             land: { x: 0.4425, y: 0.4599 },
             nadesImg: 'assets/nades/inferno__deep-banana-insta-smokes-ct.webp',
@@ -2520,7 +2651,7 @@
             zones: ['外场'], fromZone: 'T外场卡车后',
             zh: 'T 外场一线近烟（红箱前 · 卡车后固定点）', shortLabel: '外场一线近烟', en: 'Outside Close T Red Smoke (Behind Truck)',
             proCount: 3436, statsSource: 'nades.ai',
-            note: '核子 T 方外场第一必会！不看出生位，卡车后原地跳投封红箱前（3,436× 职业投掷，占 T 回合 22%）。',
+            note: '核子 T 方外场高频基础烟，不看出生位，卡车后原地跳投封红箱前（3,436× 职业投掷，占 T 回合 22%）。',
             tech: '原地跳投',
             land: { x: 0.565, y: 0.685 },
             nadesImg: 'assets/nades/nuke__outside-tred-smoke-t.jpg',
@@ -2533,7 +2664,7 @@
             zones: ['外场'], fromZone: 'T外场卡车旁',
             zh: 'T 外场一线秘道远烟（卡车旁固定点）', shortLabel: '外场秘道烟', en: 'Outside Close Secret Smoke (Beside Truck)',
             proCount: 1597, statsSource: 'nades.ai',
-            note: '卡车旁原地跳投封死外场大仓/秘道口视野（1,597× 职业投掷，占 T 回合 9.7%），配近烟无缝下秘道。',
+            note: '卡车旁原地跳投遮挡外场大仓/秘道口视野（1,597× 职业投掷，占 T 回合 9.7%），配近烟配合遮挡下秘道视野。',
             tech: '原地跳投',
             land: { x: 0.645, y: 0.695 },
             nadesImg: 'assets/nades/nuke__outside-secret-smoke-t.jpg',
@@ -2546,7 +2677,7 @@
             zones: ['三楼', '铁门'], fromZone: 'CT三楼天堂',
             zh: 'CT 三楼天堂封铁门烟（三楼步枪必会）', shortLabel: '三楼铁门烟', en: 'CT Squeaky Smoke (Heaven)',
             proCount: null, statsSource: 'nades.ai',
-            note: '三楼步枪守 A 必学！天堂原地左键无声稳封铁门防爆门（占 CT 回合 3.7%）。',
+            note: '三楼步枪守 A 常用！天堂原地左键无声遮挡铁门防爆门（占 CT 回合 3.7%）。',
             tech: '原地左键',
             land: { x: 0.505, y: 0.515 },
             nadesImg: 'assets/nades/nuke__ct-squeaky-heaven.jpg',
@@ -2572,7 +2703,7 @@
             zones: ['外场'], fromZone: 'T出生点',
             zh: '外场近正门 / 一线快烟', shortLabel: '外场正门', en: 'Close Main Outside',
             proCount: 150, statsSource: 'nades.ai',
-            note: 'T 外场控图第一必学！封死正门/大仓视野，安全推进下 K1 秘道。',
+            note: 'T 外场控图高频基础烟，遮挡正门/大仓视野，安全推进下 K1 秘道。',
             spawns: [5, 6, 7, 8], tech: '跑动W跳投',
             land: { x: 0.6153, y: 0.6568 },
             nadesImg: 'assets/nades/nuke__outside-close-main-insta-smokes-t.webp',
@@ -2587,7 +2718,7 @@
             zones: ['外场'], fromZone: 'T出生点',
             zh: '外场红箱快烟', shortLabel: '红箱', en: 'T Red Insta',
             proCount: 13, statsSource: 'nades.ai',
-            note: '封死外场红箱前点，防 CT 狙击手开局前压红箱。',
+            note: '遮挡外场红箱前点，防 CT 狙击手开局前压红箱。',
             spawns: [1, 4, 7], tech: '原地跳投',
             land: { x: 0.5234, y: 0.7064 },
             nadesImg: 'assets/nades/nuke__t-red-insta-smokes-t.webp',
@@ -2669,7 +2800,7 @@
             zones: ['中路', 'A点'], fromZone: '中路车库',
             zh: 'T 车库封警家白箱 Highway 烟（控中第一核心）', shortLabel: '车库白箱烟', en: 'Highway Smoke (Garage)',
             proCount: 1594, statsSource: 'nades.ai',
-            note: '死城 T 方第一必会烟！中路车库固定点原地跳投封警家白箱（3月 1,594×，占 T 回合 27%！）。',
+            note: '死城 T 方第一常用烟！中路车库固定点原地跳投封警家白箱（3月 1,594×，占 T 回合 27%！）。',
             tech: '原地跳投',
             land: { x: 0.390, y: 0.435 },
             nadesImg: 'assets/nades/cache__highway-smoke-t.jpg',
@@ -2682,7 +2813,7 @@
             zones: ['A点'], fromZone: 'A包卡车位',
             zh: 'CT 卡车位封 A 厅烟（守 A 拖延必会）', shortLabel: 'CT卡车A厅烟', en: 'CT A Main Smoke (Truck)',
             proCount: 998, statsSource: 'nades.ai',
-            note: 'CT 守 A 必学！卡车位安全原地左键直封 A 厅拖延进攻（998× 职业投掷，占 CT 回合 8.7%）。',
+            note: 'CT 守 A 常用！卡车位安全原地左键直封 A 厅拖延进攻（998× 职业投掷，占 CT 回合 8.7%）。',
             tech: '原地左键',
             land: { x: 0.485, y: 0.280 },
             nadesImg: 'assets/nades/cache__ct-a-main-truck.jpg',
@@ -2708,7 +2839,7 @@
             zones: ['中路'], fromZone: 'CT出生点',
             zh: '中路车库快烟', shortLabel: '车库', en: 'Garage Insta',
             proCount: 1383, statsSource: 'nades.ai',
-            note: 'Cache CT 1-5 全身位最核心快烟！开局封车库，抢占中路主动权。',
+            note: 'Cache CT 1-5 全身位高频开局快烟，开局封车库，抢占中路主动权。',
             spawns: [1, 2, 3, 4, 5], tech: '跑动直投',
             land: { x: 0.5271, y: 0.5363 },
             nadesImg: 'assets/nades/cache__garage-insta-smokes-ct.webp',
@@ -2723,7 +2854,7 @@
             zones: ['中路'], fromZone: 'T出生点',
             zh: 'Z 字 / 连接快烟', shortLabel: 'Z字连接', en: 'Z / Connector Insta',
             proCount: 66, statsSource: 'nades.ai',
-            note: 'T 抢中路第一必学！8 个出生位覆盖，封死 CT 中路 Z 字狙位。',
+            note: 'T 抢中路高频基础烟，8 个出生位覆盖，遮挡 CT 中路 Z 字狙位。',
             spawns: [1, 2, 4, 5, 7, 8, 9, 10], tech: '跑动W跳投',
             land: { x: 0.2917, y: 0.5791 },
             nadesImg: 'assets/nades/cache__z-insta-smokes-t.webp',
@@ -2738,7 +2869,7 @@
             zones: ['中路'], fromZone: 'T出生点',
             zh: '中路双架位快烟', shortLabel: '双架', en: 'Mid Boost Insta',
             proCount: 3, statsSource: 'nades.ai',
-            note: '封死中路右侧高台双架位，防 CT 开局双架偷车库。',
+            note: '遮挡中路右侧高台双架位，防 CT 开局双架偷车库。',
             spawns: [2, 5, 9], tech: 'W跳投',
             land: { x: 0.5152, y: 0.4923 },
             nadesImg: 'assets/nades/cache__mid-boost-insta-smokes-t.webp',
@@ -2820,7 +2951,7 @@
             zones: ['怪物洞'], fromZone: 'B包油桶',
             zh: 'CT B 包油桶位补怪物洞烟（二次拖延）', shortLabel: '油桶怪物洞烟', en: 'CT Monster Re-Smoke (Barrels)',
             proCount: 824, statsSource: 'nades.ai',
-            note: 'B 包油桶位原地跳投二次补封怪物洞（824× 职业投掷，占 CT 回合 10%），单守 B 区神器。',
+            note: 'B 包油桶位原地跳投二次补封怪物洞（824× 职业投掷，占 CT 回合 10%），单守 B 区实用道具。',
             tech: '原地跳投',
             land: { x: 0.800, y: 0.420 },
             nadesImg: 'assets/nades/overpass__ct-monster-barrels.jpg',
@@ -2833,7 +2964,7 @@
             zones: ['怪物洞'], fromZone: 'CT出生点',
             zh: 'B 怪物洞快烟', shortLabel: '怪物洞', en: 'Monster Insta',
             proCount: 1501, statsSource: 'nades.ai',
-            note: 'CT 方核心开局快烟，瞬间封死怪物洞口阻止 T 提速 B 区。',
+            note: 'CT 方核心开局快烟，瞬间遮挡怪物洞口阻止 T 提速 B 区。',
             spawns: [], tech: 'CT 开局快烟',
             land: { x: 0.812, y: 0.385 },
             nadesImg: 'assets/nades/overpass__monster-insta-smokes-ct.webp',
@@ -2846,7 +2977,7 @@
             zones: ['B区'], fromZone: '工地/水下',
             zh: 'B 二楼 / Heaven 烟', shortLabel: 'B二楼', en: 'Heaven Smokes',
             proCount: 2036, statsSource: 'nades.ai',
-            note: '打 B 区必学常规烟，封死二楼高台狙击与回防。',
+            note: '打 B 区常用常规烟，遮挡二楼高台狙击与回防。',
             land: { x: 0.705, y: 0.265 },
             nadesImg: 'assets/nades/overpass__heaven-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/overpass/sheets/heaven-smokes-t'
@@ -2882,7 +3013,7 @@
             zones: ['A区'], fromZone: '厕所/A大',
             zh: 'A 银行 / Bank 烟', shortLabel: '银行', en: 'Bank Smokes',
             proCount: 599, statsSource: 'nades.ai',
-            note: '配合垃圾箱烟封死银行与警家回防路线。',
+            note: '配合垃圾箱烟遮挡银行与警家回防路线。',
             land: { x: 0.455, y: 0.125 },
             nadesImg: 'assets/nades/overpass__bank-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/overpass/sheets/bank-smokes-t'
@@ -2947,6 +3078,347 @@
       'cache-tree-room': 'D'
     };
 
+    // =========================================================================
+    // V2.6 CURATED LAYER: Quick Picks (<=6/map), Folded Same-Landing Groups,
+    // Inline Practical Combos, and Objective Smoke After-Throw / Risk Tips
+    // =========================================================================
+    const QUICK_PICKS = new Set([
+      // Ancient (6: T3 + CT3, 2 smoke + 2 flash + 1 molly + 1 HE)
+      'ancient-red-room', 'ancient-mid-flashes-t', 'ancient-b-short-smoke-t',
+      'ancient-b-doors', 'ancient-heaven-molotovs-ct', 'ancient-a-main-flash-temple-ct',
+      // Dust II (6: T3 + CT3, 2 smoke + 2 flash + 1 molly + 1 HE)
+      'dust2-mid-doors-suicide-t', 'dust2-a-short-molotovs-t', 'dust2-b-close-flashes-t',
+      'dust2-ct-long-doors-elevator', 'dust2-mid-doors-hes-ct', 'dust2-dy-ct-b-retake-flashes',
+      // Anubis (6: T3 + CT3, 3 smoke + 2 flash + 1 molly)
+      'anubis-con-smokes-t', 'anubis-b-temple-smoke-t', 'anubis-gap-molotovs-t',
+      'anubis-stairs', 'anubis-water-flashes-ct', 'anubis-mid-flashes-ct',
+      // Mirage (6: T4 + CT2, all fixed-spot non-spawn)
+      'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t', 'mirage-a-jungle-smoke-t', 'mirage-a-ct-smoke-t',
+      'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke',
+      // Inferno (6: T4 + CT2)
+      'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
+      'inferno-ct-deep-banana-smoke', 'inferno-mid',
+      // Nuke (4: T3 + CT1 folded 2-in-1)
+      'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-outside-main', 'nuke-ct-squeaky-heaven',
+      // Cache (5: T3 + CT2)
+      'cache-highway-smoke-t', 'cache-a-04-multi-exec-t', 'cache-b-tree-smoke-t',
+      'cache-garage', 'cache-ct-a-main-truck',
+      // Overpass (5: T4 + CT1 folded 3-in-1)
+      'overpass-ct-monster-ctspawn', 'overpass-toilets', 'overpass-heaven', 'overpass-bins', 'overpass-bank'
+    ]);
+
+    const LANDING_GROUPS = [
+      { primaryId: 'dust2-mid-doors-suicide-t', variants: [
+        { id: 'dust2-mid-doors-suicide-t', label: '暗道固定点' },
+        { id: 'dust2-mid-doors-tspawn-t', label: '匪家蹲跳' },
+        { id: 'dust2-mid-doors', label: '出生位快烟' }
+      ]},
+      { primaryId: 'dust2-ct-long-doors-elevator', variants: [
+        { id: 'dust2-ct-long-doors-elevator', label: '电梯固定点' },
+        { id: 'dust2-ct-long-doors-aboost', label: 'A坡补烟' },
+        { id: 'dust2-long-doors', label: '出生位快烟' }
+      ]},
+      { primaryId: 'dust2-xbox-smokes-t', variants: [
+        { id: 'dust2-xbox-smokes-t', label: '常规补烟' },
+        { id: 'dust2-xbox', label: '13/14快烟' }
+      ]},
+      { primaryId: 'ancient-donut-smokes-t', variants: [
+        { id: 'ancient-donut-smokes-t', label: '中路常规烟' },
+        { id: 'ancient-donut', label: '出生位快烟' }
+      ]},
+      { primaryId: 'ancient-jaguar-smokes-t', variants: [
+        { id: 'ancient-jaguar-smokes-t', label: '常规控图烟' },
+        { id: 'ancient-cave', label: '出生位快烟' }
+      ]},
+      { primaryId: 'anubis-con-smokes-t', variants: [
+        { id: 'anubis-con-smokes-t', label: '常规控图烟' },
+        { id: 'anubis-conn', label: '出生位快烟' }
+      ]},
+      { primaryId: 'anubis-window-smokes-t', variants: [
+        { id: 'anubis-window-smokes-t', label: '常规控图烟' },
+        { id: 'anubis-mid', label: '出生位快烟' }
+      ]},
+      { primaryId: 'anubis-a-heaven-smoke-t', variants: [
+        { id: 'anubis-a-heaven-smoke-t', label: '小船单点' },
+        { id: 'anubis-heaven-smokes-t', label: '多点合集' }
+      ]},
+      { primaryId: 'mirage-top-mid-regular-t', variants: [
+        { id: 'mirage-top-mid-regular-t', label: '匪家固定点' },
+        { id: 'mirage-top-mid', label: '出生位快烟' }
+      ]},
+      { primaryId: 'mirage-vip-cart-regular-t', variants: [
+        { id: 'mirage-vip-cart-regular-t', label: '货车固定点' },
+        { id: 'mirage-window', label: '出生位快烟' }
+      ]},
+      { primaryId: 'inferno-ct-deep-banana-smoke', variants: [
+        { id: 'inferno-ct-deep-banana-smoke', label: '警家固定点' },
+        { id: 'inferno-banana', label: '出生位快烟' }
+      ]},
+      { primaryId: 'inferno-ct-half-wall-smoke', variants: [
+        { id: 'inferno-ct-half-wall-smoke', label: '警家蓝车' },
+        { id: 'inferno-half-wall', label: '出生位快烟' }
+      ]},
+      { primaryId: 'nuke-ct-squeaky-heaven', variants: [
+        { id: 'nuke-ct-squeaky-heaven', label: '三楼天堂' },
+        { id: 'nuke-ct-squeaky-default', label: 'A包默认位' }
+      ]},
+      { primaryId: 'cache-b-tree-smoke-t', variants: [
+        { id: 'cache-b-tree-smoke-t', label: '太阳房固定点' },
+        { id: 'cache-tree-room', label: '4/7快烟' }
+      ]},
+      { primaryId: 'overpass-ct-monster-ctspawn', variants: [
+        { id: 'overpass-ct-monster-ctspawn', label: '警家固定点' },
+        { id: 'overpass-ct-monster-barrels', label: '油桶补烟' },
+        { id: 'overpass-monster', label: '出生位快烟' }
+      ]}
+    ];
+
+    const GROUP_BY_PRIMARY = new Map();
+    const SECONDARY_TO_PRIMARY = new Map();
+    for (const g of LANDING_GROUPS) {
+      GROUP_BY_PRIMARY.set(g.primaryId, g);
+      for (const v of g.variants) {
+        if (v.id !== g.primaryId) SECONDARY_TO_PRIMARY.set(v.id, g.primaryId);
+      }
+    }
+
+    const MAP_COMBOS = {
+      ancient: [
+        {
+          id: 'anc-ct-bramp', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT B 坡主动控图',
+          ids: ['ancient-b-doors', 'ancient-ramp-flashes-ct'],
+          flow: '建议顺序：① 开局 B 门快烟抢前点 → ② 听声音拿信息 → ③ 有推进再交 B 坡反清闪，无动静留闪保活。',
+          risk: '切忌架死烟边防闪出/混烟；若对方默认或队友阵亡，优先撤回包点/黑屋打交叉。'
+        },
+        {
+          id: 'anc-ct-mid', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT 中路烟火雷',
+          ids: ['ancient-elbow', 'ancient-heaven-molotovs-ct', 'ancient-heaven-hes-ct', 'ancient-dy-teammate-safe-flashes'],
+          flow: '建议按局势选交：开局拐角快烟/控图火压制中路 → 配合消耗雷打残抢中 T → 视情况给不白队友闪反清。',
+          risk: '不用每回合把道具交空；留心 T 借灭火烟强出拐角，随时和甜甜圈队友打补枪。'
+        },
+        {
+          id: 'anc-t-mid', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
+          title: 'T 中路控图',
+          ids: ['ancient-red-room', 'ancient-mid-flashes-t', 'ancient-donut-smokes-t'],
+          flow: '建议顺序：① 红屋快烟遮挡 CT 开局中路视野 → ② 中路自助闪清近点 → ③ 拿中后视信息补甜甜圈烟转黑屋或夹 A。',
+          risk: '开局拐角高概率吃 CT 火雷，先等第一波消耗过后再跟进清中。'
+        },
+        {
+          id: 'anc-t-b-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 打 B 双烟+柱火（非同站位）',
+          ids: ['ancient-b-short-smoke-t', 'ancient-b-long-smoke-t', 'ancient-pillar-molotovs-t'],
+          flow: '分别在 B 门与 B 外墙角出手（非严格同站位）：按队友缺口补 B 小/B 长烟，进 B 坡再烧柱子逼位。',
+          risk: '仍需预瞄黑屋口、B 坡近角与跳台反架，避免未清黑屋直接背身进包。'
+        }
+      ],
+      dust2: [
+        {
+          id: 'd2-t-short', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
+          title: 'T 上 A 小烟火闪',
+          ids: ['dust2-a-short-molotovs-t', 'dust2-a-short-flashes-t', 'dust2-a-short-boost-cross-t'],
+          flow: '建议顺序：先清楼梯近点（火逼位 + 自助闪推进）→ 站稳 A 小后再丢过点烟掩护上 A 平台。',
+          risk: '上 XBOX 前需确认中门已封或无大狙架点；过点烟后仍需清忍者位与鹅卵石。'
+        },
+        {
+          id: 'd2-t-btun', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
+          title: 'T 单控 B 洞（烟+闪）',
+          ids: ['dust2-b-close-lurk-t', 'dust2-b-close-flashes-t'],
+          flow: '单人摸 B 洞：近点绕后烟遮挡包点直架拿洞口空间，或自助闪出洞对枪配合中路夹 B。',
+          risk: '防 CT 混烟贴近点与狗洞反架，出烟边时切忌静音慢摸被架头线。'
+        },
+        {
+          id: 'd2-ct-def', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT 中门/A大稳健防守',
+          ids: ['dust2-ct-long-doors-elevator', 'dust2-mid-doors-hes-ct', 'dust2-dy-ct-b-retake-flashes'],
+          flow: '按所守点位选用：电梯位随时补 A 大门烟拖延，中门雷反炸烟/消耗，丢 B 后留不白队友回防闪。',
+          risk: '封完 A 大门后仍需防对面闪出 A 门或快速转 A 小。'
+        }
+      ],
+      anubis: [
+        {
+          id: 'anu-ct-mid', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT 中路/水下反清',
+          ids: ['anubis-stairs', 'anubis-water-flashes-ct', 'anubis-mid-flashes-ct'],
+          flow: '开局水下楼梯快烟控节奏，中后期听跳水或桥上脚步交水下/中路反清闪夺回信息。',
+          risk: '反清前先确认连接/黑屋没被摸穿，打完一波有信息就撤不恋战。'
+        },
+        {
+          id: 'anu-t-water', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
+          title: 'T 水下控图（烟+闪+火）',
+          ids: ['anubis-con-smokes-t', 'anubis-con-flashes-t', 'anubis-gap-molotovs-t'],
+          flow: '水下连接烟遮挡黑屋支援 → 视情况交连接闪拿水下空间 → 夹 B 时补夹缝火逼出近角。',
+          risk: '下水时防 CT 开局楼梯烟+反清闪，跳水后先架连接门边再看 B 主。'
+        },
+        {
+          id: 'anu-t-b-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 打 B 连续双烟（非同站位）',
+          ids: ['anubis-b-temple-smoke-t', 'anubis-b-left-ct-smoke-t'],
+          flow: '废墟位封黑屋神庙 + 水下栈道封 B 警家左侧（两处不同站位），单排优先记黑屋烟补位。',
+          risk: '未遮挡包点柱后与连接近角，进包前必须清夹缝与石柱。'
+        }
+      ],
+      mirage: [
+        {
+          id: 'mir-t-mid', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 单排控中（全固定点）',
+          ids: ['mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t', 'mirage-connector-tspawn-t'],
+          flow: '不挑出生位：匪家丢中路近点烟过箱 → 货车安全位补 VIP 烟 → 视进攻方向补匪家拱门烟。',
+          risk: '过中路箱子前防 CT 前压中路或双架 B 小，下水道时防 B 小低点架枪。'
+        },
+        {
+          id: 'mir-t-a-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 打 A 跳台+拱门（非同站位）',
+          ids: ['mirage-a-jungle-smoke-t', 'mirage-a-stairs-smoke-t', 'mirage-a-ct-smoke-t'],
+          flow: '现有图非同站位（屋顶投拱门、匪家投跳台、A1 坡投警家），单排按队友缺哪颗就近补哪颗。',
+          risk: '跳台/拱门烟落齐后，出 A1 仍需重点清三明治、长箱死角与包点近点。'
+        },
+        {
+          id: 'mir-ct-a', side: 'ct', kind: 'seq', kindText: '⚡ CT防守',
+          title: 'CT 守 A 安全补烟',
+          ids: ['mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke'],
+          flow: '警家位随时补 A1 坡烟拖延，或在超市外转防时远程补 A2 楼出口烟帮队友争取回防时间。',
+          risk: '防 T 借 A1 烟边静音贴近或配合瞬爆闪直接穿烟。'
+        }
+      ],
+      inferno: [
+        {
+          id: 'inf-t-b', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 打 B 连续双烟',
+          ids: ['inferno-b-ct-boost-smoke-t', 'inferno-b-coffins-smoke-t'],
+          flow: '香蕉道先封警家防双架烟，再在车位补棺材烟；单排优先扔警家烟，阻断 CT 主回防线。',
+          risk: '扔烟前需先确认香蕉道已清干净，进点时仍要处理一箱/二箱、死点与三箱。'
+        },
+        {
+          id: 'inf-t-a', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 打 A 控图双烟（全原地左键）',
+          ids: ['inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t'],
+          flow: '全部纯原地左键：侧道角封 A 长链接遮挡中路交叉，再于中路补马棚烟掩护 A1/二楼进点。',
+          risk: '推 A1 与二楼前防大坑、草车与书房反清，尽量跟队友同步出枪。'
+        },
+        {
+          id: 'inf-ct-ban', side: 'ct', kind: 'area', kindText: '📍 同区域',
+          title: 'CT 香蕉道开局封控',
+          ids: ['inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke'],
+          flow: 'CT 警家固定点按局势二选一：深香蕉烟拖慢 T 抢控，半墙烟方便配合闪光前压石板。',
+          risk: 'T 抢香蕉道常配高爆炸烟，扔完烟切忌紧贴烟边直架。'
+        }
+      ],
+      nuke: [
+        {
+          id: 'nuk-t-out', side: 't', kind: 'area', kindText: '📍 同区域',
+          title: 'T 外场一线双烟（卡车旁/后）',
+          ids: ['nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t'],
+          flow: '同区域微调半步（卡车后近烟 + 卡车旁秘道烟），双排一人补一颗可铺出下秘道烟墙；单排优先近烟。',
+          risk: '铺烟期间防外场 CT 前压红箱或正门混烟偷人，下秘道前确认红箱右侧安全。'
+        },
+        {
+          id: 'nuk-ct-a', side: 'ct', kind: 'seq', kindText: '⚡ CT防守',
+          title: 'CT 守 A 铁门补烟（全原地左键）',
+          ids: ['nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default'],
+          flow: '三楼天堂与 A 包默认位均支持原地左键无声补封铁门，拖延 T 爆门提速。',
+          risk: '铁门被炸开时防对手配闪直接穿烟进黄房/管道，注意外场正门协同。'
+        }
+      ],
+      cache: [
+        {
+          id: 'cac-t-a', side: 't', kind: 'same', kindText: '🎯 真同站位',
+          title: 'T A 外 04 墙角一位双烟',
+          ids: ['cache-a-04-multi-exec-t', 'cache-highway-smoke-t'],
+          flow: '04 墙角严格不动脚可连扔跳台+包后双烟；中路控图则先在车库跳投白箱烟。',
+          risk: '打 A 前防 CT 反清 A 厅或站叉车/死点近架，出厅需清叉车与四箱。'
+        },
+        {
+          id: 'cac-ct-def', side: 'ct', kind: 'seq', kindText: '⚡ CT控图',
+          title: 'CT 中路 + A 厅稳健控图',
+          ids: ['cache-garage', 'cache-ct-a-main-truck'],
+          flow: '开局车库快烟抢中路主动权，守 A 时卡车位原地左键安全补封 A 厅拖延推进。',
+          risk: '注意中路 T 借烟反炸或静音摸管道，卡车补烟后防 A 厅闪出。'
+        }
+      ],
+      overpass: [
+        {
+          id: 'ovp-ct-mon', side: 'ct', kind: 'seq', kindText: '⚡ CT防守',
+          title: 'CT 怪物洞两波封锁',
+          ids: ['overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels'],
+          flow: '第一波警家固定点（或开局快烟）遮挡怪物洞，散烟前油桶位安全补第二波拖延节奏。',
+          risk: '防 T 静音摸工地/水下配合短管夹 B，扔油桶烟时确认工地安全。'
+        },
+        {
+          id: 'ovp-t-a', side: 't', kind: 'seq', kindText: '🔗 连续组合',
+          title: 'T 控厕所转 A 爆弹',
+          ids: ['overpass-toilets', 'overpass-bins', 'overpass-bank'],
+          flow: '先用厕所烟控下中路/游乐场，准备爆 A 时再补垃圾箱与银行烟隔离包点交叉火力。',
+          risk: '控游乐场防 CT 前压气球/厕所反清；进 A 仍需清包车与卡车近点。'
+        }
+      ]
+    };
+
+    const SMOKE_TIPS = {
+      'ancient-red-room': { after: '立刻压进中路或配合队友清拐角，再决定转黑屋/夹 A', risk: '开局拐角高概率吃 CT 火雷，先避第一波消耗' },
+      'ancient-elbow': { after: '配合中路火雷压制 T 抢中，拿住中路信息再轮换', risk: '防 T 借灭火烟或瞬爆闪强出拐角' },
+      'ancient-b-doors': { after: '抢下 B 坡前点听脚步，有推进交反清闪，无动静留道具回防', risk: '切忌架死烟边，防对手直接混烟/闪出 B 坡' },
+      'ancient-b-short-smoke-t': { after: '压进 B 坡清近点与黑屋口，配合队友展开打 B', risk: '仍需预瞄 B 长廊与柱子后架枪' },
+      'ancient-b-long-smoke-t': { after: '配合 B 小烟一起清 B 坡近点，优先抢下柱子控制权', risk: '防黑屋口反清与跳台架过点' },
+      'ancient-a-ct-smoke-t': { after: '跟进 A 大清近角与大殿方向，注意和甜甜圈队友同步', risk: '防 CT 从大殿反清闪拉出，或借烟边架 A 大口' },
+      'ancient-a-donut-smoke-t': { after: '从 A 大展开清包点与大殿，减少中路回防压力', risk: '仍需防 A CT 与大殿高点交叉火力' },
+      'ancient-jaguar-smokes-t': { after: '掩护中路转点或防黑屋 CT 偷背身', risk: '防黑屋 CT 贴近烟边混出' },
+      'ancient-donut-smokes-t': { after: '遮挡甜甜圈协防后，可安全控中或转进黑屋', risk: '注意红屋方向仍可能有狙击/补防' },
+      'dust2-mid-doors-suicide-t': { after: '安全过中路抢 XBOX/A 小，或配合队友下 B 洞夹 B', risk: '防 CT 中门高爆雷炸烟与前压下 B 洞' },
+      'dust2-mid-doors-tspawn-t': { after: '补完中门后迅速跟进暗道或上 A 小，避免耽误队友时机', risk: '中门烟落地较慢，提醒队友等烟起再过' },
+      'dust2-b-close-lurk-t': { after: '借烟掩护拿 B 洞出口信息，视情况单摸近角或骗防', risk: '防狗洞与车位预瞄烟边，切忌站直慢摸' },
+      'dust2-b-outer-lurk-t': { after: '贴 B 洞左侧摸出骚扰包点或配合中路夹 B', risk: '容易被 B 门内与包点高箱架出烟口' },
+      'dust2-a-short-boost-cross-t': { after: '立刻清 A 平台近点与鹅卵石，快速下包占领平台', risk: '警家/A 坡可能混烟穿射，注意忍者位' },
+      'dust2-a-short-waterfall-t': { after: '借烟柱掩护快速跳上 A 平台或切 A 坡', risk: '仍需预瞄 A 平台大箱后与斜坡' },
+      'dust2-ct-long-doors-elevator': { after: '快速落位蓝箱/A 坡架枪或帮队友防 A 小，保留闪光', risk: '防 T 闪光直接穿烟出 A 门抢坑' },
+      'dust2-ct-long-doors-aboost': { after: '二次拖延 A 大推进，给中路/B 点队友留出轮换时间', risk: '扔烟瞬间防 A 小已摸上楼梯偷背身' },
+      'dust2-ct-mid-smokes-t': { after: '配合 B 洞队友立刻中门夹 B，优先清 B 门内与狗洞', risk: '防警家斜坡 CT 混烟或高箱架 B 门' },
+      'anubis-con-smokes-t': { after: '拿稳水下控制权后转 B 主或等队友中路呼应', risk: '防黑屋 CT 贴烟边静音混出' },
+      'anubis-b-temple-smoke-t': { after: '配合进 B 清夹缝与柱后，减少黑屋协防压力', risk: '未遮挡 B 警家左侧与包点死角' },
+      'anubis-b-left-ct-smoke-t': { after: '配合神庙烟夹 B，进包优先清柱后与连接近角', risk: '防 CT 从神庙或水下反摸' },
+      'anubis-a-heaven-smoke-t': { after: '从 A 主推进清包点近角与水下连接口', risk: '防摄像头方向与包点石柱交叉火力' },
+      'anubis-a-camera-smoke-t': { after: '配合天堂烟推进 A 包点，快速抢占包点掩体', risk: '防天堂大狙与水下回防' },
+      'anubis-stairs': { after: '抢水下前点或回防连接架桥下，掌握跳水节奏', risk: '防 T 借烟下水静音摸近角' },
+      'mirage-top-mid-regular-t': { after: '立刻过中路箱子抢下水道或准备货车补 VIP 烟', risk: '防 CT 抢中路前压或 B 小高点架过点' },
+      'mirage-vip-cart-regular-t': { after: '拿稳中路控制权，转下水道、清拱门或夹 B 小', risk: '在货车扔烟时注意拱门与 B 小动静' },
+      'mirage-connector-tspawn-t': { after: '配合中路/VIP 烟安全走 B 小夹 B 或转下水道', risk: '防拱门 CT 提前前压或站 VIP 反架' },
+      'mirage-a-jungle-smoke-t': { after: '配合队友从 A1/A2 推进，优先清三明治与包点近点', risk: '若缺跳台烟，高台仍可直接架 A1 出口' },
+      'mirage-a-stairs-smoke-t': { after: '快速跟进 A1 抢俄罗斯方块，清死角与长箱', risk: '若缺拱门烟，防 Jungle 狙击架过点' },
+      'mirage-a-ct-smoke-t': { after: '出 A1 清包点、三明治与长箱，尽量快速下包', risk: '防警家 CT 站票亭箱子上越烟架枪' },
+      'mirage-b-market-window-t': { after: '随队友冲出 B2 清沙发、包点柱子与超市门', risk: '超市门与白车近角仍可直接架二楼出口' },
+      'mirage-ct-a-ramp-smoke': { after: '回缩警家/三明治/长箱打交叉，拖延进攻等中路协防', risk: '防 T 借烟边静音贴出或配瞬爆闪穿烟' },
+      'mirage-ct-a-palace-smoke': { after: '远程拖延 A2 出口后迅速转防中路或 A 包点', risk: '仅挡 A2，A1 仍需队友盯防' },
+      'inferno-b-coffins-smoke-t': { after: '配合警家烟展开清包点一箱/二箱与三箱', risk: '防棺材后 CT 踩上高箱或直接穿烟' },
+      'inferno-b-ct-boost-smoke-t': { after: '优先清死点、一箱/二箱与棺材，控制 B 包点', risk: '防 CT 从烟边混出或借队友双架观察' },
+      'inferno-a-long-smoke-t': { after: '推进中路或配合侧道/二楼展开打 A', risk: '防链接 CT 借烟反清或草车近点架枪' },
+      'inferno-a-moto-smoke-t': { after: '配合 A1/二楼同步出枪，重点清大坑与包点', risk: '大坑与草车不受此烟影响，务必配闪清点' },
+      'inferno-ct-deep-banana-smoke': { after: '抢下香蕉道前点拿信息或留火雷等二次拖延', risk: '防 T 开局高爆炸烟强抢香蕉道' },
+      'inferno-ct-half-wall-smoke': { after: '配合闪光前压石板拿控，或缩回木桶/车位架点', risk: '防 T 贴右侧墙边静音摸近石板' },
+      'nuke-outside-tred-smoke-t': { after: '配合秘道烟沿烟墙安全压进秘道或骚扰正门', risk: '防 CT 开局前压红箱或正门混烟偷人' },
+      'nuke-outside-secret-smoke-t': { after: '沿红箱近烟快速下秘道切 B，或反架大仓回防', risk: '大仓高点与三楼外侧可能架烟尾缝隙' },
+      'nuke-outside-main': { after: '迅速抢占外场前点，掩护队友下秘道或转正门', risk: '防 CT 红箱位偷人，注意烟起时机' },
+      'nuke-ct-squeaky-heaven': { after: '三楼继续架铁门/黄房与外场正门，保住高点视野', risk: '铁门被雷炸开时防对手配闪强穿烟雾' },
+      'nuke-ct-squeaky-default': { after: '补烟拖延后回防掩体架黄房与铁门烟边', risk: '投掷时注意黄房窗与正门是否已被摸穿' },
+      'cache-a-04-multi-exec-t': { after: '连扔跳台+包后烟后立刻跟进 A 厅，重点清叉车与四箱', risk: '扔双烟耗时长，需防 CT 提前反清 A 厅' },
+      'cache-highway-smoke-t': { after: '控下中路空间，清理近点沙袋与白箱后决定夹 A/转 B', risk: '防 CT 开局双架位或 Z 字狙击架车库' },
+      'cache-garage': { after: '前压中路拿沙袋/管道信息，压制 T 控中节奏', risk: '防 T 炸烟强出车库或架烟边混出' },
+      'cache-ct-a-main-truck': { after: '退回叉车/包点打交叉，拖延 A 厅推进等中路协防', risk: '防 T 借 A 厅烟配闪直接拉出清叉车' },
+      'cache-b-tree-smoke-t': { after: '配合 B 厅进点清二楼与包点柱后，隔断树位回防', risk: '防 B 二楼高点与死点近角交叉火力' },
+      'overpass-ct-monster-ctspawn': { after: '快速落位油桶/短管听工地动静，保留第二波补烟', risk: '防 T 静音摸工地/水下绕短管夹 B' },
+      'overpass-ct-monster-barrels': { after: '二次拖延怪物洞推进，等待 A 区队友协防', risk: '补烟瞬间防短管已失守被侧身偷掉' },
+      'overpass-toilets': { after: '控下气球与游乐场空间，准备组织打 A 或骗防转 B', risk: '防 CT 厕所反清闪或长管前压' },
+      'overpass-heaven': { after: '配合怪物洞/短管同步进 B，重点清油桶、柱子与工地', risk: '防 B 水下与短管近点反架' },
+      'overpass-bins': { after: '配合银行烟推进 A 点，优先清包车与厕所出口', risk: '防 CT 踩垃圾箱或包车近角直架' },
+      'overpass-bank': { after: '跟进包点下包并占领卡车/A 大有利枪位', risk: '防警家楼梯绕后与垃圾箱近点' }
+    };
+
+    function getDefaultTierForMap(slug) {
+      const m = MAPS.find(x => x.slug === slug);
+      if (m && m.priority === 'B') return 'quick';
+      return 'common';
+    }
+
     function buildDefaultMyZones() {
       const res = {};
       for (const m of MAPS) {
@@ -2964,7 +3436,7 @@
         fromZone: 'all',
         myZonesOnly: false,
         p0Only: false,
-        tierFilter: 'sa',
+        tierFilter: 'common',
         srcMode: 'nades-first',
         clickMode: 'newtab',
         query: '',
@@ -2978,6 +3450,10 @@
         try {
           const parsed = JSON.parse(raw);
           const merged = { ...defaults, ...parsed };
+          // Migrate V2.4/V2.5 tierFilter ('sa'/'s'/'all') -> V2.6 ('quick'/'common'/'all')
+          if (merged.tierFilter === 'sa') merged.tierFilter = getDefaultTierForMap(merged.activeMap);
+          else if (merged.tierFilter === 's') merged.tierFilter = 'quick';
+          else if (!['quick', 'common', 'all'].includes(merged.tierFilter)) merged.tierFilter = 'common';
           const defZones = buildDefaultMyZones();
           merged.myZones = { ...defZones, ...(parsed.myZones || {}) };
           for (const m of MAPS) {
@@ -3000,6 +3476,9 @@
 
     let state = loadState();
     let cardSourceOverride = {};
+    let cardVariantOverride = {};
+    let activeComboId = null;
+    let advDrawerOpen = false;
     let currentVisibleList = [];
     let lbIndex = -1;
 
@@ -3064,9 +3543,42 @@
     }
 
     function matchesTier(u) {
-      if (state.tierFilter === 's') return u.tier === 'S';
-      if (state.tierFilter === 'sa') return u.tier === 'S' || u.tier === 'A';
+      if (state.tierFilter === 'quick') return QUICK_PICKS.has(u.id);
+      if (state.tierFilter === 'common') return u.tier === 'S' || u.tier === 'A';
       return true;
+    }
+
+    function shouldFoldVariants() {
+      return !state.query.trim() && state.typeFilter !== 'insta-smoke' && !activeComboId;
+    }
+
+    function getDisplayUtilitiesForMap(map, ignoreFromZone = false, ignoreFavScope = false) {
+      // If a tactical combo pill is active on the current map, show its exact steps in order
+      if (!ignoreFavScope && activeComboId && state.activeMap === map.slug) {
+        const combo = (MAP_COMBOS[map.slug] || []).find(c => c.id === activeComboId);
+        if (combo) {
+          return combo.ids
+            .map((id, idx) => {
+              const entry = UTIL_INDEX.get(id);
+              return entry ? { u: entry.util, primaryId: id, group: null, stepNum: idx + 1 } : null;
+            })
+            .filter(Boolean);
+        }
+      }
+
+      const fold = shouldFoldVariants();
+      const sorted = getSortedUtilities(map);
+      const out = [];
+      for (const u of sorted) {
+        if (fold && SECONDARY_TO_PRIMARY.has(u.id)) continue;
+        const group = fold ? (GROUP_BY_PRIMARY.get(u.id) || null) : null;
+        const activeId = (group && cardVariantOverride[u.id]) ? cardVariantOverride[u.id] : u.id;
+        const activeUtil = (UTIL_INDEX.get(activeId) || { util: u }).util;
+        // Match against primary in quick/common so switching variant inside card doesn't vanish the card
+        if (!matchesFilter(u, map, ignoreFromZone, ignoreFavScope)) continue;
+        out.push({ u: activeUtil, primaryId: u.id, group, stepNum: null });
+      }
+      return out;
     }
 
     function matchesArea(u) {
@@ -3158,7 +3670,7 @@
     // =========================================================================
     function renderMapBar() {
       const bar = document.getElementById('mapBar');
-      const totalAll = MAPS.reduce((s, m) => s + m.utilities.filter(u => matchesFilter(u, m, true, true)).length, 0);
+      const totalAll = MAPS.reduce((s, m) => s + getDisplayUtilitiesForMap(m, true, true).length, 0);
 
       let html = `
         <button class="map-tab ${state.activeMap === 'all' ? 'active' : ''}" data-map="all" title="快捷键 0">
@@ -3175,7 +3687,7 @@
 
       MAPS.forEach((m, idx) => {
         const isCur = state.activeMap === m.slug;
-        const count = m.utilities.filter(u => matchesFilter(u, m, !isCur, true)).length;
+        const count = getDisplayUtilitiesForMap(m, !isCur, true).length;
 
         html += `
           <button class="map-tab ${isCur ? 'active' : ''}" data-map="${m.slug}" title="快捷键 ${idx + 1} · ${esc(m.roleSummary)}">
@@ -3191,13 +3703,22 @@
       bar.innerHTML = html;
       bar.querySelectorAll('.map-tab').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.activeMap = btn.dataset.map;
-          state.fromZone = 'all';
-          saveState();
-          render();
+          selectMap(btn.dataset.map);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
+    }
+
+    function selectMap(slug) {
+      state.activeMap = slug;
+      state.fromZone = 'all';
+      activeComboId = null;
+      if (slug !== 'all' && slug !== 'fav' && state.tierFilter !== 'all') {
+        state.tierFilter = getDefaultTierForMap(slug);
+      }
+      saveState();
+      syncTopControls();
+      render();
     }
 
     function renderFromZoneSelect() {
@@ -3238,7 +3759,8 @@
     // =========================================================================
     // RENDER: UTILITY CARD
     // =========================================================================
-    function renderCard(u, map) {
+    function renderCard(u, map, opts = {}) {
+      const { primaryId = u.id, group = null, stepNum = null } = opts;
       const src = getActiveSource(u);
       const imgPath = getActiveImg(u);
       const hasBoth = Boolean(u.nadesImg && u.setposImg);
@@ -3276,6 +3798,26 @@
             <span>注意：${esc(u.mollyMeta.checkLeft)}</span>
           </div>
         `;
+      } else if (SMOKE_TIPS[u.id]) {
+        const st = SMOKE_TIPS[u.id];
+        tipHtml = `
+          <div class="tactical-tip smoke-tip">
+            <span>💨 投后：${esc(st.after)}</span>
+            <span>风险：${esc(st.risk)}</span>
+          </div>
+        `;
+      }
+
+      let variantHtml = '';
+      if (group && group.variants.length > 1) {
+        variantHtml = `
+          <div class="variant-bar">
+            <span class="variant-bar-lbl">同落点切换:</span>
+            ${group.variants.map(v => `
+              <button class="var-chip ${v.id === u.id ? 'active' : ''}" data-var-primary="${esc(primaryId)}" data-var-id="${esc(v.id)}">${esc(v.label)}</button>
+            `).join('')}
+          </div>
+        `;
       }
 
       const proTxt = typeof u.proCount === 'number'
@@ -3289,9 +3831,9 @@
             <img src="${esc(imgPath)}" alt="${esc(map.zh)} ${esc(u.zh)}" loading="lazy" />
             <div class="thumb-overlay-top">
               <div class="badges">
-                <span class="badge badge-tier-${esc(u.tier || 'B')}">${esc(u.tier || 'B')}级</span>
+                ${stepNum ? `<span class="badge badge-step">步骤 ${stepNum}</span>` : ''}
+                ${QUICK_PICKS.has(primaryId) ? `<span class="badge badge-tier-S">速成</span>` : `<span class="badge badge-tier-${esc(u.tier || 'B')}">${esc(u.tier || 'B')}级</span>`}
                 ${u.multiSpot ? `<span class="badge badge-combo">🎯 一位多用</span>` : ''}
-                ${p0 ? `<span class="badge badge-p0">★ 必学</span>` : ''}
                 <span class="badge ${sideCls}">${sideTxt}</span>
                 <span class="badge ${tMeta.cls}">${esc(u.subType || tMeta.label)}</span>
               </div>
@@ -3311,6 +3853,7 @@
 
             <div class="card-note">${esc(u.note)}</div>
             ${tipHtml}
+            ${variantHtml}
 
             <div class="card-meta">
               <span class="meta-pill">起点:${esc(u.fromZone)} → ${esc((u.zones || []).join('/'))}</span>
@@ -3335,6 +3878,36 @@
       `;
     }
 
+    function renderComboBar(map) {
+      const combos = MAP_COMBOS[map.slug];
+      if (!combos || !combos.length) return '';
+      const active = combos.find(c => c.id === activeComboId);
+      const pills = combos.map(c => `
+        <button class="combo-pill ${c.id === activeComboId ? 'active' : ''}" data-combo-id="${esc(c.id)}">
+          <span class="combo-kind kind-${esc(c.kind)}">${esc(c.kindText)}</span>
+          <span>${esc(c.title)}</span>
+        </button>
+      `).join('');
+
+      const detailHtml = active ? `
+        <div class="combo-detail">
+          <div class="combo-detail-row"><span class="combo-detail-tag tag-flow">推荐流程</span><span>${esc(active.flow)}</span></div>
+          <div class="combo-detail-row"><span class="combo-detail-tag tag-risk">局势/风险</span><span>${esc(active.risk)}</span></div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="combo-strip">
+          <div class="combo-pills">
+            <span class="combo-label">⚡ 速打组合：</span>
+            ${pills}
+            ${active ? `<button class="btn-act" data-combo-clear="1" style="margin-left:auto;">✕ 显示全部</button>` : ''}
+          </div>
+          ${detailHtml}
+        </div>
+      `;
+    }
+
     // =========================================================================
     // RENDER: BROWSE VIEW
     // =========================================================================
@@ -3346,14 +3919,15 @@
         const map = MAPS.find(m => m.slug === state.activeMap);
         if (!map) return;
 
-        const filtered = getSortedUtilities(map).filter(u => matchesFilter(u, map));
-        filtered.forEach(u => currentVisibleList.push({ util: u, map }));
+        const entries = getDisplayUtilitiesForMap(map);
+        entries.forEach(e => currentVisibleList.push({ util: e.u, map }));
 
-        const radarItems = filtered.filter(u => u.land && typeof u.land.x === 'number');
+        const radarItems = entries.filter(e => e.u.land && typeof e.u.land.x === 'number');
+        const stepById = new Map(entries.filter(e => e.stepNum).map(e => [e.u.id, e.stepNum]));
         let radarHtml = '';
 
         if (map.radar) {
-          const placedPins = layoutRadarPins(radarItems);
+          const placedPins = layoutRadarPins(radarItems.map(e => e.u));
           const pinsHtml = placedPins.map(({ u, x, y, showLabel }) => {
             const left = (x * 100).toFixed(2);
             const top = (y * 100).toFixed(2);
@@ -3362,7 +3936,8 @@
             const comboCls = u.multiSpot ? 'is-combo' : '';
             const lblCls = showLabel ? '' : 'label-hidden';
             const tMeta = TYPE_META[u.type] || TYPE_META.smoke;
-            const dotGlyph = u.multiSpot ? '双' : (tMeta.pin || '烟');
+            const stNum = stepById.get(u.id);
+            const dotGlyph = stNum ? String(stNum) : (u.multiSpot ? '双' : (tMeta.pin || '烟'));
             const titleSuffix = state.clickMode === 'newtab' ? '新标签开大图' : '全屏查看大图';
             if (state.clickMode === 'newtab') {
               return `
@@ -3382,7 +3957,7 @@
             `;
           }).join('');
 
-          const radarScopeTag = state.areaFilter !== 'all' ? ` · ${AREA_LABELS[state.areaFilter]}` : '';
+          const radarScopeTag = activeComboId ? ' · 组合模式' : (state.areaFilter !== 'all' ? ` · ${AREA_LABELS[state.areaFilter]}` : '');
           radarHtml = `
             <aside class="radar-panel">
               <div class="radar-head">
@@ -3409,26 +3984,16 @@
           `;
         }
 
-        const headerWhenNoRadar = !map.radar ? `
-          <div class="map-section-head">
-            <div class="map-section-title">
-              <img src="${map.icon}" alt="" />
-              <h2>${map.zh}</h2><span class="en">${map.en}</span>
-              <span style="font-size:12px;color:var(--text-muted);">${esc(map.roleSummary)}</span>
-            </div>
-            <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades.ai ↗</a>
-          </div>
-        ` : '';
-
-        const cardsHtml = filtered.length
-          ? `<div class="util-grid">${filtered.map(u => renderCard(u, map)).join('')}</div>`
-          : `<div class="empty-state">当前筛选条件下暂无道具，试试关闭「仅我的位置 / 仅个人必学」或切换类型。</div>`;
+        const comboBarHtml = renderComboBar(map);
+        const cardsHtml = entries.length
+          ? `<div class="util-grid">${entries.map(e => renderCard(e.u, map, e)).join('')}</div>`
+          : `<div class="empty-state">当前筛选条件下暂无道具，试试切到「🔥 常用 / 全部」或清除筛选条件。</div>`;
 
         root.innerHTML = `
           <div class="map-split ${map.radar ? '' : 'no-radar'}">
             ${radarHtml}
             <section>
-              ${headerWhenNoRadar}
+              ${comboBarHtml}
               ${cardsHtml}
             </section>
           </div>
@@ -3436,9 +4001,9 @@
       } else {
         const sections = [];
         for (const map of MAPS) {
-          const filtered = getSortedUtilities(map).filter(u => matchesFilter(u, map));
-          if (!filtered.length) continue;
-          filtered.forEach(u => currentVisibleList.push({ util: u, map }));
+          const entries = getDisplayUtilitiesForMap(map);
+          if (!entries.length) continue;
+          entries.forEach(e => currentVisibleList.push({ util: e.u, map }));
 
           sections.push(`
             <section class="map-section">
@@ -3448,7 +4013,7 @@
                   <span class="pri-tag pri-${map.priority}">${map.priority}</span>
                   <h2>${map.zh}</h2>
                   <span class="en">${map.en}</span>
-                  <span class="badge badge-map">${filtered.length} 个道具</span>
+                  <span class="badge badge-map">${entries.length} 个道具</span>
                   <span style="font-size:11.5px;color:var(--text-dim);">${esc(map.roleSummary)}</span>
                 </div>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -3456,7 +4021,7 @@
                   <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades.ai ↗</a>
                 </div>
               </div>
-              <div class="util-grid">${filtered.map(u => renderCard(u, map)).join('')}</div>
+              <div class="util-grid">${entries.map(e => renderCard(e.u, map, e)).join('')}</div>
             </section>
           `);
         }
@@ -3465,7 +4030,7 @@
           root.innerHTML = `<div class="empty-state">${
             state.activeMap === 'fav'
               ? '还没有收藏道具，点击卡片右上角的 ☆ 即可收藏。'
-              : '没有匹配当前筛选条件的道具，请尝试放宽筛选或清空搜索词。'
+              : '没有匹配当前筛选条件的道具，请尝试切到「常用 / 全部」或清空搜索词。'
           }</div>`;
         } else {
           root.innerHTML = sections.join('');
@@ -3522,11 +4087,31 @@
 
       document.querySelectorAll('[data-jump-map]').forEach(el => {
         el.addEventListener('click', () => {
-          state.activeMap = el.dataset.jumpMap;
-          state.fromZone = 'all';
-          saveState();
-          render();
+          selectMap(el.dataset.jumpMap);
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-var-primary]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          cardVariantOverride[btn.dataset.varPrimary] = btn.dataset.varId;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-combo-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.comboId;
+          activeComboId = (activeComboId === cid) ? null : cid;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-combo-clear]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeComboId = null;
+          render();
         });
       });
 
@@ -3702,16 +4287,24 @@
     const myZonesBtn = document.getElementById('myZonesBtn');
     const p0OnlyBtn = document.getElementById('p0OnlyBtn');
     const fromZoneSelect = document.getElementById('fromZoneSelect');
+    const toggleMoreBtn = document.getElementById('toggleMoreBtn');
+    const advDrawer = document.getElementById('advDrawer');
 
     function syncTopControls() {
       myZonesBtn.classList.toggle('active-zone', state.myZonesOnly);
       myZonesBtn.textContent = state.myZonesOnly ? '☑ 仅我的位置' : '☐ 仅我的位置';
       p0OnlyBtn.classList.toggle('active-p0', state.p0Only);
 
+      const advCount = (state.myZonesOnly ? 1 : 0) + (state.p0Only ? 1 : 0)
+        + (state.fromZone !== 'all' ? 1 : 0) + (state.srcMode !== 'nades-first' ? 1 : 0);
+      advDrawer.classList.toggle('open', advDrawerOpen);
+      toggleMoreBtn.classList.toggle('active-more', advDrawerOpen || advCount > 0);
+      toggleMoreBtn.textContent = advCount > 0 ? `⚙ 更多筛选 (${advCount})` : (advDrawerOpen ? '⚙ 收起筛选' : '⚙ 更多筛选');
+
       document.querySelectorAll('.seg button[data-tier]').forEach(b => {
         b.className = '';
         if (b.dataset.tier === state.tierFilter) {
-          b.classList.add(state.tierFilter === 'sa' ? 'active-tier-sa' : state.tierFilter === 's' ? 'active-tier-s' : 'active');
+          b.classList.add(state.tierFilter === 'quick' ? 'active-tier-s' : state.tierFilter === 'common' ? 'active-tier-sa' : 'active');
         }
       });
 
@@ -3745,15 +4338,22 @@
       });
     }
 
-    searchInput.addEventListener('input', e => { state.query = e.target.value; render(); });
+    searchInput.addEventListener('input', e => { state.query = e.target.value; activeComboId = null; render(); });
+
+    toggleMoreBtn.addEventListener('click', () => {
+      advDrawerOpen = !advDrawerOpen;
+      syncTopControls();
+    });
 
     myZonesBtn.addEventListener('click', () => {
       state.myZonesOnly = !state.myZonesOnly;
+      activeComboId = null;
       saveState(); syncTopControls(); render();
     });
 
     p0OnlyBtn.addEventListener('click', () => {
       state.p0Only = !state.p0Only;
+      activeComboId = null;
       saveState(); syncTopControls(); render();
     });
 
@@ -3761,6 +4361,7 @@
       btn.addEventListener('click', () => {
         state.tierFilter = btn.dataset.tier;
         state.fromZone = 'all';
+        activeComboId = null;
         saveState(); syncTopControls(); render();
       });
     });
@@ -3769,6 +4370,7 @@
       btn.addEventListener('click', () => {
         state.side = btn.dataset.side;
         state.fromZone = 'all';
+        activeComboId = null;
         saveState(); syncTopControls(); render();
       });
     });
@@ -3777,6 +4379,7 @@
       btn.addEventListener('click', () => {
         state.areaFilter = btn.dataset.area;
         state.fromZone = 'all';
+        activeComboId = null;
         saveState(); syncTopControls(); render();
       });
     });
@@ -3785,13 +4388,15 @@
       btn.addEventListener('click', () => {
         state.typeFilter = btn.dataset.type;
         state.fromZone = 'all';
+        activeComboId = null;
         saveState(); syncTopControls(); render();
       });
     });
 
     fromZoneSelect.addEventListener('change', () => {
       state.fromZone = fromZoneSelect.value;
-      saveState(); render();
+      activeComboId = null;
+      saveState(); syncTopControls(); render();
     });
 
     document.querySelectorAll('.seg button[data-src]').forEach(btn => {
@@ -3810,10 +4415,9 @@
     });
 
     document.getElementById('brandHome').addEventListener('click', () => {
-      state.activeMap = 'all';
       state.query = '';
       searchInput.value = '';
-      saveState(); render();
+      selectMap('all');
     });
 
     document.addEventListener('keydown', e => {
@@ -3825,6 +4429,7 @@
       }
       if (e.key === 'Escape') {
         posModal.classList.remove('open');
+        if (activeComboId) { activeComboId = null; render(); return; }
         if (document.activeElement === searchInput) searchInput.blur();
         return;
       }
@@ -3835,15 +4440,9 @@
       if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
         if (e.key >= '1' && e.key <= '8') {
           const idx = Number(e.key) - 1;
-          if (MAPS[idx]) {
-            state.activeMap = MAPS[idx].slug;
-            state.fromZone = 'all';
-            saveState(); render();
-          }
+          if (MAPS[idx]) selectMap(MAPS[idx].slug);
         } else if (e.key === '0') {
-          state.activeMap = 'all';
-          state.fromZone = 'all';
-          saveState(); render();
+          selectMap('all');
         }
       }
     });
