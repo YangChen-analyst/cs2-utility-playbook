@@ -2336,13 +2336,26 @@
             nadesPage: 'https://nades.ai/zh/mirage/smoke/ct-from-ramp-jump-throw-3'
           },
           {
-            id: 'mirage-a-stairs-smoke-t',
+            id: 'mirage-a-stairs-troof-t',
             type: 'smoke', subType: '常规烟', side: 't',
             personalCore: true, tier: 'S', phase: 'execute',
+            zones: ['A区', '拱门'], fromZone: 'T屋顶',
+            zh: 'T 打 A 常用烟：屋顶原地左键跳台烟（免跳投）', shortLabel: '屋顶跳台烟', en: 'A Stairs Smoke (T Roof Standing)',
+            proCount: 459, statsSource: 'nades.ai',
+            note: 'T 屋顶左侧柱纯原地左键直扔遮挡跳台（459× 职业投掷），免跳投且与屋顶拱门烟同区域衔接。',
+            tech: '原地左键',
+            land: { x: 0.538, y: 0.628 },
+            nadesImg: 'assets/nades/mirage__a-stairs-troof-t.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/smoke/stairs-from-t-roof-t'
+          },
+          {
+            id: 'mirage-a-stairs-smoke-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: false, tier: 'S', phase: 'execute',
             zones: ['A区', '拱门'], fromZone: 'T出生点',
-            zh: 'T 打 A 必会烟：跳台 Stairs 烟', shortLabel: 'A跳台烟', en: 'A Stairs Smoke (T Spawn)',
+            zh: 'T 打 A 常用烟：匪家跳投跳台烟', shortLabel: '匪家跳台烟', en: 'A Stairs Smoke (T Spawn)',
             proCount: 508, statsSource: 'nades.ai',
-            note: '匪家固定角落原地跳投遮挡 A 跳台（508× 职业投掷，占回合 4.1%），配合拱门烟遮挡 A 区高台交叉火力。',
+            note: '匪家固定角落原地跳投遮挡 A 跳台（508× 职业投掷，占回合 4.1%），适合在匪家安全位提前出手。',
             tech: '原地跳投',
             land: { x: 0.538, y: 0.628 },
             nadesImg: 'assets/nades/mirage__a-stairs-smoke-t.jpg',
@@ -2425,6 +2438,104 @@
             land: { x: 0.655, y: 0.720 },
             nadesImg: 'assets/nades/mirage__ct-a-ramp-smoke.jpg',
             nadesPage: 'https://nades.ai/zh/mirage/smoke/ramp-from-ct'
+          },
+          {
+            id: 'mirage-flash-top-mid-cubby-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', '下水道'], fromZone: '中路凹槽',
+            zh: 'T 中路凹槽自助闪（纯左键直扔）', shortLabel: '中路凹槽闪', en: 'Top Mid Solo Flash (Cubby)',
+            proCount: 2202, statsSource: 'nades.ai',
+            note: '中路右侧门洞凹槽纯原地左键高空爆闪（2,202× 职业投掷，占 T 回合 8.5%），单排控中路/下水道极易上手。',
+            flashMeta: { solo: '单人自助控中', timing: '准备出中路抢箱子或反清前压 CT 时', followUp: '爆闪瞬间切枪拉出先清中路近点与拱门口' },
+            tech: '原地左键',
+            land: { x: 0.520, y: 0.435 },
+            nadesImg: 'assets/nades/mirage__flash-top-mid-cubby-t.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/flash/top-mid-from-cubby'
+          },
+          {
+            id: 'mirage-flash-ramp-lamp-t',
+            type: 'flash', subType: '自助闪', side: 't',
+            personalCore: true, tier: 'S', phase: 'execute',
+            zones: ['A区'], fromZone: 'A1坡',
+            zh: 'T A1 坡灯罩瞬爆自助闪（单人出 A1）', shortLabel: 'A1灯罩闪', en: 'Ramp Lamp Pop-Flash (Ramp)',
+            proCount: 1925, statsSource: 'nades.ai',
+            note: 'A1 坡贴墙纯原地左键直扔（1,925× 职业投掷，占 T 回合 6.4% · 15% 致盲击杀），白掉俄罗斯方块与包点直架。',
+            flashMeta: { solo: '单人自助出 A1', timing: '准备单独探头抢方块或配合爆弹进 A1 前', followUp: '闪爆瞬间贴右墙拉出优先清死角与三明治' },
+            tech: '原地左键',
+            land: { x: 0.625, y: 0.705 },
+            nadesImg: 'assets/nades/mirage__flash-ramp-lamp-t.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/flash/ramp-lamp-from-ramp'
+          },
+          {
+            id: 'mirage-flash-ramp-jungle-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['拱门', 'A区'], fromZone: '拱门/Jungle',
+            zh: 'CT 拱门 / Jungle 反清 A1 坡闪', shortLabel: '拱门反清A1闪', en: 'CT Ramp Flash (Jungle)',
+            proCount: 565, statsSource: 'nades.ai',
+            note: 'CT 拱门/Jungle 安全位 W 跳投反清 A1 出口（565× 职业投掷，占 CT 回合 3.0%），帮包点队友或自己反抢 A1 信息。',
+            flashMeta: { solo: '辅助 + 反清皆可', timing: '听见 A1 脚步或准备帮 A 包队友反清方块时', followUp: '抛出后立刻从跳台/拱门拉出补枪，注意 A2 同步出枪' },
+            tech: 'W跳投',
+            land: { x: 0.640, y: 0.735 },
+            nadesImg: 'assets/nades/mirage__flash-ramp-jungle-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/flash/ramp-from-jungle'
+          },
+          {
+            id: 'mirage-flash-mid-window-ct',
+            type: 'flash', subType: '自助闪', side: 'ct',
+            personalCore: true, tier: 'A', phase: 'midround',
+            zones: ['VIP', '中路'], fromZone: 'VIP窗内',
+            zh: 'CT VIP 窗内单人反清中路闪', shortLabel: 'VIP反清中路闪', en: 'CT Mid Pop-Flash (Window)',
+            proCount: 404, statsSource: 'nades.ai',
+            note: 'VIP 窗后卡紧木凳蹲下右键跳投（404× 职业投掷），不露身位弹出窗外反清中路与下水道口。',
+            flashMeta: { solo: 'VIP 步枪/狙击自助', timing: '中路烟散或对方架死 VIP 窗口准备抢中时', followUp: '闪爆瞬间站起拉窗直架中路箱子与椅子，防拱门偷侧身' },
+            tech: '蹲下右键跳投',
+            land: { x: 0.445, y: 0.455 },
+            nadesImg: 'assets/nades/mirage__flash-mid-window-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/flash/mid-from-window-crouch-jump-throw'
+          },
+          {
+            id: 'mirage-molly-stairs-ramp-t',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: true, tier: 'S', phase: 'execute',
+            zones: ['A区', '拱门'], fromZone: 'A1坡',
+            zh: 'T A1 坡清跳台 Stairs 燃烧弹', shortLabel: 'A1清跳台火', en: 'A Stairs Molotov (Ramp)',
+            proCount: 658, statsSource: 'nades.ai',
+            note: 'A1 坡拱门安全位纯原地左键直扔（658× 职业投掷，占 T 回合 2.9%），缺跳台烟或残局打 A 时逼退高台狙击。',
+            mollyMeta: { role: '清点火', checkLeft: '仍需防 CT 跳下三明治近角或从 Jungle 补架' },
+            tech: '原地左键',
+            land: { x: 0.545, y: 0.640 },
+            nadesImg: 'assets/nades/mirage__molly-stairs-ramp-t.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/molotov/stairs-from-ramp-t'
+          },
+          {
+            id: 'mirage-molly-sandwich-troof-t',
+            type: 'molotov', subType: '清点火', side: 't',
+            personalCore: false, tier: 'A', phase: 'execute',
+            zones: ['A区'], fromZone: 'T屋顶',
+            zh: 'T 屋顶清三明治 Sandwich 燃烧弹', shortLabel: '清三明治火', en: 'Sandwich Molotov (T Roof)',
+            proCount: 398, statsSource: 'nades.ai',
+            note: 'T 屋顶外角纯原地左键直扔（398× 职业投掷，占 T 回合 2.5%），配合屋顶拱门/跳台烟清掉 A1 出口最恶心近点。',
+            mollyMeta: { role: '清点火', checkLeft: '逼出敌人常往跳台或死角躲，出 A1 时提前预瞄' },
+            tech: '原地左键',
+            land: { x: 0.585, y: 0.665 },
+            nadesImg: 'assets/nades/mirage__molly-sandwich-troof-t.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/molotov/sandwich-from-t-roof'
+          },
+          {
+            id: 'mirage-molly-adefault-con-ct',
+            type: 'molotov', subType: '防守火', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['拱门', 'A区'], fromZone: '拱门',
+            zh: 'CT 拱门防下包 A Default 燃烧弹', shortLabel: '拱门防下包火', en: 'CT A Default Plant Deny Molotov (Connector)',
+            proCount: 158, statsSource: 'nades.ai',
+            note: 'CT 拱门安全位纯原地左键直扔（158× 职业投掷），不露大身位即可烧断 A 包默认位下包拖延时间。',
+            mollyMeta: { role: '防下包 / 拖延火', checkLeft: '投掷前确认中路/下水道未被摸穿，防对手改下二楼下或三箱' },
+            tech: '原地左键',
+            land: { x: 0.545, y: 0.755 },
+            nadesImg: 'assets/nades/mirage__molly-adefault-con-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/mirage/molotov/a-default-from-connector-ct'
           },
           {
             id: 'mirage-ct-a-palace-smoke',
@@ -3092,9 +3203,9 @@
       // Anubis (6: T3 + CT3, 3 smoke + 2 flash + 1 molly)
       'anubis-con-smokes-t', 'anubis-b-temple-smoke-t', 'anubis-gap-molotovs-t',
       'anubis-stairs', 'anubis-water-flashes-ct', 'anubis-mid-flashes-ct',
-      // Mirage (6: T4 + CT2, all fixed-spot non-spawn)
-      'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t', 'mirage-a-jungle-smoke-t', 'mirage-a-ct-smoke-t',
-      'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke',
+      // Mirage (6: T3 + CT3 — true 烟+闪+火 balance!)
+      'mirage-top-mid-regular-t', 'mirage-flash-top-mid-cubby-t', 'mirage-molly-stairs-ramp-t',
+      'mirage-ct-a-ramp-smoke', 'mirage-flash-ramp-jungle-ct', 'mirage-molly-adefault-con-ct',
       // Inferno (6: T4 + CT2)
       'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
       'inferno-ct-deep-banana-smoke', 'inferno-mid',
@@ -3141,6 +3252,10 @@
       { primaryId: 'anubis-a-heaven-smoke-t', variants: [
         { id: 'anubis-a-heaven-smoke-t', label: '小船单点' },
         { id: 'anubis-heaven-smokes-t', label: '多点合集' }
+      ]},
+      { primaryId: 'mirage-a-stairs-troof-t', variants: [
+        { id: 'mirage-a-stairs-troof-t', label: 'T屋顶左键' },
+        { id: 'mirage-a-stairs-smoke-t', label: '匪家跳投' }
       ]},
       { primaryId: 'mirage-top-mid-regular-t', variants: [
         { id: 'mirage-top-mid-regular-t', label: '匪家固定点' },
@@ -3261,25 +3376,25 @@
       ],
       mirage: [
         {
-          id: 'mir-t-mid', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 单排控中（全固定点）',
-          ids: ['mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t', 'mirage-connector-tspawn-t'],
-          flow: '不挑出生位：匪家丢中路近点烟过箱 → 货车安全位补 VIP 烟 → 视进攻方向补匪家拱门烟。',
-          risk: '过中路箱子前防 CT 前压中路或双架 B 小，下水道时防 B 小低点架枪。'
+          id: 'mir-t-mid', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
+          title: 'T 单排控中路（烟+闪）',
+          ids: ['mirage-top-mid-regular-t', 'mirage-flash-top-mid-cubby-t', 'mirage-vip-cart-regular-t'],
+          flow: '全部纯原地左键不挑身位：匪家中路烟过箱 → 凹槽自助闪清近点 → 货车安全位补 VIP 烟转下水道或夹 B。',
+          risk: '过中路箱子前防 CT 前压或双架 B 小；在货车扔烟时注意拱门与 B 小脚步。'
         },
         {
-          id: 'mir-t-a-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 打 A 跳台+拱门（非同站位）',
-          ids: ['mirage-a-jungle-smoke-t', 'mirage-a-stairs-smoke-t', 'mirage-a-ct-smoke-t'],
-          flow: '现有图非同站位（屋顶投拱门、匪家投跳台、A1 坡投警家），单排按队友缺哪颗就近补哪颗。',
-          risk: '跳台/拱门烟落齐后，出 A1 仍需重点清三明治、长箱死角与包点近点。'
+          id: 'mir-t-a-area', side: 't', kind: 'area', kindText: '📍 同区域',
+          title: 'T 打 A 烟火闪（T 屋顶 + A1）',
+          ids: ['mirage-a-jungle-smoke-t', 'mirage-a-stairs-troof-t', 'mirage-molly-sandwich-troof-t', 'mirage-flash-ramp-lamp-t'],
+          flow: '屋顶同区域几步内可按需选交（拱门烟 / 左键跳台烟 / 三明治火）→ 进 A1 接灯罩瞬爆自助闪拉出清点。',
+          risk: '屋顶与 A1 并非同一像素点，单排选 1 烟 + 1 火 + 1 闪即可；出 A1 仍需防长箱与警家票亭。'
         },
         {
-          id: 'mir-ct-a', side: 'ct', kind: 'seq', kindText: '⚡ CT防守',
-          title: 'CT 守 A 安全补烟',
-          ids: ['mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke'],
-          flow: '警家位随时补 A1 坡烟拖延，或在超市外转防时远程补 A2 楼出口烟帮队友争取回防时间。',
-          risk: '防 T 借 A1 烟边静音贴近或配合瞬爆闪直接穿烟。'
+          id: 'mir-ct-con', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT 拱门 / VIP 守 A 烟火闪',
+          ids: ['mirage-ct-a-ramp-smoke', 'mirage-flash-ramp-jungle-ct', 'mirage-molly-adefault-con-ct', 'mirage-flash-mid-window-ct'],
+          flow: '贴合拱门/VIP 站位：警家补 A1 烟拖延、听推进交拱门反清闪、响包音烧默认包火；守 VIP 可窗内无暴露反清中路。',
+          risk: '防 T 借 A1 烟边静音贴近或中路失守后从下水道摸穿拱门背身。'
         }
       ],
       inferno: [
@@ -3384,6 +3499,7 @@
       'mirage-vip-cart-regular-t': { after: '拿稳中路控制权，转下水道、清拱门或夹 B 小', risk: '在货车扔烟时注意拱门与 B 小动静' },
       'mirage-connector-tspawn-t': { after: '配合中路/VIP 烟安全走 B 小夹 B 或转下水道', risk: '防拱门 CT 提前前压或站 VIP 反架' },
       'mirage-a-jungle-smoke-t': { after: '配合队友从 A1/A2 推进，优先清三明治与包点近点', risk: '若缺跳台烟，高台仍可直接架 A1 出口' },
+      'mirage-a-stairs-troof-t': { after: '无需跳投直接压进 A1 抢方块，可顺手接屋顶三明治火', risk: '若缺拱门烟，防 Jungle 狙击架 A1 过点' },
       'mirage-a-stairs-smoke-t': { after: '快速跟进 A1 抢俄罗斯方块，清死角与长箱', risk: '若缺拱门烟，防 Jungle 狙击架过点' },
       'mirage-a-ct-smoke-t': { after: '出 A1 清包点、三明治与长箱，尽量快速下包', risk: '防警家 CT 站票亭箱子上越烟架枪' },
       'mirage-b-market-window-t': { after: '随队友冲出 B2 清沙发、包点柱子与超市门', risk: '超市门与白车近角仍可直接架二楼出口' },
