@@ -980,6 +980,7 @@
       <div class="filterbar-inner">
         <button id="myZonesBtn" class="pill-btn" title="只看你在每张图常打位置的道具">☐ 仅我的位置</button>
         <button id="p0OnlyBtn" class="pill-btn" title="只看「个人必学 P0」核心道具">★ 仅个人必学</button>
+        <button id="rareInstaBtn" class="pill-btn" title="默认隐藏职业/天梯很少扔的冷门出生位快烟，点击可展开查看">🙈 已隐冷门快烟</button>
 
         <div class="seg" role="group" aria-label="阵营">
           <button data-side="all" class="active">全阵营</button>
@@ -1130,6 +1131,30 @@
             nadesPage: 'https://nades.ai/zh/ancient/sheets/b-doors-insta-smokes-ct',
             setposImg: 'assets/setpos/ancient__b-doors.jpg',
             setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/b-doors'
+          },
+          {
+            id: 'ancient-b-exec-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'execute',
+            zones: ['B坡', '黑屋'], fromZone: 'B门/B外',
+            zh: 'T 打 B 爆弹必会双烟（B 小 + B 长）', shortLabel: '打B双烟', en: 'B Site Execute Smokes (B Short + B Long)',
+            proCount: 2460, statsSource: 'nades.ai',
+            note: '遗迹打 B 核心双烟！① B 门贴墙原地左键封 B 小（2,460× 职业投掷，占 T 回合 10%）；② B 外贴角原地跳投封 B 长（1,437×），官方 3× 放大准星瞄点。',
+            tech: '原地左键 / 原地跳投',
+            nadesImg: 'assets/nades/ancient__b-exec-smokes-t.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/smoke/b-short-from-b-doors-t'
+          },
+          {
+            id: 'ancient-a-exec-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'execute',
+            zones: ['A区', '甜甜圈'], fromZone: 'T台阶/A外',
+            zh: 'T 打 A 爆弹核心双烟（A 警家 CT + 甜甜圈）', shortLabel: '打A双烟', en: 'A Site Execute Smokes (A CT + Donut)',
+            proCount: 973, statsSource: 'nades.ai',
+            note: '遗迹打 A 必备封锁双烟！① T 台阶近点原地跳投封 A 警家 CT（3月 A CT 合计 973×）；② A 外墙角蹲下 W 跳投封甜甜圈（546×），官方 3× 放大准星瞄点。',
+            tech: '原地跳投 / 蹲下W跳投',
+            nadesImg: 'assets/nades/ancient__a-exec-smokes-t.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/smokes/a-ct'
           },
           {
             id: 'ancient-mid-flashes-t',
@@ -1465,6 +1490,54 @@
             nadesPage: 'https://nades.ai/zh/dust2/sheets/xbox-insta-smokes-t',
             setposImg: 'assets/setpos/dust2__xbox.jpg',
             setposPage: 'https://setpos.gg/zh/dust2/cheat-sheet/xbox'
+          },
+          {
+            id: 'dust2-mid-doors-regular-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: '暗道/T出生点',
+            zh: 'T 中门常规通用烟（暗道原地投 + 匪家蹲跳投）', shortLabel: '中门常规烟', en: 'Mid Doors Regular Smokes (Suicide & T Spawn)',
+            proCount: 4158, statsSource: 'nades.ai',
+            note: '沙二第一高频烟！不挑出生身位：① 暗道原地左键封中门（4,158× 职业投掷，占 T 回合 16%）；② 匪家卷帘门固定点蹲跳投（3,156×），官方 3× 放大准星瞄点。',
+            tech: '原地左键 / 蹲下跳投',
+            nadesImg: 'assets/nades/dust2__mid-doors-regular-smokes-t.jpg',
+            nadesPage: 'https://nades.ai/zh/dust2/smoke/mid-doors-from-suicide'
+          },
+          {
+            id: 'dust2-b-close-lurk-smoke-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['B洞'], fromZone: 'B洞',
+            zh: 'T B 洞近点单摸 / 绕后神烟（B1层原地左键）', shortLabel: 'B洞单摸烟', en: 'B Close & B Lurk Smokes (Upper Tunnels)',
+            proCount: 3086, statsSource: 'nades.ai',
+            note: '沙二 T 方单控 B 洞神烟！① B1层原地左键近点单摸烟（3,086× 职业投掷，占 T 回合 15%）；② B 包外围单摸烟（1,329×），掩护单人摸出 B 洞或骗防。',
+            tech: '原地左键',
+            nadesImg: 'assets/nades/dust2__b-close-lurk-smoke-t.jpg',
+            nadesPage: 'https://nades.ai/zh/dust2/smoke/b-close-lurk-from-upper-tunnels-t'
+          },
+          {
+            id: 'dust2-a-short-cross-smokes-t',
+            type: 'smoke', subType: '常规烟', side: 't',
+            personalCore: true, tier: 'S', phase: 'execute',
+            zones: ['A小', '中路'], fromZone: 'A小',
+            zh: 'T A 小打 A 过点双烟（A 坡双架 + 瀑布过点）', shortLabel: 'A小过点烟', en: 'A Short Cross & Waterfall Smokes (T)',
+            proCount: 1611, statsSource: 'nades.ai',
+            note: 'A 小推 A 必会过点烟！① A 小左右键同时投封死警家/A坡双架狙击（1,611×）；② A 小原地左键瀑布烟高台垂落掩护零伤上平台。',
+            tech: '左右键 / 原地左键',
+            nadesImg: 'assets/nades/dust2__a-short-cross-smokes-t.jpg',
+            nadesPage: 'https://nades.ai/zh/dust2/smoke/a-boost-cross-from-a-short-t-4'
+          },
+          {
+            id: 'dust2-long-doors-regular-smokes-ct',
+            type: 'smoke', subType: '常规烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['A大'], fromZone: 'CT警家/A坡',
+            zh: 'CT A 大门常规补烟（警家电梯 + A 坡双架位）', shortLabel: 'A大门补烟', en: 'Long Doors Regular Smokes (Elevator & A Boost)',
+            proCount: 3442, statsSource: 'nades.ai',
+            note: '比出生位快烟更实用！任何身位随时补封 A 大门：① 警家电梯原地跳投（3,442×，占 CT 回合 13%）；② A 坡双架位原地跳投（2,887×，占 12%）。',
+            tech: '原地跳投',
+            nadesImg: 'assets/nades/dust2__long-doors-regular-smokes-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/dust2/smoke/long-doors-from-elevator'
           },
           {
             id: 'dust2-b-close-flashes-t',
@@ -2309,6 +2382,7 @@
         fromZone: 'all',
         myZonesOnly: false,
         p0Only: false,
+        showRareInsta: false,
         srcMode: 'nades-first',
         clickMode: 'newtab',
         query: '',
@@ -2347,9 +2421,24 @@
     let currentVisibleList = [];
     let lbIndex = -1;
 
+    const RARE_INSTA_IDS = new Set([
+      'ancient-cave', 'ancient-donut', 'ancient-block-molly-jungle', 'ancient-deep-ramp',
+      'ancient-block-molly-heaven', 'ancient-shallow-elbow', 'ancient-construction',
+      'ancient-mid-cubby', 'ancient-catwalk',
+      'dust2-long-corner',
+      'anubis-shallow-stairs', 'anubis-outside-conn',
+      'mirage-catwalk',
+      'inferno-half-wall', 'inferno-ramp',
+      'nuke-squeaky', 'nuke-vent', 'nuke-outside',
+      'cache-boost', 'cache-z2', 'cache-tree-room'
+    ]);
+
     const UTIL_INDEX = new Map();
     for (const m of MAPS) {
-      for (const u of m.utilities) UTIL_INDEX.set(u.id, { util: u, map: m });
+      for (const u of m.utilities) {
+        if (RARE_INSTA_IDS.has(u.id)) u.rare = true;
+        UTIL_INDEX.set(u.id, { util: u, map: m });
+      }
     }
 
     function saveState() {
@@ -2406,6 +2495,7 @@
 
     function matchesFilter(u, map, ignoreFromZone = false) {
       if (state.activeMap === 'fav' && !isFav(u.id)) return false;
+      if (u.rare && !state.showRareInsta && !state.query.trim() && state.activeMap !== 'fav') return false;
       if (state.side !== 'all' && u.side !== state.side) return false;
       if (state.typeFilter !== 'all' && u.type !== state.typeFilter) return false;
       if (state.p0Only && !isP0(u)) return false;
@@ -2455,6 +2545,7 @@
 
       MAPS.forEach((m, idx) => {
         const count = m.utilities.filter(u => {
+          if (u.rare && !state.showRareInsta && !state.query.trim()) return false;
           if (state.side !== 'all' && u.side !== state.side) return false;
           if (state.typeFilter !== 'all' && u.type !== state.typeFilter) return false;
           if (state.p0Only && !isP0(u)) return false;
@@ -2576,6 +2667,7 @@
             <div class="thumb-overlay-top">
               <div class="badges">
                 ${p0 ? `<span class="badge badge-p0">★ 个人必学</span>` : ''}
+                ${u.rare ? `<span class="badge" style="color:#94a3b8;background:rgba(15,23,42,0.88);border-color:rgba(148,163,184,0.38);">冷门快烟</span>` : ''}
                 <span class="badge ${sideCls}">${sideTxt}</span>
                 <span class="badge ${tMeta.cls}">${esc(u.subType || tMeta.label)}</span>
               </div>
@@ -2976,12 +3068,15 @@
     const searchInput = document.getElementById('searchInput');
     const myZonesBtn = document.getElementById('myZonesBtn');
     const p0OnlyBtn = document.getElementById('p0OnlyBtn');
+    const rareInstaBtn = document.getElementById('rareInstaBtn');
     const fromZoneSelect = document.getElementById('fromZoneSelect');
 
     function syncTopControls() {
       myZonesBtn.classList.toggle('active-zone', state.myZonesOnly);
       myZonesBtn.textContent = state.myZonesOnly ? '☑ 仅我的位置' : '☐ 仅我的位置';
       p0OnlyBtn.classList.toggle('active-p0', state.p0Only);
+      rareInstaBtn.classList.toggle('active-zone', state.showRareInsta);
+      rareInstaBtn.textContent = state.showRareInsta ? '👁 含冷门快烟' : `🙈 已隐冷门快烟 (${RARE_INSTA_IDS.size})`;
 
       document.querySelectorAll('.seg button[data-side]').forEach(b => {
         b.className = '';
@@ -3015,6 +3110,11 @@
 
     p0OnlyBtn.addEventListener('click', () => {
       state.p0Only = !state.p0Only;
+      saveState(); syncTopControls(); render();
+    });
+
+    rareInstaBtn.addEventListener('click', () => {
+      state.showRareInsta = !state.showRareInsta;
       saveState(); syncTopControls(); render();
     });
 
