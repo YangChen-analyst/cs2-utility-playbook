@@ -1297,6 +1297,59 @@
             setposPage: 'https://setpos.gg/zh/ancient/cheat-sheet/b-doors'
           },
           {
+            id: 'ancient-elbow-redroom-smoke-ct',
+            type: 'smoke', subType: '常规烟', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'midround',
+            zones: ['中路'], fromZone: '红屋',
+            zh: 'CT 红屋常规补拐角烟（纯左键 · 不挑身位）', shortLabel: '红屋拐角烟', en: 'CT Elbow Smoke (Red Room)',
+            proCount: 81, statsSource: 'nades.ai',
+            note: '红屋门框左侧蜡烛旁纯原地左键补封拐角（81× 职业投掷），不挑出生位且与红屋反清拐角闪完全同站位。',
+            tech: '原地左键',
+            land: { x: 0.365, y: 0.582 },
+            nadesImg: 'assets/nades/ancient__elbow-redroom-smoke-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/smoke/elbow-from-red-room'
+          },
+          {
+            id: 'ancient-flash-elbow-redroom-ct',
+            type: 'flash', subType: '反清闪', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: '红屋',
+            zh: 'CT 红屋反清拐角 / 中路闪（纯左键直扔）', shortLabel: '红屋反清闪', en: 'CT Elbow Pop-Flash (Red Room)',
+            proCount: 1287, statsSource: 'nades.ai',
+            note: '遗迹 CT 中路最高频单点反清闪（1,287× 职业投掷，占 CT 回合 6.3% · 14% 致盲击杀），与红屋补拐角烟完全同站位。',
+            flashMeta: { solo: '辅助 + 单人反清', timing: '听见拐角脚步或准备配合甜甜圈反抢中路时', followUp: '闪爆瞬间配合甜甜圈/红屋队友同步拉出清拐角' },
+            tech: '原地左键',
+            land: { x: 0.415, y: 0.555 },
+            nadesImg: 'assets/nades/ancient__flash-elbow-redroom-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/flash/elbow-from-red-room-ct'
+          },
+          {
+            id: 'ancient-he-redroom-break-ct',
+            type: 'he', subType: '炸烟雷', side: 'ct',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路', '甜甜圈'], fromZone: '连接/甜甜圈',
+            zh: 'CT 连接 / 甜甜圈炸红屋快烟手雷', shortLabel: '炸红屋烟雷', en: 'CT Red Room Smoke Break HE (Connector)',
+            proCount: 349, statsSource: 'nades.ai',
+            note: 'T 开局封红屋快烟后，CT 连接/甜甜圈位左右键跳投瞬间炸散烟雾（349× 职业投掷），反打中路推进。',
+            tech: '左右键跳投',
+            land: { x: 0.480, y: 0.380 },
+            nadesImg: 'assets/nades/ancient__he-redroom-break-ct.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/he/red-room-break-from-connector'
+          },
+          {
+            id: 'ancient-he-topmid-elbow-t',
+            type: 'he', subType: '消耗雷', side: 't',
+            personalCore: true, tier: 'S', phase: 'opening',
+            zones: ['中路'], fromZone: 'T拐角',
+            zh: 'T 拐角炸红屋前 / 中路开局消耗雷', shortLabel: '拐角中路雷', en: 'T Top Mid HE (Elbow)',
+            proCount: 4752, statsSource: 'nades.ai',
+            note: '遗迹 T 方控中高频消耗雷（4,752× 职业投掷，占 T 回合 18%），开局惩罚红屋前压中路 CT。',
+            tech: '原地跳投',
+            land: { x: 0.475, y: 0.435 },
+            nadesImg: 'assets/nades/ancient__he-topmid-elbow-t.jpg',
+            nadesPage: 'https://nades.ai/zh/ancient/he/top-mid-from-elbow'
+          },
+          {
             id: 'ancient-b-short-smoke-t',
             type: 'smoke', subType: '常规烟', side: 't',
             personalCore: true, tier: 'S', phase: 'execute',
@@ -1391,12 +1444,12 @@
             id: 'ancient-heaven-flashes-ct',
             type: 'flash', subType: '反清闪', side: 'ct',
             personalCore: false, tier: 'A', phase: 'midround',
-            zones: ['中路'], fromZone: '红屋/甜甜圈',
-            zh: '红屋 / 中路反清闪', shortLabel: '中路反清闪', en: 'Heaven Flashes (CT)',
+            zones: ['B坡', '中路'], fromZone: 'B小/红屋',
+            zh: 'CT B 坡 / 中路双线反清闪', shortLabel: 'B坡/中路闪', en: 'Heaven / B Ramp Flashes (CT)',
             proCount: 367, statsSource: 'nades.ai',
-            note: '中路丢失后从红屋或甜甜圈反清中路，创造再拿中路的对枪机会。',
-            flashMeta: { solo: '单人/配合均可', timing: '中路烟快散或对手摸近点', followUp: '配红屋/甜甜圈同步反拉' },
-            land: { x: 0.480, y: 0.425 },
+            note: 'nades.ai 的 Heaven 对应 B 坡/蓝布入口（含 3 颗 B 小反清 B 坡闪 + 2 颗红屋反清中路闪）。',
+            flashMeta: { solo: '单人/配合均可', timing: 'B 门烟快散或听见 B 坡/中路近点脚步', followUp: '爆闪拉出清 B 坡蓝布或拐角近点' },
+            land: { x: 0.740, y: 0.560 },
             nadesImg: 'assets/nades/ancient__heaven-flashes-ct.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/heaven-flashes-ct'
           },
@@ -1474,12 +1527,12 @@
             id: 'ancient-heaven-molotovs-ct',
             type: 'molotov', subType: '控图火', side: 'ct',
             personalCore: true, tier: 'S', phase: 'opening',
-            zones: ['中路'], fromZone: 'CT中路/红屋',
-            zh: '中路开局控图火', shortLabel: '中路火', en: 'Mid / Heaven Molotovs (CT)',
+            zones: ['B坡'], fromZone: 'B小/B区',
+            zh: 'CT B 坡 / 蓝布防 Rush 控图火', shortLabel: 'B坡控图火', en: 'B Ramp / Heaven Molotovs (CT)',
             proCount: 3133, statsSource: 'nades.ai',
-            note: 'CT 抢中路核心火！逼退拐角与中路近点敌人，配合拐角烟+雷直接打残。',
-            mollyMeta: { role: '控图火 / 清点火', checkLeft: '仍需防对方借灭火烟强出拐角' },
-            land: { x: 0.465, y: 0.545 },
+            note: 'CT 控 B 坡高频开局火（3,133× 职业投掷），从 B 小/包点烧 B 坡蓝布入口阻止 T 提速抢黑屋。',
+            mollyMeta: { role: '控图火 / 防 Rush 火', checkLeft: '防 T 借灭火快烟强冲 B 坡，扔完注意架黑屋口' },
+            land: { x: 0.720, y: 0.590 },
             nadesImg: 'assets/nades/ancient__heaven-molotovs-ct.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/heaven-molotovs-ct'
           },
@@ -1492,7 +1545,7 @@
             proCount: 1080, statsSource: 'nades.ai',
             note: '打 B 或清 B 坡近点常用清点火，逼出柱子后与近角架枪 CT。',
             mollyMeta: { role: '清点火', checkLeft: '扔完仍需清黑屋口与短道反架' },
-            land: { x: 0.738, y: 0.408 },
+            land: { x: 0.715, y: 0.345 },
             nadesImg: 'assets/nades/ancient__pillar-molotovs-t.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/pillar-molotovs-t'
           },
@@ -1500,11 +1553,11 @@
             id: 'ancient-heaven-hes-ct',
             type: 'he', subType: '消耗雷', side: 'ct',
             personalCore: true, tier: 'S', phase: 'opening',
-            zones: ['中路'], fromZone: 'CT中路/红屋',
-            zh: '中路开局消耗雷', shortLabel: '中路雷', en: 'Mid / Heaven HE (CT)',
+            zones: ['B坡'], fromZone: 'B小/B区',
+            zh: 'CT B 坡 / 蓝布开局消耗雷', shortLabel: 'B坡消耗雷', en: 'B Ramp / Heaven HE (CT)',
             proCount: 2986, statsSource: 'nades.ai',
-            note: '开局高回报消耗雷！惩罚抢中路的 T 步枪手，极易形成固定习惯。',
-            land: { x: 0.495, y: 0.520 },
+            note: 'CT 控 B 坡高频消耗雷（2,986× 职业投掷），配合 B 坡火或 B 门烟打残抢 B 坡的 T 步枪手。',
+            land: { x: 0.745, y: 0.585 },
             nadesImg: 'assets/nades/ancient__heaven-hes-ct.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/heaven-hes-ct'
           },
@@ -1604,12 +1657,12 @@
             id: 'ancient-block-molly-heaven',
             type: 'insta-smoke', subType: '快烟', side: 't',
             personalCore: false, tier: 'B', phase: 'opening',
-            zones: ['中路'], fromZone: 'T出生点',
-            zh: 'T 灭拐角火快烟', shortLabel: 'T灭火烟', en: 'Block Molly Heaven',
+            zones: ['B坡'], fromZone: 'T出生点',
+            zh: 'T B 外蓝布灭火快烟', shortLabel: 'B坡灭火烟', en: 'Block Molly Heaven (B Ramp)',
             proCount: 11, statsSource: 'nades.ai',
-            note: '扑灭 CT 控中路火，配合提速直接强冲中路。',
-            spawns: [], tech: '灭火快烟',
-            land: { x: 0.405, y: 0.540 },
+            note: '扑灭 CT 开局 B 坡蓝布防 Rush 火，配合提速强冲 B 坡与黑屋。',
+            spawns: [3, 5], tech: '灭火快烟',
+            land: { x: 0.695, y: 0.585 },
             nadesImg: 'assets/nades/ancient__block-molly-heaven-insta-smokes-t.webp',
             nadesPage: 'https://nades.ai/zh/ancient/sheets/block-molly-heaven-insta-smokes-t'
           },
@@ -3194,9 +3247,9 @@
     // Inline Practical Combos, and Objective Smoke After-Throw / Risk Tips
     // =========================================================================
     const QUICK_PICKS = new Set([
-      // Ancient (6: T3 + CT3, 2 smoke + 2 flash + 1 molly + 1 HE)
-      'ancient-red-room', 'ancient-mid-flashes-t', 'ancient-b-short-smoke-t',
-      'ancient-b-doors', 'ancient-heaven-molotovs-ct', 'ancient-a-main-flash-temple-ct',
+      // Ancient (6: T3 + CT3 — 2 smoke + 2 flash + 1 molly + 1 HE)
+      'ancient-red-room', 'ancient-mid-flashes-t', 'ancient-he-topmid-elbow-t',
+      'ancient-b-doors', 'ancient-heaven-molotovs-ct', 'ancient-flash-elbow-redroom-ct',
       // Dust II (6: T3 + CT3, 2 smoke + 2 flash + 1 molly + 1 HE)
       'dust2-mid-doors-suicide-t', 'dust2-a-short-molotovs-t', 'dust2-b-close-flashes-t',
       'dust2-ct-long-doors-elevator', 'dust2-mid-doors-hes-ct', 'dust2-dy-ct-b-retake-flashes',
@@ -3232,6 +3285,10 @@
       { primaryId: 'dust2-xbox-smokes-t', variants: [
         { id: 'dust2-xbox-smokes-t', label: '常规补烟' },
         { id: 'dust2-xbox', label: '13/14快烟' }
+      ]},
+      { primaryId: 'ancient-elbow-redroom-smoke-ct', variants: [
+        { id: 'ancient-elbow-redroom-smoke-ct', label: '红屋固定点' },
+        { id: 'ancient-elbow', label: '出生位快烟' }
       ]},
       { primaryId: 'ancient-donut-smokes-t', variants: [
         { id: 'ancient-donut-smokes-t', label: '中路常规烟' },
@@ -3300,25 +3357,26 @@
     const MAP_COMBOS = {
       ancient: [
         {
-          id: 'anc-ct-bramp', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT B 坡主动控图',
-          ids: ['ancient-b-doors', 'ancient-ramp-flashes-ct'],
-          flow: '建议顺序：① 开局 B 门快烟抢前点 → ② 听声音拿信息 → ③ 有推进再交 B 坡反清闪，无动静留闪保活。',
-          risk: '切忌架死烟边防闪出/混烟；若对方默认或队友阵亡，优先撤回包点/黑屋打交叉。'
+          id: 'anc-ct-mid', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT 中路控图（烟+闪+炸烟雷）',
+          ids: ['ancient-elbow-redroom-smoke-ct', 'ancient-flash-elbow-redroom-ct', 'ancient-he-redroom-break-ct', 'ancient-dy-teammate-safe-flashes'],
+          sheetImg: 'assets/nades/ancient__combo-ct-mid-control.jpg',
+          flow: '全部为真中路道具（①②红屋门框完全同站位纯左键）：补拐角烟拖延、听拐角脚步交红屋反清闪、T 封红屋烟时连接炸烟雷反打。',
+          risk: '开局中路易吃 T 拐角高爆雷，切忌死架烟边；若队友先掉人，留闪退回甜甜圈/黑屋打交叉。'
         },
         {
-          id: 'anc-ct-mid', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT 中路烟火雷',
-          ids: ['ancient-elbow', 'ancient-heaven-molotovs-ct', 'ancient-heaven-hes-ct', 'ancient-dy-teammate-safe-flashes'],
-          flow: '建议按局势选交：开局拐角快烟/控图火压制中路 → 配合消耗雷打残抢中 T → 视情况给不白队友闪反清。',
-          risk: '不用每回合把道具交空；留心 T 借灭火烟强出拐角，随时和甜甜圈队友打补枪。'
+          id: 'anc-ct-bramp', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
+          title: 'CT B 坡控图（烟+火+雷+闪）',
+          ids: ['ancient-b-doors', 'ancient-heaven-molotovs-ct', 'ancient-heaven-hes-ct', 'ancient-ramp-flashes-ct'],
+          flow: '全套 B 坡道具按局势选交：开局 B 门烟/B 坡火雷消耗抢控 → 拿前点听脚步 → 有推进交 B 坡反清闪，无动静留道具回防。',
+          risk: '切忌架死烟边防闪出/灭火强冲；若对方默认或队友阵亡，优先撤回包点/黑屋打交叉。'
         },
         {
           id: 'anc-t-mid', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
-          title: 'T 中路控图',
-          ids: ['ancient-red-room', 'ancient-mid-flashes-t', 'ancient-donut-smokes-t'],
-          flow: '建议顺序：① 红屋快烟遮挡 CT 开局中路视野 → ② 中路自助闪清近点 → ③ 拿中后视信息补甜甜圈烟转黑屋或夹 A。',
-          risk: '开局拐角高概率吃 CT 火雷，先等第一波消耗过后再跟进清中。'
+          title: 'T 中路控图（烟+雷+闪）',
+          ids: ['ancient-red-room', 'ancient-he-topmid-elbow-t', 'ancient-mid-flashes-t', 'ancient-donut-smokes-t'],
+          flow: '建议顺序：① 红屋快烟遮挡 CT 开局中路视野 → ② 拐角雷消耗前压 CT + 中路自助闪清近点 → ③ 拿中后补甜甜圈烟转黑屋或夹 A。',
+          risk: '防 CT 红屋反清闪与连接炸红屋烟反打，拿完中路先架好黑屋/甜甜圈再推进。'
         },
         {
           id: 'anc-t-b-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
@@ -3472,7 +3530,8 @@
 
     const SMOKE_TIPS = {
       'ancient-red-room': { after: '立刻压进中路或配合队友清拐角，再决定转黑屋/夹 A', risk: '开局拐角高概率吃 CT 火雷，先避第一波消耗' },
-      'ancient-elbow': { after: '配合中路火雷压制 T 抢中，拿住中路信息再轮换', risk: '防 T 借灭火烟或瞬爆闪强出拐角' },
+      'ancient-elbow-redroom-smoke-ct': { after: '可原站位无缝衔接红屋反清拐角闪，或退回甜甜圈/黑屋打交叉', risk: '补烟时防 T 从拐角提前拉出，切忌死架烟边' },
+      'ancient-elbow': { after: '配合中路反清闪与甜甜圈队友压制 T 抢中，拿住中路信息再轮换', risk: '防 T 借灭火烟或瞬爆闪强出拐角' },
       'ancient-b-doors': { after: '抢下 B 坡前点听脚步，有推进交反清闪，无动静留道具回防', risk: '切忌架死烟边，防对手直接混烟/闪出 B 坡' },
       'ancient-b-short-smoke-t': { after: '压进 B 坡清近点与黑屋口，配合队友展开打 B', risk: '仍需预瞄 B 长廊与柱子后架枪' },
       'ancient-b-long-smoke-t': { after: '配合 B 小烟一起清 B 坡近点，优先抢下柱子控制权', risk: '防黑屋口反清与跳台架过点' },
@@ -4009,6 +4068,7 @@
         <div class="combo-detail">
           <div class="combo-detail-row"><span class="combo-detail-tag tag-flow">推荐流程</span><span>${esc(active.flow)}</span></div>
           <div class="combo-detail-row"><span class="combo-detail-tag tag-risk">局势/风险</span><span>${esc(active.risk)}</span></div>
+          ${active.sheetImg ? `<div class="combo-detail-row" style="margin-top:2px;"><a class="btn-act primary" href="${esc(active.sheetImg)}" target="_blank" rel="noopener noreferrer">🖼 一图流查看整套控图套餐大图 ↗</a></div>` : ''}
         </div>
       ` : '';
 
