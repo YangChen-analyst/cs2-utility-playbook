@@ -544,6 +544,8 @@
 
     .side-tag.t { background: var(--t-bg); color: var(--t); border: 1px solid var(--t-border); }
     .side-tag.ct { background: var(--ct-bg); color: var(--ct); border: 1px solid var(--ct-border); }
+    .multi-tag { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; background: var(--other-bg); color: var(--other); border: 1px solid var(--other-border); }
+    .pin-dot.multi { box-shadow: 0 0 0 2px #c084fc, 0 2px 9px rgba(0,0,0,0.8); }
 
     .card-title {
       font-size: 14.5px;
@@ -2715,6 +2717,34 @@
         },
         "douyinImg": "assets/douyin/dust2__dy-ct-asite-antlong-flash.jpg",
         "douyinPage": "https://www.douyin.com/video/7707585492665109802"
+      },
+      {
+        "id": "dust2-b-outside-2exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B洞",
+          "B区"
+        ],
+        "fromZone": "B洞外墙角",
+        "zh": "★ 一位多用：B 洞外一点 2 爆（B 狗洞 + B 门）",
+        "shortLabel": "B外一点2爆",
+        "en": "Outside B Tunnels 1-Spot 2-Smoke Exec (Window + Doors)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 洞外右侧墙角 0.0 单位同像素双原地跳投：① B 狗洞/窗口烟；② B 门烟，落地配合 B 洞闪同步打 B。",
+        "tech": "双原地跳投",
+        "land": {
+          "x": 0.235,
+          "y": 0.205
+        },
+        "nadesImg": "assets/nades/dust2__b-outside-2exec-t.jpg",
+        "nadesPage": "https://csnades.gg/dust2/smokes/b-window-from-outside-b-tunnels"
       }
     ]
   },
@@ -3288,6 +3318,88 @@
         },
         "nadesImg": "assets/nades/anubis__b-main-ctcave-ct.jpg",
         "nadesPage": "https://nades.ai/zh/anubis/smoke/b-main-from-ct-cave"
+      },
+      {
+        "id": "anubis-b-tspawn-3exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "匪家石柱角",
+        "zh": "★ 一位多用：匪家 B 点一点 3 爆（神庙 + 左侧 + 小黑屋）",
+        "shortLabel": "匪家B3爆",
+        "en": "T Spawn 1-Spot 3-Smoke B Exec (Temple + Left + EBox)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "T 出生点左侧石柱夹角 0.0 单位同像素全原地跳投：① 黑屋神庙；② B 警家左侧；③ 小黑屋连接 EBox。",
+        "tech": "全原地跳投",
+        "land": {
+          "x": 0.335,
+          "y": 0.445
+        },
+        "nadesImg": "assets/nades/anubis__b-tspawn-3exec-t.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/temple-from-t-spawn"
+      },
+      {
+        "id": "anubis-b-ruins-4exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "B外废墟铁窗",
+        "zh": "★ 一位多用：B 外废墟 3 烟 + 1 闪（小黑屋 + 后点 + B 柱 + 闪）",
+        "shortLabel": "废墟3烟1闪",
+        "en": "Ruins 1-Spot 3 Smokes + Pop-Flash B Exec",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "贴紧 B 外废墟铁栅栏小窗正中（误差 ≤0.8 单位）：① 小黑屋（左键）；② 后点（跳投）；③ B 柱（左键）；④ B 点高爆进点闪（左键）。",
+        "tech": "原地左键 / 跳投",
+        "land": {
+          "x": 0.315,
+          "y": 0.5
+        },
+        "nadesImg": "assets/nades/anubis__b-ruins-4exec-t.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/ebox-from-ruins"
+      },
+      {
+        "id": "anubis-a-water-2exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区",
+          "水下"
+        ],
+        "fromZone": "水下台阶角",
+        "zh": "★ 一位多用：水下 A 点一点 2 爆（A 天堂 + A 平台）",
+        "shortLabel": "水下A2爆",
+        "en": "Water 1-Spot 2-Smoke A Exec (Heaven + Platform)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "水下 A 侧石阶墙角 0.0 单位同像素双原地跳投：① A 天堂高台狙位；② A 包平台前切割连接协防。",
+        "tech": "双原地跳投",
+        "land": {
+          "x": 0.725,
+          "y": 0.285
+        },
+        "nadesImg": "assets/nades/anubis__a-water-2exec-t.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/heaven-from-water-b"
       }
     ]
   },
@@ -3913,6 +4025,60 @@
         },
         "setposImg": "assets/setpos/mirage__catwalk.jpg",
         "setposPage": "https://setpos.gg/zh/mirage/cheat-sheet/catwalk"
+      },
+      {
+        "id": "mirage-a-ramp-3exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A1坡木门角",
+        "zh": "★ 一位多用：A1 坡一点 3 爆（跳台 + 拱门 + 警家 CT）",
+        "shortLabel": "A1一点3爆",
+        "en": "A Ramp 1-Spot 3-Smoke Exec (Stairs + Jungle + CT)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A1 坡木门右侧门框夹角不动脚连扔三颗原地跳投（误差 ≤0.8 单位）：① 跳台 Stairs；② 拱门 Jungle；③ 警家票亭 CT。",
+        "tech": "全原地跳投",
+        "land": {
+          "x": 0.49,
+          "y": 0.68
+        },
+        "nadesImg": "assets/nades/mirage__a-ramp-3exec-t.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/stairs-from-a-ramp-b"
+      },
+      {
+        "id": "mirage-b-backalley-3exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "B后巷墙角",
+        "zh": "★ 一位多用：B 后巷一点 3 爆（超市窗 + 超市门 + B 小）",
+        "shortLabel": "B后巷3爆",
+        "en": "Back Alley 1-Spot 3-Smoke Exec (Window + Door + Short)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 二楼外后巷墙角 0.0 单位同像素不动脚连扔：① 超市窗口（跳投）；② 超市门（跳投）；③ B 小（原地左键）。",
+        "tech": "跳投 / 原地左键",
+        "land": {
+          "x": 0.265,
+          "y": 0.345
+        },
+        "nadesImg": "assets/nades/mirage__b-backalley-3exec-t.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/market-window-from-back-alley"
       }
     ]
   },
@@ -4856,6 +5022,33 @@
         },
         "setposImg": "assets/setpos/cache__tree-room.jpg",
         "setposPage": "https://setpos.gg/zh/cache/cheat-sheet/tree-room"
+      },
+      {
+        "id": "cache-b-sunroom-3exec-t",
+        "type": "smoke",
+        "subType": "一位多用",
+        "side": "t",
+        "multiSpot": true,
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "太阳房黄箱角",
+        "zh": "★ 一位多用：太阳房 B 点一点 3 爆（树位 + 爆头 + 包点）",
+        "shortLabel": "太阳房B3爆",
+        "en": "Sun Room 1-Spot 3-Smoke B Exec (Tree + Headshot + Default)",
+        "proCount": null,
+        "statsSource": "nades.ai",
+        "note": "太阳房外黄色配电箱与绿栅栏夹角不动脚连扔（全 W+左右键跳投）：① 树位；② 爆头位；③ B 包默认位。",
+        "tech": "全 W+左右键跳投",
+        "land": {
+          "x": 0.295,
+          "y": 0.76
+        },
+        "nadesImg": "assets/nades/cache__b-sunroom-3exec-t.jpg",
+        "nadesPage": "https://nades.ai/zh/cache/smoke/tree-from-sun-room-w-jump-throw-2"
       }
     ]
   },
@@ -5072,7 +5265,6 @@
     ]
   }
 ];
-
     const STORE_V2 = 'cs2_playbook_v2';
     const OLD_FAVS = 'cs2_local_smokes_favs_v2';
 
@@ -5081,23 +5273,25 @@
       // Ancient (6: T4 + CT2)
       'ancient-redroom-tspawn-t', 'ancient-jaguar-smokes-t', 'ancient-b-short-smoke-t', 'ancient-a-ct-smoke-t',
       'ancient-elbow-redroom-smoke-ct', 'ancient-b-doors-bsite-ct',
-      // Dust II (6: T5 + CT1)
-      'dust2-mid-doors-suicide-t', 'dust2-xbox-smokes-t', 'dust2-ct-mid-smokes-t',
-      'dust2-b-close-lurk-t', 'dust2-a-short-boost-cross-t', 'dust2-ct-long-doors-elevator',
-      // Anubis (6: T4 + CT2)
-      'anubis-con-smokes-t', 'anubis-window-smokes-t', 'anubis-b-temple-smoke-t', 'anubis-a-heaven-smoke-t',
+      // Dust II (6: T5 incl. B 2-exec + CT1)
+      'dust2-b-outside-2exec-t', 'dust2-mid-doors-suicide-t', 'dust2-xbox-smokes-t', 'dust2-ct-mid-smokes-t',
+      'dust2-a-short-boost-cross-t', 'dust2-ct-long-doors-elevator',
+      // Anubis (7: T5 incl. 3 multi-execs + CT2)
+      'anubis-b-tspawn-3exec-t', 'anubis-b-ruins-4exec-t', 'anubis-a-water-2exec-t',
+      'anubis-con-smokes-t', 'anubis-window-smokes-t',
       'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct',
-      // Mirage (6: T5 + CT1)
-      'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t', 'mirage-a-jungle-smoke-t',
-      'mirage-a-stairs-troof-t', 'mirage-a-ct-smoke-t', 'mirage-ct-a-ramp-smoke',
+      // Mirage (6: T4 incl. A 3-exec & B 3-exec + CT2)
+      'mirage-a-ramp-3exec-t', 'mirage-b-backalley-3exec-t', 'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t',
+      'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke',
       // Inferno (6: T4 + CT2)
       'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
       'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke',
       // Nuke (4: T2 + CT2)
       'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t',
       'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default',
-      // Cache (4: T3 + CT1)
-      'cache-highway-smoke-t', 'cache-a-04-multi-exec-t', 'cache-b-tree-smoke-t', 'cache-ct-a-main-truck',
+      // Cache (5: T4 incl. A 2-exec & B 3-exec + CT1)
+      'cache-a-04-multi-exec-t', 'cache-b-sunroom-3exec-t', 'cache-highway-smoke-t', 'cache-b-tree-smoke-t',
+      'cache-ct-a-main-truck',
       // Overpass (6: T4 + CT2)
       'overpass-toilets', 'overpass-heaven', 'overpass-bins', 'overpass-bank',
       'overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels'
@@ -5193,6 +5387,15 @@
       'nuke-outside-secret-smoke-t':    { title: '外场一线远烟',   meta: '卡车旁固定点 · 原地跳投',  desc: '遮挡大仓与秘道口，配合下秘道' },
       'nuke-ct-squeaky-heaven':         { title: '三楼封铁门烟',   meta: '三楼天堂 · 原地左键',      desc: '三楼步枪无声封铁门，防快打 A 点' },
       'nuke-ct-squeaky-default':        { title: '包点补铁门烟',   meta: 'A 包默认位 · 原地左键',    desc: 'A 包点补封铁门，拖延快攻节奏' },
+
+      // 1-Spot Multi-Exec Combos (Strict <=0.8 Hammer-unit same spot)
+      'mirage-a-ramp-3exec-t':          { title: 'A1 坡一点 3 爆',    meta: 'A1 木门角 · 全原地跳投',       desc: '不动脚连封跳台 + 拱门 + 警家 CT' },
+      'mirage-b-backalley-3exec-t':     { title: 'B 后巷一点 3 爆',   meta: 'B 后巷墙角 · 跳投 / 原地左键', desc: '不动脚连封超市窗 + 超市门 + B 小' },
+      'dust2-b-outside-2exec-t':        { title: 'B 洞外一点 2 爆',   meta: 'B 洞外墙角 · 双原地跳投',      desc: '不动脚连封 B 狗洞窗口 + B 门' },
+      'anubis-b-tspawn-3exec-t':        { title: '匪家 B 一点 3 爆',  meta: '匪家石柱角 · 全原地跳投',      desc: '不动脚远程封神庙 + 左侧 + 小黑屋' },
+      'anubis-b-ruins-4exec-t':         { title: 'B 废墟 3 烟 + 1 闪', meta: '废墟铁窗 · 左键 / 跳投',      desc: '小黑屋 + 后点 + B 柱 + 进点高爆闪' },
+      'anubis-a-water-2exec-t':         { title: '水下 A 一点 2 爆',  meta: '水下台阶角 · 双原地跳投',      desc: '不动脚连封 A 天堂 + A 包平台' },
+      'cache-b-sunroom-3exec-t':        { title: '太阳房 B 一点 3 爆', meta: '黄配电箱角 · W+左右键跳投',   desc: '不动脚连封树位 + 爆头位 + 包点' },
 
       // Cache Smokes
       'cache-highway-smoke-t':          { title: '警家白箱烟',     meta: '中路车库 · 原地跳投',      desc: '遮挡白箱架枪视野，控中路常用烟' },
@@ -5363,6 +5566,8 @@
         if (cDiff !== 0) return cDiff;
         // T first, then CT for predictable left-to-right scanning
         if (a.side !== b.side) return a.side === 't' ? -1 : 1;
+        const mDiff = (b.multiSpot ? 1 : 0) - (a.multiSpot ? 1 : 0);
+        if (mDiff !== 0) return mDiff;
         // Single-spot JPG ahead of collages
         const sDiff = (isSingleSpot(b) ? 1 : 0) - (isSingleSpot(a) ? 1 : 0);
         if (sDiff !== 0) return sDiff;
@@ -5405,7 +5610,7 @@
           const hay = [
             map.zh, map.en, map.slug,
             u.zh, u.en, u.shortLabel, u.subType, u.note, u.fromZone, u.tech,
-            copy.title, copy.meta, copy.desc,
+            copy.title, copy.meta, copy.desc, u.multiSpot ? '一位多用 一点多用 一点多爆 连招' : '',
             ...(u.zones || [])
           ].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
@@ -5621,6 +5826,7 @@
             <div class="card-row1">
               <a class="card-title-link" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
                 <span class="side-tag ${u.side}">${u.side.toUpperCase()}</span>
+                ${u.multiSpot ? '<span class="multi-tag">一位多用</span>' : ''}
                 <span class="card-title">${esc(displayTitle)}</span>
               </a>
               <div class="card-actions-mini">
@@ -5678,7 +5884,7 @@
         const pinsHtml = pins.map(n => {
           const img = getImg(n.u);
           const lbl = n.u.shortLabel || getCardText(n.u).title;
-          const glyph = TYPE_PIN[n.u.type] || '烟';
+          const glyph = n.u.multiSpot ? '多' : (TYPE_PIN[n.u.type] || '烟');
           return `
             <a class="radar-pin"
                data-idx="${n.idx}"
@@ -5687,7 +5893,7 @@
                rel="noopener noreferrer"
                style="left:${(n.x * 100).toFixed(2)}%;top:${(n.y * 100).toFixed(2)}%;"
                title="${esc(getCardText(n.u).title)}">
-              <span class="pin-dot side-${n.u.side}">${glyph}</span>
+              <span class="pin-dot side-${n.u.side} ${n.u.multiSpot ? 'multi' : ''}">${glyph}</span>
               <span class="pin-label ${n.showLabel ? '' : 'hide-idle'}">${esc(lbl)}</span>
             </a>
           `;
