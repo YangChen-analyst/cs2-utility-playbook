@@ -3,50 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS2 全图道具一图流 · 本地高清版 (nades.ai 优先)</title>
+  <title>CS2 道具速查</title>
   <style>
     :root {
-      --bg: #080c12;
-      --bg-elev: #0f1622;
-      --bg-card: #131c2b;
-      --bg-card-hover: #192538;
-      --border: #223047;
-      --border-strong: #354b6e;
+      --bg: #0a0e15;
+      --bg-surface: #0f1520;
+      --bg-card: #141c2b;
+      --bg-card-hover: #192336;
+      --border: #1f2b3f;
+      --border-hover: #354a6b;
       --text: #eef3fb;
-      --text-muted: #93a4be;
-      --text-dim: #647794;
+      --text-secondary: #9bb0cc;
+      --text-muted: #768ba8;
 
-      --t-color: #f59e0b;
+      --t: #f59e0b;
       --t-bg: rgba(245, 158, 11, 0.16);
-      --t-border: rgba(245, 158, 11, 0.44);
 
-      --ct-color: #38bdf8;
+      --ct: #38bdf8;
       --ct-bg: rgba(56, 189, 248, 0.16);
-      --ct-border: rgba(56, 189, 248, 0.44);
 
-      --p0-color: #fb923c;
-      --p0-bg: rgba(249, 115, 22, 0.2);
-      --p0-border: rgba(249, 115, 22, 0.52);
+      --accent-bg: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(59, 130, 246, 0.45);
+      --star: #fbbf24;
 
-      --nades: #34d399;
-      --nades-bg: rgba(16, 185, 129, 0.16);
-      --nades-border: rgba(52, 211, 153, 0.46);
-
-      --setpos: #60a5fa;
-      --setpos-bg: rgba(59, 130, 246, 0.16);
-      --setpos-border: rgba(96, 165, 250, 0.44);
-
-      --type-insta: #93c5fd;
-      --type-smoke: #cbd5e1;
-      --type-flash: #fde047;
-      --type-molly: #f87171;
-      --type-he: #c084fc;
-
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.18);
       --radius: 12px;
       --radius-sm: 8px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
@@ -63,25 +44,26 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
 
-    /* Sticky Topbar */
+    /* ================= TOPBAR (Brand + 3 Controls Only) ================= */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(8, 12, 18, 0.94);
+      background: rgba(10, 14, 21, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-row {
-      max-width: 1720px;
+    .topbar-inner {
+      max-width: 1680px;
       margin: 0 auto;
-      padding: 8px 16px;
+      height: 56px;
+      padding: 0 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px 10px;
+      gap: 14px;
     }
 
     .brand {
@@ -90,1017 +72,596 @@
       gap: 9px;
       cursor: pointer;
       user-select: none;
-      margin-right: 4px;
+      margin-right: 6px;
+      flex-shrink: 0;
     }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #10b981 0%, #3b82f6 55%, #f59e0b 100%);
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #10b981 0%, #3b82f6 60%, #f59e0b 100%);
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 13px;
       color: #080c12;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
     }
 
-    .brand-title { font-size: 14.5px; font-weight: 800; white-space: nowrap; }
-    .brand-sub { font-size: 11px; color: var(--nades); display: block; margin-top: -2px; font-weight: 600; }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+
+    .seg button:hover { color: var(--text); }
+    .seg button.active-t { background: var(--t-bg); color: var(--t); }
+    .seg button.active-ct { background: var(--ct-bg); color: var(--ct); }
+    .seg button.active { background: var(--accent-bg); color: #93c5fd; }
 
     .search-wrap {
       position: relative;
-      flex: 1 1 200px;
-      max-width: 320px;
+      flex: 1 1 220px;
+      max-width: 340px;
+      margin-left: auto;
     }
 
     .search-wrap svg {
       position: absolute;
-      left: 10px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       width: 14px;
       height: 14px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
+      height: 34px;
+      padding: 0 30px 0 32px;
       border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
       color: var(--text);
-      font-size: 12.5px;
-      padding: 6px 28px 6px 30px;
+      font-size: 13px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.14s;
     }
 
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
-    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--border-hover); }
 
-    .search-kbd {
+    .search-clear {
       position: absolute;
       right: 7px;
       top: 50%;
       transform: translateY(-50%);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--text-dim);
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0 5px;
-      pointer-events: none;
-    }
-
-    .seg {
-      display: inline-flex;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 2px;
-    }
-
-    .seg button, .pill-btn, .sel-ctl {
+      border: none;
       background: transparent;
-      border: 1px solid transparent;
       color: var(--text-muted);
-      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    .search-clear.visible { display: block; }
+    .search-clear:hover { color: var(--text); }
+
+    .mode-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+      flex-shrink: 0;
+    }
+
+    .mode-btn:hover { border-color: var(--border-hover); color: var(--text); }
+    .mode-btn.active {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: #93c5fd;
+    }
+
+    /* ================= SECONDARY FILTER BAR (ONLY IN "全部道具") ================= */
+    .all-filterbar {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 21, 32, 0.88);
+    }
+
+    .all-filterbar.visible { display: block; }
+
+    .all-filterbar-inner {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 7px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .all-filterbar .seg button {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .fav-pill {
+      margin-left: auto;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.13s;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
 
-    .seg button:hover, .pill-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-    .seg button.active { background: var(--bg-card-hover); color: #fff; border-color: var(--border-strong); }
-    .seg button.active-t { background: var(--t-bg); color: var(--t-color); border-color: var(--t-border); }
-    .seg button.active-ct { background: var(--ct-bg); color: var(--ct-color); border-color: var(--ct-border); }
-    .seg button.active-nades { background: var(--nades-bg); color: var(--nades); border-color: var(--nades-border); }
-    .seg button.active-setpos { background: var(--setpos-bg); color: var(--setpos); border-color: var(--setpos-border); }
-
-    .pill-btn {
-      background: var(--bg-elev);
-      border-color: var(--border);
-      padding: 5px 10px;
+    .fav-pill:hover { border-color: var(--border-hover); color: var(--text); }
+    .fav-pill.active {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--star);
     }
 
-    .pill-btn.active-p0 { background: var(--p0-bg); color: var(--p0-color); border-color: var(--p0-border); }
-    .pill-btn.active-zone { background: var(--nades-bg); color: var(--nades); border-color: var(--nades-border); }
-
-    .sel-ctl {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      padding: 5px 8px;
-      color: var(--text-muted);
-      outline: none;
-    }
-    .sel-ctl:focus { border-color: var(--accent); color: var(--text); }
-    .sel-ctl option { background: #101725; color: var(--text); }
-
-    .topbar-right {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* App Shell: Left Map Sidebar + Main Content */
+    /* ================= APP SHELL ================= */
     .app-shell {
-      max-width: 1720px;
+      max-width: 1680px;
       margin: 0 auto;
-      padding: 14px 16px 52px;
-      display: grid;
-      grid-template-columns: 218px minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    .map-sidebar {
-      position: sticky;
-      top: 108px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 8px;
-      max-height: calc(100vh - 124px);
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
-    }
-
-    .sidebar-head {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 6px 8px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid rgba(34, 48, 71, 0.7);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-dim);
-      letter-spacing: 0.4px;
+      align-items: flex-start;
+      min-height: calc(100vh - 56px);
     }
 
-    .sidebar-kbd {
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
+    /* Left Map Sidebar: Strictly 8 Maps, Zero Counts or Priority Badges */
+    .map-sidebar {
+      width: 176px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 56px;
+      padding: 18px 12px;
+      border-right: 1px solid var(--border);
+      min-height: calc(100vh - 56px);
     }
 
-    .mapbar-inner {
+    body.mode-all .map-sidebar {
+      top: 99px;
+      min-height: calc(100vh - 99px);
+    }
+
+    .map-list {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .sidebar-divider {
-      height: 1px;
-      background: rgba(34, 48, 71, 0.75);
-      margin: 5px 4px;
-    }
-
-    .map-tab {
+    .map-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 9px;
-      border-radius: var(--radius-sm);
+      gap: 10px;
+      padding: 9px 11px;
       border: 1px solid transparent;
+      border-radius: var(--radius-sm);
       background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s;
-      white-space: nowrap;
       text-align: left;
-      position: relative;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
     }
 
-    .map-tab:hover { color: var(--text); border-color: var(--border); background: var(--bg-card); }
-    .map-tab.active {
-      color: #fff;
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      box-shadow: inset 3px 0 0 var(--accent);
+    .map-item:hover {
+      background: var(--bg-surface);
+      color: var(--text);
     }
 
-    .map-tab img { width: 19px; height: 19px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
-    .map-tab .map-name { overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; }
-    .map-tab .map-key {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text-dim);
-      opacity: 0.65;
+    .map-item.active {
+      background: var(--bg-card);
+      border-color: var(--border-hover);
+      color: var(--text);
     }
 
-    .pri-tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 0 4px;
+    .map-item img {
+      width: 20px;
+      height: 20px;
       border-radius: 4px;
-      line-height: 1.45;
+      object-fit: contain;
       flex-shrink: 0;
     }
-    .pri-S { color: var(--p0-color); background: var(--p0-bg); }
-    .pri-A { color: var(--nades); background: var(--nades-bg); }
-    .pri-B { color: var(--text-dim); background: rgba(255,255,255,0.06); }
 
-    .map-badge {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.07);
-      color: var(--text-dim);
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-    .map-tab.active .map-badge { background: rgba(59,130,246,0.34); color: #dbeafe; }
-
-    /* Compact Filter Bar */
-    .filterbar {
-      background: rgba(11, 16, 25, 0.92);
-      border-top: 1px solid rgba(34, 48, 71, 0.55);
-    }
-
-    .filterbar-inner {
-      max-width: 1720px;
-      margin: 0 auto;
-      padding: 7px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    /* Main */
+    /* ================= MAIN WORKSPACE ================= */
     .main {
+      flex: 1 1 auto;
       min-width: 0;
+      padding: 22px 28px 40px;
     }
 
-    @media (max-width: 960px) {
-      .app-shell {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 10px 12px 44px;
-        gap: 10px;
-      }
-      .map-sidebar {
-        position: static;
-        max-height: none;
-        padding: 7px 8px;
-      }
-      .sidebar-head, .sidebar-divider, .map-tab .map-key { display: none; }
-      .mapbar-inner {
-        flex-direction: row;
-        overflow-x: auto;
-        gap: 6px;
-      }
-      .map-tab {
-        width: auto;
-        flex: 0 0 auto;
-        padding: 5px 10px;
-        border-color: var(--border);
-        background: var(--bg-card);
-      }
-      .map-tab.active { box-shadow: 0 0 0 1px rgba(59,130,246,0.35); }
-      .map-tab .map-name { flex: 0 0 auto; }
-      .map-badge { margin-left: 2px; }
-    }
-
-    .status-strip {
+    .view-head {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 13px;
-      margin-bottom: 14px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 12px;
-      color: var(--text-muted);
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    /* Split layout with radar */
-    .map-split {
+    .view-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .view-title .side-word-t { color: var(--t); }
+    .view-title .side-word-ct { color: var(--ct); }
+
+    .workspace {
       display: grid;
-      grid-template-columns: 345px minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 336px minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
-    .map-split.no-radar { grid-template-columns: minmax(0, 1fr); }
-    @media (max-width: 1220px) { .map-split { grid-template-columns: minmax(0, 1fr); } }
 
+    .workspace.no-radar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* ================= RADAR (Positioning Only) ================= */
     .radar-panel {
       position: sticky;
-      top: 108px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    @media (max-width: 1220px) { .radar-panel { position: static; } }
-
-    .radar-head {
-      padding: 9px 13px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .radar-title { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13.5px; }
-    .radar-title img { width: 20px; height: 20px; border-radius: 5px; }
-
-    .radar-role-note {
-      padding: 7px 13px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      background: rgba(255,255,255,0.02);
-      border-bottom: 1px solid rgba(34,48,71,0.65);
+      top: 78px;
     }
 
-    .radar-stage {
+    body.mode-all .radar-panel {
+      top: 120px;
+    }
+
+    .radar-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at center, #131d2d 0%, #0a0f18 100%);
+      border-radius: var(--radius);
       overflow: hidden;
+      background: #0c121c;
+      border: 1px solid var(--border);
     }
 
-    .radar-stage img.radar-svg {
-      position: absolute;
-      inset: 0;
+    .radar-frame > img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      opacity: 0.92;
-      pointer-events: none;
+      display: block;
       user-select: none;
+      opacity: 0.92;
     }
 
     .radar-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
+      z-index: 4;
       cursor: pointer;
-      transition: transform 0.14s ease, z-index 0.14s;
+      transition: transform 0.14s ease;
     }
-    .radar-pin:hover, .radar-pin.highlighted {
-      transform: translate(-50%, -50%) scale(1.22);
-      z-index: 35 !important;
+
+    .radar-pin:hover,
+    .radar-pin.highlight {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 20;
     }
 
     .pin-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 99px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 10px;
-      font-weight: 900;
+      font-size: 12.5px;
+      font-weight: 800;
       color: #080c12;
       border: 2px solid #080c12;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.85);
-      position: relative;
-      line-height: 1;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
     }
-    .radar-pin.side-t .pin-dot { background: var(--t-color); }
-    .radar-pin.side-ct .pin-dot { background: var(--ct-color); }
-    .radar-pin.type-flash .pin-dot { box-shadow: 0 0 0 1.5px var(--type-flash), 0 2px 10px rgba(0,0,0,0.85); }
-    .radar-pin.type-molotov .pin-dot { box-shadow: 0 0 0 1.5px var(--type-molly), 0 2px 10px rgba(0,0,0,0.85); }
-    .radar-pin.type-he .pin-dot { box-shadow: 0 0 0 1.5px var(--type-he), 0 2px 10px rgba(0,0,0,0.85); }
-    .radar-pin.is-combo .pin-dot { background: #a855f7; color: #fff; box-shadow: 0 0 0 2px #e9d5ff, 0 2px 10px rgba(0,0,0,0.9); }
-    .radar-pin.is-p0:not(.is-combo) .pin-dot::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 99px;
-      border: 1.5px solid rgba(251, 146, 60, 0.72);
-      pointer-events: none;
+
+    .pin-dot.small {
+      width: 21px;
+      height: 21px;
+      font-size: 10.5px;
+    }
+
+    .pin-dot.side-t { background: var(--t); }
+    .pin-dot.side-ct { background: var(--ct); }
+
+    .radar-pin.highlight .pin-dot {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.34), 0 3px 12px rgba(0, 0, 0, 0.85);
     }
 
     .pin-label {
-      margin-top: 2px;
+      margin-top: 3px;
       padding: 1px 6px;
       border-radius: 4px;
-      background: rgba(8, 12, 18, 0.92);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #f8fafc;
-      font-size: 10px;
-      font-weight: 700;
+      background: rgba(8, 12, 18, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
       white-space: nowrap;
       pointer-events: none;
-      transition: opacity 0.12s ease, background 0.12s ease;
     }
-    .radar-pin.label-hidden .pin-label {
+
+    .pin-label.hide-idle {
       opacity: 0;
-      visibility: hidden;
-    }
-    .radar-pin:hover .pin-label, .radar-pin.highlighted .pin-label {
-      opacity: 1 !important;
-      visibility: visible !important;
-      background: var(--accent);
-      border-color: #93c5fd;
-    }
-    .seg button.active-area { background: rgba(56,189,248,0.2); color: #7dd3fc; border-color: rgba(56,189,248,0.55); }
-
-    .radar-foot {
-      padding: 8px 13px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
+      transition: opacity 0.12s;
     }
 
-    /* Map Section (Overview) */
-    .map-section {
-      margin-bottom: 20px;
-      background: rgba(15, 22, 34, 0.52);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
+    .radar-pin:hover .pin-label.hide-idle,
+    .radar-pin.highlight .pin-label.hide-idle {
+      opacity: 1;
     }
 
-    .map-section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 11px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid rgba(34, 48, 71, 0.7);
-    }
-
-    .map-section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      flex-wrap: wrap;
-    }
-    .map-section-title img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
-    .map-section-title h2 { margin: 0; font-size: 15.5px; font-weight: 800; }
-    .map-section-title .en { font-size: 12px; font-weight: 600; color: var(--text-dim); }
-
-    /* Cards Grid */
-    .util-grid {
+    /* ================= CARDS GRID ================= */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .util-card {
+    .cards-grid.all-grid {
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.13s ease, border-color 0.14s, box-shadow 0.14s;
+      transition: border-color 0.16s, background 0.16s;
     }
-    .util-card:hover, .util-card.highlighted {
-      border-color: var(--accent);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      transform: translateY(-2px);
-    }
-    .util-card.is-p0 { border-top: 2px solid var(--p0-color); }
 
-    .thumb-wrap {
-      position: relative;
+    .card:hover,
+    .card.highlight {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+    }
+
+    .card.highlight {
+      border-color: rgba(148, 184, 235, 0.65);
+    }
+
+    .card-thumb {
       display: block;
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #06090f;
+      background: #0b1018;
       overflow: hidden;
-      cursor: pointer;
     }
-    .thumb-wrap img {
+
+    .card-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.2s ease;
-    }
-    .util-card:hover .thumb-wrap img { transform: scale(1.03); }
-
-    .thumb-overlay-top {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      right: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-      pointer-events: none;
+      transition: transform 0.22s ease;
     }
 
-    .thumb-hover-hint {
-      position: absolute;
-      inset: 0;
-      background: rgba(8, 12, 18, 0.48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.14s ease;
-      pointer-events: none;
-    }
-    .thumb-wrap:hover .thumb-hover-hint { opacity: 1; }
-
-    .hint-pill {
-      padding: 5px 12px;
-      border-radius: 99px;
-      background: rgba(8, 12, 18, 0.9);
-      border: 1px solid rgba(147, 197, 253, 0.65);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
+    .card:hover .card-thumb img {
+      transform: scale(1.02);
     }
 
-    .badges { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-
-    .badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      border: 1px solid transparent;
-      line-height: 1.3;
-      white-space: nowrap;
-      backdrop-filter: blur(6px);
-    }
-
-    .badge-t { color: var(--t-color); background: rgba(15,22,34,0.88); border-color: var(--t-border); }
-    .badge-ct { color: var(--ct-color); background: rgba(15,22,34,0.88); border-color: var(--ct-border); }
-    .badge-tier-S { color: #fef08a; background: linear-gradient(135deg, rgba(180,83,9,0.95), rgba(220,38,38,0.92)); border-color: rgba(251,191,36,0.75); font-family: var(--mono); font-weight: 900; }
-    .badge-tier-A { color: #a7f3d0; background: rgba(6,78,59,0.92); border-color: rgba(16,185,129,0.65); font-family: var(--mono); font-weight: 800; }
-    .badge-tier-B { color: #bfdbfe; background: rgba(30,58,138,0.9); border-color: rgba(96,165,250,0.55); font-family: var(--mono); font-weight: 800; }
-    .badge-tier-C { color: #cbd5e1; background: rgba(30,41,59,0.9); border-color: rgba(148,163,184,0.45); font-family: var(--mono); }
-    .badge-tier-D { color: #94a3b8; background: rgba(15,23,42,0.9); border-color: rgba(100,116,139,0.4); font-family: var(--mono); }
-    .seg button.active-tier-sa { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: rgba(245,158,11,0.55); }
-    .seg button.active-tier-s { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: rgba(248,113,113,0.55); }
-    .badge-p0 { color: var(--p0-color); background: rgba(25,14,8,0.92); border-color: var(--p0-border); }
-    .badge-combo { color: #e9d5ff; background: rgba(88,28,135,0.92); border-color: rgba(192,132,252,0.68); font-weight: 800; }
-    .badge-nades { color: var(--nades); background: rgba(6,28,22,0.9); border-color: var(--nades-border); }
-    .badge-setpos { color: var(--setpos); background: rgba(10,22,42,0.9); border-color: var(--setpos-border); }
-    .badge-douyin { color: #f472b6; background: rgba(42,10,28,0.92); border-color: rgba(244,114,182,0.5); }
-    .badge-type-insta { color: var(--type-insta); background: rgba(15,22,34,0.88); border-color: rgba(147,197,253,0.4); }
-    .badge-type-smoke { color: var(--type-smoke); background: rgba(15,22,34,0.88); border-color: rgba(203,213,225,0.35); }
-    .badge-type-flash { color: var(--type-flash); background: rgba(26,22,8,0.9); border-color: rgba(253,224,71,0.45); }
-    .badge-type-molotov { color: var(--type-molly); background: rgba(30,12,14,0.9); border-color: rgba(248,113,113,0.48); }
-    .badge-type-he { color: var(--type-he); background: rgba(22,12,32,0.9); border-color: rgba(192,132,252,0.48); }
-    .badge-map { color: #cbd5e1; background: rgba(255,255,255,0.06); border-color: var(--border); }
-
-    /* Card Body */
     .card-body {
-      padding: 9px 12px 10px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex: 1 1 auto;
+      gap: 5px;
     }
 
-    .card-title-row {
+    /* Line 1: Step # (Featured) + Name + Star */
+    .card-row1 {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-      cursor: pointer;
-    }
-    .card-title:hover { color: #93c5fd; }
-    .card-title .en-call { font-size: 11px; font-weight: 600; color: var(--text-dim); margin-left: 5px; }
-
-    .fav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      cursor: pointer;
-      font-size: 16px;
-      line-height: 1;
-      padding: 1px 3px;
-      transition: color 0.14s, transform 0.12s;
-      flex-shrink: 0;
-    }
-    .fav-btn:hover, .fav-btn.is-fav { color: #fbbf24; }
-    .fav-btn:hover { transform: scale(1.15); }
-
-    .card-note { font-size: 12px; color: var(--text-muted); }
-
-    /* Compact Tactical Hint (Flash / Molotov) */
-    .tactical-tip {
-      font-size: 11px;
-      color: #cbd5e1;
-      background: rgba(255,255,255,0.03);
-      border-left: 2px solid var(--border-strong);
-      padding: 4px 8px;
-      border-radius: 0 5px 5px 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 10px;
-    }
-    .tactical-tip.flash-tip { border-left-color: var(--type-flash); }
-    .tactical-tip.molly-tip { border-left-color: var(--type-molly); }
-    .tactical-tip.smoke-tip { border-left-color: #38bdf8; }
-
-    /* Advanced Filter Drawer */
-    .adv-drawer {
-      display: none;
-      background: rgba(9, 14, 22, 0.96);
-      border-top: 1px solid rgba(34, 48, 71, 0.55);
-    }
-    .adv-drawer.open { display: block; }
-    .adv-drawer-inner {
-      max-width: 1720px;
-      margin: 0 auto;
-      padding: 6px 16px 8px;
-      display: flex;
-      flex-wrap: wrap;
+    .card-title-link {
+      display: inline-flex;
       align-items: center;
       gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
-    .pill-btn.active-more { background: rgba(59,130,246,0.18); color: #93c5fd; border-color: rgba(59,130,246,0.52); }
 
-    /* Inline Tactical Combo Bar (Per-Map) */
-    .combo-strip {
-      margin-bottom: 12px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 9px 12px;
-    }
-    .combo-pills {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .combo-label {
+    .step-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
       font-size: 11.5px;
       font-weight: 800;
-      color: var(--text-muted);
-      margin-right: 2px;
-      white-space: nowrap;
+      color: #080c12;
+      flex-shrink: 0;
     }
-    .combo-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.13s;
-    }
-    .combo-pill:hover { color: #fff; border-color: var(--border-strong); background: var(--bg-card-hover); }
-    .combo-pill.active {
-      color: #fff;
-      background: rgba(59, 130, 246, 0.22);
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
-    }
-    .combo-kind {
-      font-size: 10px;
-      padding: 0 5px;
-      border-radius: 4px;
-      font-weight: 800;
-      line-height: 1.5;
-    }
-    .kind-same { color: #e9d5ff; background: rgba(147,51,234,0.38); }
-    .kind-area { color: #bae6fd; background: rgba(14,165,233,0.28); }
-    .kind-solo { color: #fde68a; background: rgba(217,119,6,0.34); }
-    .kind-seq  { color: #cbd5e1; background: rgba(100,116,139,0.34); }
-    .combo-detail {
-      margin-top: 8px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      background: rgba(15, 23, 38, 0.9);
-      border: 1px solid rgba(96, 165, 250, 0.38);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 12px;
-      color: #dbeafe;
-    }
-    .combo-detail-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    .combo-detail-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-    .tag-flow { color: #a7f3d0; background: rgba(16,185,129,0.2); }
-    .tag-risk { color: #fecaca; background: rgba(239,68,68,0.2); }
 
-    /* Same-Landing Variant Switcher Inside Card */
-    .variant-bar {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-      padding: 4px 6px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(53, 75, 110, 0.55);
-    }
-    .variant-bar-lbl { font-size: 10.5px; color: var(--text-dim); font-weight: 700; margin-right: 2px; }
-    .var-chip {
-      font-family: inherit;
-      font-size: 10.5px;
+    .step-badge.side-t { background: var(--t); }
+    .step-badge.side-ct { background: var(--ct); }
+
+    .card-title {
+      font-size: 15px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid transparent;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-title-link:hover .card-title {
+      color: #ffffff;
+    }
+
+    .star-btn {
+      border: none;
       background: transparent;
       color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 3px;
       cursor: pointer;
-      transition: all 0.12s;
+      flex-shrink: 0;
+      transition: color 0.14s, transform 0.14s;
     }
-    .var-chip:hover { color: #fff; background: rgba(255,255,255,0.06); }
-    .var-chip.active { color: #fff; background: rgba(59,130,246,0.28); border-color: rgba(96,165,250,0.6); }
 
-    .badge-step { color: #080c12; background: #60a5fa; border-color: #93c5fd; font-family: var(--mono); font-weight: 900; }
+    .star-btn:hover { color: var(--star); transform: scale(1.1); }
+    .star-btn.starred { color: var(--star); }
 
-    .card-meta {
+    .card-sub-link {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px 5px;
-      align-items: center;
-    }
-
-    .meta-pill {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: #cbd5e1;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 5px;
-      padding: 1px 6px;
-    }
-    .meta-pill.pro { color: #6ee7b7; background: rgba(16,185,129,0.1); border-color: rgba(52,211,153,0.28); }
-
-    .card-actions {
-      margin-top: auto;
-      padding-top: 7px;
-      border-top: 1px solid rgba(34, 48, 71, 0.65);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .btn-act {
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
       gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.13s;
-      font-family: inherit;
-      white-space: nowrap;
+      min-width: 0;
     }
-    .btn-act:hover { color: #fff; border-color: var(--border-strong); background: rgba(255,255,255,0.09); }
-    .btn-act.primary { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.48); color: #bfdbfe; }
-    .btn-act.primary:hover { background: rgba(59,130,246,0.34); border-color: #60a5fa; color: #fff; }
-    .btn-act.nades { background: var(--nades-bg); border-color: var(--nades-border); color: #6ee7b7; }
-    .btn-act.nades:hover { background: rgba(16,185,129,0.3); color: #fff; }
-    .btn-act.p0-on { background: var(--p0-bg); border-color: var(--p0-border); color: var(--p0-color); }
 
-    .empty-state {
-      text-align: center;
-      padding: 48px 16px;
+    /* Line 2: Stand · Throw */
+    .card-meta {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Line 3: Purpose (<= 18 chars) */
+    .card-desc {
+      font-size: 12.5px;
       color: var(--text-muted);
-      background: var(--bg-elev);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= EMPTY STATE ================= */
+    .empty-box {
+      grid-column: 1 / -1;
+      padding: 44px 24px;
+      text-align: center;
+      background: var(--bg-surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
+      color: var(--text-secondary);
+      font-size: 14px;
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(3, 6, 11, 0.9);
-      backdrop-filter: blur(7px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
+    .empty-box p { margin: 0 0 14px; }
 
-    /* Fullscreen Lightbox */
-    .lb-backdrop {
-      padding: 0;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-    }
-
-    .lb-header {
-      flex: 0 0 auto;
-      padding: 9px 16px;
-      background: rgba(15, 22, 34, 0.96);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .lb-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lb-title { font-size: 14.5px; font-weight: 800; }
-    .lb-sub { font-size: 11.5px; color: var(--text-muted); }
-    .lb-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .lb-stage {
-      flex: 1 1 auto;
-      position: relative;
-      overflow: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      user-select: none;
-    }
-
-    .lb-stage img {
-      max-width: 100%;
-      max-height: calc(100vh - 82px);
-      width: auto;
-      height: auto;
-      border-radius: 6px;
-      box-shadow: 0 12px 48px rgba(0,0,0,0.75);
-      cursor: zoom-in;
-    }
-    .lb-stage.zoomed { align-items: flex-start; justify-content: flex-start; }
-    .lb-stage.zoomed img { max-width: none; max-height: none; width: 1920px; cursor: zoom-out; }
-
-    .lb-nav {
-      position: fixed;
-      top: 52%;
-      transform: translateY(-50%);
-      z-index: 110;
-      width: 40px;
-      height: 54px;
-      border-radius: 10px;
-      background: rgba(15, 22, 34, 0.85);
-      border: 1px solid var(--border-strong);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .lb-nav:hover { background: var(--accent); }
-    .lb-prev { left: 12px; }
-    .lb-next { right: 12px; }
-
-    /* Positions Dialog */
-    .dialog-card {
-      width: min(740px, 96vw);
-      max-height: 88vh;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.75);
-    }
-
-    .dialog-head {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .dialog-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
-
-    .dialog-body {
-      padding: 13px 16px;
-      overflow-y: auto;
-      flex: 1 1 auto;
-    }
-
-    .dialog-foot {
-      padding: 10px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pos-map-row {
-      padding: 10px 12px;
+    .empty-btn {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hover);
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      margin-bottom: 9px;
-    }
-    .pos-map-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
-      flex-wrap: wrap;
-    }
-    .pos-side-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 5px;
-    }
-    .zone-chk {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      color: var(--text-muted);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      user-select: none;
     }
-    .zone-chk input { margin: 0; accent-color: var(--nades); }
-    .zone-chk.checked { background: var(--nades-bg); border-color: var(--nades-border); color: #d1fae5; }
 
-    @media (max-width: 680px) {
-      .topbar-right { margin-left: 0; }
-      .brand-sub { display: none; }
-      .util-grid { grid-template-columns: 1fr; }
-      .lb-nav { width: 32px; height: 42px; font-size: 17px; }
+    .empty-btn:hover { background: var(--bg-card-hover); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1340px) {
+      .workspace { grid-template-columns: 290px minmax(0, 1fr); gap: 20px; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .app-shell { flex-direction: column; }
+      .map-sidebar {
+        position: static;
+        width: 100%;
+        min-height: 0;
+        padding: 10px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .map-list {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+        scrollbar-width: none;
+      }
+      .map-list::-webkit-scrollbar { display: none; }
+      .map-item { width: auto; flex-shrink: 0; padding: 7px 11px; }
+      .main { width: 100%; padding: 18px 16px 32px; }
+      .workspace { grid-template-columns: 1fr; }
+      .radar-panel { position: static; max-width: 340px; margin: 0 auto; width: 100%; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { height: auto; padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+      .brand { margin-right: auto; }
+      .search-wrap { order: 4; flex: 1 1 100%; max-width: none; margin-left: 0; }
+      .cards-grid, .cards-grid.all-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <!-- Row 1: Brand + Search + Personal Positions + Open Mode -->
-    <div class="topbar-row">
-      <div class="brand" id="brandHome" title="回到全图总览">
-        <div class="brand-icon">烟</div>
-        <div>
-          <span class="brand-title">CS2 全图道具一图流</span>
-          <span class="brand-sub">本地 1920px 高清大图 · nades.ai 优先</span>
-        </div>
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="回到当前地图精选">
+        <div class="brand-mark">烟</div>
+        <span class="brand-name">CS2 道具速查</span>
+      </div>
+
+      <div class="seg" role="group" aria-label="阵营切换">
+        <button data-side="t">T 进攻</button>
+        <button data-side="ct">CT 防守</button>
       </div>
 
       <div class="search-wrap">
@@ -1108,132 +669,50 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="searchInput" class="search-input" type="text" placeholder="搜点位/起点/类型：红屋、自助闪、B洞、水下..." autocomplete="off" />
-        <span class="search-kbd">/</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜点位或站位，如 红屋、跳台、自助闪..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" title="清空搜索">×</button>
       </div>
 
-      <div class="topbar-right">
-        <div class="seg" role="group" aria-label="点图打开方式">
-          <button data-click="newtab" class="active" title="点击图片/雷达直接在新标签页打开 1920px 本地大图">↗ 新标签大图</button>
-          <button data-click="lightbox" title="点击图片在页内全屏放大，支持 1:1 缩放和左右翻图">🔍 页内全屏</button>
-        </div>
-      </div>
+      <button id="allToggleBtn" class="mode-btn">全部道具</button>
     </div>
 
-    <!-- Row 2: Clean Core Filters (Low-frequency controls folded into "⚙ 更多") -->
-    <div class="filterbar">
-      <div class="filterbar-inner">
-        <div class="seg" role="group" aria-label="视图档位">
-          <button data-tier="quick" title="每图精选 ≤6 颗（不挑身位、优先实用），不熟的图默认开此档">⚡ 速成</button>
-          <button data-tier="common" class="active-tier-sa" title="主图核心实用道具（隐藏冷门出生位快烟）">🔥 常用</button>
-          <button data-tier="all" title="展开全部道具（含 C/D 冷门快烟）">全部</button>
-        </div>
-
-        <div class="seg" role="group" aria-label="阵营">
-          <button data-side="all" class="active">全阵营</button>
-          <button data-side="t">T 进攻</button>
-          <button data-side="ct">CT 防守</button>
-        </div>
-
+    <div class="all-filterbar" id="allFilterBar">
+      <div class="all-filterbar-inner">
         <div class="seg" role="group" aria-label="区域筛选">
           <button data-area="all" class="active">全区</button>
-          <button data-area="A" title="筛选 A 区相关道具（含 A 大 / A 小 / 二楼 / 三楼 / 甜甜圈等）">A 区</button>
-          <button data-area="Mid" title="筛选中路控图道具（含 VIP / 下水道 / 水下 / 外场 / 厕所等）">中路</button>
-          <button data-area="B" title="筛选 B 区相关道具（含 B 坡 / 黑屋 / B 洞 / 香蕉道 / 怪物洞等）">B 区</button>
+          <button data-area="A">A 区</button>
+          <button data-area="Mid">中路</button>
+          <button data-area="B">B 区</button>
         </div>
 
-        <div class="seg" role="group" aria-label="道具类型">
+        <div class="seg" role="group" aria-label="类型筛选">
           <button data-type="all" class="active">全部</button>
-          <button data-type="insta-smoke">快烟</button>
           <button data-type="smoke">常规烟</button>
+          <button data-type="insta-smoke">快烟</button>
           <button data-type="flash">闪光</button>
           <button data-type="molotov">火</button>
           <button data-type="he">雷</button>
         </div>
 
-        <button id="toggleMoreBtn" class="pill-btn" style="margin-left:auto;" title="展开我的位置、个人必学、起点区域与图源切换">⚙ 更多筛选</button>
-      </div>
-    </div>
-
-    <!-- Collapsible Advanced Filters -->
-    <div class="adv-drawer" id="advDrawer">
-      <div class="adv-drawer-inner">
-        <button id="myZonesBtn" class="pill-btn" title="只看你在每张图常打位置的道具">☐ 仅我的位置</button>
-        <button id="p0OnlyBtn" class="pill-btn" title="只看「个人必学 P0」核心道具">★ 仅个人必学</button>
-        <button id="openPosBtn" class="pill-btn" title="自定义每张图你常打的位置">⚙ 配置我的位置</button>
-        <select id="fromZoneSelect" class="sel-ctl" title="按投掷起点区域筛选（我现在站在这里，能丢什么）"></select>
-        <div class="seg" style="margin-left:auto;" role="group" aria-label="图源优先">
-          <button data-src="nades-first" class="active-nades">nades 优先</button>
-          <button data-src="nades-only">仅 nades</button>
-          <button data-src="setpos-first">切 setpos</button>
-        </div>
+        <button id="favOnlyBtn" class="fav-pill">★ 仅收藏</button>
       </div>
     </div>
   </header>
 
   <div class="app-shell">
-    <aside class="map-sidebar" aria-label="地图切换">
-      <div class="sidebar-head">
-        <span>🗺 地图选择</span>
-        <span class="sidebar-kbd" title="数字键 0 回全图，1-8 快速切图">0 / 1-8</span>
-      </div>
-      <div class="mapbar-inner" id="mapBar"></div>
+    <aside class="map-sidebar" aria-label="地图列表">
+      <div class="map-list" id="mapList"></div>
     </aside>
 
     <main class="main">
-      <div class="status-strip" id="statusStrip"></div>
-      <div id="contentRoot"></div>
+      <div class="view-head">
+        <h1 class="view-title" id="viewTitle"></h1>
+      </div>
+      <div class="workspace" id="workspace"></div>
     </main>
   </div>
 
-  <!-- Fullscreen Big Image Lightbox -->
-  <div class="modal-backdrop lb-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
-    <div class="lb-header">
-      <div class="lb-title-group">
-        <span id="lbBadges" class="badges"></span>
-        <span id="lbTitle" class="lb-title"></span>
-        <span id="lbSub" class="lb-sub"></span>
-      </div>
-      <div class="lb-controls">
-        <button id="lbToggleSource" class="btn-act" style="display:none;"></button>
-        <button id="lbZoomBtn" class="btn-act">🔎 1:1 原始像素</button>
-        <a id="lbNewTabImg" class="btn-act primary" href="#" target="_blank" rel="noopener noreferrer">↗ 新标签纯图</a>
-        <a id="lbSourcePage" class="btn-act" href="#" target="_blank" rel="noopener noreferrer">原页 ↗</a>
-        <button id="lbClose" class="btn-act">✕ 关闭 (Esc)</button>
-      </div>
-    </div>
-    <div class="lb-stage" id="lbStage">
-      <img id="lbImg" src="" alt="一图流大图" title="点击切换 1:1 原始像素放大" />
-    </div>
-    <button class="lb-nav lb-prev" id="lbPrev" title="上一张 (←)">‹</button>
-    <button class="lb-nav lb-next" id="lbNext" title="下一张 (→)">›</button>
-  </div>
-
-  <!-- Personal Positions Modal -->
-  <div class="modal-backdrop" id="posModal" role="dialog" aria-modal="true">
-    <div class="dialog-card">
-      <div class="dialog-head">
-        <h3>⚙ 我的常用位置配置（全图生效）</h3>
-        <button class="btn-act" id="closePosBtn">✕ 关闭</button>
-      </div>
-      <div class="dialog-body" id="posModalBody"></div>
-      <div class="dialog-foot">
-        <span style="font-size:11.5px;color:var(--text-muted);">开启「☑ 仅我的位置」后自动按以下勾选过滤。</span>
-        <div style="display:flex;gap:6px;">
-          <button id="resetPosBtn" class="btn-act">恢复默认</button>
-          <button class="btn-act primary" id="donePosBtn">完成</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // =========================================================================
-    // DATA LAYER: Universal `utilities` Schema (Zero fabricated counts/dates)
-    // - Local nades.ai 1920x1080 dark WebP + single-spot / same-spot hero JPG
-    // - Local setpos.gg 1920px JPG + curated Douyin static sheets
-    // - Stats source captured: 2026-12-21
-    // =========================================================================
     const STATS_CAPTURED_AT = '2026-12-21';
 
     const MAPS = [
@@ -3189,473 +2668,156 @@
     // =========================================================================
     // STATE & PERSISTENCE (Lightweight, remembers filters & V1 favorites)
     // =========================================================================
+
+    // =========================================================================
+    // V3 MINIMAL CURATION: Strictly 1-Nade-Per-Image Single-Spot Featured List
+    // Max 3 per side per map. Unconverted 5-in-1 sheets stay in "全部道具".
+    // =========================================================================
     const STORE_V2 = 'cs2_playbook_v2';
     const OLD_FAVS = 'cs2_local_smokes_favs_v2';
-    const OLD_PREFS = 'cs2_local_smokes_prefs_v2';
 
-    const TYPE_META = {
-      'insta-smoke': { label: '快烟', cls: 'badge-type-insta', pin: '快' },
-      'smoke':       { label: '常规烟', cls: 'badge-type-smoke', pin: '烟' },
-      'flash':       { label: '闪光', cls: 'badge-type-flash', pin: '闪' },
-      'molotov':     { label: '火', cls: 'badge-type-molotov', pin: '火' },
-      'he':          { label: '雷', cls: 'badge-type-he', pin: '雷' }
+    const FEATURED_BY_MAP = {
+      ancient: {
+        t:  ['ancient-he-topmid-elbow-t', 'ancient-b-short-smoke-t', 'ancient-a-ct-smoke-t'],
+        ct: ['ancient-elbow-redroom-smoke-ct', 'ancient-flash-elbow-redroom-ct', 'ancient-he-redroom-break-ct']
+      },
+      dust2: {
+        t:  ['dust2-mid-doors-suicide-t', 'dust2-b-close-lurk-t', 'dust2-a-short-boost-cross-t'],
+        ct: ['dust2-ct-long-doors-elevator']
+      },
+      anubis: {
+        t:  ['anubis-b-temple-smoke-t', 'anubis-a-heaven-smoke-t', 'anubis-a-camera-smoke-t'],
+        ct: []
+      },
+      mirage: {
+        t:  ['mirage-top-mid-regular-t', 'mirage-flash-top-mid-cubby-t', 'mirage-molly-stairs-ramp-t'],
+        ct: ['mirage-ct-a-ramp-smoke', 'mirage-flash-ramp-jungle-ct', 'mirage-molly-adefault-con-ct']
+      },
+      inferno: {
+        t:  ['inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t'],
+        ct: ['inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke']
+      },
+      nuke: {
+        t:  ['nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t'],
+        ct: ['nuke-ct-squeaky-heaven']
+      },
+      cache: {
+        t:  ['cache-highway-smoke-t', 'cache-a-04-multi-exec-t', 'cache-b-tree-smoke-t'],
+        ct: ['cache-ct-a-main-truck']
+      },
+      overpass: {
+        t:  [],
+        ct: ['overpass-ct-monster-ctspawn']
+      }
     };
+
+    const FEATURED_SET = new Set(
+      Object.values(FEATURED_BY_MAP).flatMap(m => [...m.t, ...m.ct])
+    );
+
+    // Concise 3-line card copy: Name / Stand · Throw / Purpose (<= 18 chars)
+    const CARD_COPY = {
+      // Ancient
+      'ancient-he-topmid-elbow-t':       { title: '中路消耗雷',     meta: '拐角台阶 · 原地跳投',      desc: '开局炸红屋前压 CT，配合抢中路' },
+      'ancient-b-short-smoke-t':         { title: 'B 小烟',         meta: 'B 门贴墙 · 原地左键',      desc: '遮挡 B 小柱后视野，配合进 B' },
+      'ancient-a-ct-smoke-t':            { title: 'A 警家烟',       meta: 'T 台阶近点 · 原地跳投',    desc: '遮挡 A 警家回防位，打 A 核心烟' },
+      'ancient-b-long-smoke-t':          { title: 'B 长烟',         meta: 'B 外墙角 · 原地跳投',      desc: '遮挡 B 长廊回防视野，配合进 B' },
+      'ancient-a-donut-smoke-t':         { title: 'A 甜甜圈烟',     meta: 'A 外墙角 · 蹲下 W 跳投',   desc: '切断甜甜圈协防视野，掩护打 A' },
+      'ancient-elbow-redroom-smoke-ct':  { title: '中路拐角烟',     meta: '红屋门口 · 原地左键',      desc: '不挑出生位补封拐角，限制 T 抢中' },
+      'ancient-flash-elbow-redroom-ct':  { title: '中路反清闪',     meta: '红屋门口 · 原地左键',      desc: '与拐角烟同站位，反清拐角抢中路' },
+      'ancient-he-redroom-break-ct':     { title: '炸红屋烟雷',     meta: '连接/甜甜圈 · 左右键跳投', desc: '炸散 T 红屋快烟，抓中路推进时机' },
+      'ancient-a-main-flash-act-ct':     { title: 'A 大自助闪',     meta: 'A CT 口 · 原地左键',       desc: '单人借墙反清 A 大，不依赖队友' },
+      'ancient-a-main-flash-temple-ct':  { title: '大殿反清 A 闪',  meta: '大殿 · 原地左键',          desc: '辅助或自助反清 A 大，不白队友' },
+      'ancient-a-retake-flash-jt-ct':    { title: 'A 区回防闪',     meta: '警家石阶 · 原地跳投',      desc: '高爆覆盖包点与 A 大，辅助回防' },
+      'ancient-a-retake-flash-wjt-ct':   { title: 'A 区过墙回防闪', meta: '警家墙角 · W 跳投',        desc: '配合大殿与甜甜圈队友同步回防 A' },
+
+      // Mirage
+      'mirage-top-mid-regular-t':        { title: '中路烟',         meta: '匪家固定点 · 原地左键',    desc: '遮挡中路视野，安全进中或下水道' },
+      'mirage-flash-top-mid-cubby-t':    { title: '中路自助闪',     meta: '中路凹槽 · 原地左键',      desc: '高空瞬爆清中路，单人控中直接拉' },
+      'mirage-molly-stairs-ramp-t':      { title: 'A1 清跳台火',    meta: 'A1 坡 · 原地左键',         desc: '逼退跳台架枪位，掩护单摸或打 A' },
+      'mirage-ct-a-ramp-smoke':          { title: 'A1 坡烟',        meta: '警家固定点 · 原地左键',    desc: '安全位置封 A1 出口，拖延进攻节奏' },
+      'mirage-flash-ramp-jungle-ct':     { title: '反清 A1 闪',     meta: '拱门/Jungle · W 跳投',     desc: '配合队友或自己反清 A1，抓出点位' },
+      'mirage-molly-adefault-con-ct':    { title: 'A 包防下包火',   meta: '拱门 · 原地左键',          desc: '不露大身位烧断默认位，拖延下包' },
+      'mirage-a-ct-smoke-t':             { title: 'A 警家票亭烟',   meta: 'A1 坡墙边 · 原地跳投',     desc: '遮挡警家票亭狙位，掩护推进 A 点' },
+      'mirage-a-jungle-smoke-t':         { title: 'A 拱门烟',       meta: 'T 屋顶 · 原地跳投',        desc: '遮挡拱门与高台狙位，打 A 核心' },
+      'mirage-a-stairs-troof-t':         { title: 'A 跳台烟',       meta: 'T 屋顶 · 原地左键',        desc: '免跳投遮挡跳台，衔接拱门烟打 A' },
+      'mirage-a-stairs-smoke-t':         { title: '匪家跳台烟',     meta: '匪家角落 · 原地跳投',      desc: '安全位置提前封跳台，辅助队友打 A' },
+      'mirage-vip-cart-regular-t':       { title: '中路补 VIP 烟',  meta: '中路货车 · 原地左键',      desc: '无需记出生位，中路安全补封 VIP' },
+      'mirage-connector-tspawn-t':       { title: '匪家拱门烟',     meta: '匪家固定点 · 原地跳投',    desc: '遮挡拱门视野，配合进下水道夹 B' },
+      'mirage-b-market-window-t':        { title: 'B 超市窗口烟',   meta: 'B 二楼 · 原地跳投',        desc: '遮挡超市窗口狙位，掩护推进 B 点' },
+      'mirage-flash-ramp-lamp-t':        { title: 'A1 灯罩自助闪',  meta: 'A1 坡贴墙 · 原地左键',     desc: '瞬爆白掉俄罗斯方块与包点直架' },
+      'mirage-molly-sandwich-troof-t':   { title: 'A 清三明治火',   meta: 'T 屋顶外角 · 原地左键',    desc: '清理 A1 出口三明治近点架枪位' },
+      'mirage-flash-mid-window-ct':      { title: 'VIP 反清中路闪', meta: 'VIP 窗内 · 蹲下右键跳投',  desc: '不露身位弹出窗外，反清中路与下水' },
+      'mirage-ct-a-palace-smoke':        { title: '超市补 A2 楼烟', meta: '超市外 · 原地跳投',        desc: 'B/VIP 协防远程封 A2 楼出口' },
+
+      // Dust II
+      'dust2-mid-doors-suicide-t':       { title: '中门烟',         meta: '暗道木箱 · 原地左键',      desc: '不挑出生位遮挡中门，掩护控中路' },
+      'dust2-b-close-lurk-t':            { title: 'B 洞近点单摸烟', meta: 'B1 层左侧 · 原地左键',     desc: '遮挡出洞近点视野，方便单控 B 洞' },
+      'dust2-a-short-boost-cross-t':     { title: 'A 小过点烟',     meta: 'A 小铁门角 · 左右键同时扔', desc: '遮挡警家与 A 坡架枪，掩护上平台' },
+      'dust2-ct-long-doors-elevator':    { title: 'A 大门烟',       meta: '警家电梯 · 原地跳投',      desc: '不挑出生位封 A 大门，拖延进攻' },
+      'dust2-ct-long-doors-aboost':      { title: 'A 大门补烟',     meta: 'A 坡双架位 · 原地跳投',    desc: '中期二次补封 A 大门，稳守 A 区' },
+      'dust2-mid-doors-tspawn-t':        { title: '匪家中门烟',     meta: '匪家卷帘门 · 蹲下跳投',    desc: '不挑出生位封中门，中后期随时补' },
+      'dust2-b-outer-lurk-t':            { title: 'B 包外围单摸烟', meta: 'B1 层右柱 · 原地左键',     desc: '落点更深至 B 包外围，掩护单摸' },
+      'dust2-a-short-waterfall-t':       { title: 'A 小瀑布过点烟', meta: 'A 小楼梯 · 原地左键',      desc: '高台垂落烟，掩护队友安全上平台' },
+
+      // Anubis
+      'anubis-b-temple-smoke-t':         { title: 'B 神庙烟',       meta: 'B 外废墟 · 蹲下左键',      desc: '遮挡神庙回防通道，打 B 常用烟' },
+      'anubis-a-heaven-smoke-t':         { title: 'A 天堂烟',       meta: 'A 外小船 · 原地跳投',      desc: '遮挡 A 天堂高台狙位，安全进包点' },
+      'anubis-a-camera-smoke-t':         { title: 'A 摄像头烟',     meta: 'A 外落差位 · 原地左键',    desc: '切断中路连接协防，配合推进 A 点' },
+      'anubis-b-left-ct-smoke-t':        { title: 'B 警家左侧烟',   meta: '水下栈道 · 原地跳投',      desc: '遮挡 B 警家通道，配合神庙烟打 B' },
+
+      // Inferno
+      'inferno-b-coffins-smoke-t':       { title: 'B 棺材烟',       meta: '香蕉道车位 · 左右键跳投',  desc: '遮挡棺材架枪位，打 B 核心基础烟' },
+      'inferno-b-ct-boost-smoke-t':      { title: 'B 警家烟',       meta: '香蕉道 · W+左右键跳投',    desc: '遮挡警家与双架位，掩护推进 B 点' },
+      'inferno-a-long-smoke-t':          { title: 'A 长烟',         meta: '侧道墙角 · 原地左键',      desc: '遮挡链接与 A 长视野，掩护上 A1' },
+      'inferno-a-moto-smoke-t':          { title: 'A 马棚烟',       meta: '中路安全位 · 原地左键',    desc: '遮挡马棚回防视野，掩护上包点' },
+      'inferno-ct-deep-banana-smoke':    { title: '深香蕉道烟',     meta: '警家固定点 · 原地跳投',    desc: '不挑出生位封深香蕉，控下前点空间' },
+      'inferno-ct-half-wall-smoke':      { title: '香蕉道半墙烟',   meta: '警家蓝车旁 · 原地跳投',    desc: '封半墙阻断视野，方便配合反清' },
+
+      // Nuke
+      'nuke-outside-tred-smoke-t':       { title: '外场一线近烟',   meta: '卡车后固定点 · 原地跳投',  desc: '遮挡红箱前外场视野，控外场起点' },
+      'nuke-outside-secret-smoke-t':     { title: '外场一线远烟',   meta: '卡车旁固定点 · 原地跳投',  desc: '遮挡大仓与秘道口，配合下秘道' },
+      'nuke-ct-squeaky-heaven':          { title: '三楼封铁门烟',   meta: '三楼天堂 · 原地左键',      desc: '三楼步枪无声封铁门，防快打 A 点' },
+      'nuke-ct-squeaky-default':         { title: '包点补铁门烟',   meta: 'A 包默认位 · 原地左键',    desc: 'A 包点补封铁门，拖延快攻节奏' },
+
+      // Cache
+      'cache-highway-smoke-t':           { title: '警家白箱烟',     meta: '中路车库 · 原地跳投',      desc: '遮挡白箱架枪视野，控中路常用烟' },
+      'cache-a-04-multi-exec-t':         { title: 'A 外一位双烟',   meta: 'A 外 04 墙角 · 左右键 / W 跳投', desc: '同一站位连封 A 跳台与包后点' },
+      'cache-b-tree-smoke-t':            { title: 'B 树位烟',       meta: '太阳房固定点 · W+左右键跳投', desc: '遮挡树位回防视野，掩护推进 B 点' },
+      'cache-ct-a-main-truck':           { title: 'A 厅烟',         meta: 'A 包卡车位 · 原地左键',    desc: '安全位直封 A 厅，拖延 A 区进攻' },
+
+      // Overpass
+      'overpass-ct-monster-ctspawn':     { title: '怪物洞烟',       meta: '警家固定点 · 原地跳投',    desc: '不挑出生位封怪物洞，拖延快打 B' },
+      'overpass-ct-monster-barrels':     { title: '油桶补怪物洞烟', meta: 'B 包油桶 · 原地跳投',      desc: '二次补封怪物洞，单守 B 区拖延' }
+    };
+
     const ZONE_AREA_MAP = {
       'A区': ['A'], 'A点': ['A'], 'A大': ['A'], 'A小': ['A'], '二楼': ['A'], '三楼': ['A'], '铁门': ['A'],
       '中路': ['Mid'], 'VIP': ['Mid'], '下水道': ['Mid'], '侧道': ['Mid'], '外场': ['Mid'], '厕所': ['Mid'],
       'B区': ['B'], 'B坡': ['B'], '黑屋': ['B'], 'B洞': ['B'], 'B外': ['B'], '香蕉道': ['B'], '铁板': ['B'], 'B厅': ['B'], '怪物洞': ['B'],
       '甜甜圈': ['A', 'Mid'], '拱门': ['A', 'Mid'], '水下': ['Mid', 'B'], 'B小': ['Mid', 'B'], '管道': ['A', 'B']
     };
-    const AREA_LABELS = { all: '全区', A: 'A 区', Mid: '中路', B: 'B 区' };
+
+    const TYPE_PIN = {
+      'insta-smoke': '快',
+      'smoke': '烟',
+      'flash': '闪',
+      'molotov': '火',
+      'he': '雷'
+    };
+
     const TIER_ORDER = { S: 0, A: 1, B: 2, C: 3, D: 4 };
     const TIER_OVERRIDES = {
-      // S: 天梯单双排最核心必会烟/闪/火
-      'ancient-jaguar-smokes-t': 'S',
-      'ancient-donut-smokes-t': 'S',
-      'dust2-b-doors-smokes-t': 'A',
-      'dust2-xbox': 'A',
-      'dust2-long-doors': 'A',
-      // B: 特定局势/套路
+      'ancient-jaguar-smokes-t': 'S', 'ancient-donut-smokes-t': 'S',
+      'dust2-b-doors-smokes-t': 'A', 'dust2-xbox': 'A', 'dust2-long-doors': 'A',
       'dust2-close-mid-doors-molotovs-t': 'B',
-      // C: 低频特定出生位快烟
-      'ancient-cave': 'C',
-      'ancient-donut': 'C',
-      'ancient-block-molly-jungle': 'C',
-      'dust2-long-corner': 'C',
-      'anubis-shallow-stairs': 'C',
-      'anubis-outside-conn': 'C',
-      'mirage-catwalk': 'C',
-      'inferno-half-wall': 'C',
-      'nuke-squeaky': 'C',
-      'nuke-vent': 'C',
-      'cache-boost': 'C',
-      // D: 极冷门职业向出生位快烟
-      'ancient-deep-ramp': 'D',
-      'ancient-block-molly-heaven': 'D',
-      'ancient-shallow-elbow': 'D',
-      'ancient-construction': 'D',
-      'ancient-mid-cubby': 'D',
-      'ancient-catwalk': 'D',
-      'inferno-ramp': 'D',
-      'nuke-outside': 'D',
-      'cache-z2': 'D',
-      'cache-tree-room': 'D'
+      'ancient-cave': 'C', 'ancient-donut': 'C', 'ancient-block-molly-jungle': 'C',
+      'dust2-long-corner': 'C', 'anubis-shallow-stairs': 'C', 'anubis-outside-conn': 'C',
+      'mirage-catwalk': 'C', 'inferno-half-wall': 'C', 'nuke-squeaky': 'C', 'nuke-vent': 'C', 'cache-boost': 'C',
+      'ancient-deep-ramp': 'D', 'ancient-block-molly-heaven': 'D', 'ancient-shallow-elbow': 'D',
+      'ancient-construction': 'D', 'ancient-mid-cubby': 'D', 'ancient-catwalk': 'D',
+      'inferno-ramp': 'D', 'nuke-outside': 'D', 'cache-z2': 'D', 'cache-tree-room': 'D'
     };
-
-    // =========================================================================
-    // V2.6 CURATED LAYER: Quick Picks (<=6/map), Folded Same-Landing Groups,
-    // Inline Practical Combos, and Objective Smoke After-Throw / Risk Tips
-    // =========================================================================
-    const QUICK_PICKS = new Set([
-      // Ancient (6: T3 + CT3 — 2 smoke + 2 flash + 1 molly + 1 HE)
-      'ancient-red-room', 'ancient-mid-flashes-t', 'ancient-he-topmid-elbow-t',
-      'ancient-b-doors', 'ancient-heaven-molotovs-ct', 'ancient-flash-elbow-redroom-ct',
-      // Dust II (6: T3 + CT3, 2 smoke + 2 flash + 1 molly + 1 HE)
-      'dust2-mid-doors-suicide-t', 'dust2-a-short-molotovs-t', 'dust2-b-close-flashes-t',
-      'dust2-ct-long-doors-elevator', 'dust2-mid-doors-hes-ct', 'dust2-dy-ct-b-retake-flashes',
-      // Anubis (6: T3 + CT3, 3 smoke + 2 flash + 1 molly)
-      'anubis-con-smokes-t', 'anubis-b-temple-smoke-t', 'anubis-gap-molotovs-t',
-      'anubis-stairs', 'anubis-water-flashes-ct', 'anubis-mid-flashes-ct',
-      // Mirage (6: T3 + CT3 — true 烟+闪+火 balance!)
-      'mirage-top-mid-regular-t', 'mirage-flash-top-mid-cubby-t', 'mirage-molly-stairs-ramp-t',
-      'mirage-ct-a-ramp-smoke', 'mirage-flash-ramp-jungle-ct', 'mirage-molly-adefault-con-ct',
-      // Inferno (6: T4 + CT2)
-      'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
-      'inferno-ct-deep-banana-smoke', 'inferno-mid',
-      // Nuke (4: T3 + CT1 folded 2-in-1)
-      'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-outside-main', 'nuke-ct-squeaky-heaven',
-      // Cache (5: T3 + CT2)
-      'cache-highway-smoke-t', 'cache-a-04-multi-exec-t', 'cache-b-tree-smoke-t',
-      'cache-garage', 'cache-ct-a-main-truck',
-      // Overpass (5: T4 + CT1 folded 3-in-1)
-      'overpass-ct-monster-ctspawn', 'overpass-toilets', 'overpass-heaven', 'overpass-bins', 'overpass-bank'
-    ]);
-
-    const LANDING_GROUPS = [
-      { primaryId: 'dust2-mid-doors-suicide-t', variants: [
-        { id: 'dust2-mid-doors-suicide-t', label: '暗道固定点' },
-        { id: 'dust2-mid-doors-tspawn-t', label: '匪家蹲跳' },
-        { id: 'dust2-mid-doors', label: '出生位快烟' }
-      ]},
-      { primaryId: 'dust2-ct-long-doors-elevator', variants: [
-        { id: 'dust2-ct-long-doors-elevator', label: '电梯固定点' },
-        { id: 'dust2-ct-long-doors-aboost', label: 'A坡补烟' },
-        { id: 'dust2-long-doors', label: '出生位快烟' }
-      ]},
-      { primaryId: 'dust2-xbox-smokes-t', variants: [
-        { id: 'dust2-xbox-smokes-t', label: '常规补烟' },
-        { id: 'dust2-xbox', label: '13/14快烟' }
-      ]},
-      { primaryId: 'ancient-elbow-redroom-smoke-ct', variants: [
-        { id: 'ancient-elbow-redroom-smoke-ct', label: '红屋固定点' },
-        { id: 'ancient-elbow', label: '出生位快烟' }
-      ]},
-      { primaryId: 'ancient-donut-smokes-t', variants: [
-        { id: 'ancient-donut-smokes-t', label: '中路常规烟' },
-        { id: 'ancient-donut', label: '出生位快烟' }
-      ]},
-      { primaryId: 'ancient-jaguar-smokes-t', variants: [
-        { id: 'ancient-jaguar-smokes-t', label: '常规控图烟' },
-        { id: 'ancient-cave', label: '出生位快烟' }
-      ]},
-      { primaryId: 'anubis-con-smokes-t', variants: [
-        { id: 'anubis-con-smokes-t', label: '常规控图烟' },
-        { id: 'anubis-conn', label: '出生位快烟' }
-      ]},
-      { primaryId: 'anubis-window-smokes-t', variants: [
-        { id: 'anubis-window-smokes-t', label: '常规控图烟' },
-        { id: 'anubis-mid', label: '出生位快烟' }
-      ]},
-      { primaryId: 'anubis-a-heaven-smoke-t', variants: [
-        { id: 'anubis-a-heaven-smoke-t', label: '小船单点' },
-        { id: 'anubis-heaven-smokes-t', label: '多点合集' }
-      ]},
-      { primaryId: 'mirage-a-stairs-troof-t', variants: [
-        { id: 'mirage-a-stairs-troof-t', label: 'T屋顶左键' },
-        { id: 'mirage-a-stairs-smoke-t', label: '匪家跳投' }
-      ]},
-      { primaryId: 'mirage-top-mid-regular-t', variants: [
-        { id: 'mirage-top-mid-regular-t', label: '匪家固定点' },
-        { id: 'mirage-top-mid', label: '出生位快烟' }
-      ]},
-      { primaryId: 'mirage-vip-cart-regular-t', variants: [
-        { id: 'mirage-vip-cart-regular-t', label: '货车固定点' },
-        { id: 'mirage-window', label: '出生位快烟' }
-      ]},
-      { primaryId: 'inferno-ct-deep-banana-smoke', variants: [
-        { id: 'inferno-ct-deep-banana-smoke', label: '警家固定点' },
-        { id: 'inferno-banana', label: '出生位快烟' }
-      ]},
-      { primaryId: 'inferno-ct-half-wall-smoke', variants: [
-        { id: 'inferno-ct-half-wall-smoke', label: '警家蓝车' },
-        { id: 'inferno-half-wall', label: '出生位快烟' }
-      ]},
-      { primaryId: 'nuke-ct-squeaky-heaven', variants: [
-        { id: 'nuke-ct-squeaky-heaven', label: '三楼天堂' },
-        { id: 'nuke-ct-squeaky-default', label: 'A包默认位' }
-      ]},
-      { primaryId: 'cache-b-tree-smoke-t', variants: [
-        { id: 'cache-b-tree-smoke-t', label: '太阳房固定点' },
-        { id: 'cache-tree-room', label: '4/7快烟' }
-      ]},
-      { primaryId: 'overpass-ct-monster-ctspawn', variants: [
-        { id: 'overpass-ct-monster-ctspawn', label: '警家固定点' },
-        { id: 'overpass-ct-monster-barrels', label: '油桶补烟' },
-        { id: 'overpass-monster', label: '出生位快烟' }
-      ]}
-    ];
-
-    const GROUP_BY_PRIMARY = new Map();
-    const SECONDARY_TO_PRIMARY = new Map();
-    for (const g of LANDING_GROUPS) {
-      GROUP_BY_PRIMARY.set(g.primaryId, g);
-      for (const v of g.variants) {
-        if (v.id !== g.primaryId) SECONDARY_TO_PRIMARY.set(v.id, g.primaryId);
-      }
-    }
-
-    const MAP_COMBOS = {
-      ancient: [
-        {
-          id: 'anc-ct-mid', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT 中路控图（烟+闪+炸烟雷）',
-          ids: ['ancient-elbow-redroom-smoke-ct', 'ancient-flash-elbow-redroom-ct', 'ancient-he-redroom-break-ct', 'ancient-dy-teammate-safe-flashes'],
-          sheetImg: 'assets/nades/ancient__combo-ct-mid-control.jpg',
-          flow: '全部为真中路道具（①②红屋门框完全同站位纯左键）：补拐角烟拖延、听拐角脚步交红屋反清闪、T 封红屋烟时连接炸烟雷反打。',
-          risk: '开局中路易吃 T 拐角高爆雷，切忌死架烟边；若队友先掉人，留闪退回甜甜圈/黑屋打交叉。'
-        },
-        {
-          id: 'anc-ct-bramp', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT B 坡控图（烟+火+雷+闪）',
-          ids: ['ancient-b-doors', 'ancient-heaven-molotovs-ct', 'ancient-heaven-hes-ct', 'ancient-ramp-flashes-ct'],
-          flow: '全套 B 坡道具按局势选交：开局 B 门烟/B 坡火雷消耗抢控 → 拿前点听脚步 → 有推进交 B 坡反清闪，无动静留道具回防。',
-          risk: '切忌架死烟边防闪出/灭火强冲；若对方默认或队友阵亡，优先撤回包点/黑屋打交叉。'
-        },
-        {
-          id: 'anc-t-mid', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
-          title: 'T 中路控图（烟+雷+闪）',
-          ids: ['ancient-red-room', 'ancient-he-topmid-elbow-t', 'ancient-mid-flashes-t', 'ancient-donut-smokes-t'],
-          flow: '建议顺序：① 红屋快烟遮挡 CT 开局中路视野 → ② 拐角雷消耗前压 CT + 中路自助闪清近点 → ③ 拿中后补甜甜圈烟转黑屋或夹 A。',
-          risk: '防 CT 红屋反清闪与连接炸红屋烟反打，拿完中路先架好黑屋/甜甜圈再推进。'
-        },
-        {
-          id: 'anc-t-b-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 打 B 双烟+柱火（非同站位）',
-          ids: ['ancient-b-short-smoke-t', 'ancient-b-long-smoke-t', 'ancient-pillar-molotovs-t'],
-          flow: '分别在 B 门与 B 外墙角出手（非严格同站位）：按队友缺口补 B 小/B 长烟，进 B 坡再烧柱子逼位。',
-          risk: '仍需预瞄黑屋口、B 坡近角与跳台反架，避免未清黑屋直接背身进包。'
-        }
-      ],
-      dust2: [
-        {
-          id: 'd2-t-short', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
-          title: 'T 上 A 小烟火闪',
-          ids: ['dust2-a-short-molotovs-t', 'dust2-a-short-flashes-t', 'dust2-a-short-boost-cross-t'],
-          flow: '建议顺序：先清楼梯近点（火逼位 + 自助闪推进）→ 站稳 A 小后再丢过点烟掩护上 A 平台。',
-          risk: '上 XBOX 前需确认中门已封或无大狙架点；过点烟后仍需清忍者位与鹅卵石。'
-        },
-        {
-          id: 'd2-t-btun', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
-          title: 'T 单控 B 洞（烟+闪）',
-          ids: ['dust2-b-close-lurk-t', 'dust2-b-close-flashes-t'],
-          flow: '单人摸 B 洞：近点绕后烟遮挡包点直架拿洞口空间，或自助闪出洞对枪配合中路夹 B。',
-          risk: '防 CT 混烟贴近点与狗洞反架，出烟边时切忌静音慢摸被架头线。'
-        },
-        {
-          id: 'd2-ct-def', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT 中门/A大稳健防守',
-          ids: ['dust2-ct-long-doors-elevator', 'dust2-mid-doors-hes-ct', 'dust2-dy-ct-b-retake-flashes'],
-          flow: '按所守点位选用：电梯位随时补 A 大门烟拖延，中门雷反炸烟/消耗，丢 B 后留不白队友回防闪。',
-          risk: '封完 A 大门后仍需防对面闪出 A 门或快速转 A 小。'
-        }
-      ],
-      anubis: [
-        {
-          id: 'anu-ct-mid', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT 中路/水下反清',
-          ids: ['anubis-stairs', 'anubis-water-flashes-ct', 'anubis-mid-flashes-ct'],
-          flow: '开局水下楼梯快烟控节奏，中后期听跳水或桥上脚步交水下/中路反清闪夺回信息。',
-          risk: '反清前先确认连接/黑屋没被摸穿，打完一波有信息就撤不恋战。'
-        },
-        {
-          id: 'anu-t-water', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
-          title: 'T 水下控图（烟+闪+火）',
-          ids: ['anubis-con-smokes-t', 'anubis-con-flashes-t', 'anubis-gap-molotovs-t'],
-          flow: '水下连接烟遮挡黑屋支援 → 视情况交连接闪拿水下空间 → 夹 B 时补夹缝火逼出近角。',
-          risk: '下水时防 CT 开局楼梯烟+反清闪，跳水后先架连接门边再看 B 主。'
-        },
-        {
-          id: 'anu-t-b-seq', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 打 B 连续双烟（非同站位）',
-          ids: ['anubis-b-temple-smoke-t', 'anubis-b-left-ct-smoke-t'],
-          flow: '废墟位封黑屋神庙 + 水下栈道封 B 警家左侧（两处不同站位），单排优先记黑屋烟补位。',
-          risk: '未遮挡包点柱后与连接近角，进包前必须清夹缝与石柱。'
-        }
-      ],
-      mirage: [
-        {
-          id: 'mir-t-mid', side: 't', kind: 'solo', kindText: '⚡ 单人套餐',
-          title: 'T 单排控中路（烟+闪）',
-          ids: ['mirage-top-mid-regular-t', 'mirage-flash-top-mid-cubby-t', 'mirage-vip-cart-regular-t'],
-          flow: '全部纯原地左键不挑身位：匪家中路烟过箱 → 凹槽自助闪清近点 → 货车安全位补 VIP 烟转下水道或夹 B。',
-          risk: '过中路箱子前防 CT 前压或双架 B 小；在货车扔烟时注意拱门与 B 小脚步。'
-        },
-        {
-          id: 'mir-t-a-area', side: 't', kind: 'area', kindText: '📍 同区域',
-          title: 'T 打 A 烟火闪（T 屋顶 + A1）',
-          ids: ['mirage-a-jungle-smoke-t', 'mirage-a-stairs-troof-t', 'mirage-molly-sandwich-troof-t', 'mirage-flash-ramp-lamp-t'],
-          flow: '屋顶同区域几步内可按需选交（拱门烟 / 左键跳台烟 / 三明治火）→ 进 A1 接灯罩瞬爆自助闪拉出清点。',
-          risk: '屋顶与 A1 并非同一像素点，单排选 1 烟 + 1 火 + 1 闪即可；出 A1 仍需防长箱与警家票亭。'
-        },
-        {
-          id: 'mir-ct-con', side: 'ct', kind: 'solo', kindText: '⚡ CT控图',
-          title: 'CT 拱门 / VIP 守 A 烟火闪',
-          ids: ['mirage-ct-a-ramp-smoke', 'mirage-flash-ramp-jungle-ct', 'mirage-molly-adefault-con-ct', 'mirage-flash-mid-window-ct'],
-          flow: '贴合拱门/VIP 站位：警家补 A1 烟拖延、听推进交拱门反清闪、响包音烧默认包火；守 VIP 可窗内无暴露反清中路。',
-          risk: '防 T 借 A1 烟边静音贴近或中路失守后从下水道摸穿拱门背身。'
-        }
-      ],
-      inferno: [
-        {
-          id: 'inf-t-b', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 打 B 连续双烟',
-          ids: ['inferno-b-ct-boost-smoke-t', 'inferno-b-coffins-smoke-t'],
-          flow: '香蕉道先封警家防双架烟，再在车位补棺材烟；单排优先扔警家烟，阻断 CT 主回防线。',
-          risk: '扔烟前需先确认香蕉道已清干净，进点时仍要处理一箱/二箱、死点与三箱。'
-        },
-        {
-          id: 'inf-t-a', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 打 A 控图双烟（全原地左键）',
-          ids: ['inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t'],
-          flow: '全部纯原地左键：侧道角封 A 长链接遮挡中路交叉，再于中路补马棚烟掩护 A1/二楼进点。',
-          risk: '推 A1 与二楼前防大坑、草车与书房反清，尽量跟队友同步出枪。'
-        },
-        {
-          id: 'inf-ct-ban', side: 'ct', kind: 'area', kindText: '📍 同区域',
-          title: 'CT 香蕉道开局封控',
-          ids: ['inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke'],
-          flow: 'CT 警家固定点按局势二选一：深香蕉烟拖慢 T 抢控，半墙烟方便配合闪光前压石板。',
-          risk: 'T 抢香蕉道常配高爆炸烟，扔完烟切忌紧贴烟边直架。'
-        }
-      ],
-      nuke: [
-        {
-          id: 'nuk-t-out', side: 't', kind: 'area', kindText: '📍 同区域',
-          title: 'T 外场一线双烟（卡车旁/后）',
-          ids: ['nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t'],
-          flow: '同区域微调半步（卡车后近烟 + 卡车旁秘道烟），双排一人补一颗可铺出下秘道烟墙；单排优先近烟。',
-          risk: '铺烟期间防外场 CT 前压红箱或正门混烟偷人，下秘道前确认红箱右侧安全。'
-        },
-        {
-          id: 'nuk-ct-a', side: 'ct', kind: 'seq', kindText: '⚡ CT防守',
-          title: 'CT 守 A 铁门补烟（全原地左键）',
-          ids: ['nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default'],
-          flow: '三楼天堂与 A 包默认位均支持原地左键无声补封铁门，拖延 T 爆门提速。',
-          risk: '铁门被炸开时防对手配闪直接穿烟进黄房/管道，注意外场正门协同。'
-        }
-      ],
-      cache: [
-        {
-          id: 'cac-t-a', side: 't', kind: 'same', kindText: '🎯 真同站位',
-          title: 'T A 外 04 墙角一位双烟',
-          ids: ['cache-a-04-multi-exec-t', 'cache-highway-smoke-t'],
-          flow: '04 墙角严格不动脚可连扔跳台+包后双烟；中路控图则先在车库跳投白箱烟。',
-          risk: '打 A 前防 CT 反清 A 厅或站叉车/死点近架，出厅需清叉车与四箱。'
-        },
-        {
-          id: 'cac-ct-def', side: 'ct', kind: 'seq', kindText: '⚡ CT控图',
-          title: 'CT 中路 + A 厅稳健控图',
-          ids: ['cache-garage', 'cache-ct-a-main-truck'],
-          flow: '开局车库快烟抢中路主动权，守 A 时卡车位原地左键安全补封 A 厅拖延推进。',
-          risk: '注意中路 T 借烟反炸或静音摸管道，卡车补烟后防 A 厅闪出。'
-        }
-      ],
-      overpass: [
-        {
-          id: 'ovp-ct-mon', side: 'ct', kind: 'seq', kindText: '⚡ CT防守',
-          title: 'CT 怪物洞两波封锁',
-          ids: ['overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels'],
-          flow: '第一波警家固定点（或开局快烟）遮挡怪物洞，散烟前油桶位安全补第二波拖延节奏。',
-          risk: '防 T 静音摸工地/水下配合短管夹 B，扔油桶烟时确认工地安全。'
-        },
-        {
-          id: 'ovp-t-a', side: 't', kind: 'seq', kindText: '🔗 连续组合',
-          title: 'T 控厕所转 A 爆弹',
-          ids: ['overpass-toilets', 'overpass-bins', 'overpass-bank'],
-          flow: '先用厕所烟控下中路/游乐场，准备爆 A 时再补垃圾箱与银行烟隔离包点交叉火力。',
-          risk: '控游乐场防 CT 前压气球/厕所反清；进 A 仍需清包车与卡车近点。'
-        }
-      ]
-    };
-
-    const SMOKE_TIPS = {
-      'ancient-red-room': { after: '立刻压进中路或配合队友清拐角，再决定转黑屋/夹 A', risk: '开局拐角高概率吃 CT 火雷，先避第一波消耗' },
-      'ancient-elbow-redroom-smoke-ct': { after: '可原站位无缝衔接红屋反清拐角闪，或退回甜甜圈/黑屋打交叉', risk: '补烟时防 T 从拐角提前拉出，切忌死架烟边' },
-      'ancient-elbow': { after: '配合中路反清闪与甜甜圈队友压制 T 抢中，拿住中路信息再轮换', risk: '防 T 借灭火烟或瞬爆闪强出拐角' },
-      'ancient-b-doors': { after: '抢下 B 坡前点听脚步，有推进交反清闪，无动静留道具回防', risk: '切忌架死烟边，防对手直接混烟/闪出 B 坡' },
-      'ancient-b-short-smoke-t': { after: '压进 B 坡清近点与黑屋口，配合队友展开打 B', risk: '仍需预瞄 B 长廊与柱子后架枪' },
-      'ancient-b-long-smoke-t': { after: '配合 B 小烟一起清 B 坡近点，优先抢下柱子控制权', risk: '防黑屋口反清与跳台架过点' },
-      'ancient-a-ct-smoke-t': { after: '跟进 A 大清近角与大殿方向，注意和甜甜圈队友同步', risk: '防 CT 从大殿反清闪拉出，或借烟边架 A 大口' },
-      'ancient-a-donut-smoke-t': { after: '从 A 大展开清包点与大殿，减少中路回防压力', risk: '仍需防 A CT 与大殿高点交叉火力' },
-      'ancient-jaguar-smokes-t': { after: '掩护中路转点或防黑屋 CT 偷背身', risk: '防黑屋 CT 贴近烟边混出' },
-      'ancient-donut-smokes-t': { after: '遮挡甜甜圈协防后，可安全控中或转进黑屋', risk: '注意红屋方向仍可能有狙击/补防' },
-      'dust2-mid-doors-suicide-t': { after: '安全过中路抢 XBOX/A 小，或配合队友下 B 洞夹 B', risk: '防 CT 中门高爆雷炸烟与前压下 B 洞' },
-      'dust2-mid-doors-tspawn-t': { after: '补完中门后迅速跟进暗道或上 A 小，避免耽误队友时机', risk: '中门烟落地较慢，提醒队友等烟起再过' },
-      'dust2-b-close-lurk-t': { after: '借烟掩护拿 B 洞出口信息，视情况单摸近角或骗防', risk: '防狗洞与车位预瞄烟边，切忌站直慢摸' },
-      'dust2-b-outer-lurk-t': { after: '贴 B 洞左侧摸出骚扰包点或配合中路夹 B', risk: '容易被 B 门内与包点高箱架出烟口' },
-      'dust2-a-short-boost-cross-t': { after: '立刻清 A 平台近点与鹅卵石，快速下包占领平台', risk: '警家/A 坡可能混烟穿射，注意忍者位' },
-      'dust2-a-short-waterfall-t': { after: '借烟柱掩护快速跳上 A 平台或切 A 坡', risk: '仍需预瞄 A 平台大箱后与斜坡' },
-      'dust2-ct-long-doors-elevator': { after: '快速落位蓝箱/A 坡架枪或帮队友防 A 小，保留闪光', risk: '防 T 闪光直接穿烟出 A 门抢坑' },
-      'dust2-ct-long-doors-aboost': { after: '二次拖延 A 大推进，给中路/B 点队友留出轮换时间', risk: '扔烟瞬间防 A 小已摸上楼梯偷背身' },
-      'dust2-ct-mid-smokes-t': { after: '配合 B 洞队友立刻中门夹 B，优先清 B 门内与狗洞', risk: '防警家斜坡 CT 混烟或高箱架 B 门' },
-      'anubis-con-smokes-t': { after: '拿稳水下控制权后转 B 主或等队友中路呼应', risk: '防黑屋 CT 贴烟边静音混出' },
-      'anubis-b-temple-smoke-t': { after: '配合进 B 清夹缝与柱后，减少黑屋协防压力', risk: '未遮挡 B 警家左侧与包点死角' },
-      'anubis-b-left-ct-smoke-t': { after: '配合神庙烟夹 B，进包优先清柱后与连接近角', risk: '防 CT 从神庙或水下反摸' },
-      'anubis-a-heaven-smoke-t': { after: '从 A 主推进清包点近角与水下连接口', risk: '防摄像头方向与包点石柱交叉火力' },
-      'anubis-a-camera-smoke-t': { after: '配合天堂烟推进 A 包点，快速抢占包点掩体', risk: '防天堂大狙与水下回防' },
-      'anubis-stairs': { after: '抢水下前点或回防连接架桥下，掌握跳水节奏', risk: '防 T 借烟下水静音摸近角' },
-      'mirage-top-mid-regular-t': { after: '立刻过中路箱子抢下水道或准备货车补 VIP 烟', risk: '防 CT 抢中路前压或 B 小高点架过点' },
-      'mirage-vip-cart-regular-t': { after: '拿稳中路控制权，转下水道、清拱门或夹 B 小', risk: '在货车扔烟时注意拱门与 B 小动静' },
-      'mirage-connector-tspawn-t': { after: '配合中路/VIP 烟安全走 B 小夹 B 或转下水道', risk: '防拱门 CT 提前前压或站 VIP 反架' },
-      'mirage-a-jungle-smoke-t': { after: '配合队友从 A1/A2 推进，优先清三明治与包点近点', risk: '若缺跳台烟，高台仍可直接架 A1 出口' },
-      'mirage-a-stairs-troof-t': { after: '无需跳投直接压进 A1 抢方块，可顺手接屋顶三明治火', risk: '若缺拱门烟，防 Jungle 狙击架 A1 过点' },
-      'mirage-a-stairs-smoke-t': { after: '快速跟进 A1 抢俄罗斯方块，清死角与长箱', risk: '若缺拱门烟，防 Jungle 狙击架过点' },
-      'mirage-a-ct-smoke-t': { after: '出 A1 清包点、三明治与长箱，尽量快速下包', risk: '防警家 CT 站票亭箱子上越烟架枪' },
-      'mirage-b-market-window-t': { after: '随队友冲出 B2 清沙发、包点柱子与超市门', risk: '超市门与白车近角仍可直接架二楼出口' },
-      'mirage-ct-a-ramp-smoke': { after: '回缩警家/三明治/长箱打交叉，拖延进攻等中路协防', risk: '防 T 借烟边静音贴出或配瞬爆闪穿烟' },
-      'mirage-ct-a-palace-smoke': { after: '远程拖延 A2 出口后迅速转防中路或 A 包点', risk: '仅挡 A2，A1 仍需队友盯防' },
-      'inferno-b-coffins-smoke-t': { after: '配合警家烟展开清包点一箱/二箱与三箱', risk: '防棺材后 CT 踩上高箱或直接穿烟' },
-      'inferno-b-ct-boost-smoke-t': { after: '优先清死点、一箱/二箱与棺材，控制 B 包点', risk: '防 CT 从烟边混出或借队友双架观察' },
-      'inferno-a-long-smoke-t': { after: '推进中路或配合侧道/二楼展开打 A', risk: '防链接 CT 借烟反清或草车近点架枪' },
-      'inferno-a-moto-smoke-t': { after: '配合 A1/二楼同步出枪，重点清大坑与包点', risk: '大坑与草车不受此烟影响，务必配闪清点' },
-      'inferno-ct-deep-banana-smoke': { after: '抢下香蕉道前点拿信息或留火雷等二次拖延', risk: '防 T 开局高爆炸烟强抢香蕉道' },
-      'inferno-ct-half-wall-smoke': { after: '配合闪光前压石板拿控，或缩回木桶/车位架点', risk: '防 T 贴右侧墙边静音摸近石板' },
-      'nuke-outside-tred-smoke-t': { after: '配合秘道烟沿烟墙安全压进秘道或骚扰正门', risk: '防 CT 开局前压红箱或正门混烟偷人' },
-      'nuke-outside-secret-smoke-t': { after: '沿红箱近烟快速下秘道切 B，或反架大仓回防', risk: '大仓高点与三楼外侧可能架烟尾缝隙' },
-      'nuke-outside-main': { after: '迅速抢占外场前点，掩护队友下秘道或转正门', risk: '防 CT 红箱位偷人，注意烟起时机' },
-      'nuke-ct-squeaky-heaven': { after: '三楼继续架铁门/黄房与外场正门，保住高点视野', risk: '铁门被雷炸开时防对手配闪强穿烟雾' },
-      'nuke-ct-squeaky-default': { after: '补烟拖延后回防掩体架黄房与铁门烟边', risk: '投掷时注意黄房窗与正门是否已被摸穿' },
-      'cache-a-04-multi-exec-t': { after: '连扔跳台+包后烟后立刻跟进 A 厅，重点清叉车与四箱', risk: '扔双烟耗时长，需防 CT 提前反清 A 厅' },
-      'cache-highway-smoke-t': { after: '控下中路空间，清理近点沙袋与白箱后决定夹 A/转 B', risk: '防 CT 开局双架位或 Z 字狙击架车库' },
-      'cache-garage': { after: '前压中路拿沙袋/管道信息，压制 T 控中节奏', risk: '防 T 炸烟强出车库或架烟边混出' },
-      'cache-ct-a-main-truck': { after: '退回叉车/包点打交叉，拖延 A 厅推进等中路协防', risk: '防 T 借 A 厅烟配闪直接拉出清叉车' },
-      'cache-b-tree-smoke-t': { after: '配合 B 厅进点清二楼与包点柱后，隔断树位回防', risk: '防 B 二楼高点与死点近角交叉火力' },
-      'overpass-ct-monster-ctspawn': { after: '快速落位油桶/短管听工地动静，保留第二波补烟', risk: '防 T 静音摸工地/水下绕短管夹 B' },
-      'overpass-ct-monster-barrels': { after: '二次拖延怪物洞推进，等待 A 区队友协防', risk: '补烟瞬间防短管已失守被侧身偷掉' },
-      'overpass-toilets': { after: '控下气球与游乐场空间，准备组织打 A 或骗防转 B', risk: '防 CT 厕所反清闪或长管前压' },
-      'overpass-heaven': { after: '配合怪物洞/短管同步进 B，重点清油桶、柱子与工地', risk: '防 B 水下与短管近点反架' },
-      'overpass-bins': { after: '配合银行烟推进 A 点，优先清包车与厕所出口', risk: '防 CT 踩垃圾箱或包车近角直架' },
-      'overpass-bank': { after: '跟进包点下包并占领卡车/A 大有利枪位', risk: '防警家楼梯绕后与垃圾箱近点' }
-    };
-
-    function getDefaultTierForMap(slug) {
-      const m = MAPS.find(x => x.slug === slug);
-      if (m && m.priority === 'B') return 'quick';
-      return 'common';
-    }
-
-    function buildDefaultMyZones() {
-      const res = {};
-      for (const m of MAPS) {
-        res[m.slug] = { t: [...m.defaultMyZones.t], ct: [...m.defaultMyZones.ct] };
-      }
-      return res;
-    }
-
-    function loadState() {
-      const defaults = {
-        activeMap: 'ancient',
-        side: 'all',
-        areaFilter: 'all',
-        typeFilter: 'all',
-        fromZone: 'all',
-        myZonesOnly: false,
-        p0Only: false,
-        tierFilter: 'common',
-        srcMode: 'nades-first',
-        clickMode: 'newtab',
-        query: '',
-        favs: [],
-        p0Overrides: {},
-        myZones: buildDefaultMyZones()
-      };
-
-      const raw = localStorage.getItem(STORE_V2);
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          const merged = { ...defaults, ...parsed };
-          // Migrate V2.4/V2.5 tierFilter ('sa'/'s'/'all') -> V2.6 ('quick'/'common'/'all')
-          if (merged.tierFilter === 'sa') merged.tierFilter = getDefaultTierForMap(merged.activeMap);
-          else if (merged.tierFilter === 's') merged.tierFilter = 'quick';
-          else if (!['quick', 'common', 'all'].includes(merged.tierFilter)) merged.tierFilter = 'common';
-          const defZones = buildDefaultMyZones();
-          merged.myZones = { ...defZones, ...(parsed.myZones || {}) };
-          for (const m of MAPS) {
-            if (!merged.myZones[m.slug]) merged.myZones[m.slug] = defZones[m.slug];
-          }
-          return merged;
-        } catch (e) {}
-      }
-
-      try {
-        const oldFavs = JSON.parse(localStorage.getItem(OLD_FAVS) || '[]');
-        const oldPrefs = JSON.parse(localStorage.getItem(OLD_PREFS) || '{}');
-        if (Array.isArray(oldFavs) && oldFavs.length) defaults.favs = oldFavs;
-        if (oldPrefs.srcMode) defaults.srcMode = oldPrefs.srcMode;
-        if (oldPrefs.clickMode) defaults.clickMode = oldPrefs.clickMode;
-      } catch (e) {}
-
-      return defaults;
-    }
-
-    let state = loadState();
-    let cardSourceOverride = {};
-    let cardVariantOverride = {};
-    let activeComboId = null;
-    let advDrawerOpen = false;
-    let currentVisibleList = [];
-    let lbIndex = -1;
 
     const UTIL_INDEX = new Map();
     for (const m of MAPS) {
@@ -3665,95 +2827,97 @@
       }
     }
 
+    // Preserve all existing user localStorage fields (favs, p0Overrides, myZones)
+    let storedRaw = {};
+    function loadState() {
+      const defaults = {
+        activeMap: 'ancient',
+        side: 't',
+        viewMode: 'featured',
+        areaFilter: 'all',
+        typeFilter: 'all',
+        favOnly: false,
+        query: '',
+        favs: []
+      };
+
+      const raw = localStorage.getItem(STORE_V2);
+      if (raw) {
+        try {
+          storedRaw = JSON.parse(raw) || {};
+          const validMap = MAPS.some(m => m.slug === storedRaw.activeMap) ? storedRaw.activeMap : 'ancient';
+          const validSide = (storedRaw.side === 't' || storedRaw.side === 'ct') ? storedRaw.side : 't';
+          return {
+            ...defaults,
+            activeMap: validMap,
+            side: validSide,
+            favs: Array.isArray(storedRaw.favs) ? storedRaw.favs : []
+          };
+        } catch (e) {}
+      }
+
+      try {
+        const oldFavs = JSON.parse(localStorage.getItem(OLD_FAVS) || '[]');
+        if (Array.isArray(oldFavs) && oldFavs.length) defaults.favs = oldFavs;
+      } catch (e) {}
+
+      return defaults;
+    }
+
+    let state = loadState();
+
     function saveState() {
-      const toSave = { ...state };
-      delete toSave.query;
-      localStorage.setItem(STORE_V2, JSON.stringify(toSave));
+      const next = {
+        ...storedRaw,
+        activeMap: state.activeMap,
+        side: state.side,
+        favs: state.favs
+      };
+      storedRaw = next;
+      localStorage.setItem(STORE_V2, JSON.stringify(next));
     }
 
     function isFav(id) { return state.favs.includes(id); }
-    function isP0(u) {
-      return Object.prototype.hasOwnProperty.call(state.p0Overrides, u.id)
-        ? Boolean(state.p0Overrides[u.id])
-        : Boolean(u.personalCore);
+
+    function getImg(u) {
+      return u.nadesImg || u.douyinImg || u.setposImg || '';
     }
 
-    function getActiveSource(u) {
-      if (u.douyinImg && !u.nadesImg && !u.setposImg) return 'douyin';
-      const ov = cardSourceOverride[u.id];
-      if (ov === 'nades' && u.nadesImg) return 'nades';
-      if (ov === 'setpos' && u.setposImg) return 'setpos';
-      if (state.srcMode === 'setpos-first') return u.setposImg ? 'setpos' : 'nades';
-      return u.nadesImg ? 'nades' : 'setpos';
-    }
-    function getActiveImg(u) {
-      const s = getActiveSource(u);
-      return s === 'douyin' ? u.douyinImg : s === 'nades' ? u.nadesImg : u.setposImg;
-    }
-    function getActivePage(u) {
-      const s = getActiveSource(u);
-      return s === 'douyin' ? u.douyinPage : s === 'nades' ? u.nadesPage : u.setposPage;
+    function isSingleSpot(u) {
+      return Boolean(u.nadesImg && u.nadesImg.endsWith('.jpg'));
     }
 
-    function matchesMyZones(u, map) {
-      const cfg = state.myZones[map.slug];
-      if (!cfg) return true;
-      const selected = cfg[u.side] || [];
-      if (!selected.length) return false;
-      return (u.zones || []).some(z => selected.includes(z));
-    }
+    function getCardText(u) {
+      const custom = CARD_COPY[u.id];
+      if (custom) return custom;
 
-    function getSortedUtilities(map) {
-      return [...map.utilities].sort((a, b) => {
-        const tDiff = (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9);
-        if (tDiff !== 0) return tDiff;
-        const p0Diff = (isP0(b) ? 1 : 0) - (isP0(a) ? 1 : 0);
-        if (p0Diff !== 0) return p0Diff;
-        const favDiff = (isFav(b.id) ? 1 : 0) - (isFav(a.id) ? 1 : 0);
-        if (favDiff !== 0) return favDiff;
-        const nDiff = (b.nadesImg ? 1 : 0) - (a.nadesImg ? 1 : 0);
-        if (nDiff !== 0) return nDiff;
-        return (b.proCount ?? -1) - (a.proCount ?? -1);
-      });
-    }
-
-    function matchesTier(u) {
-      if (state.tierFilter === 'quick') return QUICK_PICKS.has(u.id);
-      if (state.tierFilter === 'common') return u.tier === 'S' || u.tier === 'A';
-      return true;
-    }
-
-    function shouldFoldVariants() {
-      return !state.query.trim() && state.typeFilter !== 'insta-smoke' && !activeComboId;
-    }
-
-    function getDisplayUtilitiesForMap(map, ignoreFromZone = false, ignoreFavScope = false) {
-      // If a tactical combo pill is active on the current map, show its exact steps in order
-      if (!ignoreFavScope && activeComboId && state.activeMap === map.slug) {
-        const combo = (MAP_COMBOS[map.slug] || []).find(c => c.id === activeComboId);
-        if (combo) {
-          return combo.ids
-            .map((id, idx) => {
-              const entry = UTIL_INDEX.get(id);
-              return entry ? { u: entry.util, primaryId: id, group: null, stepNum: idx + 1 } : null;
-            })
-            .filter(Boolean);
-        }
+      const title = u.zh.replace(/（[^）]*）/g, '').trim();
+      let meta = '';
+      if (u.type === 'insta-smoke') {
+        meta = u.tech ? `按出生位选 · ${u.tech}` : '按出生位选 · 开局快烟';
+      } else if (u.nadesImg && u.nadesImg.endsWith('.webp')) {
+        meta = `${u.fromZone || '多点位'} · 5 点合集`;
+      } else if (u.douyinImg) {
+        meta = u.tech ? `${u.fromZone || '固定点'} · ${u.tech}` : `${u.fromZone || '固定点'} · 静态合集`;
+      } else {
+        meta = u.tech ? `${u.fromZone || '固定点'} · ${u.tech}` : (u.fromZone || '固定点');
       }
 
-      const fold = shouldFoldVariants();
-      const sorted = getSortedUtilities(map);
-      const out = [];
-      for (const u of sorted) {
-        if (fold && SECONDARY_TO_PRIMARY.has(u.id)) continue;
-        const group = fold ? (GROUP_BY_PRIMARY.get(u.id) || null) : null;
-        const activeId = (group && cardVariantOverride[u.id]) ? cardVariantOverride[u.id] : u.id;
-        const activeUtil = (UTIL_INDEX.get(activeId) || { util: u }).util;
-        // Match against primary in quick/common so switching variant inside card doesn't vanish the card
-        if (!matchesFilter(u, map, ignoreFromZone, ignoreFavScope)) continue;
-        out.push({ u: activeUtil, primaryId: u.id, group, stepNum: null });
-      }
-      return out;
+      const rawDesc = (u.note || '')
+        .replace(/（[^）]*）/g, '')
+        .replace(/！/g, '，')
+        .split(/[。！？]/)[0]
+        .trim();
+      const desc = rawDesc.length > 22 ? rawDesc.slice(0, 21) + '…' : rawDesc;
+      return { title, meta, desc };
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function matchesArea(u) {
@@ -3761,37 +2925,81 @@
       return (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(state.areaFilter));
     }
 
-    function matchesFilter(u, map, ignoreFromZone = false, ignoreFavScope = false) {
-      if (!ignoreFavScope && state.activeMap === 'fav' && !isFav(u.id)) return false;
-      if (!state.query.trim() && (ignoreFavScope || state.activeMap !== 'fav') && !matchesTier(u)) return false;
-      if (state.side !== 'all' && u.side !== state.side) return false;
-      if (!matchesArea(u)) return false;
-      if (state.typeFilter !== 'all' && u.type !== state.typeFilter) return false;
-      if (state.p0Only && !isP0(u)) return false;
-      if (state.myZonesOnly && !matchesMyZones(u, map)) return false;
-      if (!ignoreFromZone && state.fromZone !== 'all' && u.fromZone !== state.fromZone) return false;
-      if (state.srcMode === 'nades-only' && !u.nadesImg) return false;
-
-      if (state.query.trim()) {
-        const q = state.query.trim().toLowerCase();
-        const hay = [
-          map.zh, map.en, map.slug,
-          u.zh, u.en, u.shortLabel, u.subType, u.note, u.fromZone, u.side,
-          u.multiSpot ? '一位多用 一点多用 连招' : '',
-          ...(u.zones || [])
-        ].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+    function getCurrentMap() {
+      return MAPS.find(m => m.slug === state.activeMap) || MAPS[0];
     }
 
-    function layoutRadarPins(items) {
-      const nodes = items.map((u, idx) => ({
-        u, idx,
-        tx: u.land.x, ty: u.land.y,
-        x: u.land.x,  y: u.land.y
-      }));
-      const minDist = 0.056;
+    function sortAllItems(list) {
+      return [...list].sort((a, b) => {
+        const fDiff = (FEATURED_SET.has(b.id) ? 1 : 0) - (FEATURED_SET.has(a.id) ? 1 : 0);
+        if (fDiff !== 0) return fDiff;
+        const favDiff = (isFav(b.id) ? 1 : 0) - (isFav(a.id) ? 1 : 0);
+        if (favDiff !== 0) return favDiff;
+        const sDiff = (isSingleSpot(b) ? 1 : 0) - (isSingleSpot(a) ? 1 : 0);
+        if (sDiff !== 0) return sDiff;
+        const tDiff = (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9);
+        if (tDiff !== 0) return tDiff;
+        return (b.proCount ?? -1) - (a.proCount ?? -1);
+      });
+    }
+
+    function getVisibleItems(map) {
+      const q = state.query.trim().toLowerCase();
+
+      if (q) {
+        const matchItem = (u, mp) => {
+          const copy = getCardText(u);
+          const hay = [
+            mp.zh, mp.en, mp.slug,
+            u.zh, u.en, u.shortLabel, u.subType, u.note, u.fromZone, u.tech,
+            copy.title, copy.meta, copy.desc,
+            ...(u.zones || [])
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        };
+
+        const mapSideHits = map.utilities.filter(u => u.side === state.side && matchItem(u, map));
+        if (mapSideHits.length) {
+          return { items: sortAllItems(mapSideHits).map(u => ({ u, map })), isFeatured: false, isSearch: true, crossMap: false };
+        }
+        const mapAnyHits = map.utilities.filter(u => matchItem(u, map));
+        if (mapAnyHits.length) {
+          return { items: sortAllItems(mapAnyHits).map(u => ({ u, map })), isFeatured: false, isSearch: true, crossMap: false };
+        }
+        const globalHits = [];
+        for (const mp of MAPS) {
+          for (const u of mp.utilities) {
+            if (matchItem(u, mp)) globalHits.push({ u, map: mp });
+          }
+        }
+        return { items: globalHits, isFeatured: false, isSearch: true, crossMap: true };
+      }
+
+      if (state.viewMode === 'featured') {
+        const ids = (FEATURED_BY_MAP[map.slug] && FEATURED_BY_MAP[map.slug][state.side]) || [];
+        const list = ids
+          .map(id => UTIL_INDEX.get(id)?.util)
+          .filter(Boolean)
+          .map(u => ({ u, map }));
+        return { items: list, isFeatured: true, isSearch: false, crossMap: false };
+      }
+
+      const list = map.utilities.filter(u => {
+        if (u.side !== state.side) return false;
+        if (!matchesArea(u)) return false;
+        if (state.typeFilter !== 'all' && u.type !== state.typeFilter) return false;
+        if (state.favOnly && !isFav(u.id)) return false;
+        return true;
+      });
+      return { items: sortAllItems(list).map(u => ({ u, map })), isFeatured: false, isSearch: false, crossMap: false };
+    }
+
+    function layoutRadarPins(entries, isFeatured) {
+      const nodes = entries
+        .map((e, idx) => e.u.land ? { u: e.u, idx, tx: e.u.land.x, ty: e.u.land.y, x: e.u.land.x, y: e.u.land.y } : null)
+        .filter(Boolean);
+
+      const minDist = isFeatured ? 0.085 : 0.064;
       for (let iter = 0; iter < 28; iter++) {
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
@@ -3815,823 +3023,338 @@
         for (const n of nodes) {
           n.x += (n.tx - n.x) * 0.09;
           n.y += (n.ty - n.y) * 0.09;
-          n.x = Math.max(0.055, Math.min(0.945, n.x));
-          n.y = Math.max(0.055, Math.min(0.920, n.y));
+          n.x = Math.max(0.08, Math.min(0.92, n.x));
+          n.y = Math.max(0.08, Math.min(0.90, n.y));
         }
       }
-      // Greedy label collision avoidance so sparse filters show all labels & dense views stay clean
+
       const placed = [];
       for (const n of nodes) {
-        const lbl = n.u.shortLabel || n.u.zh;
-        const halfW = Math.min(0.14, Math.max(0.065, lbl.length * 0.017));
-        const box = { x0: n.x - halfW, x1: n.x + halfW, y0: n.y + 0.024, y1: n.y + 0.082 };
+        if (isFeatured) {
+          n.showLabel = true;
+          continue;
+        }
+        const lbl = getCardText(n.u).title;
+        const halfW = Math.min(0.15, Math.max(0.065, lbl.length * 0.018));
+        const box = { x0: n.x - halfW, x1: n.x + halfW, y0: n.y + 0.03, y1: n.y + 0.095 };
         const collides = placed.some(b => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
-        n.showLabel = !collides || nodes.length <= 6;
+        n.showLabel = !collides || nodes.length <= 5;
         if (n.showLabel) placed.push(box);
       }
       return nodes;
     }
 
-    function esc(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     // =========================================================================
-    // RENDER: MAP BAR + FROM-ZONE SELECT + STATUS STRIP
+    // RENDER
     // =========================================================================
-    function renderMapBar() {
-      const bar = document.getElementById('mapBar');
-      const totalAll = MAPS.reduce((s, m) => s + getDisplayUtilitiesForMap(m, true, true).length, 0);
-
-      let html = `
-        <button class="map-tab ${state.activeMap === 'all' ? 'active' : ''}" data-map="all" title="快捷键 0">
-          <span class="map-name">🔥 全图总览</span>
-          <span class="map-key">0</span>
-          <span class="map-badge">${totalAll}</span>
+    function renderSidebar() {
+      const list = document.getElementById('mapList');
+      list.innerHTML = MAPS.map(m => `
+        <button class="map-item ${m.slug === state.activeMap ? 'active' : ''}" data-map="${m.slug}">
+          <img src="${m.icon}" alt="" />
+          <span>${esc(m.zh)}</span>
         </button>
-        <button class="map-tab ${state.activeMap === 'fav' ? 'active' : ''}" data-map="fav">
-          <span class="map-name">⭐ 我的收藏</span>
-          <span class="map-badge">${state.favs.length}</span>
-        </button>
-        <div class="sidebar-divider"></div>
-      `;
+      `).join('');
 
-      MAPS.forEach((m, idx) => {
-        const isCur = state.activeMap === m.slug;
-        const count = getDisplayUtilitiesForMap(m, !isCur, true).length;
-
-        html += `
-          <button class="map-tab ${isCur ? 'active' : ''}" data-map="${m.slug}" title="快捷键 ${idx + 1} · ${esc(m.roleSummary)}">
-            <img src="${m.icon}" alt="" />
-            <span class="pri-tag pri-${m.priority}">${m.priority}</span>
-            <span class="map-name">${m.zh}</span>
-            <span class="map-key">${idx + 1}</span>
-            <span class="map-badge">${count}</span>
-          </button>
-        `;
-      });
-
-      bar.innerHTML = html;
-      bar.querySelectorAll('.map-tab').forEach(btn => {
+      list.querySelectorAll('.map-item').forEach(btn => {
         btn.addEventListener('click', () => {
-          selectMap(btn.dataset.map);
+          state.activeMap = btn.dataset.map;
+          state.viewMode = 'featured';
+          state.areaFilter = 'all';
+          state.typeFilter = 'all';
+          state.favOnly = false;
+          state.query = '';
+          document.getElementById('searchInput').value = '';
+          saveState();
+          render();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
     }
 
-    function selectMap(slug) {
-      state.activeMap = slug;
-      state.fromZone = 'all';
-      activeComboId = null;
-      if (slug !== 'all' && slug !== 'fav' && state.tierFilter !== 'all') {
-        state.tierFilter = getDefaultTierForMap(slug);
-      }
-      saveState();
-      syncTopControls();
-      render();
-    }
+    function syncControls() {
+      const isAll = state.viewMode === 'all' && !state.query.trim();
+      document.body.classList.toggle('mode-all', isAll);
+      document.getElementById('allFilterBar').classList.toggle('visible', isAll);
 
-    function renderFromZoneSelect() {
-      const sel = document.getElementById('fromZoneSelect');
-      const mapsScope = (state.activeMap === 'all' || state.activeMap === 'fav')
-        ? MAPS
-        : MAPS.filter(m => m.slug === state.activeMap);
+      document.querySelectorAll('[data-side]').forEach(btn => {
+        const s = btn.dataset.side;
+        btn.classList.toggle('active-t', s === 't' && state.side === 't');
+        btn.classList.toggle('active-ct', s === 'ct' && state.side === 'ct');
+      });
 
-      const zoneCounts = new Map();
-      for (const m of mapsScope) {
-        for (const u of m.utilities) {
-          if (!matchesFilter(u, m, true)) continue;
-          const fz = u.fromZone || '未分组';
-          zoneCounts.set(fz, (zoneCounts.get(fz) || 0) + 1);
-        }
+      const allBtn = document.getElementById('allToggleBtn');
+      if (state.viewMode === 'all') {
+        allBtn.textContent = '← 返回精选';
+        allBtn.classList.add('active');
+      } else {
+        allBtn.textContent = '全部道具';
+        allBtn.classList.remove('active');
       }
 
-      if (state.fromZone !== 'all' && !zoneCounts.has(state.fromZone)) {
-        state.fromZone = 'all';
-      }
+      document.getElementById('searchClear').classList.toggle('visible', Boolean(state.query.trim()));
 
-      let opts = `<option value="all">📍 全部起点区域</option>`;
-      [...zoneCounts.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([z, cnt]) => {
-          opts += `<option value="${esc(z)}" ${state.fromZone === z ? 'selected' : ''}>起点：${esc(z)} (${cnt})</option>`;
-        });
-      sel.innerHTML = opts;
+      document.querySelectorAll('[data-area]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.area === state.areaFilter);
+      });
+      document.querySelectorAll('[data-type]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === state.typeFilter);
+      });
+      document.getElementById('favOnlyBtn').classList.toggle('active', state.favOnly);
     }
 
-    function renderStatusStrip() {
-      document.getElementById('statusStrip').innerHTML = `
-        <div>当前显示 <strong>${currentVisibleList.length}</strong> 个道具 · 本地高清 1920px 离线秒开 · <span style="color:var(--text-dim);">图源统计抓取：${STATS_CAPTURED_AT}</span></div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);"><kbd>/</kbd> 搜索 · <kbd>1-8</kbd> 切图 · <kbd>0</kbd> 全图 · 点图即开大图</div>
-      `;
-    }
-
-    // =========================================================================
-    // RENDER: UTILITY CARD
-    // =========================================================================
-    function renderCard(u, map, opts = {}) {
-      const { primaryId = u.id, group = null, stepNum = null } = opts;
-      const src = getActiveSource(u);
-      const imgPath = getActiveImg(u);
-      const hasBoth = Boolean(u.nadesImg && u.setposImg);
+    function renderCard(entry, idx, isFeatured, showMapPrefix) {
+      const { u, map } = entry;
+      const img = getImg(u);
+      const copy = getCardText(u);
       const fav = isFav(u.id);
-      const p0 = isP0(u);
-      const tMeta = TYPE_META[u.type] || TYPE_META.smoke;
-
-      const sideCls = u.side === 't' ? 'badge-t' : 'badge-ct';
-      const sideTxt = u.side === 't' ? 'T' : 'CT';
-      const srcBadge = src === 'douyin'
-        ? `<span class="badge badge-douyin">抖音收藏</span>`
-        : src === 'nades'
-          ? `<span class="badge badge-nades">nades.ai</span>`
-          : `<span class="badge badge-setpos">setpos.gg</span>`;
-
-      const hoverText = state.clickMode === 'newtab' ? '↗ 新标签开 1920px 大图' : '🔍 页内全屏查看大图';
-      const thumbOpen = state.clickMode === 'newtab'
-        ? `<a class="thumb-wrap" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer">`
-        : `<div class="thumb-wrap" data-lb-open="${esc(u.id)}">`;
-      const thumbClose = state.clickMode === 'newtab' ? `</a>` : `</div>`;
-
-      let tipHtml = '';
-      if (u.flashMeta) {
-        tipHtml = `
-          <div class="tactical-tip flash-tip">
-            <span>⚡ ${esc(u.flashMeta.solo)}</span>
-            <span>时机：${esc(u.flashMeta.timing)}</span>
-            <span>后续：${esc(u.flashMeta.followUp)}</span>
-          </div>
-        `;
-      } else if (u.mollyMeta) {
-        tipHtml = `
-          <div class="tactical-tip molly-tip">
-            <span>🔥 ${esc(u.mollyMeta.role)}</span>
-            <span>注意：${esc(u.mollyMeta.checkLeft)}</span>
-          </div>
-        `;
-      } else if (SMOKE_TIPS[u.id]) {
-        const st = SMOKE_TIPS[u.id];
-        tipHtml = `
-          <div class="tactical-tip smoke-tip">
-            <span>💨 投后：${esc(st.after)}</span>
-            <span>风险：${esc(st.risk)}</span>
-          </div>
-        `;
-      }
-
-      let variantHtml = '';
-      if (group && group.variants.length > 1) {
-        variantHtml = `
-          <div class="variant-bar">
-            <span class="variant-bar-lbl">同落点切换:</span>
-            ${group.variants.map(v => `
-              <button class="var-chip ${v.id === u.id ? 'active' : ''}" data-var-primary="${esc(primaryId)}" data-var-id="${esc(v.id)}">${esc(v.label)}</button>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      const proTxt = typeof u.proCount === 'number'
-        ? `职业 ${u.proCount.toLocaleString()} 次 · ${u.statsSource}`
-        : `来源 ${u.statsSource}`;
-      const spawnTxt = u.spawns && u.spawns.length ? `身位 ${u.spawns.join(',')}` : '';
+      const sideCls = u.side === 't' ? 'side-t' : 'side-ct';
+      const displayTitle = showMapPrefix ? `${map.zh} · ${copy.title}` : copy.title;
 
       return `
-        <article class="util-card ${p0 ? 'is-p0' : ''}" data-util-id="${esc(u.id)}">
-          ${thumbOpen}
-            <img src="${esc(imgPath)}" alt="${esc(map.zh)} ${esc(u.zh)}" loading="lazy" />
-            <div class="thumb-overlay-top">
-              <div class="badges">
-                ${stepNum ? `<span class="badge badge-step">步骤 ${stepNum}</span>` : ''}
-                ${QUICK_PICKS.has(primaryId) ? `<span class="badge badge-tier-S">速成</span>` : `<span class="badge badge-tier-${esc(u.tier || 'B')}">${esc(u.tier || 'B')}级</span>`}
-                ${u.multiSpot ? `<span class="badge badge-combo">🎯 一位多用</span>` : ''}
-                <span class="badge ${sideCls}">${sideTxt}</span>
-                <span class="badge ${tMeta.cls}">${esc(u.subType || tMeta.label)}</span>
-              </div>
-              ${srcBadge}
-            </div>
-            <div class="thumb-hover-hint"><span class="hint-pill">${hoverText}</span></div>
-          ${thumbClose}
-
+        <article class="card" data-idx="${idx}">
+          <a class="card-thumb" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
+            <img src="${esc(img)}" alt="${esc(displayTitle)}" loading="lazy" />
+          </a>
           <div class="card-body">
-            <div class="card-title-row">
-              ${state.clickMode === 'newtab'
-                ? `<a class="card-title" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer">${esc(u.zh)}<span class="en-call">${esc(u.en)}</span></a>`
-                : `<div class="card-title" data-lb-open="${esc(u.id)}">${esc(u.zh)}<span class="en-call">${esc(u.en)}</span></div>`
-              }
-              <button class="fav-btn ${fav ? 'is-fav' : ''}" data-fav="${esc(u.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+            <div class="card-row1">
+              <a class="card-title-link" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
+                ${isFeatured ? `<span class="step-badge ${sideCls}">${idx + 1}</span>` : ''}
+                <span class="card-title">${esc(displayTitle)}</span>
+              </a>
+              <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(u.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
             </div>
-
-            <div class="card-note">${esc(u.note)}</div>
-            ${tipHtml}
-            ${variantHtml}
-
-            <div class="card-meta">
-              <span class="meta-pill">起点:${esc(u.fromZone)} → ${esc((u.zones || []).join('/'))}</span>
-              <span class="meta-pill ${typeof u.proCount === 'number' ? 'pro' : ''}" title="数据抓取日期：${STATS_CAPTURED_AT}">${proTxt}</span>
-              ${spawnTxt ? `<span class="meta-pill">${esc(spawnTxt)}</span>` : ''}
-              ${u.tech ? `<span class="meta-pill">${esc(u.tech)}</span>` : ''}
-            </div>
-
-            <div class="card-actions">
-              <a class="btn-act primary" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer">↗ 新标签大图</a>
-              <button class="btn-act" data-lb-open="${esc(u.id)}">🔍 全屏</button>
-              ${hasBoth ? `
-                <button class="btn-act" data-swap-src="${esc(u.id)}" title="切换 nades.ai / setpos.gg 两套本地大图">
-                  ⇄ ${src === 'nades' ? 'setpos' : 'nades'}
-                </button>
-              ` : ''}
-              <button class="btn-act ${p0 ? 'p0-on' : ''}" data-toggle-p0="${esc(u.id)}" title="加入/移出「个人必学 P0」">P0</button>
-              <a class="btn-act" style="margin-left:auto;" href="${esc(getActivePage(u))}" target="_blank" rel="noopener noreferrer" title="打开原网站看视频">原页 ↗</a>
-            </div>
+            <a class="card-sub-link" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
+              <div class="card-meta">${esc(copy.meta)}</div>
+              <div class="card-desc">${esc(copy.desc)}</div>
+            </a>
           </div>
         </article>
       `;
     }
 
-    function renderComboBar(map) {
-      const combos = MAP_COMBOS[map.slug];
-      if (!combos || !combos.length) return '';
-      const active = combos.find(c => c.id === activeComboId);
-      const pills = combos.map(c => `
-        <button class="combo-pill ${c.id === activeComboId ? 'active' : ''}" data-combo-id="${esc(c.id)}">
-          <span class="combo-kind kind-${esc(c.kind)}">${esc(c.kindText)}</span>
-          <span>${esc(c.title)}</span>
-        </button>
-      `).join('');
+    function renderWorkspace() {
+      const map = getCurrentMap();
+      const { items, isFeatured, isSearch, crossMap } = getVisibleItems(map);
+      const sideText = state.side === 't' ? 'T 进攻' : 'CT 防守';
+      const sideWordCls = state.side === 't' ? 'side-word-t' : 'side-word-ct';
 
-      const detailHtml = active ? `
-        <div class="combo-detail">
-          <div class="combo-detail-row"><span class="combo-detail-tag tag-flow">推荐流程</span><span>${esc(active.flow)}</span></div>
-          <div class="combo-detail-row"><span class="combo-detail-tag tag-risk">局势/风险</span><span>${esc(active.risk)}</span></div>
-          ${active.sheetImg ? `<div class="combo-detail-row" style="margin-top:2px;"><a class="btn-act primary" href="${esc(active.sheetImg)}" target="_blank" rel="noopener noreferrer">🖼 一图流查看整套控图套餐大图 ↗</a></div>` : ''}
-        </div>
-      ` : '';
+      const titleEl = document.getElementById('viewTitle');
+      if (isSearch) {
+        titleEl.innerHTML = crossMap
+          ? `全图搜索「${esc(state.query.trim())}」`
+          : `${esc(map.zh)} · 搜索「${esc(state.query.trim())}」`;
+      } else if (isFeatured) {
+        titleEl.innerHTML = `${esc(map.zh)} · <span class="${sideWordCls}">${sideText}精选</span>`;
+      } else {
+        titleEl.innerHTML = `${esc(map.zh)} · <span class="${sideWordCls}">${sideText}全部道具</span>`;
+      }
 
-      return `
-        <div class="combo-strip">
-          <div class="combo-pills">
-            <span class="combo-label">⚡ 速打组合：</span>
-            ${pills}
-            ${active ? `<button class="btn-act" data-combo-clear="1" style="margin-left:auto;">✕ 显示全部</button>` : ''}
-          </div>
-          ${detailHtml}
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // RENDER: BROWSE VIEW
-    // =========================================================================
-    function renderBrowse() {
-      const root = document.getElementById('contentRoot');
-      currentVisibleList = [];
-
-      if (state.activeMap !== 'all' && state.activeMap !== 'fav') {
-        const map = MAPS.find(m => m.slug === state.activeMap);
-        if (!map) return;
-
-        const entries = getDisplayUtilitiesForMap(map);
-        entries.forEach(e => currentVisibleList.push({ util: e.u, map }));
-
-        const radarItems = entries.filter(e => e.u.land && typeof e.u.land.x === 'number');
-        const stepById = new Map(entries.filter(e => e.stepNum).map(e => [e.u.id, e.stepNum]));
-        let radarHtml = '';
-
-        if (map.radar) {
-          const placedPins = layoutRadarPins(radarItems.map(e => e.u));
-          const pinsHtml = placedPins.map(({ u, x, y, showLabel }) => {
-            const left = (x * 100).toFixed(2);
-            const top = (y * 100).toFixed(2);
-            const imgPath = getActiveImg(u);
-            const p0Cls = isP0(u) ? 'is-p0' : '';
-            const comboCls = u.multiSpot ? 'is-combo' : '';
-            const lblCls = showLabel ? '' : 'label-hidden';
-            const tMeta = TYPE_META[u.type] || TYPE_META.smoke;
-            const stNum = stepById.get(u.id);
-            const dotGlyph = stNum ? String(stNum) : (u.multiSpot ? '双' : (tMeta.pin || '烟'));
-            const titleSuffix = state.clickMode === 'newtab' ? '新标签开大图' : '全屏查看大图';
-            if (state.clickMode === 'newtab') {
-              return `
-                <a class="radar-pin side-${u.side} type-${u.type} ${p0Cls} ${comboCls} ${lblCls}" href="${esc(imgPath)}" target="_blank" rel="noopener noreferrer"
-                   data-util-id="${esc(u.id)}" style="left:${left}%;top:${top}%;" title="[${esc(u.tier)}级] ${esc(u.zh)} — ${titleSuffix}">
-                  <span class="pin-dot">${dotGlyph}</span>
-                  <span class="pin-label">${esc(u.shortLabel || u.zh)}</span>
-                </a>
-              `;
-            }
-            return `
-              <div class="radar-pin side-${u.side} type-${u.type} ${p0Cls} ${comboCls} ${lblCls}" data-util-id="${esc(u.id)}" data-lb-open="${esc(u.id)}"
-                   style="left:${left}%;top:${top}%;" title="[${esc(u.tier)}级] ${esc(u.zh)} — ${titleSuffix}">
-                <span class="pin-dot">${dotGlyph}</span>
-                <span class="pin-label">${esc(u.shortLabel || u.zh)}</span>
-              </div>
-            `;
-          }).join('');
-
-          const radarScopeTag = activeComboId ? ' · 组合模式' : (state.areaFilter !== 'all' ? ` · ${AREA_LABELS[state.areaFilter]}` : '');
-          radarHtml = `
-            <aside class="radar-panel">
-              <div class="radar-head">
-                <div class="radar-title">
-                  <img src="${map.icon}" alt="" />
-                  <span>${map.zh} · ${map.en}</span>
-                  <span class="pri-tag pri-${map.priority}">${map.priority}</span>
-                </div>
-                <span style="font-size:11px;color:var(--nades);font-weight:700;">${radarItems.length} 个落点${radarScopeTag}</span>
-              </div>
-              <div class="radar-role-note">${esc(map.roleSummary)}</div>
-              <div class="radar-stage">
-                <img class="radar-svg" src="${map.radar}" alt="${map.en} 雷达图" />
-                ${pinsHtml}
-              </div>
-              <div class="radar-foot">
-                <span>🟠T 🔵CT · 快/烟/闪/火/雷 · 悬停显名</span>
-                <div style="display:flex;gap:4px;">
-                  <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades ↗</a>
-                  ${map.setposHub ? `<a class="btn-act" href="${map.setposHub}" target="_blank" rel="noopener noreferrer">setpos ↗</a>` : ''}
-                </div>
-              </div>
-            </aside>
-          `;
-        }
-
-        const comboBarHtml = renderComboBar(map);
-        const cardsHtml = entries.length
-          ? `<div class="util-grid">${entries.map(e => renderCard(e.u, map, e)).join('')}</div>`
-          : `<div class="empty-state">当前筛选条件下暂无道具，试试切到「🔥 常用 / 全部」或清除筛选条件。</div>`;
-
-        root.innerHTML = `
-          <div class="map-split ${map.radar ? '' : 'no-radar'}">
-            ${radarHtml}
-            <section>
-              ${comboBarHtml}
-              ${cardsHtml}
-            </section>
+      let cardsHtml = '';
+      if (items.length) {
+        cardsHtml = items.map((entry, idx) => renderCard(entry, idx, isFeatured, crossMap)).join('');
+      } else if (isFeatured) {
+        const allSideCount = map.utilities.filter(u => u.side === state.side).length;
+        cardsHtml = `
+          <div class="empty-box">
+            <p>${esc(map.zh)} ${sideText}暂未替换为单点特写图</p>
+            ${allSideCount ? `<button class="empty-btn" id="jumpAllBtn">查看全部 ${sideText}道具</button>` : ''}
           </div>
         `;
       } else {
-        const sections = [];
-        for (const map of MAPS) {
-          const entries = getDisplayUtilitiesForMap(map);
-          if (!entries.length) continue;
-          entries.forEach(e => currentVisibleList.push({ util: e.u, map }));
-
-          sections.push(`
-            <section class="map-section">
-              <div class="map-section-head">
-                <div class="map-section-title" data-jump-map="${map.slug}" title="进入 ${map.zh} 单图雷达视图">
-                  <img src="${map.icon}" alt="" />
-                  <span class="pri-tag pri-${map.priority}">${map.priority}</span>
-                  <h2>${map.zh}</h2>
-                  <span class="en">${map.en}</span>
-                  <span class="badge badge-map">${entries.length} 个道具</span>
-                  <span style="font-size:11.5px;color:var(--text-dim);">${esc(map.roleSummary)}</span>
-                </div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  ${map.radar ? `<button class="btn-act" data-jump-map="${map.slug}">🗺 雷达视图</button>` : ''}
-                  <a class="btn-act nades" href="${map.nadesHub}" target="_blank" rel="noopener noreferrer">nades.ai ↗</a>
-                </div>
-              </div>
-              <div class="util-grid">${entries.map(e => renderCard(e.u, map, e)).join('')}</div>
-            </section>
-          `);
-        }
-
-        if (!sections.length) {
-          root.innerHTML = `<div class="empty-state">${
-            state.activeMap === 'fav'
-              ? '还没有收藏道具，点击卡片右上角的 ☆ 即可收藏。'
-              : '没有匹配当前筛选条件的道具，请尝试切到「常用 / 全部」或清空搜索词。'
-          }</div>`;
-        } else {
-          root.innerHTML = sections.join('');
-        }
+        cardsHtml = `
+          <div class="empty-box">
+            <p>当前条件下没有匹配的道具</p>
+            <button class="empty-btn" id="resetFilterBtn">清空筛选</button>
+          </div>
+        `;
       }
-    }
 
-    // =========================================================================
-    // DYNAMIC EVENTS
-    // =========================================================================
-    function bindDynamicEvents() {
-      document.querySelectorAll('[data-fav]').forEach(btn => {
+      const ws = document.getElementById('workspace');
+      ws.classList.toggle('no-radar', crossMap);
+
+      let radarHtml = '';
+      if (!crossMap) {
+        const pins = layoutRadarPins(items, isFeatured);
+        const pinsHtml = pins.map(n => {
+          const img = getImg(n.u);
+          const copy = getCardText(n.u);
+          const sideCls = n.u.side === 't' ? 'side-t' : 'side-ct';
+          const glyph = isFeatured ? String(n.idx + 1) : (TYPE_PIN[n.u.type] || '烟');
+          return `
+            <a class="radar-pin"
+               data-idx="${n.idx}"
+               href="${esc(img)}"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="left:${(n.x * 100).toFixed(2)}%;top:${(n.y * 100).toFixed(2)}%;"
+               title="${esc(copy.title)}">
+              <span class="pin-dot ${isFeatured ? '' : 'small'} ${sideCls}">${glyph}</span>
+              <span class="pin-label ${n.showLabel ? '' : 'hide-idle'}">${esc(copy.title)}</span>
+            </a>
+          `;
+        }).join('');
+
+        radarHtml = `
+          <div class="radar-panel">
+            <div class="radar-frame">
+              <img src="${esc(map.radar)}" alt="${esc(map.zh)} 雷达图" />
+              ${pinsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = `
+        ${radarHtml}
+        <div class="cards-grid ${isFeatured ? '' : 'all-grid'}">
+          ${cardsHtml}
+        </div>
+      `;
+
+      ws.querySelectorAll('[data-fav]').forEach(btn => {
         btn.addEventListener('click', e => {
+          e.preventDefault();
           e.stopPropagation();
           const id = btn.dataset.fav;
           if (isFav(id)) state.favs = state.favs.filter(x => x !== id);
           else state.favs.push(id);
           saveState();
-          render();
+          renderWorkspace();
         });
       });
 
-      document.querySelectorAll('[data-toggle-p0]').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          const id = btn.dataset.toggleP0;
-          const entry = UTIL_INDEX.get(id);
-          if (!entry) return;
-          state.p0Overrides[id] = !isP0(entry.util);
-          saveState();
-          render();
-        });
-      });
-
-      document.querySelectorAll('[data-swap-src]').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          const id = btn.dataset.swapSrc;
-          const entry = UTIL_INDEX.get(id);
-          if (!entry) return;
-          cardSourceOverride[id] = getActiveSource(entry.util) === 'nades' ? 'setpos' : 'nades';
-          render();
-        });
-      });
-
-      document.querySelectorAll('[data-lb-open]').forEach(el => {
-        el.addEventListener('click', e => {
-          e.stopPropagation();
-          const id = el.dataset.lbOpen;
-          const idx = currentVisibleList.findIndex(x => x.util.id === id);
-          if (idx >= 0) openLightbox(idx);
-        });
-      });
-
-      document.querySelectorAll('[data-jump-map]').forEach(el => {
-        el.addEventListener('click', () => {
-          selectMap(el.dataset.jumpMap);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-
-      document.querySelectorAll('[data-var-primary]').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          cardVariantOverride[btn.dataset.varPrimary] = btn.dataset.varId;
-          render();
-        });
-      });
-
-      document.querySelectorAll('[data-combo-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cid = btn.dataset.comboId;
-          activeComboId = (activeComboId === cid) ? null : cid;
-          render();
-        });
-      });
-
-      document.querySelectorAll('[data-combo-clear]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeComboId = null;
-          render();
-        });
-      });
-
-      const syncHover = (id, active) => {
-        document.querySelectorAll(`[data-util-id="${CSS.escape(id)}"]`).forEach(el => {
-          el.classList.toggle('highlighted', active);
+      const setHighlight = (idx, on) => {
+        ws.querySelectorAll(`[data-idx="${idx}"]`).forEach(el => {
+          el.classList.toggle('highlight', on);
         });
       };
-      document.querySelectorAll('.util-card[data-util-id], .radar-pin[data-util-id]').forEach(el => {
-        el.addEventListener('mouseenter', () => syncHover(el.dataset.utilId, true));
-        el.addEventListener('mouseleave', () => syncHover(el.dataset.utilId, false));
+      ws.querySelectorAll('.card[data-idx], .radar-pin[data-idx]').forEach(el => {
+        const idx = el.dataset.idx;
+        el.addEventListener('mouseenter', () => setHighlight(idx, true));
+        el.addEventListener('mouseleave', () => setHighlight(idx, false));
       });
-    }
 
-    // =========================================================================
-    // FULLSCREEN LIGHTBOX
-    // =========================================================================
-    const lbModal = document.getElementById('lightboxModal');
-    const lbStage = document.getElementById('lbStage');
-    const lbImg = document.getElementById('lbImg');
-
-    function renderLightbox() {
-      if (lbIndex < 0 || lbIndex >= currentVisibleList.length) return;
-      const { util: u, map } = currentVisibleList[lbIndex];
-      const src = getActiveSource(u);
-      const imgPath = getActiveImg(u);
-      const tMeta = TYPE_META[u.type] || TYPE_META.smoke;
-
-      const lbSrcCls = src === 'douyin' ? 'badge-douyin' : src === 'nades' ? 'badge-nades' : 'badge-setpos';
-      const lbSrcTxt = src === 'douyin' ? '抖音收藏' : src === 'nades' ? 'nades.ai' : 'setpos.gg';
-      document.getElementById('lbBadges').innerHTML = `
-        <span class="badge badge-tier-${esc(u.tier || 'B')}">${esc(u.tier || 'B')}级</span>
-        ${u.multiSpot ? `<span class="badge badge-combo">🎯 一位多用</span>` : ''}
-        ${isP0(u) ? `<span class="badge badge-p0">★ P0</span>` : ''}
-        <span class="badge ${u.side === 't' ? 'badge-t' : 'badge-ct'}">${u.side === 't' ? 'T' : 'CT'}</span>
-        <span class="badge ${tMeta.cls}">${esc(u.subType || tMeta.label)}</span>
-        <span class="badge ${lbSrcCls}">${lbSrcTxt}</span>
-      `;
-      document.getElementById('lbTitle').textContent = `${map.zh} · ${u.zh} (${u.en})`;
-      const parts = [`起点:${u.fromZone}`];
-      if (u.spawns?.length) parts.push(`身位:${u.spawns.join(',')}`);
-      if (typeof u.proCount === 'number') parts.push(`职业 ${u.proCount.toLocaleString()} 次`);
-      parts.push(`${lbIndex + 1} / ${currentVisibleList.length}`);
-      document.getElementById('lbSub').textContent = parts.join(' · ');
-
-      const togSrc = document.getElementById('lbToggleSource');
-      if (u.nadesImg && u.setposImg) {
-        togSrc.style.display = 'inline-flex';
-        togSrc.textContent = src === 'nades' ? '⇄ 切 setpos.gg' : '⇄ 切 nades.ai';
-      } else {
-        togSrc.style.display = 'none';
-      }
-
-      lbStage.classList.remove('zoomed');
-      document.getElementById('lbZoomBtn').textContent = '🔎 1:1 原始像素';
-      lbImg.src = imgPath;
-      document.getElementById('lbNewTabImg').href = imgPath;
-      document.getElementById('lbSourcePage').href = getActivePage(u);
-    }
-
-    function openLightbox(idx) {
-      lbIndex = idx;
-      renderLightbox();
-      lbModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      lbModal.classList.remove('open');
-      document.body.style.overflow = '';
-      lbIndex = -1;
-    }
-
-    document.getElementById('lbToggleSource').addEventListener('click', () => {
-      if (lbIndex < 0) return;
-      const u = currentVisibleList[lbIndex].util;
-      cardSourceOverride[u.id] = getActiveSource(u) === 'nades' ? 'setpos' : 'nades';
-      renderLightbox();
-      render();
-    });
-
-    function toggleZoom() {
-      const z = lbStage.classList.toggle('zoomed');
-      document.getElementById('lbZoomBtn').textContent = z ? '🔎 适应屏幕' : '🔎 1:1 原始像素';
-    }
-    lbImg.addEventListener('click', toggleZoom);
-    document.getElementById('lbZoomBtn').addEventListener('click', toggleZoom);
-    document.getElementById('lbClose').addEventListener('click', closeLightbox);
-    lbStage.addEventListener('click', e => { if (e.target === lbStage) closeLightbox(); });
-    document.getElementById('lbPrev').addEventListener('click', () => {
-      if (!currentVisibleList.length) return;
-      lbIndex = (lbIndex - 1 + currentVisibleList.length) % currentVisibleList.length;
-      renderLightbox();
-    });
-    document.getElementById('lbNext').addEventListener('click', () => {
-      if (!currentVisibleList.length) return;
-      lbIndex = (lbIndex + 1) % currentVisibleList.length;
-      renderLightbox();
-    });
-
-    // =========================================================================
-    // PERSONAL POSITIONS CONFIG MODAL
-    // =========================================================================
-    const posModal = document.getElementById('posModal');
-
-    function renderPosModal() {
-      const body = document.getElementById('posModalBody');
-      body.innerHTML = MAPS.map(m => {
-        const cfg = state.myZones[m.slug] || m.defaultMyZones;
-        const mkRow = (side, label, badgeCls) => `
-          <div class="pos-side-row">
-            <span class="badge ${badgeCls}" style="min-width:52px;text-align:center;">${label}</span>
-            ${m.allZones.map(z => {
-              const checked = (cfg[side] || []).includes(z);
-              return `
-                <label class="zone-chk ${checked ? 'checked' : ''}">
-                  <input type="checkbox" data-pos-map="${m.slug}" data-pos-side="${side}" data-pos-zone="${esc(z)}" ${checked ? 'checked' : ''} />
-                  ${esc(z)}
-                </label>
-              `;
-            }).join('')}
-          </div>
-        `;
-        return `
-          <div class="pos-map-row">
-            <div class="pos-map-top">
-              <div style="display:flex;align-items:center;gap:7px;">
-                <img src="${m.icon}" alt="" style="width:20px;height:20px;border-radius:4px;" />
-                <span class="pri-tag pri-${m.priority}">${m.priority}</span>
-                <strong>${m.zh}</strong>
-                <span style="font-size:11.5px;color:var(--text-dim);">${m.en}</span>
-              </div>
-              <span style="font-size:11px;color:var(--text-muted);">${esc(m.roleSummary)}</span>
-            </div>
-            ${mkRow('t', 'T 进攻', 'badge-t')}
-            ${mkRow('ct', 'CT 防守', 'badge-ct')}
-          </div>
-        `;
-      }).join('');
-
-      body.querySelectorAll('input[data-pos-map]').forEach(inp => {
-        inp.addEventListener('change', () => {
-          const { posMap, posSide, posZone } = inp.dataset;
-          const set = new Set(state.myZones[posMap][posSide] || []);
-          if (inp.checked) set.add(posZone);
-          else set.delete(posZone);
-          state.myZones[posMap][posSide] = [...set];
-          inp.closest('.zone-chk').classList.toggle('checked', inp.checked);
-          saveState();
+      const jumpAllBtn = document.getElementById('jumpAllBtn');
+      if (jumpAllBtn) {
+        jumpAllBtn.addEventListener('click', () => {
+          state.viewMode = 'all';
           render();
         });
-      });
+      }
+
+      const resetBtn = document.getElementById('resetFilterBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.areaFilter = 'all';
+          state.typeFilter = 'all';
+          state.favOnly = false;
+          state.query = '';
+          document.getElementById('searchInput').value = '';
+          render();
+        });
+      }
     }
 
-    document.getElementById('openPosBtn').addEventListener('click', () => {
-      renderPosModal();
-      posModal.classList.add('open');
-    });
-    document.getElementById('closePosBtn').addEventListener('click', () => posModal.classList.remove('open'));
-    document.getElementById('donePosBtn').addEventListener('click', () => posModal.classList.remove('open'));
-    posModal.addEventListener('click', e => { if (e.target === posModal) posModal.classList.remove('open'); });
-    document.getElementById('resetPosBtn').addEventListener('click', () => {
-      state.myZones = buildDefaultMyZones();
-      saveState();
-      renderPosModal();
+    function render() {
+      syncControls();
+      renderSidebar();
+      renderWorkspace();
+    }
+
+    // =========================================================================
+    // STATIC EVENTS
+    // =========================================================================
+    document.getElementById('brandHome').addEventListener('click', () => {
+      state.viewMode = 'featured';
+      state.query = '';
+      document.getElementById('searchInput').value = '';
       render();
     });
 
-    // =========================================================================
-    // TOPBAR & FILTER CONTROLS + SHORTCUTS
-    // =========================================================================
-    const searchInput = document.getElementById('searchInput');
-    const myZonesBtn = document.getElementById('myZonesBtn');
-    const p0OnlyBtn = document.getElementById('p0OnlyBtn');
-    const fromZoneSelect = document.getElementById('fromZoneSelect');
-    const toggleMoreBtn = document.getElementById('toggleMoreBtn');
-    const advDrawer = document.getElementById('advDrawer');
-
-    function syncTopControls() {
-      myZonesBtn.classList.toggle('active-zone', state.myZonesOnly);
-      myZonesBtn.textContent = state.myZonesOnly ? '☑ 仅我的位置' : '☐ 仅我的位置';
-      p0OnlyBtn.classList.toggle('active-p0', state.p0Only);
-
-      const advCount = (state.myZonesOnly ? 1 : 0) + (state.p0Only ? 1 : 0)
-        + (state.fromZone !== 'all' ? 1 : 0) + (state.srcMode !== 'nades-first' ? 1 : 0);
-      advDrawer.classList.toggle('open', advDrawerOpen);
-      toggleMoreBtn.classList.toggle('active-more', advDrawerOpen || advCount > 0);
-      toggleMoreBtn.textContent = advCount > 0 ? `⚙ 更多筛选 (${advCount})` : (advDrawerOpen ? '⚙ 收起筛选' : '⚙ 更多筛选');
-
-      document.querySelectorAll('.seg button[data-tier]').forEach(b => {
-        b.className = '';
-        if (b.dataset.tier === state.tierFilter) {
-          b.classList.add(state.tierFilter === 'quick' ? 'active-tier-s' : state.tierFilter === 'common' ? 'active-tier-sa' : 'active');
-        }
-      });
-
-      document.querySelectorAll('.seg button[data-side]').forEach(b => {
-        b.className = '';
-        if (b.dataset.side === state.side) {
-          b.classList.add(state.side === 't' ? 'active-t' : state.side === 'ct' ? 'active-ct' : 'active');
-        }
-      });
-
-      document.querySelectorAll('.seg button[data-area]').forEach(b => {
-        b.className = '';
-        if (b.dataset.area === state.areaFilter) {
-          b.classList.add(state.areaFilter === 'all' ? 'active' : 'active-area');
-        }
-      });
-
-      document.querySelectorAll('.seg button[data-type]').forEach(b => {
-        b.classList.toggle('active', b.dataset.type === state.typeFilter);
-      });
-
-      document.querySelectorAll('.seg button[data-src]').forEach(b => {
-        b.className = '';
-        if (b.dataset.src === state.srcMode) {
-          b.classList.add(state.srcMode === 'setpos-first' ? 'active-setpos' : 'active-nades');
-        }
-      });
-
-      document.querySelectorAll('.seg button[data-click]').forEach(b => {
-        b.classList.toggle('active', b.dataset.click === state.clickMode);
-      });
-    }
-
-    searchInput.addEventListener('input', e => { state.query = e.target.value; activeComboId = null; render(); });
-
-    toggleMoreBtn.addEventListener('click', () => {
-      advDrawerOpen = !advDrawerOpen;
-      syncTopControls();
-    });
-
-    myZonesBtn.addEventListener('click', () => {
-      state.myZonesOnly = !state.myZonesOnly;
-      activeComboId = null;
-      saveState(); syncTopControls(); render();
-    });
-
-    p0OnlyBtn.addEventListener('click', () => {
-      state.p0Only = !state.p0Only;
-      activeComboId = null;
-      saveState(); syncTopControls(); render();
-    });
-
-    document.querySelectorAll('.seg button[data-tier]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.tierFilter = btn.dataset.tier;
-        state.fromZone = 'all';
-        activeComboId = null;
-        saveState(); syncTopControls(); render();
-      });
-    });
-
-    document.querySelectorAll('.seg button[data-side]').forEach(btn => {
+    document.querySelectorAll('[data-side]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.side = btn.dataset.side;
-        state.fromZone = 'all';
-        activeComboId = null;
-        saveState(); syncTopControls(); render();
+        saveState();
+        render();
       });
     });
 
-    document.querySelectorAll('.seg button[data-area]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.areaFilter = btn.dataset.area;
-        state.fromZone = 'all';
-        activeComboId = null;
-        saveState(); syncTopControls(); render();
-      });
+    document.getElementById('allToggleBtn').addEventListener('click', () => {
+      state.viewMode = state.viewMode === 'all' ? 'featured' : 'all';
+      state.areaFilter = 'all';
+      state.typeFilter = 'all';
+      state.favOnly = false;
+      render();
     });
 
-    document.querySelectorAll('.seg button[data-type]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.typeFilter = btn.dataset.type;
-        state.fromZone = 'all';
-        activeComboId = null;
-        saveState(); syncTopControls(); render();
-      });
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value;
+      render();
     });
 
-    fromZoneSelect.addEventListener('change', () => {
-      state.fromZone = fromZoneSelect.value;
-      activeComboId = null;
-      saveState(); syncTopControls(); render();
-    });
-
-    document.querySelectorAll('.seg button[data-src]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.srcMode = btn.dataset.src;
-        cardSourceOverride = {};
-        saveState(); syncTopControls(); render();
-      });
-    });
-
-    document.querySelectorAll('.seg button[data-click]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.clickMode = btn.dataset.click;
-        saveState(); syncTopControls(); render();
-      });
-    });
-
-    document.getElementById('brandHome').addEventListener('click', () => {
+    document.getElementById('searchClear').addEventListener('click', () => {
       state.query = '';
       searchInput.value = '';
-      selectMap('all');
+      searchInput.focus();
+      render();
+    });
+
+    document.querySelectorAll('[data-area]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.areaFilter = btn.dataset.area;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.typeFilter = btn.dataset.type;
+        render();
+      });
+    });
+
+    document.getElementById('favOnlyBtn').addEventListener('click', () => {
+      state.favOnly = !state.favOnly;
+      render();
     });
 
     document.addEventListener('keydown', e => {
-      if (lbModal.classList.contains('open')) {
-        if (e.key === 'Escape') { closeLightbox(); return; }
-        if (e.key === 'ArrowLeft') { document.getElementById('lbPrev').click(); return; }
-        if (e.key === 'ArrowRight') { document.getElementById('lbNext').click(); return; }
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
         return;
       }
       if (e.key === 'Escape') {
-        posModal.classList.remove('open');
-        if (activeComboId) { activeComboId = null; render(); return; }
-        if (document.activeElement === searchInput) searchInput.blur();
+        if (state.query.trim()) {
+          state.query = '';
+          searchInput.value = '';
+          searchInput.blur();
+          render();
+        } else if (state.viewMode === 'all') {
+          state.viewMode = 'featured';
+          render();
+        }
         return;
       }
-      const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
-      if (e.key === '/' && !inInput) {
-        e.preventDefault(); searchInput.focus(); searchInput.select(); return;
-      }
-      if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (e.key >= '1' && e.key <= '8') {
-          const idx = Number(e.key) - 1;
-          if (MAPS[idx]) selectMap(MAPS[idx].slug);
-        } else if (e.key === '0') {
-          selectMap('all');
+      if (tag === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[1-8]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (MAPS[idx]) {
+          state.activeMap = MAPS[idx].slug;
+          state.viewMode = 'featured';
+          state.areaFilter = 'all';
+          state.typeFilter = 'all';
+          state.favOnly = false;
+          saveState();
+          render();
         }
       }
     });
 
-    function render() {
-      renderMapBar();
-      renderFromZoneSelect();
-      renderBrowse();
-      renderStatusStrip();
-      bindDynamicEvents();
-    }
-
-    syncTopControls();
     render();
   </script>
 </body>
