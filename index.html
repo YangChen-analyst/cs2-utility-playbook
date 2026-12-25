@@ -36,6 +36,18 @@
       --other-bg: rgba(168, 85, 247, 0.16);
       --other-border: rgba(192, 132, 252, 0.46);
 
+      --tactic: #2dd4bf;
+      --tactic-bg: rgba(20, 184, 166, 0.16);
+      --tactic-border: rgba(45, 212, 191, 0.46);
+
+      --play: #fb923c;
+      --play-bg: rgba(249, 115, 22, 0.16);
+      --play-border: rgba(251, 146, 60, 0.46);
+
+      --unc: #fda4af;
+      --unc-bg: rgba(244, 63, 94, 0.15);
+      --unc-border: rgba(251, 113, 133, 0.42);
+
       --star: #fbbf24;
       --radius: 12px;
       --radius-sm: 8px;
@@ -151,6 +163,26 @@
       color: var(--other);
     }
 
+    .mode-tab.active-tactic {
+      background: var(--tactic-bg);
+      border-color: var(--tactic-border);
+      color: var(--tactic);
+    }
+
+    .mode-tab.active-play {
+      background: var(--play-bg);
+      border-color: var(--play-border);
+      color: var(--play);
+    }
+
+    .mode-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+
     .search-wrap {
       position: relative;
       flex: 1 1 200px;
@@ -247,6 +279,8 @@
     .seg button.active-ct { background: var(--ct-bg); color: var(--ct); }
     .seg button.active-nades { background: var(--smoke-bg); color: var(--smoke); }
     .seg button.active-setpos { background: var(--insta-bg); color: var(--insta); }
+    .seg button.active-std { background: var(--tactic-bg); color: var(--tactic); }
+    .seg button.active-unc { background: var(--unc-bg); color: var(--unc); }
 
     .pill-btn {
       height: 28px;
@@ -659,10 +693,951 @@
       cursor: pointer;
     }
 
+    /* ================= TACTICS & PLAYSTYLES (ANCIENT PILOT) ================= */
+    .pilot-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--tactic-bg);
+      border: 1px solid var(--tactic-border);
+      color: var(--tactic);
+      white-space: nowrap;
+    }
+
+    .style-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .style-tag.standard { background: var(--tactic-bg); color: var(--tactic); border: 1px solid var(--tactic-border); }
+    .style-tag.unconventional { background: var(--unc-bg); color: var(--unc); border: 1px solid var(--unc-border); }
+
+    .core-role-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      color: var(--star);
+      flex-shrink: 0;
+    }
+
+    /* Tactic cards grid */
+    .tactic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tactic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s, background 0.16s, transform 0.16s;
+    }
+
+    .tactic-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .tac-radar-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 11;
+      background: #0a101a;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .tac-radar-stage {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 100%;
+    }
+
+    .tac-radar-stage > img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      opacity: 0.9;
+      user-select: none;
+    }
+
+    .tac-radar-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .tac-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .tac-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tac-title-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .tac-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tac-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .tac-chip {
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .tac-callout-mini {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(9, 13, 20, 0.72);
+      border-left: 3px solid var(--tactic);
+      font-size: 12px;
+      color: #dbe7f6;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tac-callout-mini.side-t { border-left-color: var(--t); }
+    .tac-callout-mini.side-ct { border-left-color: var(--ct); }
+
+    .tac-foot {
+      margin-top: auto;
+      padding-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tac-foot-open {
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    /* Standalone Tactic Detail View (New Tab via #tactic=...) */
+    body.detail-mode .topbar,
+    body.detail-mode .app-shell { display: none; }
+
+    #tacticDetailRoot {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+    body.detail-mode #tacticDetailRoot { display: block; }
+
+    .detail-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 13, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.14s;
+    }
+    .detail-back:hover { border-color: var(--border-hover); color: var(--text); }
+
+    .detail-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .detail-main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+      display: grid;
+      grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .detail-left {
+      position: sticky;
+      top: 74px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .detail-radar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .detail-radar-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0a101a;
+      border: 1px solid var(--border);
+    }
+
+    .detail-radar-box > img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .radar-legend {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-line {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .legend-line.dashed {
+      background: transparent !important;
+      border-top: 2px dashed #fbbf24;
+      height: 0;
+    }
+
+    .callout-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tactic);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .callout-card.side-t { border-left-color: var(--t); }
+    .callout-card.side-ct { border-left-color: var(--ct); }
+
+    .callout-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .copy-btn:hover { border-color: var(--border-hover); color: var(--text); }
+
+    .callout-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .detail-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .detail-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .detail-section.unc-box {
+      border-color: var(--unc-border);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.06), var(--bg-card) 55%);
+    }
+
+    .detail-sec-title {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .detail-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .detail-p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #d6e2f1;
+      line-height: 1.65;
+    }
+
+    .role-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .role-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .role-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #080c12;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .role-num.t { background: var(--t); }
+    .role-num.ct { background: var(--ct); }
+
+    .role-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .role-task {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: #dbe7f6;
+      line-height: 1.6;
+    }
+
+    .step-idx {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .unc-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .unc-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2eaf6;
+    }
+
+    .unc-lbl {
+      flex-shrink: 0;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .unc-lbl.trigger { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .unc-lbl.cancel { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+    .unc-lbl.counter { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    .detail-util-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-util-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.14s, transform 0.14s;
+    }
+    .detail-util-card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+    .detail-util-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #0a101a;
+    }
+
+    .detail-util-info {
+      padding: 8px 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-util-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-util-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .source-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .source-link {
+      font-size: 12px;
+      color: #93c5fd;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      transition: background 0.14s;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .source-link:hover { background: rgba(59, 130, 246, 0.22); }
+
+    .adapt-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ================= PLAYSTYLES & QUIZZES ================= */
+    .play-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .zone-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .zone-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .zone-chip:hover { border-color: var(--border-hover); color: var(--text); }
+    .zone-chip.active { background: var(--play-bg); border-color: var(--play-border); color: var(--play); }
+    .zone-chip.active-core { background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.45); color: var(--star); }
+
+    .section-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-bar h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-bar span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .play-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .play-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+    .play-card:hover { border-color: var(--border-hover); }
+    .play-card.is-unc { border-color: rgba(251, 113, 133, 0.3); }
+
+    .play-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .play-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .play-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .play-points {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .play-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d3e0f0;
+    }
+
+    .play-k {
+      flex-shrink: 0;
+      width: 38px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 0;
+      border-radius: 4px;
+      margin-top: 2px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+    }
+    .play-k.choice { background: rgba(45, 212, 191, 0.15); color: #5eead4; }
+    .play-k.info { background: rgba(96, 165, 250, 0.15); color: #93c5fd; }
+    .play-k.risk { background: rgba(251, 113, 133, 0.15); color: #fda4af; }
+    .play-k.retreat { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+
+    .play-unc-panel {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(244, 63, 94, 0.06);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e4ebf5;
+    }
+
+    .play-unc-line strong {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .play-unc-line.l-trig strong { color: #6ee7b7; }
+    .play-unc-line.l-canc strong { color: #fda4af; }
+    .play-unc-line.l-cnt strong { color: #fcd34d; }
+
+    .util-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .util-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #bfdbfe;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .util-pill:hover { border-color: var(--border-hover); background: var(--bg-surface); }
+
+    .play-source {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .play-source a { color: #7db4f8; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Situational Quizzes */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .quiz-scenario {
+      margin: 0;
+      font-size: 13px;
+      color: #dbe7f6;
+      line-height: 1.6;
+    }
+
+    .quiz-cue {
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.09);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 7px;
+      padding: 6px 10px;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .quiz-opt-btn:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+    .quiz-opt-btn.picked { border-color: #60a5fa; background: rgba(59, 130, 246, 0.1); }
+    .quiz-opt-btn.v-best { border-color: rgba(52, 211, 153, 0.52); }
+    .quiz-opt-btn.v-high-risk { border-color: rgba(251, 113, 133, 0.4); }
+
+    .quiz-opt-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .quiz-key {
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border-hover);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .quiz-opt-btn.picked .quiz-key { background: #3b82f6; border-color: #60a5fa; color: #fff; }
+
+    .quiz-opt-text {
+      flex: 1 1 auto;
+      font-weight: 600;
+    }
+
+    .quiz-verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-left: 29px;
+    }
+
+    .verdict-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .verdict-pill.best { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .verdict-pill.viable { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); }
+    .verdict-pill.situational { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .verdict-pill.high-risk { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.4); }
+
+    .picked-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(96, 165, 250, 0.2);
+      color: #bfdbfe;
+    }
+
+    .quiz-opt-analysis {
+      padding-left: 29px;
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .quiz-footer {
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-takeaway {
+      font-size: 12.5px;
+      color: #d6f5ea;
+      background: rgba(16, 185, 129, 0.09);
+      border-left: 3px solid var(--smoke);
+      padding: 7px 10px;
+      border-radius: 6px;
+      line-height: 1.55;
+    }
+
+    .quiz-foot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-reset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .quiz-reset-btn:hover { border-color: var(--border-hover); color: var(--text); }
+
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1380px) {
       .workspace { grid-template-columns: 280px minmax(0, 1fr); gap: 16px; }
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tactic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-util-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1120px) {
+      .quiz-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 980px) {
@@ -681,14 +1656,29 @@
       .main { width: 100%; padding: 16px 14px 32px; }
       .workspace { grid-template-columns: 1fr; }
       .radar-panel { position: static; max-width: 320px; margin: 0 auto; width: 100%; }
+      .play-grid { grid-template-columns: 1fr; }
+      .detail-main { grid-template-columns: 1fr; padding: 14px 14px 36px; }
+      .detail-left { position: static; max-width: 460px; margin: 0 auto; width: 100%; }
+      .role-list { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
       .topbar-main { height: auto; padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
-      .mode-tabs { order: 3; width: 100%; justify-content: space-between; }
-      .mode-tab { flex: 1; text-align: center; padding: 6px 8px; font-size: 12.5px; }
+      .mode-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 2px;
+        padding: 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .mode-tabs::-webkit-scrollbar { display: none; }
+      .mode-sep { display: none; }
+      .mode-tab { flex: 1 0 auto; text-align: center; padding: 6px 5px; font-size: 11.5px; }
       .search-wrap { flex: 1 1 160px; max-width: none; }
-      .cards-grid { grid-template-columns: 1fr; }
+      .cards-grid, .tactic-grid, .detail-util-grid { grid-template-columns: 1fr; }
+      .view-head, .section-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
     }
   </style>
 </head>
@@ -704,10 +1694,13 @@
         <span class="brand-title">CS2 天梯手册</span>
       </div>
 
-      <nav class="mode-tabs" role="tablist" aria-label="道具大类">
+      <nav class="mode-tabs" role="tablist" aria-label="功能分区">
         <button class="mode-tab" data-tab="insta">⚡ 开局快烟</button>
         <button class="mode-tab" data-tab="smoke">💨 实用烟</button>
         <button class="mode-tab" data-tab="other">✨ 闪 / 火 / 雷</button>
+        <span class="mode-sep" aria-hidden="true"></span>
+        <button class="mode-tab" data-tab="tactic">🧭 战术</button>
+        <button class="mode-tab" data-tab="play">🎯 打法</button>
       </nav>
 
       <div class="search-wrap">
@@ -738,6 +1731,8 @@
       <div class="workspace" id="workspace"></div>
     </main>
   </div>
+
+  <div id="tacticDetailRoot" aria-live="polite"></div>
 
   <script>
     const STATS_CAPTURED_AT = '2026-12-22';
@@ -6038,21 +7033,3779 @@
       'he': '雷'
     };
 
+    // Ancient-only pilot data: 15 tactics (T 5+3, CT 4+3) + 20 playstyles (T 5+4, CT 6+5) + 10 quizzes (5+5) = 45 entries
+    const ANCIENT_TACTICS = [
+  {
+    "id": "anc-tac-t-mid-default",
+    "side": "t",
+    "style": "standard",
+    "title": "红屋烟 + 中路闪抢中默认",
+    "subtitle": "2-1-2 控中主轴 · 拿中后灵活转 A 或黑屋",
+    "players": "单排可呼 / 双排最稳",
+    "timing": "长枪局开局（1:55–1:20）",
+    "callout": "「我封红屋+闪中，先控中路看对面给不给道具，再决定打黑屋还是夹 A！」",
+    "summary": "远古遗迹 T 方最高胜率开局默认。核心是用红屋烟隔绝中路狙/步枪视野，配合拐角雷与中路闪把红屋前和甜甜圈 CT 赶回去，稳稳拿下中路田字枢纽。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "中路主力（你）",
+        "task": "丢红屋快烟/固定烟，贴拐角跟闪清中路近点，控下后架甜甜圈/红屋。"
+      },
+      {
+        "badge": "2",
+        "name": "中路补枪/道具手",
+        "task": "给拐角中路消耗雷与高爆中路闪，帮 1 号位清凹槽与红屋口，负责补枪。"
+      },
+      {
+        "badge": "3",
+        "name": "黑屋/B 坡默认",
+        "task": "听 B 门与蓝布道具声，防 CT 前压黑屋，随时准备接应中路转黑。"
+      },
+      {
+        "badge": "4",
+        "name": "A 外架前压",
+        "task": "静步卡 A 台阶防 CT A 大前压，保留 A 警家烟准备中期转打或夹 A。"
+      },
+      {
+        "badge": "5",
+        "name": "自由人/补位",
+        "task": "视中路交火情况，1:15 前向优势侧靠拢形成 3-2 联动。"
+      }
+    ],
+    "steps": [
+      "【1:52 准备】1/2 号位出匪家，1 号位直扔红屋快烟（身位差则停石柱角扔红屋固定点烟），2 号位同步去拐角备雷。",
+      "【1:44 压制】红屋烟刚落时，2 号位拐角扔中路消耗雷炸红屋前压 CT，随后补一颗中路自助/控图闪。",
+      "【1:38 拿控】1/2 号位借闪双拉清中路凹槽与甜甜圈下口，确认无近点 CT 后一人直架红屋、一人盯甜甜圈。",
+      "【1:20 决策】若 B 侧未交重道具则补黑屋烟转黑屋夹 B；若发现 CT 重 B 仅 1 人守 A，立即配合 A 外队友进甜甜圈夹 A。"
+    ],
+    "fallback": "若 CT 开局扔拐角快烟+炸红屋烟反打中路：切勿干拉混烟，立刻退回拐角后等烟散，或让 B/A 边路直接抓 CT 中路投入过多人手的空虚侧提速。",
+    "utilities": [
+      "ancient-red-room",
+      "ancient-redroom-tspawn-t",
+      "ancient-he-topmid-elbow-t",
+      "ancient-mid-flashes-t",
+      "ancient-donut-smokes-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              485,
+              840
+            ],
+            [
+              405,
+              700
+            ],
+            [
+              385,
+              595
+            ],
+            [
+              455,
+              510
+            ],
+            [
+              490,
+              455
+            ]
+          ],
+          "color": "t",
+          "label": "主抢中"
+        },
+        {
+          "pts": [
+            [
+              510,
+              835
+            ],
+            [
+              435,
+              695
+            ],
+            [
+              405,
+              585
+            ],
+            [
+              495,
+              530
+            ]
+          ],
+          "color": "t2",
+          "label": "补枪"
+        },
+        {
+          "pts": [
+            [
+              540,
+              810
+            ],
+            [
+              685,
+              735
+            ],
+            [
+              745,
+              635
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "B坡牵制"
+        },
+        {
+          "pts": [
+            [
+              445,
+              805
+            ],
+            [
+              315,
+              695
+            ],
+            [
+              225,
+              600
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "A外卡压"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 492,
+          "y": 387,
+          "label": "红屋烟"
+        },
+        {
+          "type": "he",
+          "x": 486,
+          "y": 445,
+          "label": "中路雷"
+        },
+        {
+          "type": "flash",
+          "x": 486,
+          "y": 496,
+          "label": "中路闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 452,
+          "y": 525,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 392,
+          "y": 588,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 745,
+          "y": 640,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 225,
+          "y": 600,
+          "text": "4",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "nades.ai 组合：红屋烟 + 中路闪抢中",
+        "url": "https://nades.ai/ancient/combos/mid-take-red-room-smoke-mid-flash"
+      },
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "参考 nades.ai 红屋烟+中路闪职业组合与 B 站战术纸默认思路，按天梯单双排拆分为低沟通 2 人中路启动流程（练习假设：至少 1 人会红屋烟、1 人补雷/闪）。"
+  },
+  {
+    "id": "anc-tac-t-cave-b-split",
+    "side": "t",
+    "style": "standard",
+    "title": "控中转黑屋 3-2 夹 B",
+    "subtitle": "中路+黑屋 3 人切入 · B 坡双烟同步合围",
+    "players": "双排最稳 / 三排+极强",
+    "timing": "长枪局中期（1:25–0:45）",
+    "callout": "「中路拿下了，B 坡给 B 小+B 长烟，我们三个清黑屋同步夹 B！」",
+    "summary": "远古遗迹 T 方最难防守的立体夹击。拿中路后先封红屋断回防，黑屋与 B 坡双线同拍进入 B 包点，直接让 B 柱子与 B 小 CT 顾此失彼。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "黑屋突破手（你）",
+        "task": "拿中路后贴黑屋口，吃黑屋闪清黑屋拐角与小台，直压 B 小出口。"
+      },
+      {
+        "badge": "2",
+        "name": "黑屋补枪/闪光手",
+        "task": "给黑屋清点闪，紧跟 1 号位补枪并防红屋/中路绕后。"
+      },
+      {
+        "badge": "3",
+        "name": "中路断后/二进黑",
+        "task": "补封红屋烟或中路甜甜圈烟防回防，随后跟进黑屋压包点或架中断后。"
+      },
+      {
+        "badge": "4",
+        "name": "B 坡主爆弹手",
+        "task": "B 门贴墙扔 B 小烟 + B 柱子清点火，与黑屋队友喊倒数同步上坡。"
+      },
+      {
+        "badge": "5",
+        "name": "B 外补烟/包匪",
+        "task": "B 外墙角跳投 B 长烟，跟 4 号位出 B 坡清近角下默认/黑屋包。"
+      }
+    ],
+    "steps": [
+      "【1:35 控中】先用红屋固定烟稳住中路，确认 CT 未重兵反清中路，保留黑屋闪与 B 坡双烟。",
+      "【1:10 拿黑屋】中路 1/2 号位配合黑屋闪清掉黑屋近角与拐角，同时 B 坡 4/5 号位贴 B 门与 B 外墙角站位。",
+      "【0:58 双线爆弹】B 坡同步投出 B 小烟 + B 长烟 + B 柱子火；黑屋队友在烟雾落地前 1 秒出黑屋抢 B 包短道。",
+      "【0:45 下包残局】优先清完柱子与包点近角，下朝黑屋/B 小包，留 1 人卡黑屋口、1 人卡 B 坡蓝布防回防。"
+    ],
+    "fallback": "若抢黑屋时遭遇 CT 强反清掉人，或 B 坡被 CT 补烟+燃烧弹完全堵死：立刻停攻，利用已控下的中路直接经甜甜圈或匪家转打空虚的 A 点。",
+    "utilities": [
+      "ancient-redroom-tspawn-t",
+      "ancient-jaguar-smokes-t",
+      "ancient-cave-flashes-t",
+      "ancient-b-short-smoke-t",
+      "ancient-b-long-smoke-t",
+      "ancient-pillar-molotovs-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              470,
+              520
+            ],
+            [
+              585,
+              545
+            ],
+            [
+              665,
+              515
+            ],
+            [
+              695,
+              435
+            ],
+            [
+              745,
+              415
+            ]
+          ],
+          "color": "t",
+          "label": "黑屋主攻"
+        },
+        {
+          "pts": [
+            [
+              760,
+              670
+            ],
+            [
+              805,
+              605
+            ],
+            [
+              795,
+              525
+            ],
+            [
+              780,
+              445
+            ]
+          ],
+          "color": "t2",
+          "label": "B坡同步"
+        },
+        {
+          "pts": [
+            [
+              430,
+              570
+            ],
+            [
+              485,
+              480
+            ],
+            [
+              575,
+              540
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "断后补进"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 722,
+          "y": 322,
+          "label": "B小烟"
+        },
+        {
+          "type": "smoke",
+          "x": 855,
+          "y": 322,
+          "label": "B长烟"
+        },
+        {
+          "type": "molotov",
+          "x": 732,
+          "y": 353,
+          "label": "柱子火"
+        },
+        {
+          "type": "flash",
+          "x": 650,
+          "y": 476,
+          "label": "黑屋闪"
+        },
+        {
+          "type": "smoke",
+          "x": 492,
+          "y": 387,
+          "label": "红屋烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 645,
+          "y": 525,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 585,
+          "y": 550,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 475,
+          "y": 495,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 800,
+          "y": 585,
+          "text": "4",
+          "side": "t"
+        },
+        {
+          "x": 770,
+          "y": 655,
+          "text": "5",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "基于 B 站战术纸田字中路联动原理做的天梯双排改编：双排一人控中黑、一人 B 坡给核心烟即可带动路人同步。"
+  },
+  {
+    "id": "anc-tac-t-donut-a-split",
+    "side": "t",
+    "style": "standard",
+    "title": "甜甜圈 + A 大 3-2 夹 A",
+    "subtitle": "中路封红屋/黑屋断协防 · 破甜甜圈配合 A 大合围",
+    "players": "双排可打 / 三排更佳",
+    "timing": "长枪局中期（1:20–0:45）",
+    "callout": "「封红屋和黑屋，两个跟我压甜甜圈，A 大给警家烟同步出大殿！」",
+    "summary": "当 CT 习惯重兵守 B 坡与黑屋、仅放 1 人守 A 时，中路切甜甜圈配合 A 大出警家烟是最高效的破点打法。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "甜甜圈破点手（你）",
+        "task": "红屋烟落后直接压中路，配合闪光清甜甜圈下口，直插 A 包后点。"
+      },
+      {
+        "badge": "2",
+        "name": "中路支援/补烟",
+        "task": "封红屋或黑屋烟隔断 B 侧协防，给中路闪帮 1 号位破甜甜圈并补枪。"
+      },
+      {
+        "badge": "3",
+        "name": "A 大破点/大殿",
+        "task": "等 A 警家烟落地后立刻出 A 大，优先清大殿口与包点死角。"
+      },
+      {
+        "badge": "4",
+        "name": "A 台阶爆弹手",
+        "task": "T 台阶原地跳投 A 警家烟，跟 3 号位补枪下包。"
+      },
+      {
+        "badge": "5",
+        "name": "B 外/中路断后",
+        "task": "在 B 坡给少量骚扰声音牵制 CT，或卡黑屋口断 B 区快回防。"
+      }
+    ],
+    "steps": [
+      "【1:38 隔离中路】T 出生点/中路交红屋烟 + 黑屋烟，把 CT 协防锁在红屋后与黑屋里。",
+      "【1:22 压甜甜圈】1/2 号位借中路闪压进甜甜圈下口，逼退甜甜圈狙击或步枪，抢占甜甜圈中段。",
+      "【1:08 同步进 A】A 侧 4 号位在 T 台阶扔出 A 警家烟，3/4 号位出 A 大贴墙清包点与大殿，与甜甜圈 1/2 号位同时交火。",
+      "【0:50 落位守包】下 A 默认/大殿包，1 人守甜甜圈口、1 人卡 A 大/大殿交叉，警家回防会被完全架死。"
+    ],
+    "fallback": "若甜甜圈遇到双人重防或狙击架死掉人：中路切勿硬挤甜甜圈小口，直接封甜甜圈烟后顺着黑屋转 B，此时 B 区大概率空虚。",
+    "utilities": [
+      "ancient-red-room",
+      "ancient-jaguar-smokes-t",
+      "ancient-mid-flashes-t",
+      "ancient-a-ct-smoke-t",
+      "ancient-a-donut-smoke-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              480,
+              530
+            ],
+            [
+              410,
+              465
+            ],
+            [
+              315,
+              430
+            ],
+            [
+              315,
+              355
+            ],
+            [
+              310,
+              285
+            ]
+          ],
+          "color": "t",
+          "label": "甜甜圈切入"
+        },
+        {
+          "pts": [
+            [
+              245,
+              620
+            ],
+            [
+              185,
+              480
+            ],
+            [
+              215,
+              360
+            ],
+            [
+              275,
+              295
+            ]
+          ],
+          "color": "t2",
+          "label": "A大同步"
+        },
+        {
+          "pts": [
+            [
+              215,
+              360
+            ],
+            [
+              195,
+              255
+            ]
+          ],
+          "color": "t2",
+          "dashed": true,
+          "label": "清大殿"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 374,
+          "y": 246,
+          "label": "A警家烟"
+        },
+        {
+          "type": "smoke",
+          "x": 492,
+          "y": 387,
+          "label": "红屋烟"
+        },
+        {
+          "type": "smoke",
+          "x": 614,
+          "y": 553,
+          "label": "黑屋烟"
+        },
+        {
+          "type": "flash",
+          "x": 486,
+          "y": 496,
+          "label": "中路闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 395,
+          "y": 465,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 465,
+          "y": 515,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 200,
+          "y": 430,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 225,
+          "y": 585,
+          "text": "4",
+          "side": "t"
+        },
+        {
+          "x": 680,
+          "y": 670,
+          "text": "5",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "天梯常规夹 A 节奏（练习假设：A 侧只需稳定扔出 1 颗 A 警家烟即可与甜甜圈形成 2 向夹击，无需复杂 3 烟同步）。"
+  },
+  {
+    "id": "anc-tac-t-b-fast-exec",
+    "side": "t",
+    "style": "standard",
+    "title": "B 坡双烟标准提速爆弹",
+    "subtitle": "B 小烟 + B 长烟 + 柱子火 · 手枪/强起/抓节奏一波流",
+    "players": "单排极友好（喊一声就能冲）",
+    "timing": "手枪局 / 强起局 / 对手刚交完 B 道具时",
+    "callout": "「全去 B！我封 B 小、谁封 B 长，烧柱子吃我 B 坡闪直接贴墙冲！」",
+    "summary": "沟通门槛最低的高效 B 爆弹。用 B 小烟和 B 长烟切断回防与交叉枪线，柱子火逼走死点 CT，配合 B 坡不白队友闪直接把包点冲下来。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "B 坡第一突破",
+        "task": "最好身位直冲蓝布，若 CT 烧火可借灭火烟或贴右墙穿出，优先清近点/黑屋口。"
+      },
+      {
+        "badge": "2",
+        "name": "第二补枪（包匪）",
+        "task": "紧贴 1 号位出坡，帮清柱子后与包点，拿到包点控制权立即下安全包。"
+      },
+      {
+        "badge": "3",
+        "name": "B 小烟 + 柱子火手",
+        "task": "B 门贴墙纯左键扔 B 小烟，补柱子清点火后跟进补枪。"
+      },
+      {
+        "badge": "4",
+        "name": "B 长烟 + 闪光手",
+        "task": "B 外墙角跳投 B 长烟，紧接着在 B 门凹槽给 B 坡辅助闪（不白冲锋队友）。"
+      },
+      {
+        "badge": "5",
+        "name": "防黑屋前压/断后",
+        "task": "卡蓝布入口盯黑屋侧身，防 CT 从黑屋抄屁股，落包后进黑屋或退 B 门守包。"
+      }
+    ],
+    "steps": [
+      "【1:52 集合】全员出匪家靠右直奔 B 外；若担心 CT 开局蓝布火，身位好的队员直接交 B 坡灭火快烟。",
+      "【1:44 落烟火】3 号位 B 门贴墙扔 B 小烟，4 号位 B 外墙角跳投 B 长烟，随后补一颗柱子火逼出柱后 CT。",
+      "【1:38 吃闪进点】4 号位给 B 坡高爆闪，1/2 号位一左一右同步拉上 B 坡：先清黑屋口，再扫包点柱子与右侧近角。",
+      "【1:28 下包防回防】双烟仍持续时直接下默认/B 坡包，1 人盯黑屋、1 人盯 B 小烟边缘、1 人退 B 坡架过点。"
+    ],
+    "fallback": "若开局被 CT 蓝布火+高爆雷炸残 2 人以上，或遭遇 3 人重 B 强拦截：果断叫停全员退回 B 外，留 1 人断后，其余人经匪家走中路/A 外转打空虚 A 区。",
+    "utilities": [
+      "ancient-b-short-smoke-t",
+      "ancient-b-long-smoke-t",
+      "ancient-pillar-molotovs-t",
+      "ancient-block-molly-heaven",
+      "ancient-dy-teammate-safe-flashes"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              535,
+              845
+            ],
+            [
+              715,
+              755
+            ],
+            [
+              795,
+              645
+            ],
+            [
+              805,
+              535
+            ],
+            [
+              770,
+              435
+            ]
+          ],
+          "color": "t",
+          "label": "B坡提速"
+        },
+        {
+          "pts": [
+            [
+              805,
+              535
+            ],
+            [
+              715,
+              485
+            ]
+          ],
+          "color": "t2",
+          "dashed": true,
+          "label": "清黑屋口"
+        },
+        {
+          "pts": [
+            [
+              795,
+              645
+            ],
+            [
+              845,
+              530
+            ],
+            [
+              820,
+              430
+            ]
+          ],
+          "color": "t2",
+          "label": "东坡补枪"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 722,
+          "y": 322,
+          "label": "B小烟"
+        },
+        {
+          "type": "smoke",
+          "x": 855,
+          "y": 322,
+          "label": "B长烟"
+        },
+        {
+          "type": "molotov",
+          "x": 732,
+          "y": 353,
+          "label": "柱子火"
+        },
+        {
+          "type": "smoke",
+          "x": 712,
+          "y": 599,
+          "label": "灭火烟(选)"
+        }
+      ],
+      "markers": [
+        {
+          "x": 795,
+          "y": 545,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 830,
+          "y": 555,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 790,
+          "y": 625,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 750,
+          "y": 685,
+          "text": "4",
+          "side": "t"
+        },
+        {
+          "x": 720,
+          "y": 595,
+          "text": "5",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "天梯高频常规 B 爆弹，配套道具全部对应站内纯静态单点大图（B 门纯左键 B 小烟 + B 外跳投 B 长烟），单排自己也能包揽关键烟。"
+  },
+  {
+    "id": "anc-tac-t-a-standard-exec",
+    "side": "t",
+    "style": "standard",
+    "title": "A 区双烟标准爆弹（单排保底）",
+    "subtitle": "A 警家烟 + A 外甜甜圈烟 · 中期低沟通转 A 稳下包",
+    "players": "单排极友好 / 残局 3v3 也能打",
+    "timing": "长枪局中期控图后（1:10–0:35）",
+    "callout": "「别在中路耗了，全来 A！我封警家烟、补个甜甜圈烟，清完大殿直接下包！」",
+    "summary": "当路人队友中路打不开局面或各自散开时，A 区双烟爆弹是单排最好喊起的终结战术：两颗固定烟直接把回防双口封死，逼迫 CT 只能打高难度回防。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 大第一突破",
+        "task": "贴 A 大右墙先清大殿口与包点近角，打开进点空间。"
+      },
+      {
+        "badge": "2",
+        "name": "A 大补枪/清大殿",
+        "task": "紧跟 1 号位清大殿内部，拿到大殿控制权后直接卡死大殿守包。"
+      },
+      {
+        "badge": "3",
+        "name": "A 警家烟手（你）",
+        "task": "T 台阶近点原地跳投 A 警家烟，随后进 A 大补枪或下安全包。"
+      },
+      {
+        "badge": "4",
+        "name": "甜甜圈烟手",
+        "task": "A 外墙角蹲下 W 跳投甜甜圈烟，切断中路狙击与协防。"
+      },
+      {
+        "badge": "5",
+        "name": "中路/黑屋单摸牵制",
+        "task": "中路或 B 侧留 1 人制造声音牵制回防，并拦截 CT 从甜甜圈/警家回防。"
+      }
+    ],
+    "steps": [
+      "【1:25 牵制】前期在中路或 B 坡正常拿点信息、逼出 CT 道具，4 人静步向 A 外集结，避免提前暴露脚步。",
+      "【1:00 双烟起手】3 号位 T 台阶跳投 A 警家烟，4 号位 A 外墙角同步扔甜甜圈烟（两颗几乎同时落地）。",
+      "【0:54 清点进包】1/2 号位出 A 大：优先排大殿口与包点箱后，确认安全后立刻控制大殿，不要全部缩在包点被回防闪全白。",
+      "【0:42 守包站位】下大殿/A 大可见包，大殿、A 大各留 1 人打交叉，中路 5 号位慢摸甜甜圈或警家抓回防背身。"
+    ],
+    "fallback": "若 A 大出口吃到 CT 大殿反清闪或 A CT 自助闪导致首杀被拿：立刻借墙避闪停 2 秒，若人数劣势且双烟还在，直接快速下包退大殿/A 大打拖时间残局。",
+    "utilities": [
+      "ancient-a-ct-smoke-t",
+      "ancient-a-donut-smoke-t",
+      "ancient-redroom-tspawn-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              445,
+              820
+            ],
+            [
+              290,
+              700
+            ],
+            [
+              220,
+              590
+            ],
+            [
+              175,
+              465
+            ],
+            [
+              220,
+              350
+            ],
+            [
+              295,
+              275
+            ]
+          ],
+          "color": "t",
+          "label": "A大主推"
+        },
+        {
+          "pts": [
+            [
+              220,
+              350
+            ],
+            [
+              195,
+              245
+            ]
+          ],
+          "color": "t2",
+          "label": "抢大殿"
+        },
+        {
+          "pts": [
+            [
+              480,
+              695
+            ],
+            [
+              430,
+              570
+            ],
+            [
+              485,
+              485
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "单摸牵制"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 374,
+          "y": 246,
+          "label": "A警家烟"
+        },
+        {
+          "type": "smoke",
+          "x": 317,
+          "y": 363,
+          "label": "甜甜圈烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 215,
+          "y": 375,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 185,
+          "y": 455,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 225,
+          "y": 585,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 285,
+          "y": 675,
+          "text": "4",
+          "side": "t"
+        },
+        {
+          "x": 455,
+          "y": 535,
+          "text": "5",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "单排最稳保底爆弹（练习假设：自己背熟 T 台阶 A 警家烟即可兜底；若队友不会甜甜圈烟，可先控中或用闪硬清甜甜圈口）。"
+  },
+  {
+    "id": "anc-tac-t-tyloo-mid-fake-b",
+    "side": "t",
+    "style": "unconventional",
+    "title": "中路佯攻转夹 B（TYLOO 假中思路）",
+    "subtitle": "中路重道具演戏吸走甜甜圈/A 协防 · 主力静音转黑屋+B 坡",
+    "players": "双排可联动 / 三排+最佳",
+    "timing": "长枪局或强起局（对手前两把爱重抢中路/快协防 A）",
+    "callout": "「我跟队友中路丢红屋烟+雷+闪演一波控中夹 A，其他人先静音摸 B 坡，1:15 一起夹 B！」",
+    "summary": "源自 TYLOO 在 Ancient 上的中路假动作夹 B 思路：利用中路高频道具制造强抢中路/打 A 假象，诱导 CT 向中路与 A 倾斜，随后黑屋与 B 坡突然合围空虚 B 点。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "中路佯攻手（你）",
+        "task": "交红屋烟 + 拐角雷 + 中路闪，故意在拐角/甜甜圈下露脚步与点射，演完直接转黑屋进 B。"
+      },
+      {
+        "badge": "2",
+        "name": "中路二号/转黑屋",
+        "task": "配合 1 号位在中路补闪光制造人数错觉，烟散前抢先切入黑屋。"
+      },
+      {
+        "badge": "3",
+        "name": "B 坡静音潜伏",
+        "task": "开局全程静音贴 B 外，等 CT B 侧道具交空或回援中路时给 B 小烟启动。"
+      },
+      {
+        "badge": "4",
+        "name": "B 坡突破/包匪",
+        "task": "携带 C4 藏在 B 外不露声音，听到黑屋到位信号后瞬间提速上坡。"
+      },
+      {
+        "badge": "5",
+        "name": "A 外轻骚扰（选）",
+        "task": "可在 A 台阶开两枪或露一下再静步撤回断后，进一步坐实打 A 假象。"
+      }
+    ],
+    "steps": [
+      "【1:50 演技开场】1/2 号位常规封红屋烟、丢拐角中路消耗雷与中路闪，在拐角与甜甜圈下持续制造控中压迫感；3/4 号位全程静步藏在 B 外。",
+      "【1:32 诱发轮换】中路佯攻手朝甜甜圈方向给枪声和假推进姿态，逼迫 CT 红屋/黑屋队员回缩或让 B 小协防去补中路。",
+      "【1:18 突然切黑屋】1/2 号位停止中路消耗，立刻转头交黑屋闪直穿黑屋；B 坡 3/4 号位同时扔 B 小烟提速上坡。",
+      "【1:05 速杀下包】黑屋与 B 坡夹击可能只剩 1 人的 B 包点，迅速下包架好 B 小与黑屋退路。"
+    ],
+    "unconventional": {
+      "trigger": "连续 2 局发现 CT 很吃中路信息（中路一交烟闪，黑屋/B 小立刻回援或红屋+甜甜圈重兵反清）。",
+      "cancel": "① B 坡静音阶段被 CT B 门前压抓死或探出包匪位置；② 中路佯攻 10 秒内对面完全无回应（说明 CT 可能 3B 重防），立刻取消转 B 改为直接破甜甜圈真打 A！",
+      "counter": "若 CT 识破假打、B 区留重兵反清 B 坡：黑屋 1/2 号位不要硬撞，立刻反向吃掉空虚中路，让 B 坡幸存者带包从匪家转 A。"
+    },
+    "fallback": "中路若打着打着发现 CT 根本没增援中路/甜甜圈直接空了，直接假戏真做，转成甜甜圈 + A 大真夹 A！",
+    "utilities": [
+      "ancient-red-room",
+      "ancient-he-topmid-elbow-t",
+      "ancient-mid-flashes-t",
+      "ancient-cave-flashes-t",
+      "ancient-b-short-smoke-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              470,
+              835
+            ],
+            [
+              395,
+              600
+            ],
+            [
+              455,
+              500
+            ],
+            [
+              405,
+              465
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "中路佯攻"
+        },
+        {
+          "pts": [
+            [
+              455,
+              500
+            ],
+            [
+              595,
+              545
+            ],
+            [
+              675,
+              505
+            ],
+            [
+              705,
+              425
+            ]
+          ],
+          "color": "t",
+          "label": "突转黑屋"
+        },
+        {
+          "pts": [
+            [
+              545,
+              830
+            ],
+            [
+              735,
+              740
+            ],
+            [
+              795,
+              610
+            ],
+            [
+              785,
+              455
+            ]
+          ],
+          "color": "t2",
+          "label": "B坡静待提速"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 492,
+          "y": 387,
+          "label": "红屋假烟"
+        },
+        {
+          "type": "flash",
+          "x": 486,
+          "y": 496,
+          "label": "中路假闪"
+        },
+        {
+          "type": "flash",
+          "x": 650,
+          "y": 476,
+          "label": "黑屋真闪"
+        },
+        {
+          "type": "smoke",
+          "x": 722,
+          "y": 322,
+          "label": "B小烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 445,
+          "y": 505,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 565,
+          "y": 545,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 785,
+          "y": 635,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 745,
+          "y": 690,
+          "text": "4",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "CS2.APP 战术目录：TYLOO 假中夹 B",
+        "url": "https://www.cs2.app/tactic-directory/tyloo-ancient-mid-fake-into-b-split"
+      }
+    ],
+    "adaptationNote": "参考 CS2.APP 战术目录 TYLOO 假中夹 B 思路做的天梯单双排简化改编（未逐帧复盘比赛 Demo，已精简道具门槛便于双排起呼）。"
+  },
+  {
+    "id": "anc-tac-t-astralis-b-fake-a",
+    "side": "t",
+    "style": "unconventional",
+    "title": "B 坡重道具假打转 A（Astralis 假 B 思路）",
+    "subtitle": "2 人 B 坡交烟火造全员假象 · 3 人静步速推空虚 A 点",
+    "players": "双排可主导 / 三排+效果极佳",
+    "timing": "长枪局中期（对手 B 区爱快速全员回防时）",
+    "callout": "「两人在 B 坡丢 B 小烟+柱子火把动静闹大，别死！我们三个静音等在 A 大直接一波平推 A！」",
+    "summary": "源自 Astralis 经典假 B 转 A 思路：Ancient 的 B 坡道具声极易引发 CT 甜甜圈与 A 协防提前回援，只要假打组保命拖够 6–8 秒，A 组就能面对单防甚至空点轻松下包。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "B 坡假打主道具",
+        "task": "B 门扔 B 小烟 + 柱子火，蓝布口点射晃身逼出 CT 道具与报点，绝不送人头。"
+      },
+      {
+        "badge": "2",
+        "name": "B 坡假打二号（你）",
+        "task": "补闪光/脚步声并卡黑屋口，逼出 CT B 侧至少 2 人道具后，立刻经黑屋/中路断 CT 回 A 路线。"
+      },
+      {
+        "badge": "3",
+        "name": "A 大主力突破",
+        "task": "静步提前落位 A 厅，全程不交任何道具不露脚步，听到 B 坡交火后 3 秒启动。"
+      },
+      {
+        "badge": "4",
+        "name": "A 警家烟手（包匪）",
+        "task": "T 台阶预先站好瞄点，启动信号一出秒扔 A 警家烟并跟进下包。"
+      },
+      {
+        "badge": "5",
+        "name": "A 甜甜圈烟/大殿手",
+        "task": "A 外同步扔甜甜圈烟切断 CT 从中路回 A，进点直占大殿。"
+      }
+    ],
+    "steps": [
+      "【1:45 分路静默】3/4/5 号位全程静步去 A 外与 A 厅落位，避免被 CT 前压看到；1/2 号位带齐烟火闪直奔 B 坡。",
+      "【1:22 B 坡演戏】1/2 号位在 B 坡交 B 小烟 + 柱子火 + 连续脚步与穿烟点射，逼迫 CT 主 B 喊人并吸引甜甜圈 CT 往 B 靠。",
+      "【1:12 A 区启动】听到 CT B 侧交出反清烟/火/闪后，4/5 号位立刻同时扔 A 警家烟 + 甜甜圈烟，3/4/5 三人一波平推 A 包点。",
+      "【1:00 断回防】B 坡 1/2 号位迅速停止骚扰，一人经黑屋摸中路断警家/甜甜圈回防，一人退匪家保枪防抄后。"
+    ],
+    "unconventional": {
+      "trigger": "前几局观察到 CT 甜甜圈/中路队员回防 B 极快，或者对面本局是双 B 步枪+A 单防结构。",
+      "cancel": "① A 厅静步阶段遭遇 CT 主动前压 A 大暴露人数；② B 坡假打 2 人掉人且没逼出 CT 道具，立刻放弃转 A 改为常规中路重整。",
+      "counter": "若 CT 主 A 极其沉稳不回防、还用大殿闪拖延：A 组立刻集火 3 打 1 强吃主 A 下大殿包，同时 B 坡 2 号位火速从黑屋穿中路打警家回防背身。"
+    },
+    "fallback": "如果 A 侧刚启动就发现对面竟然重 A（2–3 人守 A），A 组不要硬冲，交完烟马上保命后撤，B 坡 1/2 号位趁着 CT 回防 A 的空档直接静步摸进 B 点下包！",
+    "utilities": [
+      "ancient-b-short-smoke-t",
+      "ancient-pillar-molotovs-t",
+      "ancient-a-ct-smoke-t",
+      "ancient-a-donut-smoke-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              535,
+              845
+            ],
+            [
+              725,
+              750
+            ],
+            [
+              795,
+              620
+            ],
+            [
+              765,
+              545
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "B坡重道具假打"
+        },
+        {
+          "pts": [
+            [
+              765,
+              545
+            ],
+            [
+              675,
+              525
+            ],
+            [
+              535,
+              515
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "转中断回防"
+        },
+        {
+          "pts": [
+            [
+              450,
+              830
+            ],
+            [
+              285,
+              695
+            ],
+            [
+              215,
+              575
+            ],
+            [
+              180,
+              455
+            ],
+            [
+              225,
+              350
+            ],
+            [
+              300,
+              275
+            ]
+          ],
+          "color": "t",
+          "label": "A组静步速推"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 722,
+          "y": 322,
+          "label": "B小假烟"
+        },
+        {
+          "type": "molotov",
+          "x": 732,
+          "y": 353,
+          "label": "柱子假火"
+        },
+        {
+          "type": "smoke",
+          "x": 374,
+          "y": 246,
+          "label": "A警家烟"
+        },
+        {
+          "type": "smoke",
+          "x": 317,
+          "y": 363,
+          "label": "甜甜圈烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 780,
+          "y": 585,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 730,
+          "y": 560,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 205,
+          "y": 405,
+          "text": "3",
+          "side": "t"
+        },
+        {
+          "x": 225,
+          "y": 585,
+          "text": "4",
+          "side": "t"
+        },
+        {
+          "x": 280,
+          "y": 675,
+          "text": "5",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "CS2.APP 战术目录：Astralis 假 B 转 A",
+        "url": "https://www.cs2.app/tactic-directory/astralis-ancient-b-fake-into-a-take"
+      }
+    ],
+    "adaptationNote": "参考 CS2.APP 战术目录 Astralis 假 B 转 A 框架做的天梯实战改编（未逐帧复盘，将假打道具压缩为 B 小烟+柱子火，降低双排操作负担）。"
+  },
+  {
+    "id": "anc-tac-t-cave-rush-b-boost",
+    "side": "t",
+    "style": "unconventional",
+    "title": "灭火烟强冲黑屋 + B 外双架偷 B 长",
+    "subtitle": "破除 CT 蓝布开局固定火雷 · 双排奇袭抢首杀",
+    "players": "双排专属奇袭 / 五排亦可",
+    "timing": "对手每把固定开局烧蓝布火、或 CT 狙爱直架 B 长时",
+    "callout": "「对面每把都烧蓝布火！我灭火烟盖掉直接冲黑屋，或者双排 B 外箱子架我一眼抽 B 长！」",
+    "summary": "专门用来惩治习惯开局按部就班烧蓝布火/直架 B 长的 CT。两种同区变招：① 灭火快烟扑火强钻黑屋打侧身；② B 外底部箱子双架，用意外枪线直抽 B 长远点 CT。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "灭火烟 / 架高狙或步枪（你）",
+        "task": "路线 A：交 B 坡灭火快烟后紧跟冲黑屋；路线 B：双排踩队友上 B 外底部箱子直抽 B 长。"
+      },
+      {
+        "badge": "2",
+        "name": "黑屋突击 / 垫脚双架队友",
+        "task": "路线 A：顺灭火烟一秒不顿穿进黑屋抓切道具 CT；路线 B：贴 B 外底部墙角蹲下帮 1 号位双架。"
+      },
+      {
+        "badge": "3",
+        "name": "B 坡跟进/补闪",
+        "task": "给黑屋闪或补蓝布烟掩护，拿到首杀立刻扩大成 B 快打。"
+      },
+      {
+        "badge": "4",
+        "name": "中路防前压",
+        "task": "架住拐角与中路，防 CT 听到 B 侧提速后从中路抄屁股。"
+      },
+      {
+        "badge": "5",
+        "name": "A 外自由人",
+        "task": "牵制 A 侧并准备在奇袭受阻时接应转 A。"
+      }
+    ],
+    "steps": [
+      "【1:53 变招二选一】看出生身位决定：3/5 号好身位直接执行灭火快烟强冲黑屋；带狙或双排手感好时执行 B 外底部箱子双架。",
+      "【1:46 奇袭触发】灭火烟扑灭蓝布火瞬间，1/2 号位不减速冲黑屋抓正拿着手雷/未落位的 CT；若走双架路线，1 号位站上箱子直接预瞄 B 长深位抽一枪。",
+      "【1:38 扩大战果】只要拿到首杀（黑屋或 B 长），立刻喊队友补 B 长/B 小烟一波推 B；若双架没看到人，3 秒内果断下来不恋战。",
+      "【1:25 归位默认】奇袭未果绝不硬送，直接退回常规控中/黑屋默认节奏。"
+    ],
+    "unconventional": {
+      "trigger": "连续 2 局 CT 开局在蓝布准时交火+手雷，或 CT B 长狙/步枪反复站死远点白嫖。",
+      "cancel": "① 开局 CT 直接扔出 B 门快烟遮死视野（立刻取消 B 外双架，切勿盲穿烟）；② CT 开局双雷直接炸蓝布入口（不要顶着第二颗雷硬钻黑屋）。",
+      "counter": "若 CT 识破并开始提前穿射 B 外双架位或留人死架灭火烟：本半场切勿再用第二次，下把直接改打中路红屋默认，赚取对面留在 B 坡的额外防备人数。"
+    },
+    "fallback": "奇袭没拿到首杀但也没掉人就是赚到了对面心态和道具；立即收枪转中路慢控，避免全队堵死在 B 门外。",
+    "utilities": [
+      "ancient-block-molly-heaven",
+      "ancient-construction",
+      "ancient-cave-flashes-t",
+      "ancient-b-long-smoke-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              535,
+              845
+            ],
+            [
+              715,
+              755
+            ],
+            [
+              735,
+              610
+            ],
+            [
+              670,
+              520
+            ],
+            [
+              695,
+              435
+            ]
+          ],
+          "color": "t",
+          "label": "灭火强冲黑屋"
+        },
+        {
+          "pts": [
+            [
+              785,
+              685
+            ],
+            [
+              835,
+              515
+            ],
+            [
+              845,
+              340
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "B外双架抽B长枪线"
+        },
+        {
+          "pts": [
+            [
+              470,
+              835
+            ],
+            [
+              415,
+              615
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "中路防抄"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 712,
+          "y": 599,
+          "label": "灭火烟"
+        },
+        {
+          "type": "flash",
+          "x": 650,
+          "y": 476,
+          "label": "黑屋闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 710,
+          "y": 575,
+          "text": "1",
+          "side": "t"
+        },
+        {
+          "x": 685,
+          "y": 530,
+          "text": "2",
+          "side": "t"
+        },
+        {
+          "x": 785,
+          "y": 685,
+          "text": "架",
+          "side": "t"
+        },
+        {
+          "x": 415,
+          "y": 605,
+          "text": "4",
+          "side": "t"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Refrag《Ancient 3 个实用双架位》",
+        "url": "https://refrag.gg/blog/3-essential-ancient-boosts-for-easy-fragging/"
+      }
+    ],
+    "adaptationNote": "B 外底部箱子双架参考 Refrag Ancient 双架指南，与站内 B 坡灭火快烟结合为天梯双排奇袭假设（整场最多用 1–2 次，切忌复用）。"
+  },
+  {
+    "id": "anc-tac-ct-1211-default",
+    "side": "ct",
+    "style": "standard",
+    "title": "1A-2中-1黑-1B 标准开局默认",
+    "subtitle": "田字防线基础分工 · 步枪中/B坡与狙击灵活轮换",
+    "players": "单排/双排全适用（万金油）",
+    "timing": "所有长枪局默认开局",
+    "callout": "「常规 1A 2中 1黑 1B，中路我扔拐角烟，B 坡先烧火炸雷拖住，谁先接火谁喊！」",
+    "summary": "远古遗迹 CT 最稳固的防守骨架。开局用拐角快烟和蓝布火雷同时卡住 T 两条提速通道（中路+B坡），黑屋与甜甜圈作为中轴随时向交火侧增援。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "中路红屋步枪（你）",
+        "task": "好身位丢拐角快烟（或红屋门口补烟），配红屋反清闪控中，退守红屋/连接防切入。"
+      },
+      {
+        "badge": "2",
+        "name": "甜甜圈步枪/狙（你）",
+        "task": "辅助中路架过点或炸红屋烟，同时随时准备支援 A 大/回防 A 点。"
+      },
+      {
+        "badge": "3",
+        "name": "B 坡步枪/狙（你）",
+        "task": "开局蓝布防 Rush 火 + 消耗雷（或 B 门快烟），拿完首轮信息后退柱子/B 长交叉。"
+      },
+      {
+        "badge": "4",
+        "name": "黑屋步枪",
+        "task": "开局防 T 静音摸黑屋，兼顾中路补枪；若中路吃紧迅速协防红屋。"
+      },
+      {
+        "badge": "5",
+        "name": "A 主防（大殿/A CT）",
+        "task": "前期在大殿或包点防快打，遇重爆弹交大殿反清闪保命拖延，等 4 人同步回防。"
+      }
+    ],
+    "steps": [
+      "【1:53 道具起手】中路 1 号位投拐角快烟，B 侧 3 号位投蓝布防 Rush 火 + 消耗雷（或 B 门快烟），第一时间锁死 T 快提速。",
+      "【1:40 信息确认】中路确认 T 是否封红屋烟强抢；B 坡听脚步判断 T 是提速还是静默；A 单防在大殿听 A 厅动静不白给。",
+      "【1:15 中期收缩】若 T 强控下中路，红屋退连接、黑屋收窄枪线盯黑屋口，B 坡补一颗 B 包纯左键 B 门烟继续拖时间。",
+      "【0:45 交叉收尾】明确 T 主攻点后，甜甜圈/红屋 15 秒内迅速增援，保持至少 2 人交叉火力接第一波进点。"
+    ],
+    "fallback": "若开局中路或黑屋意外掉 1 人变 4v5：立即放弃中路控制，全队收缩成 2A-2B 防线，放 T 进中路但锁死包点入口打交叉补枪。",
+    "utilities": [
+      "ancient-elbow",
+      "ancient-heaven-molotovs-ct",
+      "ancient-heaven-hes-ct",
+      "ancient-b-doors",
+      "ancient-a-main-flash-temple-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              515,
+              155
+            ],
+            [
+              485,
+              305
+            ],
+            [
+              485,
+              380
+            ]
+          ],
+          "color": "ct",
+          "label": "红屋控中"
+        },
+        {
+          "pts": [
+            [
+              485,
+              200
+            ],
+            [
+              380,
+              275
+            ],
+            [
+              325,
+              395
+            ]
+          ],
+          "color": "ct2",
+          "label": "甜甜圈协防"
+        },
+        {
+          "pts": [
+            [
+              560,
+              185
+            ],
+            [
+              680,
+              260
+            ],
+            [
+              740,
+              395
+            ],
+            [
+              765,
+              500
+            ]
+          ],
+          "color": "ct",
+          "label": "B坡火雷"
+        },
+        {
+          "pts": [
+            [
+              560,
+              200
+            ],
+            [
+              660,
+              340
+            ],
+            [
+              665,
+              480
+            ]
+          ],
+          "color": "ct2",
+          "dashed": true,
+          "label": "黑屋联动"
+        },
+        {
+          "pts": [
+            [
+              465,
+              175
+            ],
+            [
+              340,
+              210
+            ],
+            [
+              215,
+              240
+            ]
+          ],
+          "color": "alt",
+          "label": "A大殿保命"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 373,
+          "y": 596,
+          "label": "拐角烟"
+        },
+        {
+          "type": "molotov",
+          "x": 737,
+          "y": 604,
+          "label": "蓝布火"
+        },
+        {
+          "type": "he",
+          "x": 763,
+          "y": 599,
+          "label": "B坡雷"
+        },
+        {
+          "type": "smoke",
+          "x": 805,
+          "y": 624,
+          "label": "B门烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 486,
+          "y": 365,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 335,
+          "y": 425,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 765,
+          "y": 495,
+          "text": "3",
+          "side": "ct"
+        },
+        {
+          "x": 665,
+          "y": 495,
+          "text": "4",
+          "side": "ct"
+        },
+        {
+          "x": 205,
+          "y": 245,
+          "text": "5",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "源自 B 站中文战术纸 1B-1黑-2中-1A 标准架构，明确标注你常打的中路步枪、B 坡步枪与甜甜圈/B 坡狙职责，单排也能对号入座。"
+  },
+  {
+    "id": "anc-tac-ct-mid-control",
+    "side": "ct",
+    "style": "standard",
+    "title": "中路道具套餐反抢控制权",
+    "subtitle": "拐角烟 + 不白队友闪 + 炸红屋烟雷 · 压死 T 中路节奏",
+    "players": "双排极强 / 单排可配合路人",
+    "timing": "对手 T 方爱每把封红屋抢中时",
+    "callout": "「这把我们重抢中！先封拐角，对面要是封红屋我直接炸烟，吃我不白闪拉出去清！」",
+    "summary": "远古遗迹谁拿中路谁掌握主动权。这套组合用拐角烟+不白队友瞬爆闪先发制人，若 T 封红屋烟则用连接炸烟雷瞬间破烟反抽，打得 T 根本不敢进中。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "红屋/凹槽反清主力（你）",
+        "task": "抢占红屋前或中路凹槽，吃队友不白闪或红屋反清闪第一时间拉出打中路/拐角。"
+      },
+      {
+        "badge": "2",
+        "name": "红屋/连接道具辅助",
+        "task": "给拐角烟 + 红屋反清闪（同站位零移动），若 T 封红屋快烟立刻给连接炸红屋烟雷。"
+      },
+      {
+        "badge": "3",
+        "name": "甜甜圈补枪/狙（你）",
+        "task": "红屋烟被炸散瞬间直架中路中线与拐角口，负责收割被白或干拉的 T。"
+      },
+      {
+        "badge": "4",
+        "name": "B 坡单人拖延",
+        "task": "丢 B 门烟或蓝布火保命拖住 B 坡，千万别白给，等中路拿完控制权回援。"
+      },
+      {
+        "badge": "5",
+        "name": "A 主防",
+        "task": "稳守大殿/A CT，监听 A 厅防 T 避开中路直接快打 A。"
+      }
+    ],
+    "steps": [
+      "【1:52 抢身位】身位最好的中路队员投拐角快烟，另两人分别就位红屋门框与甜甜圈/连接位。",
+      "【1:44 反制红屋烟】若 T 没封红屋：直接用红屋反清闪或不白队友瞬爆闪清拐角；若 T 封红屋：连接位立刻左右键跳投炸红屋烟雷。",
+      "【1:38 双线出枪】烟雾炸开或闪爆刹那，红屋与甜甜圈同步拉出抓拿道具或刚进中路的 T，拿到 1 杀立刻报停撤回。",
+      "【1:25 锁死信息】确认中路无人后，留 1 人卡红屋/黑屋口，其余人快速回防 A/B 形成人数优势重防。"
+    ],
+    "fallback": "若开局吃了 T 拐角中路消耗雷被打残：立刻取消干拉，直接红屋门口原地左键补一颗拐角烟，回缩连接/甜甜圈保命等 T 自己露出失误。",
+    "utilities": [
+      "ancient-elbow",
+      "ancient-elbow-redroom-smoke-ct",
+      "ancient-flash-elbow-redroom-ct",
+      "ancient-dy-teammate-safe-flashes",
+      "ancient-he-redroom-break-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              515,
+              170
+            ],
+            [
+              485,
+              335
+            ],
+            [
+              485,
+              435
+            ],
+            [
+              445,
+              510
+            ]
+          ],
+          "color": "ct",
+          "label": "红屋反清"
+        },
+        {
+          "pts": [
+            [
+              480,
+              210
+            ],
+            [
+              395,
+              305
+            ],
+            [
+              355,
+              440
+            ],
+            [
+              425,
+              470
+            ]
+          ],
+          "color": "ct2",
+          "label": "甜甜圈同步架"
+        },
+        {
+          "pts": [
+            [
+              550,
+              205
+            ],
+            [
+              695,
+              275
+            ],
+            [
+              770,
+              425
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "B单人保命"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 373,
+          "y": 596,
+          "label": "拐角烟"
+        },
+        {
+          "type": "he",
+          "x": 492,
+          "y": 389,
+          "label": "炸红屋烟雷"
+        },
+        {
+          "type": "flash",
+          "x": 425,
+          "y": 568,
+          "label": "红屋反清闪"
+        },
+        {
+          "type": "flash",
+          "x": 440,
+          "y": 538,
+          "label": "不白队友闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 486,
+          "y": 370,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 505,
+          "y": 295,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 385,
+          "y": 455,
+          "text": "3",
+          "side": "ct"
+        },
+        {
+          "x": 765,
+          "y": 455,
+          "text": "4",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      },
+      {
+        "label": "nades.ai 组合：红屋烟 + 中路闪抢中",
+        "url": "https://nades.ai/ancient/combos/mid-take-red-room-smoke-mid-flash"
+      }
+    ],
+    "adaptationNote": "结合 B 站战术纸 2B3 中控中思路与站内实测高频道具（红屋补烟与反清闪同站位、抖音不白队友闪），双排极易打成固定配合。"
+  },
+  {
+    "id": "anc-tac-ct-b-ramp-delay",
+    "side": "ct",
+    "style": "standard",
+    "title": "B 坡双人轮流道具拖延体系",
+    "subtitle": "开局 B 门烟 + 蓝布火雷 · 二次补 B 门烟把 T 拖进残局",
+    "players": "单排自己就能打一半 / 双排完美循环",
+    "timing": "所有长枪局守 B 核心流程",
+    "callout": "「开局我烧蓝布+炸雷，首轮烟散我退包点蓝板补 B 门烟，黑屋队友帮我架黑屋口！」",
+    "summary": "守 Ancient B 区的核心不是开局硬对枪，而是把 T 堵在 B 门与蓝布外 40 秒以上：首轮火雷消耗 + 二轮纯左键安全补 B 门烟 + 反清闪拿回坡权，彻底打散 T 的爆弹节奏。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "B 坡主防步枪（你）",
+        "task": "开局交蓝布防 Rush 火+消耗雷，退守 B 包蓝板后随时纯左键补 B 门烟。"
+      },
+      {
+        "badge": "2",
+        "name": "B 门烟 / B 长狙或辅防（你）",
+        "task": "好身位给 B 门快烟，在 B 长/柱子架远点或给 B 坡反清闪，帮 1 号位安全拿信息。"
+      },
+      {
+        "badge": "3",
+        "name": "黑屋协防",
+        "task": "盯紧黑屋中路口，防止 T 借 B 坡声音静步穿黑屋抄 B 坡侧身。"
+      },
+      {
+        "badge": "4",
+        "name": "中路红屋",
+        "task": "控住中路信息，若中路安静及时提醒 B 区防一波流爆弹。"
+      },
+      {
+        "badge": "5",
+        "name": "A 主防",
+        "task": "常规单守 A，准备在 B 区遭遇全员强冲时走警家快回防。"
+      }
+    ],
+    "steps": [
+      "【1:52 第一轮封锁】身位好直接 B 门快烟；同时 B 坡主防往蓝布入口丢控图火 + 消耗雷，打残强冲 T 并劝退黑屋提速。",
+      "【1:32 控信息保命】第一轮火雷结束后绝不在蓝布干站，退到 B 包蓝板或 B 长掩体，用小身位晃看 B 坡动态。",
+      "【1:15 第二轮补烟】听到 B 门外重新聚人或首烟散尽，1 号位直接在 B 包点蓝板安全位纯左键补 B 门烟（零暴露）。",
+      "【0:55 反清或交叉】配合队友 B 坡反清闪重新看一眼坡下信息；若 T 强爆双烟进点，立刻退柱子/B 小/B 长打三点交叉。"
+    ],
+    "fallback": "若 T 直接扔灭火快烟强冲 B 坡：立刻放弃蓝布近点，边退边交 B 坡反清闪往柱子/B 长撤，千万不要在蓝布与 3 把枪硬拼白给。",
+    "utilities": [
+      "ancient-b-doors",
+      "ancient-heaven-molotovs-ct",
+      "ancient-heaven-hes-ct",
+      "ancient-b-doors-bsite-ct",
+      "ancient-ramp-flashes-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              560,
+              185
+            ],
+            [
+              695,
+              265
+            ],
+            [
+              755,
+              415
+            ],
+            [
+              770,
+              515
+            ]
+          ],
+          "color": "ct",
+          "label": "开局火雷"
+        },
+        {
+          "pts": [
+            [
+              770,
+              515
+            ],
+            [
+              765,
+              425
+            ],
+            [
+              725,
+              355
+            ]
+          ],
+          "color": "ct2",
+          "dashed": true,
+          "label": "退蓝板/B小补烟"
+        },
+        {
+          "pts": [
+            [
+              730,
+              260
+            ],
+            [
+              840,
+              335
+            ],
+            [
+              840,
+              465
+            ]
+          ],
+          "color": "ct",
+          "label": "B长远架"
+        },
+        {
+          "pts": [
+            [
+              645,
+              350
+            ],
+            [
+              665,
+              490
+            ]
+          ],
+          "color": "alt",
+          "label": "黑屋保侧"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 805,
+          "y": 624,
+          "label": "B门烟/补烟"
+        },
+        {
+          "type": "molotov",
+          "x": 737,
+          "y": 604,
+          "label": "蓝布火"
+        },
+        {
+          "type": "he",
+          "x": 763,
+          "y": 599,
+          "label": "B坡雷"
+        },
+        {
+          "type": "flash",
+          "x": 814,
+          "y": 543,
+          "label": "B坡反清闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 765,
+          "y": 420,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 840,
+          "y": 365,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 665,
+          "y": 495,
+          "text": "3",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ],
+    "adaptationNote": "参考 bo3.gg B 通道轮转与控制原则，结合站内 B 包点纯左键补 B 门烟落地，单排守 B 也能稳拖 40 秒以上。"
+  },
+  {
+    "id": "anc-tac-ct-a-retake-3way",
+    "side": "ct",
+    "style": "standard",
+    "title": "A 区保命放点 + 三向同步回防",
+    "subtitle": "单 A 不白给 · 警家高爆闪配合大殿/甜甜圈/A CT 包夹",
+    "players": "单排/双排极实用（残局翻盘核心）",
+    "timing": "面对 T 满编双烟爆弹打 A 时",
+    "callout": "「A 点我打完大殿闪先保命放点，别一个一个送！等齐人在警家给高爆闪，大殿甜甜圈一起出！」",
+    "summary": "Ancient A 点空间狭小且掩体少，T 满编双烟进 A 时单防硬守极易白给。正确打法是交大殿/A CT 自助闪换人或保命，集齐 3–4 人后靠警家高爆闪三向同步清包点。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 主防（大殿保命）",
+        "task": "遇 T 爆弹交大殿反清闪（0 误伤队友）拖延或抽 1 人，立刻退大殿深位保命等回防。"
+      },
+      {
+        "badge": "2",
+        "name": "警家回防闪光手（你）",
+        "task": "B/中路回防至警家石阶或墙角，投出高爆回防闪（Astralis 原地跳投或 NAVI W 跳投），不白大殿与甜甜圈队友。"
+      },
+      {
+        "badge": "3",
+        "name": "甜甜圈切入位（你）",
+        "task": "从甜甜圈静步压至上口，听到警家回防闪爆响瞬间拉出清包点箱后与 A 大口。"
+      },
+      {
+        "badge": "4",
+        "name": "A CT 主力清点/拆包",
+        "task": "吃警家闪或 A CT 自助闪从警家口跟进补枪，清完近点第一时间上包强拆/假拆。"
+      },
+      {
+        "badge": "5",
+        "name": "残局断后/补位",
+        "task": "补大殿或 A CT 枪线，架死 A 大回撤的 T，掩护队友拆包。"
+      }
+    ],
+    "steps": [
+      "【T 爆弹瞬间】A 单防看到警家烟+甜甜圈烟起手，立刻交大殿反清闪尝试偷人；若没机会果断保命缩大殿深处或退警家，绝不 1 打 4。",
+      "【集结落位】回防队友分别到位：1 人留大殿、1 人摸甜甜圈、2 人在警家准备出 A CT，尽量 4 人同步而非葫芦娃逐个送。",
+      "【闪爆齐出】警家 2 号位报倒数「3-2-1 闪」，石阶原地跳投高爆回防闪；爆闪刹那大殿、甜甜圈、A CT 三向同时拉出清包点。",
+      "【清大殿与 A 大】拿下包点后立刻给拆包烟或 1 人上包、其余人直架 A 大与甜甜圈口完成拆包。"
+    ],
+    "fallback": "若 A 单防提前阵亡、且 T 已占稳大殿与甜甜圈形成 3v5 劣势：果断呼队友保枪（尤其保住大狙），不要裸冲 A CT 送经济。",
+    "utilities": [
+      "ancient-a-main-flash-temple-ct",
+      "ancient-a-main-flash-act-ct",
+      "ancient-a-retake-flash-jt-ct",
+      "ancient-a-retake-flash-wjt-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              485,
+              165
+            ],
+            [
+              385,
+              205
+            ],
+            [
+              335,
+              255
+            ]
+          ],
+          "color": "ct",
+          "label": "A CT回防"
+        },
+        {
+          "pts": [
+            [
+              465,
+              165
+            ],
+            [
+              315,
+              155
+            ],
+            [
+              210,
+              205
+            ],
+            [
+              225,
+              265
+            ]
+          ],
+          "color": "ct2",
+          "label": "大殿同步"
+        },
+        {
+          "pts": [
+            [
+              430,
+              455
+            ],
+            [
+              325,
+              415
+            ],
+            [
+              315,
+              315
+            ]
+          ],
+          "color": "ct2",
+          "label": "甜甜圈夹击"
+        }
+      ],
+      "utils": [
+        {
+          "type": "flash",
+          "x": 297,
+          "y": 271,
+          "label": "警家跳投闪"
+        },
+        {
+          "type": "flash",
+          "x": 322,
+          "y": 251,
+          "label": "警家W跳闪"
+        },
+        {
+          "type": "flash",
+          "x": 241,
+          "y": 317,
+          "label": "大殿反清闪"
+        },
+        {
+          "type": "flash",
+          "x": 261,
+          "y": 358,
+          "label": "A CT自助闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 205,
+          "y": 235,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 460,
+          "y": 175,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 320,
+          "y": 380,
+          "text": "3",
+          "side": "ct"
+        },
+        {
+          "x": 375,
+          "y": 210,
+          "text": "4",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "完全配套站内 4 颗 nades.ai 职业单点回防/反清闪（NAVI/Astralis/Jame 点位），天梯只要自己会一颗警家跳投闪，回防胜率立涨。"
+  },
+  {
+    "id": "anc-tac-ct-cave-aggression",
+    "side": "ct",
+    "style": "unconventional",
+    "title": "B 坡 + 黑屋双人反清前顶",
+    "subtitle": "B 门烟遮视野 + 蓝布火/反清闪抢黑屋控制权与信息",
+    "players": "双排专属利器",
+    "timing": "T 连续慢控中路或静音单摸黑屋时",
+    "callout": "「对面老慢控中路不冲 B，我扔 B 门烟和反清闪，双排一起把黑屋顶干净拿信息！」",
+    "summary": "参考 bo3.gg 关于 Ancient 黑屋/B 通道主动前压的条件框架：当 T 习惯慢默认时，用 B 门烟隔绝 B 外远枪线，配合蓝布火与反清闪双人速清黑屋拿信息，拿完直接缩防或抄中路侧身。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "黑屋/B 坡前顶突破（你）",
+        "task": "等 B 门烟/蓝布火限制 B 外后，吃反清闪第一时间贴墙清黑屋拐角至黑屋中路口。"
+      },
+      {
+        "badge": "2",
+        "name": "B 坡道具辅助/补枪",
+        "task": "给 B 门快烟（或深坡烟）+ B 坡/蓝布反清闪，紧跟 1 号位架补枪并防 B 门混烟。"
+      },
+      {
+        "badge": "3",
+        "name": "中路红屋联动",
+        "task": "同步在红屋露一点信息或反闪，吸引 T 中路注意力，让黑屋前顶更容易抓侧身。"
+      },
+      {
+        "badge": "4",
+        "name": "甜甜圈狙/步枪",
+        "task": "一旦黑屋清空无敌人，迅速向 A/中倾斜，准备重防 A 区。"
+      },
+      {
+        "badge": "5",
+        "name": "A 主防",
+        "task": "稳守 A 点，若黑屋与 B 外全空则立刻做好迎接 4–5 人打 A 的准备。"
+      }
+    ],
+    "steps": [
+      "【1:52 隔绝 B 门】2 号位开局给 B 门快烟（或蓝布控图火阻断 B 坡快出），防止 B 外 T 狙击直架蓝布入口。",
+      "【1:44 吃闪清黑屋】2 号位给 B 坡/黑屋反清闪，1 号位立刻从黑屋或蓝布切入黑屋拐角，2 号位贴身保补枪。",
+      "【1:34 判定信息】若黑屋没人且中路枪声往 A 偏移：留 1 人听 B 门声音，另 1 人直接摸中路断后或回援 A；若抓到单摸黑屋的 T，拿完首杀立刻退回 B 包点。",
+      "【1:20 及时收手】前顶目的主要是「信息+首杀」，绝不追到匪家白给。"
+    ],
+    "unconventional": {
+      "trigger": "前 2–3 局发现 T 节奏偏慢（开局只控中不冲 B 坡），且己方有 2 人道具齐全（烟/火+闪）可打补枪。",
+      "cancel": "① 开局听到 B 外密集脚步或 T 交灭火烟强冲；② T 开局直接给黑屋快烟+闪准备抢黑屋，立刻取消前顶退回包点打交叉。",
+      "counter": "若 T 预判到你前顶并在黑屋口架默认反打：第一枪没秒掉立刻退回蓝布/B 小，下局立刻切回纯被动 B 包补烟体系，让 T 白白在黑屋干等浪费 30 秒。"
+    },
+    "fallback": "前顶过程中如果发现 B 门外有混烟风险或 1 号位吃闪被打残：马上喊停撤回柱子/B 小，利用手里剩余道具转回常规拖延。",
+    "utilities": [
+      "ancient-b-doors",
+      "ancient-deep-ramp",
+      "ancient-ramp-flashes-ct",
+      "ancient-heaven-flashes-ct",
+      "ancient-heaven-molotovs-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              675,
+              450
+            ],
+            [
+              665,
+              525
+            ],
+            [
+              595,
+              555
+            ]
+          ],
+          "color": "ct",
+          "label": "黑屋前顶"
+        },
+        {
+          "pts": [
+            [
+              760,
+              465
+            ],
+            [
+              755,
+              550
+            ],
+            [
+              705,
+              575
+            ]
+          ],
+          "color": "ct2",
+          "label": "蓝布补枪"
+        },
+        {
+          "pts": [
+            [
+              595,
+              555
+            ],
+            [
+              675,
+              450
+            ],
+            [
+              740,
+              415
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "拿信息即撤"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 805,
+          "y": 624,
+          "label": "B门烟"
+        },
+        {
+          "type": "molotov",
+          "x": 737,
+          "y": 604,
+          "label": "蓝布火"
+        },
+        {
+          "type": "flash",
+          "x": 758,
+          "y": 573,
+          "label": "B坡/黑屋闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 645,
+          "y": 530,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 745,
+          "y": 550,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 485,
+          "y": 375,
+          "text": "3",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ],
+    "adaptationNote": "参考 bo3.gg 黑屋与 B 通道主动控制条件（必须有道具+补枪+撤退线），针对天梯双排精简为 2 人即可发动的反清战术。"
+  },
+  {
+    "id": "anc-tac-ct-3b2a-give-mid",
+    "side": "ct",
+    "style": "unconventional",
+    "title": "重防 3B2A 放中路钓鱼",
+    "subtitle": "经济局/半起局反制控中强队 · 缩点交叉收割进点 T",
+    "players": "单排极易喊起（全员听得懂）",
+    "timing": "半起局（手枪/冲锋枪/沙鹰）或中路连续对枪失利时",
+    "callout": "「这把经济不好别跟对面硬抢中了！3B 2A 放中路，缩在包点打近距离交叉，不露头！」",
+    "summary": "面对枪法硬、每把必抢中路的 T 方，半起局继续在中路送首杀只会滚雪球。直接放空红屋与中路，把 5 个人压进近距离交叉点（3B2A），等 T 放松警惕切入包点时一波翻盘。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "B 柱子/黑屋口（近战位）",
+        "task": "冲锋枪/沙鹰藏柱子死角或黑屋近角，放第一人进点后打交叉侧身。"
+      },
+      {
+        "badge": "2",
+        "name": "B 包点蓝板/B 小补枪（你）",
+        "task": "留一颗 B 门烟或反清闪，等 T 进了黑屋/B 坡后再突然交闪交叉收割。"
+      },
+      {
+        "badge": "3",
+        "name": "B 长深位架枪",
+        "task": "拉远距离兜底，专门清跟进的 T 补枪手并防漏人。"
+      },
+      {
+        "badge": "4",
+        "name": "A 大殿死角",
+        "task": "藏大殿深位，等 T 出 A 大进包点背身时配合甜甜圈双拉。"
+      },
+      {
+        "badge": "5",
+        "name": "甜甜圈上口/A CT（你）",
+        "task": "退至甜甜圈上口或 A CT，绝不在中路下口白给，专抓从甜甜圈摸上来的 T。"
+      }
+    ],
+    "steps": [
+      "【1:52 零声音缩点】全队不往中路交无谓道具（最多红屋晃一下假装有人），迅速落位 3B（柱子+B小+B长）与 2A（大殿+甜甜圈上口）。",
+      "【1:30 忍耐钓鱼】T 拿到中路没看到人，通常会误以为 CT 缩防或前压另一侧，开始分头摸黑屋或甜甜圈。",
+      "【1:05 交叉收割】无论 T 切黑屋夹 B 还是压甜甜圈夹 A，第一枪手等队友能同时开枪再动手，打完立刻抢对手长枪。",
+      "【0:45 捡枪回防】若 3B 没来人、T 全打 A，2A 尽量换 1–2 人拖延，3B 全员提速走警家+黑屋两路反扑。"
+    ],
+    "unconventional": {
+      "trigger": "CT 半起/强起局（MP9/Five-SeveN/鸟狙/沙鹰为主），或长枪局连续 2 局中路对枪吃亏需要换节奏。",
+      "cancel": "如果队友执意开局起狙去中路对枪且不肯缩点，立刻取消 3B2A 改回 1A-2中-1黑-1B，避免脱节白给。",
+      "counter": "若 T 极其谨慎、在中路拿到信息后把每个死角全用清点火烤干净：近战位听到拔火声立刻提前拉出对枪拼 1 换 1，不要被活活烤死在角落。"
+    },
+    "fallback": "如果 T 直接 5 人快打 A（我们 2A）：2A 务必利用大殿反清闪换人保时间，3B 立刻派 1 人走黑屋偷背身、2 人走警家快回防。",
+    "utilities": [
+      "ancient-b-doors-bsite-ct",
+      "ancient-ramp-flashes-ct",
+      "ancient-a-main-flash-temple-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              560,
+              185
+            ],
+            [
+              695,
+              260
+            ],
+            [
+              735,
+              375
+            ]
+          ],
+          "color": "ct",
+          "label": "3B缩点"
+        },
+        {
+          "pts": [
+            [
+              695,
+              260
+            ],
+            [
+              840,
+              340
+            ]
+          ],
+          "color": "ct",
+          "label": "B长远架"
+        },
+        {
+          "pts": [
+            [
+              470,
+              180
+            ],
+            [
+              345,
+              215
+            ],
+            [
+              205,
+              245
+            ]
+          ],
+          "color": "ct2",
+          "label": "大殿死角"
+        },
+        {
+          "pts": [
+            [
+              470,
+              210
+            ],
+            [
+              350,
+              305
+            ],
+            [
+              320,
+              365
+            ]
+          ],
+          "color": "ct2",
+          "label": "甜甜圈上口"
+        },
+        {
+          "pts": [
+            [
+              485,
+              485
+            ],
+            [
+              485,
+              375
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "放空诱敌"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 805,
+          "y": 624,
+          "label": "后期补烟"
+        },
+        {
+          "type": "flash",
+          "x": 814,
+          "y": 543,
+          "label": "反清闪"
+        },
+        {
+          "type": "flash",
+          "x": 241,
+          "y": 317,
+          "label": "大殿闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 745,
+          "y": 420,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 715,
+          "y": 345,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 840,
+          "y": 345,
+          "text": "3",
+          "side": "ct"
+        },
+        {
+          "x": 205,
+          "y": 245,
+          "text": "4",
+          "side": "ct"
+        },
+        {
+          "x": 320,
+          "y": 365,
+          "text": "5",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ],
+    "adaptationNote": "参考 B 站战术纸「重两边（3B2A）」变阵，细化为天梯半起/劣势局单排可直接喊起的交叉钓鱼站位。"
+  },
+  {
+    "id": "anc-tac-ct-extinguish-mid-boost",
+    "side": "ct",
+    "style": "unconventional",
+    "title": "灭火强反清中路 / 树位双架偷首杀",
+    "subtitle": "破除 T 开局中路火 · 结合非常规架位反抓节奏",
+    "players": "双排奇袭 / 长枪破局",
+    "timing": "比分胶着关键长枪局，T 习惯开局烧中路或慢清点时",
+    "callout": "「对面开局爱烧中路火，我灭中路火快烟直接配红屋闪反抢；或者双排树位双架偷一把首杀！」",
+    "summary": "两种低频高回报 CT 破局奇招：① T 习惯烧中路火阻止 CT 前压时，交灭中路火快烟+红屋反清闪强抢拐角；② 在 B/A 侧结合树位或黑屋外非常规双架（如 Refrag 指南中的树位双架）偷取意外首杀。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "中路灭火焰/反清主力（你）",
+        "task": "方案 A：红屋吃闪穿灭火烟强清中路拐角；方案 B：作为双架上方枪手架意外枪线拿首杀。"
+      },
+      {
+        "badge": "2",
+        "name": "辅助投掷/双架垫脚队友",
+        "task": "方案 A：投灭中路火快烟 + 红屋反清闪；方案 B：负责双架垫脚与闪光掩护撤退。"
+      },
+      {
+        "badge": "3",
+        "name": "甜甜圈/连接补枪狙（你）",
+        "task": "若 T 封红屋则接炸红屋烟雷，架住中路二次交火线。"
+      },
+      {
+        "badge": "4",
+        "name": "另一侧单防",
+        "task": "以保命拿信息为主，不与对手拼 50/50 枪法。"
+      },
+      {
+        "badge": "5",
+        "name": "机动补位",
+        "task": "一旦奇袭拿到首杀形成 5v4，立刻全队收紧防线打稳守。"
+      }
+    ],
+    "steps": [
+      "【1:53 预判启动】根据对手习惯选一招：若 T 连烧中路火，直接出警家丢灭中路火快烟；若 T 喜欢干拉清常规预瞄位，则双排在树位/黑屋外架起非常规高点。",
+      "【1:45 抓住盲区】灭火烟落下同时配红屋反清闪，1 号位直拉拐角抓刚切回步枪的 T；若走树位双架，务必注意影子不要提前暴露，抽完第一枪立刻跳下。",
+      "【1:35 拿到即赚】无论哪种奇袭，只要拿到 1 杀变 5v4，全队立刻后撤回标准 1A-2中-1黑-1B 阵型，切忌贪第二杀。",
+      "【1:20 切换常规】奇袭后下局马上恢复常规站位，让对手下一局不得不交多余道具排查空点。"
+    ],
+    "unconventional": {
+      "trigger": "关键长枪局需要打破僵局，且观察到对手 T 方开局流程高度固定（如固定烧中路火，或从不抬头看树位双架）。",
+      "cancel": "① 树位双架若发现 T 提前扔高爆雷/清点火，或影子位置极易被发现，立刻取消双架落地；② 中路灭火反清若开局已被 T 拐角雷炸残，立刻停止前压。",
+      "counter": "若对手迅速适应、反扔闪光反清中路或提前预瞄树位：立刻停止该奇袭，改打 3B2A 缩防或主动 B 坡前顶，持续错位打击对手惯性。"
+    },
+    "fallback": "灭中路火强反清若遇到 T 3 人抱团架中：拿到 3 人在中路的信息已经足够，1 号位交浅拐角/红屋烟立刻退回连接，喊 A/B 队友做好防夹准备。",
+    "utilities": [
+      "ancient-block-molly-jungle",
+      "ancient-flash-elbow-redroom-ct",
+      "ancient-he-redroom-break-ct",
+      "ancient-shallow-elbow"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              515,
+              175
+            ],
+            [
+              485,
+              365
+            ],
+            [
+              455,
+              460
+            ],
+            [
+              395,
+              565
+            ]
+          ],
+          "color": "ct",
+          "label": "灭火强反清中路"
+        },
+        {
+          "pts": [
+            [
+              385,
+              455
+            ],
+            [
+              445,
+              480
+            ]
+          ],
+          "color": "ct2",
+          "dashed": true,
+          "label": "甜甜圈补枪"
+        },
+        {
+          "pts": [
+            [
+              340,
+              260
+            ],
+            [
+              295,
+              295
+            ],
+            [
+              235,
+              340
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "树位双架意外枪线(选)"
+        }
+      ],
+      "utils": [
+        {
+          "type": "smoke",
+          "x": 466,
+          "y": 471,
+          "label": "灭中路火烟"
+        },
+        {
+          "type": "flash",
+          "x": 425,
+          "y": 568,
+          "label": "红屋反清闪"
+        },
+        {
+          "type": "he",
+          "x": 492,
+          "y": 389,
+          "label": "炸红屋烟雷"
+        }
+      ],
+      "markers": [
+        {
+          "x": 465,
+          "y": 455,
+          "text": "1",
+          "side": "ct"
+        },
+        {
+          "x": 495,
+          "y": 355,
+          "text": "2",
+          "side": "ct"
+        },
+        {
+          "x": 385,
+          "y": 455,
+          "text": "3",
+          "side": "ct"
+        },
+        {
+          "x": 300,
+          "y": 280,
+          "text": "架",
+          "side": "ct"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Refrag《Ancient 3 个实用双架位》",
+        "url": "https://refrag.gg/blog/3-essential-ancient-boosts-for-easy-fragging/"
+      },
+      {
+        "label": "nades.ai 回合索引：Spirit vs FURIA（PGL Major Singapore 2026）",
+        "url": "https://nades.ai/matches/6b1c48c2eb8a5d1b9bb3d3a7/spirit-vs-furia-pgl-major-singapore-2026"
+      }
+    ],
+    "adaptationNote": "树位双架原理参考 Refrag 指南（已注明注意脚部与影子暴露风险），中路反制节奏亦参考 nades.ai Spirit vs FURIA 回合道具索引（仅作工具节奏参考，未做逐帧复盘）。"
+  }
+];
+    const ANCIENT_PLAYSTYLES = [
+  {
+    "id": "anc-play-t-std-mid-open",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "T 中路开局标准控图（红屋烟 + 拐角雷 + 自助闪）",
+    "choice": "好身位直接扔红屋快烟，身位差则停石柱角扔红屋固定点烟；进拐角先炸红屋前中路消耗雷，再借中路自助闪拉出清凹槽与甜甜圈下口。",
+    "info": "听 CT 是否投拐角快烟、红屋前有没有脚步/炸烟雷声音；若红屋烟刚落就被炸散，立即报「红屋/连接至少 1–2 人重中」。",
+    "risk": "最容易吃到 CT 开局拐角快烟后配红屋反清闪的双人反清，或在拐角拿雷时被 CT 干拉红屋提前枪打死。",
+    "retreat": "未拿到中路前先贴拐角左墙保掩体，吃闪或残血立刻退回拐角水池后，切忌混拐角烟硬出。",
+    "utilities": [
+      "ancient-red-room",
+      "ancient-redroom-tspawn-t",
+      "ancient-he-topmid-elbow-t",
+      "ancient-mid-flashes-t"
+    ],
+    "sourceNote": "参考 nades.ai 红屋烟+中路闪组合，适配单双排自给自足流程。",
+    "sources": [
+      {
+        "label": "nades.ai 组合：红屋烟 + 中路闪抢中",
+        "url": "https://nades.ai/ancient/combos/mid-take-red-room-smoke-mid-flash"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-std-cave-take",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · 黑屋",
+    "zone": "黑屋",
+    "myCore": true,
+    "title": "T 黑屋中期切入与控制权争夺",
+    "choice": "先确认中路已封红屋或队友架住红屋，再从 T 出生点/中路补黑屋烟遮视野，贴墙吃黑屋清点闪扫掉黑屋拐角与小台架枪位。",
+    "info": "听黑屋内部是否交防 Rush 火、B 坡是否已传出 B 门烟；若黑屋空无一人且 B 小静默，马上喊 B 坡队友同步夹 B。",
+    "risk": "进黑屋时最怕红屋或甜甜圈没被封/架死被抄屁股，以及黑屋右侧近角藏冲锋枪/霰弹枪阴人。",
+    "retreat": "摸黑屋发现 2 人以上交叉或被反清闪白到，立刻沿着黑屋入口退回中路凹槽，改架黑屋反前压，绝不在狭窄通道 1 打 2。",
+    "utilities": [
+      "ancient-jaguar-smokes-t",
+      "ancient-cave-flashes-t"
+    ],
+    "sourceNote": "参考 B 站战术纸黑屋控制思路，强化单排防背身细节。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-std-mid-pivot",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "T 控中后双线摇摆：架断回防与定终局",
+    "choice": "拿下中路 1:15 左右不要傻站露头，占住凹槽/中路台阶架死红屋门与甜甜圈下口，根据 A/B 哪边道具交得多，决定补甜甜圈烟转黑屋，或直接破甜甜圈夹 A。",
+    "info": "数清 CT 在 B 坡交的火雷数量与时间；若 B 坡连交两颗烟+火，说明 CT 重 B，果断喊队友甜甜圈+A 大夹 A。",
+    "risk": "控下中路后单排最容易犯的错是「久架不动被黑屋或红屋同时两面夹死」，或者没补烟硬穿红屋送残局。",
+    "retreat": "红屋烟散前 3 秒必须决定进黑屋、压甜甜圈还是退拐角，绝不在空旷中路广场等烟散被大狙架死。",
+    "utilities": [
+      "ancient-donut-smokes-t",
+      "ancient-jaguar-smokes-t",
+      "ancient-mid-flashes-t"
+    ],
+    "sourceNote": "天梯单双排中路指挥核心习惯（中路控完必须 15 秒内给方向）。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-std-cave-lurk",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · 黑屋",
+    "zone": "黑屋",
+    "myCore": true,
+    "title": "T 黑屋静音单摸断回防（打 A 时的杀手锏）",
+    "choice": "队友准备打 A 或在中路造声时，你单人静步压至黑屋拐角不交道具、不开枪；等 A 点响起爆弹与交火后 3–4 秒，再静步摸出黑屋抓 B 区往中路/警家回防的背身。",
+    "info": "听到 B 小急促脚步往警家方向跑就是最佳出黑屋信号；若听到 B 包点近处还有道具声，说明主 B 没走，先架住别急着全拉。",
+    "risk": "单排最怕「队友在 A 还没动手你就先在黑屋交火送首杀」，或者队友在 A 全死光你还缩在黑屋没发挥作用。",
+    "retreat": "摸出黑屋拿到 1 个回防背身即可，若 A 点已下包马上卡住 B 小/红屋方向拖时间，别贪心冲警家送双杀。",
+    "utilities": [
+      "ancient-cave-flashes-t",
+      "ancient-b-short-smoke-t"
+    ],
+    "sourceNote": "天梯单排黑屋单摸标准节奏（核心：先等队友声音，再动手）。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-std-edge-support",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · B坡 / A外",
+    "zone": "B坡/A外",
+    "myCore": false,
+    "title": "T 边路单排兜底：架前压 + 补核心爆弹烟",
+    "choice": "当队友已经抢走中路与黑屋位置时，你主动去 B 外或 A 台阶防 CT 开局前压，同时背好本侧核心固定烟（B 小/B 长烟或 A 警家/甜甜圈烟），中期一声喊就能启动爆弹。",
+    "info": "B 外听蓝布有没有火雷与 B 门烟；A 外听 A 厅有没有脚步或大殿反清闪，及时给中路队友报「边路安全/可能重防」。",
+    "risk": "单人架边路时切忌离掩体太近吃瞬爆闪白给，也不要在没确认黑屋安全时站在 B 门外低头瞄烟。",
+    "retreat": "看到边路 2 人以上前压立刻退回匪家斜坡呼叫中路队友夹击，保住自己手里那颗决定胜负的包点烟。",
+    "utilities": [
+      "ancient-b-short-smoke-t",
+      "ancient-b-long-smoke-t",
+      "ancient-a-ct-smoke-t",
+      "ancient-a-donut-smoke-t"
+    ],
+    "sourceNote": "天梯单排高胜率补位心法（全用站内纯静态单点烟，不挑身位）。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-unc-mid-break-elbow",
+    "side": "t",
+    "style": "unconventional",
+    "role": "T 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "T 中路反炸拐角烟主动抢贴脸对枪",
+    "choice": "面对 CT 每把开局封拐角快烟，你提前在拐角手捏反炸烟雷，烟刚铺开立刻炸散并同步吃中路闪拉出，专抓正在切燃烧弹或毫无防备的红屋/凹槽 CT。",
+    "info": "听 CT 拐角烟落地声立刻数 1 秒出手；炸开瞬间优先扫红屋口和凹槽，确认是否有大狙直架。",
+    "risk": "若 CT 甜甜圈与红屋双架等你炸烟，裸拉会直接撞进双交叉火力。",
+    "retreat": "炸烟后若瞬间看到 2 把枪或狙击红点，立刻缩回拐角左墙补闪转黑屋/A 外，别二段干拉。",
+    "unconventional": {
+      "trigger": "连续 2 局 CT 开局封拐角烟后立刻大胆切道具前压中路凹槽，或只靠一颗拐角烟单守中路。",
+      "cancel": "开局听到红屋+甜甜圈同时交出双反清闪/重脚步，说明 CT 这把本来就重兵反清中路，立刻取消炸烟对拼。",
+      "counter": "若 CT 开始故意在拐角烟后架预瞄等你炸烟：下局停止炸烟，改在烟后静步摸黑屋或直接爆弹打 B，让 CT 在中路干架 18 秒。"
+    },
+    "utilities": [
+      "ancient-elbow-hes-t",
+      "ancient-mid-flashes-t",
+      "ancient-redroom-tspawn-t"
+    ],
+    "sourceNote": "结合站内 T 拐角反炸烟雷与天梯单双排反制习惯整理。",
+    "sources": [
+      {
+        "label": "nades.ai 组合：红屋烟 + 中路闪抢中",
+        "url": "https://nades.ai/ancient/combos/mid-take-red-room-smoke-mid-flash"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-unc-cave-extinguish",
+    "side": "t",
+    "style": "unconventional",
+    "role": "T 步枪 · 黑屋",
+    "zone": "黑屋",
+    "myCore": true,
+    "title": "T 借 B 坡灭火快烟极速钻黑屋偷侧身",
+    "choice": "好身位时用蓝布灭火快烟瞬间扑灭 CT 防 Rush 火，不减速直接从蓝布左切钻进黑屋，专抓正往 B 坡扔消耗雷或侧身架 B 门的 CT。",
+    "info": "进黑屋前盯紧烟雾左缘与小台声音；若黑屋空虚但听到 B 坡后方枪声，立刻反切黑屋出 B 小打 B 包侧身。",
+    "risk": "最怕 CT 第二颗高爆雷正好落在蓝布入口炸你半血，或黑屋里早已蹲着一把近战步枪/冲锋枪。",
+    "retreat": "若灭火烟落偏未盖住火、或一探头被黑屋近点扫残，马上退回 B 外墙角保命，切勿半血强钻黑屋。",
+    "unconventional": {
+      "trigger": "观察到 CT 主 B 开局只会按固定公式先烧蓝布火再捏手雷，且黑屋队友爱去帮中路。",
+      "cancel": "CT 开局直接封出 B 门快烟遮死视野，或前一把已经用过被针对时立刻取消。",
+      "counter": "若 CT 改成先丢 B 坡反清闪再守黑屋口：背闪穿入太亏，立刻改打中路红屋默认，迫使 CT 白交 B 侧道具。"
+    },
+    "utilities": [
+      "ancient-block-molly-heaven",
+      "ancient-cave-flashes-t"
+    ],
+    "sourceNote": "结合站内 T B 外蓝布灭火快烟的天梯奇袭打法假设。",
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-unc-redroom-edge",
+    "side": "t",
+    "style": "unconventional",
+    "role": "T 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "T 静音贴红屋烟边缘抓 CT 炸烟/切道具时机",
+    "choice": "红屋快烟落地后不急着进黑屋或甜甜圈，借中路闪压到红屋前楼梯右侧贴烟潜伏，等 CT 试图炸红屋烟、或烟散前一秒混出偷死中路/连接回防 CT。",
+    "info": "听到红屋门内切雷拉环声或脚步靠近门框，就是烟散/炸烟前的绝佳出枪时机。",
+    "risk": "若甜甜圈 CT 没被队友架住，你贴红屋前会被甜甜圈侧身直接收掉；且容易被红屋盲穿烟打死。",
+    "retreat": "必须先确认队友封了甜甜圈烟或架住甜甜圈；偷到 1 杀立刻穿红屋进连接打乱 CT 阵型，若没机会烟散前 2 秒滑回凹槽。",
+    "unconventional": {
+      "trigger": "发现 CT 红屋步枪爱在红屋烟后频繁切道具补拐角烟，或甜甜圈队友总是提前回防放空红屋侧。",
+      "cancel": "甜甜圈方向传来狙击开镜/持续枪声且无人帮架，或红屋直接飞出燃烧弹清楼梯，立刻撤离。",
+      "counter": "若 CT 开始习惯往红屋烟前扫射穿烟：立刻改去黑屋或甜甜圈，利用 CT 在红屋浪费子弹和注意力的瞬间转点。"
+    },
+    "utilities": [
+      "ancient-red-room",
+      "ancient-donut-smokes-t",
+      "ancient-mid-flashes-t"
+    ],
+    "sourceNote": "天梯中路单双排高收益心理博弈（练习假设：必须先解决甜甜圈侧身威胁）。",
+    "sources": [
+      {
+        "label": "nades.ai 组合：红屋烟 + 中路闪抢中",
+        "url": "https://nades.ai/ancient/combos/mid-take-red-room-smoke-mid-flash"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-t-unc-b-boost-cheetah",
+    "side": "t",
+    "style": "unconventional",
+    "role": "T 双排 · 黑屋 / B 外",
+    "zone": "黑屋",
+    "myCore": true,
+    "title": "T 双排 B 外箱子双架抽 B 长 & 黑屋外跳看",
+    "choice": "双排在 B 外底部墙角由队友垫脚双架上箱，拿意外高位直抽 B 长远点架枪 CT；或中期在黑屋外做非常规跳看/双架白嫖黑屋与 B 小信息。",
+    "info": "双架上去 2 秒内没看到 B 长露人，即可基本判断 CT 没放远点狙/步枪直架 B 长，果断下来转黑屋或 B 坡。",
+    "risk": "B 外双架时一旦 CT 扔 B 门快烟会完全遮挡视线，且若队友没架好蓝布口容易两人一起吃穿射。",
+    "retreat": "开完 1–2 枪不管中不中立刻跳下箱子换位，绝不留在原地等 CT 拉出来反抽爆头线。",
+    "unconventional": {
+      "trigger": "双排开局手里有大狙或步枪手感火热，且前几局 CT 喜欢站 B 长远点直架蓝布入口。",
+      "cancel": "CT 开局秒落 B 门快烟或直接双雷炸 B 外入口，立刻放弃双架。",
+      "counter": "若 CT 第二次开始预瞄 B 外双架高位：本半场彻底封存此点，改成蓝布低位静音摸黑屋打时间差。"
+    },
+    "utilities": [
+      "ancient-b-long-smoke-t",
+      "ancient-construction"
+    ],
+    "sourceNote": "参考 Refrag《Ancient 3 个实用双架位》（Bottom B Boxes & Outside Cheetah），适配天梯双排。",
+    "sources": [
+      {
+        "label": "Refrag《Ancient 3 个实用双架位》",
+        "url": "https://refrag.gg/blog/3-essential-ancient-boosts-for-easy-fragging/"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-std-mid-rifle",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "CT 中路红屋步枪标准控图（同站位烟闪联动）",
+    "choice": "好身位开局丢拐角快烟；平时站红屋门口左墙蜡烛同站位，既能纯左键补拐角烟，又能原地扔红屋反清拐角闪，零走位切换攻防。",
+    "info": "听到拐角雷飞来先小退半步避伤；听红屋烟是否落地、拐角有没有拉栓或密集脚步，立刻报「T 抢中人数」。",
+    "risk": "开局硬站红屋前台阶最容易吃 T 拐角中路消耗雷（职业 18% 回合使用）直接掉 50+ 血，甚至被补闪秒杀。",
+    "retreat": "若红屋烟落地且连接没队友帮炸烟，不要干穿红屋烟送人头，直接退回红屋阶梯/连接口架过点或呼甜甜圈双人反清。",
+    "utilities": [
+      "ancient-elbow",
+      "ancient-elbow-redroom-smoke-ct",
+      "ancient-flash-elbow-redroom-ct",
+      "ancient-dy-teammate-safe-flashes"
+    ],
+    "sourceNote": "站内红屋补拐角烟与反清闪完全同站位，单排 CT 守中路必练核心循环。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-std-bramp-rifle",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 步枪 · B 坡",
+    "zone": "B坡",
+    "myCore": true,
+    "title": "CT B 坡步枪开局拖延与二次补 B 门烟",
+    "choice": "开局从 B 小/包点先交蓝布防 Rush 火 + 消耗雷（好身位给 B 门快烟），首轮烟火快结束时退到 B 包点蓝板后纯左键安全补第二颗 B 门烟。",
+    "info": "听蓝布火有没有被灭火烟扑灭（扑灭 = 极可能强冲黑屋/B 坡）；听 B 门外是否有站位扔 B 小/B 长烟的脚步停顿。",
+    "risk": "贪心留在蓝布近点对枪最容易吃到 T 满编 B 坡闪一波融化，导致 B 点瞬间失守且少人回防。",
+    "retreat": "手头火雷交完立刻退柱子/蓝板，被爆弹封住 B 小与 B 长时，利用柱子掩体或退 B 小打补枪拖到队友到位。",
+    "utilities": [
+      "ancient-heaven-molotovs-ct",
+      "ancient-heaven-hes-ct",
+      "ancient-b-doors",
+      "ancient-b-doors-bsite-ct"
+    ],
+    "sourceNote": "对应站内修正后的 B 坡火雷与 B 包纯左键补 B 门烟，单排主 B 最稳模板。",
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-std-bramp-crossfire",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 步枪 · B 坡 / 黑屋",
+    "zone": "B坡",
+    "myCore": true,
+    "title": "CT B 坡与黑屋交叉防守（丢坡不硬拼）",
+    "choice": "当你和队友一守 B 坡一守黑屋时，把蓝布入口视作预警区而非死守区；一旦 T 拿到蓝布，立刻与黑屋/B 小队友缩成柱子+B 长或黑屋口+B 小双交叉。",
+    "info": "黑屋队友报黑屋静默但 B 门外响烟，90% 是纯 B 坡爆弹；若中路先交火再转黑屋，优先把枪线转向黑屋出口。",
+    "risk": "单排最容易和路人站成「单线逐个对枪」（你在蓝布死了，黑屋队友还在看中路），完全浪费 2B 交叉优势。",
+    "retreat": "在 B 坡看到 2 人以上同时拉出，交 B 坡反清闪往柱子后/B 小退，让队友打你退出来的第一波追击背身。",
+    "utilities": [
+      "ancient-ramp-flashes-ct",
+      "ancient-heaven-flashes-ct",
+      "ancient-b-doors-bsite-ct"
+    ],
+    "sourceNote": "参考 bo3.gg B 通道交叉与撤退原则（绝不丢掉第一血导致 B 点崩盘）。",
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-std-awp-bramp",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 狙击 · B 坡",
+    "zone": "B坡",
+    "myCore": true,
+    "title": "CT B 坡狙击开局首杀与一枪即退链",
+    "choice": "开局优先站 B 长/东坡远点或借蓝布掩体直架 B 门缝/蓝布口，只打高把握第一枪，无论打中与否立刻撤离换位（退柱子后、B 长深位或直接经警家轮换去中/A）。",
+    "info": "听到 B 门快烟落地前没看到人，或看到 T 往蓝布丢灭火烟，立刻切刀拉远距离，切勿近距离端狙吃闪。",
+    "risk": "贪第二枪最容易被 T B 坡高爆闪全白带走大狙，或者被蓝布+黑屋同时夹死在 B 坡上。",
+    "retreat": "标准撤退链：蓝布/东坡开第一枪 → 立刻退 B 长远点架过点 → 若 T 封 B 长烟，直接绕 B 警家走廊回中路/甜甜圈打二线狙。",
+    "utilities": [
+      "ancient-b-doors",
+      "ancient-ramp-flashes-ct",
+      "ancient-b-doors-bsite-ct"
+    ],
+    "sourceNote": "贴合你常打的 CT 狙 B 坡位：核心原则是「一枪换位，绝不把 4750 刀埋在蓝布」。",
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-std-awp-donut",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 狙击 · 甜甜圈",
+    "zone": "甜甜圈",
+    "myCore": true,
+    "title": "CT 甜甜圈狙击：中路—A 区双向协防中枢",
+    "choice": "开局先在甜甜圈下口配合红屋队友直架中路拐角（若红屋封烟则收至甜甜圈中段架过点）；1:15 后视信息平滑切回甜甜圈上口协防 A 大，做到一把狙看两条主道。",
+    "info": "红屋步枪报 T 封甜甜圈烟时，立刻退回甜甜圈上口架 A 大/穿烟时机；若 A 单防报 A 厅密集脚步，2 秒内就能转口直架 A 包点。",
+    "risk": "留在甜甜圈下口太久容易被 T 中路自助闪白死，或被中路+A 大双向夹在甜甜圈里进退两难。",
+    "retreat": "在甜甜圈下口开完一枪立刻拉回上口或经 A CT 退警家，利用警家高爆回防闪重新架回包点。",
+    "utilities": [
+      "ancient-elbow",
+      "ancient-flash-elbow-redroom-ct",
+      "ancient-a-retake-flash-jt-ct"
+    ],
+    "sourceNote": "贴合你常打的 CT 狙甜甜圈位：发挥 Ancient 甜甜圈 2 秒切援 A/中路的天然枢纽优势。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-std-awp-a-rotate",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 狙击 · A 点轮换",
+    "zone": "A区",
+    "myCore": true,
+    "title": "CT 狙击 A 点大殿 / 警家轮换控图与保枪判断",
+    "choice": "根据开局身位在「A 大殿远点」「A CT 门口」「警家转中/B」之间动态轮换：前期在大殿直架 A 大口偷第一枪，若 A 静默且 B/中交火，立刻提狙走警家快轮换补中路或 B 长。",
+    "info": "若看到 A 警家烟+甜甜圈烟同步起手，说明 T 满编打 A；立刻切大殿反清闪打断节奏并保命退大殿深位/警家。",
+    "risk": "端着大狙硬站 A 包点箱后极易被双烟隔死成活靶子，既打不到人又退不出去。",
+    "retreat": "A 大殿抽一枪即退警家；若沦为 2v4 劣势且队友还没到，优先保大狙不强行回防，保住下一局防守上限。",
+    "utilities": [
+      "ancient-a-main-flash-temple-ct",
+      "ancient-a-main-flash-act-ct",
+      "ancient-a-retake-flash-wjt-ct"
+    ],
+    "sourceNote": "贴合你常打的 CT 狙 A 点轮换位，配合站内大殿 0 误伤反清闪与警家回防闪。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-unc-mid-break-redroom",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "CT 连接 / 甜甜圈炸红屋烟反打中路推进",
+    "choice": "T 习惯封完红屋快烟就大胆提枪冲中路时，你提前站在连接/甜甜圈位左右键跳投炸红屋烟雷，烟雾炸散瞬间与红屋或甜甜圈队友同步拉出，直接打光毫无防备的过点 T。",
+    "info": "听到 T 红屋快烟落地的瞬间立刻丢炸烟雷，最好同步让红屋队友补一颗反清闪，防 T 拐角步枪架烟。",
+    "risk": "若 T 没冲中路而是在拐角架着狙等你炸烟，裸拉中路会直接送首杀。",
+    "retreat": "炸烟瞬间只瞄 1 秒确认有人再开枪；若看到对方拐角有大狙直架，立刻退回连接掩体交补拐角烟。",
+    "unconventional": {
+      "trigger": "连续 2 局 T 只要封出红屋快烟就直接不搜点冲中路/抢黑屋，形成肌肉记忆。",
+      "cancel": "己方开局中路已掉人变 4v5，或你身上血量低于 40 没道具配合时，直接取消炸烟反打。",
+      "counter": "若 T 开始学乖、封完红屋烟故意在拐角架着等你炸烟：下局改为假炸不拉、或者留雷给黑屋/B 坡，反向浪费 T 的时间。"
+    },
+    "utilities": [
+      "ancient-he-redroom-break-ct",
+      "ancient-flash-elbow-redroom-ct",
+      "ancient-elbow-redroom-smoke-ct"
+    ],
+    "sourceNote": "对应站内 nades.ai 连接炸红屋烟雷（349× 职业投掷），单双排破 T 中路节奏神技。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-unc-bramp-cave-push",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 步枪 · B 坡 / 黑屋",
+    "zone": "B坡",
+    "myCore": true,
+    "title": "CT B 坡步枪配合 B 门烟 + 反清闪前压黑屋",
+    "choice": "当 T 连续慢控中路放空 B 坡时，借开局 B 门烟（或深坡烟）遮住 B 外视野，吃队友/自己一颗 B 坡反清闪顺蓝布直接顶进黑屋甚至黑屋中路口，拿清 B 外与中路侧身信息。",
+    "info": "顶到黑屋口听到中路大量脚步往甜甜圈去，立刻报「B 全空，A/中重防」；若发现单摸 T 直接收人头撤回。",
+    "risk": "单排没队友补枪时硬顶黑屋，一旦撞上 T 2 人静音架前压会直接白给并丢掉整个 B 区。",
+    "retreat": "拿到「黑屋空」的信息或拿到 1 杀后立刻原路缩回 B 包点/柱子，绝不贪心去匪家逛街。",
+    "unconventional": {
+      "trigger": "T 连续 2 局开局 20 秒内 B 坡完全无声、都在中路慢磨，且己方 B 侧有烟+闪可用。",
+      "cancel": "听到 B 外有脚步、灭火烟落地，或队友中路开局直接掉人需要你稳守包点时，立刻取消前顶。",
+      "counter": "若 T 开始留 1 人在 B 门/黑屋口死架防前压：第一眼看到架枪人影立刻缩回不硬拼，下把恢复被动 B 包补烟体系。"
+    },
+    "utilities": [
+      "ancient-b-doors",
+      "ancient-deep-ramp",
+      "ancient-ramp-flashes-ct",
+      "ancient-heaven-flashes-ct"
+    ],
+    "sourceNote": "参考 bo3.gg 黑屋前顶条件，严格限定触发与撤退红线。",
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-unc-awp-bramp-deep",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 狙击 · B 坡",
+    "zone": "B坡",
+    "myCore": true,
+    "title": "CT 狙击开局抢 B 深坡 / 黑屋口非常规直架",
+    "choice": "开局拿到极佳 B 身位且不想按常规站 B 长时，叫步枪队友给蓝布火或 B 门烟掩护，你直接提狙拉到 B 坡近台/黑屋口非常规角度直架蓝布过点，专偷习惯预瞄 B 长的 T 突破手。",
+    "info": "听到蓝布外有单人脚步加速且无闪光前兆时果断架死第一枪；一旦看到闪光抛物线立刻背身撤退。",
+    "risk": "非常规前点没有二次掩体，一旦空枪或同时拉出 2 人极易当场掉狙。",
+    "retreat": "只开 1 枪！不管中不中，开枪瞬间切刀往柱子/B 长撤，后续本局回到安全远点打残局。",
+    "unconventional": {
+      "trigger": "拿到 CT 最佳 B 身位、己方经济充裕，且前 2 局对手习惯干拉出蓝布直接预瞄 B 长/柱子。",
+      "cancel": "身位靠后到达慢了半拍，或开局看到 T 直接交蓝布高爆闪/灭火烟提速，立刻取消前点直架退回 B 长。",
+      "counter": "若对手开始开局先往蓝布近角丢清点雷或双拉反清：整场不再用此非常规点，改去甜甜圈/A 大轮换。"
+    },
+    "utilities": [
+      "ancient-heaven-molotovs-ct",
+      "ancient-ramp-flashes-ct"
+    ],
+    "sourceNote": "针对你常打的 CT B 坡狙设计的低频首杀变招（天梯单双排奇袭假设，每半场最多 1–2 次）。",
+    "sources": [
+      {
+        "label": "bo3.gg《Ancient B 通道与黑屋 CT 前顶控制》",
+        "url": "https://bo3.gg/articles/how-to-control-b-lane-on-ancient-cave-and-ct-side-aggression-in-cs2"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-unc-awp-donut-pop",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 狙击 · 甜甜圈",
+    "zone": "甜甜圈",
+    "myCore": true,
+    "title": "CT 甜甜圈狙击吃不白闪主动反清中路",
+    "choice": "打破 T 以为狙击只会在甜甜圈缩着架枪的惯性：与红屋步枪约好，让红屋队友扔一颗不白队友中路瞬爆闪（或红屋反清闪），你直接在闪爆刹那从甜甜圈下口拉出直抽中路凹槽/拐角。",
+    "info": "闪爆瞬间先扫拐角跳台与中路台阶；若抽死中路主力，立刻和红屋队友锁死中路信息，腾出人手重防 A/B。",
+    "risk": "如果红屋闪扔慢了半拍、或 T 提前交拐角烟遮死视野，拉出甜甜圈会白白暴露狙击位置。",
+    "retreat": "只抽 1 枪立刻缩回甜甜圈上口防 A 大快攻，避免被拐角补枪手换掉大狙。",
+    "unconventional": {
+      "trigger": "双排打中路+甜甜圈配合，且 T 习惯每把在中路凹槽大摇大摆对枪/切道具。",
+      "cancel": "T 开局直接秒封甜甜圈快烟或中路双人架反闪，立刻取消拉出，老实退回上口协防 A。",
+      "counter": "若 T 开始在拐角背闪架甜甜圈：下局改为红屋步枪单独拿信息、你直接提狙去 B 坡或 A 大错位打击。"
+    },
+    "utilities": [
+      "ancient-dy-teammate-safe-flashes",
+      "ancient-flash-elbow-redroom-ct",
+      "ancient-he-redroom-break-ct"
+    ],
+    "sourceNote": "结合站内抖音不白队友闪与红屋反清闪，打造双排甜甜圈狙主动进攻变招。",
+    "sources": [
+      {
+        "label": "B 站《CS2 战术纸——Ancient 远古遗迹篇》",
+        "url": "https://www.bilibili.com/opus/1036067895641112577"
+      }
+    ]
+  },
+  {
+    "id": "anc-play-ct-unc-awp-b-to-a-lure",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 狙击 · A 点轮换",
+    "zone": "A区",
+    "myCore": true,
+    "title": "CT 狙击 B 坡露狙偷一枪后无声大轮换回 A 反钓鱼",
+    "choice": "开局故意去 B 坡露大狙声音（甚至偷掉 1 人或架空一枪），让 T 报出「大狙在 B」的假定信息；随后你立刻交由 B 步枪补 B 门烟兜底，自己静音走警家快速轮换到 A 大殿/A CT，专等避开大狙转打 A 的 T 自投罗网。",
+    "info": "B 坡露完狙后若 15 秒内 B 门静默且中路开始向甜甜圈靠拢，90% 是 T 听到大狙在 B 决定避战转 A，此时你正好在大殿稳稳架死 A 大口。",
+    "risk": "如果 B 步枪队友没沟通好、在你走后硬压 B 坡白给，B 点会瞬间崩盘。",
+    "retreat": "轮换到 A 偷完第一枪后立刻交大殿反清闪退警家，配合队友打人数优势回防。",
+    "unconventional": {
+      "trigger": "上把或本局初段你在 B 坡拿了狙击首杀，T 明显开始怕 B 坡、倾向听到大狙在哪就打另一边。",
+      "cancel": "B 坡开局直接响起 B 小+B 长双烟全员提速，立刻留在 B 长打完本波防守，切勿中途跑路卖队友。",
+      "counter": "若 T 留单摸在 B 坡持续纠缠确认你有没有走：让 B 步枪用补烟+脚步稳住，你轮换到甜甜圈上口兼顾中路与 A，随时可双向补位。"
+    },
+    "utilities": [
+      "ancient-b-doors-bsite-ct",
+      "ancient-a-main-flash-temple-ct",
+      "ancient-a-retake-flash-jt-ct"
+    ],
+    "sourceNote": "贴合你「CT 狙 B 坡/甜甜圈/A 轮换」习惯的天梯信息博弈打法（单排只需发一句「我狙去 A 了」即可联动）。",
+    "sources": [
+      {
+        "label": "nades.ai 回合索引：Spirit vs FURIA（PGL Major Singapore 2026）",
+        "url": "https://nades.ai/matches/6b1c48c2eb8a5d1b9bb3d3a7/spirit-vs-furia-pgl-major-singapore-2026"
+      }
+    ]
+  }
+];
+    const ANCIENT_QUIZZES = [
+  {
+    "id": "anc-quiz-std-1",
+    "side": "t",
+    "style": "standard",
+    "mode": "单排",
+    "title": "T 中路开局吃拐角烟 + 红屋闪，队友全在各打各的",
+    "meta": [
+      "1:42",
+      "5v5 长枪局",
+      "你的位置：T 中路拐角",
+      "手里：AK + 1 烟 + 1 闪"
+    ],
+    "scenario": "你想常规控中路，刚到拐角还没扔红屋烟，CT 就秒落一颗拐角快烟，紧接着红屋方向飞来一颗反清闪。小地图上看 2 个路人在 B 外磨蹭、2 个在 A 外架枪，没人跟你同步抢中。",
+    "cue": "已知信息：CT 至少在中路投入 1 烟 + 1 闪，极可能红屋/甜甜圈有 2 人在架烟等你混出。",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接顶着闪混拐角烟拉出去对枪，拼赢就能打开中路",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "单排最亏的送首杀方式。CT 刚交反清闪且可能双人架烟，你无队友补枪、视野劣势混烟，胜率极低，一死队友立刻陷入 4v5 僵局。"
+      },
+      {
+        "key": "B",
+        "text": "退回拐角水池保命不硬拼，发语音喊「中路重防」，看情况补红屋固定烟或带队直接转 B/A 爆弹",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "单排最优解。CT 在中路交了烟闪却没拿到人头，你完整保留了血量与 1 烟 1 闪；要么等 12 秒烟散再二次封红屋反控，要么立刻去 B/A 帮队友用剩余烟打人数优势的边路爆弹。"
+      },
+      {
+        "key": "C",
+        "text": "立刻原地回跑匪家，绕一大圈静步去 A 外陪队友架前压",
+        "verdict": "situational",
+        "verdictLabel": "保守偏慢",
+        "analysis": "虽然安全，但放弃了拐角防 CT 前压的位置。如果 CT 趁机顶穿中路抄 B 外队友背身，全队会被包饺子；退在拐角后听 5 秒再走更稳。"
+      }
+    ],
+    "takeaway": "单排打 T 中路的核心不是「每把必抢下来」，而是「CT 重道具反抢时我不白给，把他的重防信息转化成边路优势」。",
+    "utilities": [
+      "ancient-redroom-tspawn-t",
+      "ancient-mid-flashes-t"
+    ]
+  },
+  {
+    "id": "anc-quiz-std-2",
+    "side": "t",
+    "style": "standard",
+    "mode": "双排",
+    "title": "中路已拿下但黑屋传出 CT 脚步，0:55 剩 4v4 怎么转？",
+    "meta": [
+      "0:55",
+      "4v4 长枪局",
+      "你的位置：T 中路（双排队友在 A 外）",
+      "包在 A 外"
+    ],
+    "scenario": "你和路人成功拿下中路（刚换掉红屋 1 人），目前 4v4。你贴近黑屋口时清晰听到黑屋里有 CT 切道具+卡点脚步，且 B 坡刚才刚被对面补了一颗 B 门烟。你的双排队友带包在 A 台阶，手里还有 A 警家烟。",
+    "cue": "已知信息：CT 死了 1 个红屋，黑屋至少 1 人、B 坡补烟至少 1 人，说明 B+黑屋占了 2–3 人，A 区大概率只有 1 人甚至空防。",
+    "options": [
+      {
+        "key": "A",
+        "text": "喊路人一起强清黑屋，把黑屋 CT 杀了再去打 B",
+        "verdict": "high-risk",
+        "verdictLabel": "以短击长",
+        "analysis": "时间只剩 0:55，且对面重兵都在黑屋+B 坡，包还在 A 外。硬磕黑屋就算打赢也要绕包，很容易拖到没时间或被 B 小交叉换人。"
+      },
+      {
+        "key": "B",
+        "text": "在黑屋口扔道具假装威胁或直接封黑屋烟，立刻转头压甜甜圈，喊双排队友扔 A 警家烟同步 3-2 夹 A",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "教科书级的信息转化！对手 2–3 人被锁在黑屋和 B 坡，且红屋已死；你从甜甜圈切入配合双排队友的 A 警家烟，大概率 3 打 1 甚至平推空点下安全包。"
+      },
+      {
+        "key": "C",
+        "text": "你留在中路不动断后，让 A 外 2 个队友自己直接干拉打 A",
+        "verdict": "viable",
+        "verdictLabel": "可行但次优",
+        "analysis": "如果 A 外队友道具充足勉强可行，但你直接压进甜甜圈形成双线夹击能大幅降低 A 大破点阵亡率，双排同步夹 A 胜率远高于让队友单线硬冲。"
+      }
+    ],
+    "takeaway": "Ancient 拿中路最大的价值就是「读出哪边人多就打另一边」——听到黑屋+B 门补烟还硬打 B，就是浪费了中路控制权。",
+    "utilities": [
+      "ancient-jaguar-smokes-t",
+      "ancient-a-ct-smoke-t",
+      "ancient-a-donut-smoke-t"
+    ]
+  },
+  {
+    "id": "anc-quiz-std-3",
+    "side": "t",
+    "style": "standard",
+    "mode": "单排",
+    "title": "B 坡扔完 B 小烟，路人队友卡在蓝布不敢出怎么办？",
+    "meta": [
+      "1:08",
+      "5v5 长枪局",
+      "你的位置：T B 门",
+      "刚交完 B 小烟"
+    ],
+    "scenario": "单排喊打 B，你在 B 门贴墙扔出了漂亮的 B 小烟，结果前面 2 个路人被 CT 一颗蓝布火+补 B 门烟吓停，全堵在 B 门后不敢上坡，B 小烟已经烧掉 6 秒。",
+    "cue": "已知信息：CT 交出了蓝布火与补 B 门烟，中路和 A 区暂时没有任何交火信息。",
+    "options": [
+      {
+        "key": "A",
+        "text": "为了不浪费 B 小烟，自己一个人干拉穿 B 门烟硬冲进包点",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "单排最容易上头犯的错！沉没成本陷阱：你穿烟出去 1 打 2 必死，后面的队友看到你死了更不敢出，直接送成 4v5。"
+      },
+      {
+        "key": "B",
+        "text": "果断喊「B 拖住了先别冲，转 A/中！」，把刚才的 B 小烟当免费假打，带队立刻走匪家转 A 双烟爆弹",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "极其聪明的止损与借势！你扔的 B 小烟+队友脚步已经把 CT 协防吸往 B 侧，果断放弃沉没成本、趁 0:50 前转 A，刚好白嫖了一波「Astralis 假 B 转 A」的效果。"
+      },
+      {
+        "key": "C",
+        "text": "在 B 门后干等 18 秒直到 CT 补的 B 门烟散了，再二次强冲 B",
+        "verdict": "situational",
+        "verdictLabel": "高危慢节奏",
+        "analysis": "等你等完烟散，CT 早就站稳 3B 交叉甚至绕黑屋抄屁股了，且手里已经没 B 小烟了，二次强冲 B 胜率极低。"
+      }
+    ],
+    "takeaway": "单排扔完烟发现队友没跟，绝不要为了一颗 300 块的烟送掉 4000 块的命和整局节奏——及时转点，假戏还能真做。",
+    "utilities": [
+      "ancient-b-short-smoke-t",
+      "ancient-a-ct-smoke-t",
+      "ancient-a-donut-smoke-t"
+    ]
+  },
+  {
+    "id": "anc-quiz-std-4",
+    "side": "ct",
+    "style": "standard",
+    "mode": "单排",
+    "title": "CT B 坡步枪交完火雷后，听到黑屋大量脚步且 B 门封烟",
+    "meta": [
+      "1:22",
+      "5v5 长枪局",
+      "你的位置：CT B 坡蓝布",
+      "手里：M4 + 1 烟 + 1 闪"
+    ],
+    "scenario": "你打常打位 CT B 坡步枪，开局刚交完蓝布火雷。1:22 时，中路队友报「红屋被封，T 进黑屋了」，同时你清晰听到黑屋至少 2–3 个急促脚步声，而 B 门外刚落下一颗烟（可能是 T 封或队友烟快散）。",
+    "cue": "已知信息：T 正在发动「黑屋 + B 坡」立体夹 B，你在蓝布正处于两面受敌的孤立前点。",
+    "options": [
+      {
+        "key": "A",
+        "text": "留在蓝布死架黑屋口，想趁 T 出黑屋先杀 2 个",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "蓝布同时暴露给黑屋口和 B 坡两条枪线，且 T 出黑屋必配黑屋闪；你留在这里极易被闪白后从 B 坡侧身融化，1 换 0 直接送点。"
+      },
+      {
+        "key": "B",
+        "text": "立刻后撤回 B 包蓝板/柱子或 B 小，先纯左键补 B 门烟封死坡下枪线，再面向黑屋出口打单线交叉并呼队友快回防",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "顶级主 B 基本功！补 B 门烟瞬间把「两面夹击」拆成「只需面对黑屋一条线」，同时退到柱子/B 小能活到队友到达，哪怕只换 1 个拖住 8 秒就稳赢回防。"
+      },
+      {
+        "key": "C",
+        "text": "直接转身贴墙往 B 警家退，彻底放空 B 包点等 5 人回防",
+        "verdict": "viable",
+        "verdictLabel": "可行变招",
+        "analysis": "当你是残血或已经 4v5 时完全正确；但满血且手里有烟有闪时，在蓝板补烟+柱子拖延一下能帮队友争取宝贵的包点控制与信息，比直接白放好得多。"
+      }
+    ],
+    "takeaway": "CT 守 B 坡被夹击时，第一反应永远是「用烟切断其中一条线，把 2v1 变回 1v1」，绝不在蓝布硬吃双线。",
+    "utilities": [
+      "ancient-b-doors-bsite-ct",
+      "ancient-ramp-flashes-ct"
+    ]
+  },
+  {
+    "id": "anc-quiz-std-5",
+    "side": "ct",
+    "style": "standard",
+    "mode": "双排",
+    "title": "CT 狙击在甜甜圈架中，A 队友突报「警家 + 甜甜圈双烟落地」",
+    "meta": [
+      "0:58",
+      "5v5 长枪局",
+      "你的位置：CT 甜甜圈中段（AWP）",
+      "双排队友在大殿"
+    ],
+    "scenario": "你拿大狙在甜甜圈协防中路，双排队友在 A 大殿主防。突然队友急喊「A 警家烟和甜甜圈烟同时落了，A 厅好多人脚步！」，同时中路目前完全安静。",
+    "cue": "已知信息：T 发动了标准 A 双烟爆弹；大殿队友随时可能被清，而你被甜甜圈烟隔在 A 包与中路之间。",
+    "options": [
+      {
+        "key": "A",
+        "text": "端着大狙直接混甜甜圈烟冲进 A 包点帮队友对枪",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "端大狙干混爆弹烟是最差选择：T 进 A 必架甜甜圈烟边缘，你一露头瞬间送掉 4750 刀，连带断掉回防火力。"
+      },
+      {
+        "key": "B",
+        "text": "立刻喊大殿队友交大殿反清闪保命别硬拼，你先卡住甜甜圈烟后防单摸，同时等 B/中路队友到警家后同步三向回防",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "最稳的狙击+大殿双排处理。既保住了最贵的大狙和大殿关键点位，又把 T 逼入最难守的 A 点三向回防（大殿+甜甜圈+警家闪），胜率极高。"
+      },
+      {
+        "key": "C",
+        "text": "立刻退到中路去抄 A 大屁股，绕一大圈打背身",
+        "verdict": "viable",
+        "verdictLabel": "可行变招（看时机）",
+        "analysis": "如果确认中路完全没人断后，快绕 A 厅抄屁股能立大功；但单排/双排风险在于绕路耗时 12 秒以上，若队友先阵亡就会变成 1v4 保狙局，必须先确认中路没断后才走。"
+      }
+    ],
+    "takeaway": "大狙遇双烟爆弹的第一铁律：绝不端狙干混烟，先保住大殿队友和自己手里的大狙，等警家高爆闪一起收割。",
+    "utilities": [
+      "ancient-a-main-flash-temple-ct",
+      "ancient-a-retake-flash-jt-ct",
+      "ancient-a-retake-flash-wjt-ct"
+    ]
+  },
+  {
+    "id": "anc-quiz-unc-1",
+    "side": "t",
+    "style": "unconventional",
+    "mode": "双排",
+    "title": "CT 连续三把重抢中路还炸红屋烟，长枪局怎么破局？",
+    "meta": [
+      "1:55 冻结时间",
+      "5v5 长枪局（比分 5-7）",
+      "你的位置：T 中路/黑屋双排"
+    ],
+    "scenario": "对面 CT 明显研究过中路，连续三把只要你封红屋烟，对面连接就秒炸红屋烟配不白闪反清，已经连续两把把你们中路打成 3v5。现在经济刚好够全起。",
+    "cue": "已知信息：CT 在中路投入了固定 2–3 人 + 大量开局道具，且对「红屋烟」形成了条件反射。",
+    "options": [
+      {
+        "key": "A",
+        "text": "不信邪，继续常规封红屋烟跟对面中路硬拼枪法",
+        "verdict": "high-risk",
+        "verdictLabel": "正中下怀",
+        "analysis": "对面正等着你送进他们熟练的炸烟反清陷阱，且你状态已经受挫，硬拼只会继续扩大分差。"
+      },
+      {
+        "key": "B",
+        "text": "利用对面条件反射：你照常扔一颗红屋烟+中路假闪演戏，绝不拉出去对枪；主力 4 人直接静音提速 B 坡双烟爆弹（TYLOO 假中思路）",
+        "verdict": "best",
+        "verdictLabel": "首选破局",
+        "analysis": "顶级反制心理！你只花 500 块道具就让 CT 2–3 个人在空无一人的中路炸烟、吃闪、空架 10 秒，同时你主力 4 人去打只剩 1–2 人守的空虚 B 区，一举打崩对面经济与心态。"
+      },
+      {
+        "key": "C",
+        "text": "全员直接不丢中路烟，5 个人开局走 A 大硬干拉冲 A",
+        "verdict": "viable",
+        "verdictLabel": "可行变招",
+        "analysis": "虽然避开了中路陷阱，但开局不给红屋假烟，CT 中路 3 秒内就能发现中路没人并光速回防 A 点；相比之下先丢一颗假红屋烟拖住 CT 6 秒，收益高出一截。"
+      }
+    ],
+    "takeaway": "反制强中路 CT 的最好方式往往不是「中路对枪赢他」，而是「用一颗红屋假烟把他的 3 个人锁在空城里」。",
+    "utilities": [
+      "ancient-red-room",
+      "ancient-mid-flashes-t",
+      "ancient-b-short-smoke-t",
+      "ancient-b-long-smoke-t"
+    ]
+  },
+  {
+    "id": "anc-quiz-unc-2",
+    "side": "t",
+    "style": "unconventional",
+    "mode": "单排",
+    "title": "1v2 残局黑屋静音拿到首杀、包在 B 外、剩 0:38",
+    "meta": [
+      "0:38",
+      "1v2 残局",
+      "你的位置：T 黑屋（满血 AK + 1 烟）",
+      "包在 B 外安全区"
+    ],
+    "scenario": "1v2 残局，你刚才在黑屋静音架死了来摸信息的 CT（掉了信息给对面），目前确定最后 1 名 CT 刚才在 A 区或警家附近。C4 掉在 B 外蓝布外侧，你手里还有 1 颗烟，时间剩 0:38。",
+    "cue": "已知信息：对面知道你刚在黑屋杀了人，且知道包大概率在 B 附近，剩 1 名 CT 正在往 B 区赶。",
+    "options": [
+      {
+        "key": "A",
+        "text": "立刻全速冲出去捡包，直接在 B 包点强下包跟回防 CT 硬拼",
+        "verdict": "viable",
+        "verdictLabel": "可行但易被预判",
+        "analysis": "时间充裕，但你直线去捡包冲 B 很容易被已经赶到 B 小/B 长的 CT 架死；如果手里有烟封 B 小再下包会好很多。"
+      },
+      {
+        "key": "B",
+        "text": "先静步退 B 外捡包，封一颗 B 小烟制造打 B 假象，看时间还剩 0:25 以上立刻评估：若没听到 B 点近声音则直接下 B 包架烟；若听到 CT 已经赶到 B 小，果断反向穿中路冲 A 抢下空包点！",
+        "verdict": "best",
+        "verdictLabel": "首选高阶处理",
+        "analysis": "残局最讲究「留出假动作与双选空间」。0:38 足够你捡包后看一眼 B 小信息：B 小来人就利用烟雾拖住转 A（跑路约 14 秒），B 小没来人则稳稳借烟下包打 1v1 优势残局。"
+      },
+      {
+        "key": "C",
+        "text": "不捡包，原地藏在黑屋死等最后一名 CT 走过来",
+        "verdict": "high-risk",
+        "verdictLabel": "时间陷阱",
+        "analysis": "剩 0:38 时主动权在 CT 手里：CT 只要架着 B 外包位或缩在安全点耗完时间，你最后 10 秒被迫跑出来捡包下包，必输无疑。"
+      }
+    ],
+    "takeaway": "残局 0:35–0:40 拿到首杀后别急着一条路走到黑：手里的最后一颗烟既能掩护下包，也能变成把最后一名 CT 骗死在原地的假动作。",
+    "utilities": [
+      "ancient-b-short-smoke-t"
+    ]
+  },
+  {
+    "id": "anc-quiz-unc-3",
+    "side": "ct",
+    "style": "unconventional",
+    "mode": "双排",
+    "title": "T 连续慢控中路，你想 B 坡前顶黑屋——哪个信号才允许你顶？",
+    "meta": [
+      "1:35",
+      "5v5 长枪局",
+      "你的位置：CT B 坡步枪（双排队友在 B 小）"
+    ],
+    "scenario": "T 连续三把都是前期慢控中路，拖到 0:35 才爆弹，把你和队友的 B 坡道具全耗光。这一把你想和双排队友发动非常规「前顶黑屋拿信息」，下列哪种局势信号最适合执行？",
+    "cue": "核心考点：bo3.gg 强调的黑屋前顶触发与取消红线（信息、道具、补枪缺一不可）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "只要开局前 5 秒没听见 B 门脚步，自己一个人端着 M4 直接干拉进黑屋",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "无烟、无闪、无补枪的「裸顶黑屋」在天梯纯属送首杀。只要 T 留 1 个人静音卡蓝布或黑屋口，你白给后整个 B 区瞬间崩塌。"
+      },
+      {
+        "key": "B",
+        "text": "开局已封 B 门烟/蓝布火隔绝 B 外，听到中路交出红屋烟+闪（确认 T 至少 2–3 人在中路），且双排队友手捏 B 坡反清闪跟你同步补枪",
+        "verdict": "best",
+        "verdictLabel": "最佳触发条件",
+        "analysis": "完美满足前顶三要素：① B 门视野被隔绝不吃远狙；② 中路道具声证实 T 主力不在 B 坡；③ 双排闪光+补枪保证容错。清完黑屋拿完信息立刻撤回即可。"
+      },
+      {
+        "key": "C",
+        "text": "己方中路开局已经阵亡 1 人变 4v5，为了扳回人数劣势强行顶黑屋找人杀",
+        "verdict": "situational",
+        "verdictLabel": "高波动赌博",
+        "analysis": "4v5 确实有时需要赌信息，但 T 刚在中路拿到首杀，极可能顺势转黑屋夹 B，此时顶黑屋正面撞满编的概率极高，盲顶往往直接变成 3v5。"
+      }
+    ],
+    "takeaway": "非常规前顶不是「凭感觉赌命」，而是「B 门有烟隔绝 + 中路有声确认 + 队友给闪补枪」三件齐备才按开关。",
+    "utilities": [
+      "ancient-b-doors",
+      "ancient-ramp-flashes-ct",
+      "ancient-heaven-flashes-ct"
+    ]
+  },
+  {
+    "id": "anc-quiz-unc-4",
+    "side": "ct",
+    "style": "unconventional",
+    "mode": "单排",
+    "title": "CT 大狙上把在 B 坡偷死一人被记仇，本局如何做轮换反制？",
+    "meta": [
+      "1:55 冻结时间",
+      "5v5 长枪局",
+      "你的位置：CT 狙击（你）"
+    ],
+    "scenario": "上把你在 B 坡拿大狙首杀了对方突破手，下把开局前你就知道对面大概率会在 B 坡交针对性道具（如灭火烟强冲、双闪清 B 坡，或干脆避开 B 去强打中路/A）。单排没有固定队友配合，本局怎么选站位？",
+    "cue": "已知信息：你的大狙已经给对面种下了「B 坡有狙」的心理锚点，现在可以白嫖心理威慑。",
+    "options": [
+      {
+        "key": "A",
+        "text": "原地不动继续架 B 坡同一个角度，觉得自己反应快能再抽死他",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "对面记仇后这一把大概率双闪清你或者直接干拉预瞄你的老位置，站死老点极其容易被一发带走白送一把大狙。"
+      },
+      {
+        "key": "B",
+        "text": "主动轮换去甜甜圈或 A 大殿控第一波（让 B 步枪正常交 B 门烟/火演戏），专抓对面避开 B 坡后放心干拉中路或 A 大的首杀",
+        "verdict": "best",
+        "verdictLabel": "首选轮换",
+        "analysis": "顶级大狙意识！利用上把的心理威慑让 B 区步枪低成本守住，你提狙出现在对面最意想不到的甜甜圈/A 大，往往能轻松白嫖一把毫无防备的步枪首杀。"
+      },
+      {
+        "key": "C",
+        "text": "开局去 B 坡故意架一枪/露一眼，确认安全后立刻无声轮换回 A 大殿反钓鱼",
+        "verdict": "viable",
+        "verdictLabel": "高阶变招",
+        "analysis": "同样非常出色！前提是开局 B 坡只站最安全的远点（B 长深位）绝不吃闪送狙，露完存在感迅速转 A，对擅长读大狙位置的对手奇效显著。"
+      }
+    ],
+    "takeaway": "Ancient 狙击手最忌讳「三把站同一个点」——在 B 坡、甜甜圈、A 大殿之间主动错位轮换，才能把 4750 块的威慑力最大化。",
+    "utilities": [
+      "ancient-b-doors-bsite-ct",
+      "ancient-a-main-flash-temple-ct"
+    ]
+  },
+  {
+    "id": "anc-quiz-unc-5",
+    "side": "ct",
+    "style": "unconventional",
+    "mode": "单排",
+    "title": "CT 半起局（MP9/手枪）5v5，路人全想单干怎么组织翻盘？",
+    "meta": [
+      "1:55 冻结时间",
+      "5v5 半起局（约 $2200 经济）",
+      "你的位置：CT 中路/B 坡"
+    ],
+    "scenario": "比分 7-9，CT 经济只够起 MP9/沙鹰+半甲+少量闪烟。单排路人看起来准备像长枪局一样 1A-2中-1黑-1B 分散站位，各自拿 MP9 去跟 AK 远距离对枪。",
+    "cue": "已知信息：远距离步枪对枪几乎零胜率，但 Ancient 的 B 包柱子/黑屋与 A 大殿极其适合近战交叉收割。",
+    "options": [
+      {
+        "key": "A",
+        "text": "不说话，自己拿把 MP9 按常规去红屋前跟对面 AK 中路对枪",
+        "verdict": "high-risk",
+        "verdictLabel": "白给送经济",
+        "analysis": "冲锋枪在空旷中路面对 AK 几乎必输，既拿不到枪又打不掉对面经济，半起局毫无翻盘点。"
+      },
+      {
+        "key": "B",
+        "text": "直接开麦简洁喊一句「这把半起别抢中！3B 2A 放中路缩近点交叉，谁先来谁打一波！」，自己买 MP9+闪守 B 柱子/黑屋近角",
+        "verdict": "best",
+        "verdictLabel": "首选高胜率",
+        "analysis": "单排最好执行、翻盘率最高的半起思路。一句话就能让路人听懂；放中路后把交战距离压缩到 5–8 米，MP9 配反清闪在 B 柱子/黑屋近角经常能一波收割 3 把 AK 逆转经济。"
+      },
+      {
+        "key": "C",
+        "text": "喊 5 个人全部手枪开局强冲中路拼命",
+        "verdict": "situational",
+        "verdictLabel": "低容错赌博",
+        "analysis": "面对开局自带拐角雷和红屋烟的 T，5 人硬冲中路很容易一颗雷炸残 3 个直接团灭；只在对面完全不给中路道具时才偶有奇效。"
+      }
+    ],
+    "takeaway": "单排半起局想要翻盘，记住两点：话术必须短到 1 句话能听懂（如「3B2A 放中缩近点」），且把枪线压进冲锋枪能发挥威力的近战交叉区。",
+    "utilities": [
+      "ancient-ramp-flashes-ct",
+      "ancient-a-main-flash-temple-ct"
+    ]
+  }
+];
+
     for (const m of MAPS) {
       for (const u of m.utilities) {
         if (TIER_OVERRIDES[u.id]) u.tier = TIER_OVERRIDES[u.id];
       }
     }
 
+    const ANCIENT_MAP = MAPS.find(m => m.slug === 'ancient');
+    const ANCIENT_UTIL_MAP = new Map((ANCIENT_MAP ? ANCIENT_MAP.utilities : []).map(u => [u.id, u]));
+
     // State with full localStorage preservation
     let storedRaw = {};
     function loadState() {
       const defaults = {
         activeMap: 'ancient',
-        tab: 'smoke',         // 'insta' | 'smoke' | 'other'
+        tab: 'smoke',         // 'insta' | 'smoke' | 'other' | 'tactic' | 'play'
         side: 'all',          // 'all' | 't' | 'ct'
         area: 'all',          // 'all' | 'A' | 'Mid' | 'B'
         otherType: 'all',     // 'all' | 'flash' | 'molotov' | 'he'
+        styleFilter: 'standard', // 'standard' (default) | 'unconventional'
+        playView: 'all',      // 'all' | 'guide' | 'quiz'
+        playZone: 'all',      // 'all' | 'core' | zone name
         hideRareInsta: true,  // earlier beloved default: hide C/D rare spawn insta-smokes
         coreSmokeOnly: true,  // default: each map's 4-6 most important smokes first
         srcMode: 'nades',     // 'nades' | 'setpos' (for insta-smokes)
@@ -6066,15 +10819,19 @@
         try {
           storedRaw = JSON.parse(raw) || {};
           const validMap = MAPS.some(m => m.slug === storedRaw.activeMap) ? storedRaw.activeMap : 'ancient';
-          const validTab = ['insta', 'smoke', 'other'].includes(storedRaw.v4Tab) ? storedRaw.v4Tab : 'smoke';
+          const validTab = ['insta', 'smoke', 'other', 'tactic', 'play'].includes(storedRaw.v4Tab) ? storedRaw.v4Tab : 'smoke';
           const validSide = ['all', 't', 'ct'].includes(storedRaw.v4Side) ? storedRaw.v4Side : 'all';
           const validSrc = ['nades', 'setpos'].includes(storedRaw.v4Src) ? storedRaw.v4Src : 'nades';
+          const validStyle = ['standard', 'unconventional'].includes(storedRaw.v5Style) ? storedRaw.v5Style : 'standard';
+          const validPlayView = ['all', 'guide', 'quiz'].includes(storedRaw.v5PlayView) ? storedRaw.v5PlayView : 'all';
           return {
             ...defaults,
             activeMap: validMap,
             tab: validTab,
             side: validSide,
             srcMode: validSrc,
+            styleFilter: validStyle,
+            playView: validPlayView,
             hideRareInsta: typeof storedRaw.v4HideRare === 'boolean' ? storedRaw.v4HideRare : true,
             coreSmokeOnly: typeof storedRaw.v4CoreOnly === 'boolean' ? storedRaw.v4CoreOnly : true,
             favs: Array.isArray(storedRaw.favs) ? storedRaw.favs : []
@@ -6092,6 +10849,7 @@
 
     let state = loadState();
     let cardSourceOverride = {};
+    const quizAnswers = {};
 
     function saveState() {
       const next = {
@@ -6102,6 +10860,8 @@
         v4Src: state.srcMode,
         v4HideRare: state.hideRareInsta,
         v4CoreOnly: state.coreSmokeOnly,
+        v5Style: state.styleFilter,
+        v5PlayView: state.playView,
         favs: state.favs
       };
       storedRaw = next;
@@ -6277,14 +11037,201 @@
     }
 
     // =========================================================================
+    // ANCIENT TACTICS / PLAYSTYLES / QUIZZES HELPERS
+    // =========================================================================
+    const ROUTE_COLORS = {
+      t: '#f59e0b',
+      t2: '#fb923c',
+      ct: '#38bdf8',
+      ct2: '#60a5fa',
+      alt: '#34d399',
+      fake: '#f472b6'
+    };
+
+    const ANCIENT_ZONE_WATERMARKS = [
+      { x: 310, y: 228, text: 'A点' },
+      { x: 194, y: 204, text: '大殿' },
+      { x: 314, y: 440, text: '甜甜圈' },
+      { x: 486, y: 336, text: '红屋' },
+      { x: 492, y: 496, text: '中路' },
+      { x: 658, y: 522, text: '黑屋' },
+      { x: 768, y: 406, text: 'B点' },
+      { x: 806, y: 562, text: 'B坡' },
+      { x: 518, y: 132, text: '警家' },
+      { x: 494, y: 888, text: '匪家' }
+    ];
+
+    function getAncientUtilInfo(uid) {
+      const u = ANCIENT_UTIL_MAP.get(uid);
+      if (!u) return null;
+      const img = u.nadesImg || u.douyinImg || u.setposImg;
+      const copy = getCardText(u);
+      return { u, img, copy };
+    }
+
+    function buildTacticRadarSvg(tactic, detailed) {
+      const uid = `${tactic.id}-${detailed ? 'd' : 'c'}`;
+      const r = tactic.radar || { routes: [], utils: [], markers: [] };
+
+      const defs = Object.entries(ROUTE_COLORS).map(([k, col]) => `
+        <marker id="arr-${uid}-${k}" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="${detailed ? 5.6 : 6.2}" markerHeight="${detailed ? 5.6 : 6.2}" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="${col}" />
+        </marker>
+      `).join('');
+
+      const watermarks = detailed ? ANCIENT_ZONE_WATERMARKS.map(z => `
+        <text x="${z.x}" y="${z.y}" text-anchor="middle" font-size="23" font-weight="700" fill="rgba(226,232,240,0.34)" font-family="system-ui, sans-serif">${esc(z.text)}</text>
+      `).join('') : '';
+
+      const routesSvg = (r.routes || []).map(rt => {
+        const col = ROUTE_COLORS[rt.color] || '#f59e0b';
+        const pts = (rt.pts || []).map(p => `${p[0]},${p[1]}`).join(' ');
+        const dash = rt.dashed ? 'stroke-dasharray="18 12"' : '';
+        const sw = detailed ? 9 : 11;
+        return `
+          <polyline points="${pts}" fill="none" stroke="rgba(8,12,18,0.82)" stroke-width="${sw + 5}" stroke-linecap="round" stroke-linejoin="round" ${dash} />
+          <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${dash} marker-end="url(#arr-${uid}-${rt.color || 't'})" />
+        `;
+      }).join('');
+
+      const utilsSvg = (r.utils || []).map(ut => {
+        const rad = detailed ? 32 : 34;
+        let shape = '';
+        if (ut.type === 'smoke') {
+          shape = `<circle cx="${ut.x}" cy="${ut.y}" r="${rad}" fill="rgba(148,163,184,0.34)" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="8 6" />`;
+        } else if (ut.type === 'flash') {
+          shape = `
+            <circle cx="${ut.x}" cy="${ut.y}" r="${rad * 0.62}" fill="rgba(250,204,21,0.32)" stroke="#fde047" stroke-width="4" />
+            <circle cx="${ut.x}" cy="${ut.y}" r="8" fill="#fef9c3" />
+          `;
+        } else if (ut.type === 'molotov') {
+          shape = `<circle cx="${ut.x}" cy="${ut.y}" r="${rad * 0.85}" fill="rgba(239,68,68,0.3)" stroke="#fb923c" stroke-width="4.5" />`;
+        } else {
+          shape = `<circle cx="${ut.x}" cy="${ut.y}" r="${rad * 0.72}" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="4" stroke-dasharray="6 5" />`;
+        }
+        const lbl = detailed && ut.label ? `
+          <text x="${ut.x}" y="${ut.y + rad + 22}" text-anchor="middle" font-size="19" font-weight="700" fill="#f8fafc" stroke="#080c12" stroke-width="5" paint-order="stroke" font-family="system-ui, sans-serif">${esc(ut.label)}</text>
+        ` : '';
+        return shape + lbl;
+      }).join('');
+
+      const markersSvg = (r.markers || []).map(mk => {
+        const bg = mk.side === 'ct' ? '#38bdf8' : '#f59e0b';
+        const rad = detailed ? 24 : 28;
+        const fs = detailed ? 24 : 28;
+        return `
+          <g transform="translate(${mk.x}, ${mk.y})">
+            <circle r="${rad}" fill="${bg}" stroke="#080c12" stroke-width="5" />
+            <text x="0" y="${Math.round(fs * 0.35)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#080c12" font-family="system-ui, sans-serif">${esc(mk.text)}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg class="tac-radar-overlay" viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>${defs}</defs>
+          ${watermarks}
+          ${routesSvg}
+          ${utilsSvg}
+          ${markersSvg}
+        </svg>
+      `;
+    }
+
+    function filterTactics(opts = {}) {
+      const ignoreStyle = Boolean(opts.ignoreStyle);
+      const styleTarget = opts.style || state.styleFilter;
+      const q = state.query.trim().toLowerCase();
+
+      return ANCIENT_TACTICS.filter(t => {
+        if (state.side !== 'all' && t.side !== state.side) return false;
+        if (!q && !ignoreStyle && t.style !== styleTarget) return false;
+        if (state.favOnly && !isFav(t.id)) return false;
+        if (q) {
+          const hay = [
+            t.title, t.subtitle, t.callout, t.summary, t.players, t.timing, t.fallback,
+            ...(t.roles || []).map(r => r.name + ' ' + r.task),
+            ...(t.steps || []),
+            t.unconventional ? Object.values(t.unconventional).join(' ') : ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function filterPlaystyles(opts = {}) {
+      const ignoreStyle = Boolean(opts.ignoreStyle);
+      const styleTarget = opts.style || state.styleFilter;
+      const q = state.query.trim().toLowerCase();
+
+      return ANCIENT_PLAYSTYLES.filter(p => {
+        if (state.side !== 'all' && p.side !== state.side) return false;
+        if (!q && !ignoreStyle && p.style !== styleTarget) return false;
+        if (state.favOnly && !isFav(p.id)) return false;
+        if (!q && state.playZone !== 'all') {
+          if (state.playZone === 'core' && !p.myCore) return false;
+          if (state.playZone !== 'core' && !p.zone.includes(state.playZone) && !p.role.includes(state.playZone)) return false;
+        }
+        if (q) {
+          const hay = [
+            p.title, p.role, p.zone, p.choice, p.info, p.risk, p.retreat, p.sourceNote,
+            p.unconventional ? Object.values(p.unconventional).join(' ') : ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function filterQuizzes(opts = {}) {
+      const ignoreStyle = Boolean(opts.ignoreStyle);
+      const styleTarget = opts.style || state.styleFilter;
+      const q = state.query.trim().toLowerCase();
+
+      return ANCIENT_QUIZZES.filter(qz => {
+        if (state.side !== 'all' && qz.side !== state.side) return false;
+        if (!q && !ignoreStyle && qz.style !== styleTarget) return false;
+        if (state.favOnly && !isFav(qz.id)) return false;
+        if (q) {
+          const hay = [
+            qz.title, qz.mode, qz.scenario, qz.cue, qz.takeaway,
+            ...(qz.meta || []),
+            ...(qz.options || []).map(o => o.text + ' ' + o.analysis)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderUtilPills(ids) {
+      const pills = (ids || []).map(uid => {
+        const info = getAncientUtilInfo(uid);
+        if (!info) return '';
+        const glyph = TYPE_PIN[info.u.type] || '烟';
+        return `<a class="util-pill" href="${esc(info.img)}" target="_blank" rel="noopener noreferrer" title="新标签打开原图：${esc(info.copy.title)}">[${glyph}] ${esc(info.copy.title)} ↗</a>`;
+      }).filter(Boolean).join('');
+      return pills ? `<div class="util-pills">${pills}</div>` : '';
+    }
+
+    // =========================================================================
     // RENDER
     // =========================================================================
     function renderTopTabs() {
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const t = btn.dataset.tab;
-        btn.classList.remove('active-insta', 'active-smoke', 'active-other');
+        btn.classList.remove('active-insta', 'active-smoke', 'active-other', 'active-tactic', 'active-play');
         if (t === state.tab) btn.classList.add('active-' + t);
       });
+      const input = document.getElementById('searchInput');
+      if (state.tab === 'tactic') {
+        input.placeholder = '搜遗迹战术、指挥话术、分工、假打...';
+      } else if (state.tab === 'play') {
+        input.placeholder = '搜位置打法、中路、黑屋、B坡、狙、思考题...';
+      } else {
+        input.placeholder = '搜点位或站位：红屋、XBOX、B门、跳台...';
+      }
       document.getElementById('searchClear').classList.toggle('visible', Boolean(state.query.trim()));
     }
 
@@ -6336,7 +11283,7 @@
             ${state.coreSmokeOnly ? (extraSmoke > 0 ? `★ 核心烟（展开其余 +${extraSmoke}）` : '★ 本图核心烟') : `已展开全部实用烟 (${allSmokeCnt})`}
           </button>
         `;
-      } else {
+      } else if (state.tab === 'other') {
         midHtml = `
           <div class="seg" role="group" aria-label="区域">
             <button data-area="all" class="${state.area === 'all' ? 'active' : ''}">全区</button>
@@ -6351,6 +11298,33 @@
             <button data-otype="he" class="${state.otherType === 'he' ? 'active' : ''}">雷</button>
           </div>
         `;
+      } else if (state.tab === 'tactic') {
+        const stdCnt = filterTactics({ style: 'standard' }).length;
+        const uncCnt = filterTactics({ style: 'unconventional' }).length;
+        midHtml = `
+          <div class="seg" role="group" aria-label="常规与非常规">
+            <button data-style="standard" class="${state.styleFilter === 'standard' ? 'active-std' : ''}">常规 (${stdCnt})</button>
+            <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
+          </div>
+        `;
+        rightExtra = `<span class="pilot-tag">单图试版 · 远古遗迹</span>`;
+      } else {
+        const stdCnt = filterPlaystyles({ style: 'standard' }).length + filterQuizzes({ style: 'standard' }).length;
+        const uncCnt = filterPlaystyles({ style: 'unconventional' }).length + filterQuizzes({ style: 'unconventional' }).length;
+        const guideCnt = filterPlaystyles().length;
+        const quizCnt = filterQuizzes().length;
+        midHtml = `
+          <div class="seg" role="group" aria-label="常规与非常规">
+            <button data-style="standard" class="${state.styleFilter === 'standard' ? 'active-std' : ''}">常规 (${stdCnt})</button>
+            <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
+          </div>
+          <div class="seg" role="group" aria-label="内容分区">
+            <button data-pview="all" class="${state.playView === 'all' ? 'active' : ''}">全部</button>
+            <button data-pview="guide" class="${state.playView === 'guide' ? 'active' : ''}">个人打法 (${guideCnt})</button>
+            <button data-pview="quiz" class="${state.playView === 'quiz' ? 'active' : ''}">局势思考题 (${quizCnt})</button>
+          </div>
+        `;
+        rightExtra = `<span class="pilot-tag">单图试版 · 远古遗迹</span>`;
       }
 
       el.innerHTML = `
@@ -6374,6 +11348,12 @@
       el.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
         state.srcMode = b.dataset.src; cardSourceOverride = {}; saveState(); render();
       }));
+      el.querySelectorAll('[data-style]').forEach(b => b.addEventListener('click', () => {
+        state.styleFilter = b.dataset.style; saveState(); render();
+      }));
+      el.querySelectorAll('[data-pview]').forEach(b => b.addEventListener('click', () => {
+        state.playView = b.dataset.pview; saveState(); render();
+      }));
       const rareBtn = document.getElementById('toggleRareBtn');
       if (rareBtn) rareBtn.addEventListener('click', () => {
         state.hideRareInsta = !state.hideRareInsta; saveState(); render();
@@ -6390,7 +11370,20 @@
     function renderSidebar() {
       const list = document.getElementById('mapList');
       list.innerHTML = MAPS.map(m => {
-        const cnt = filterItemsForMap(m).length;
+        let cnt = 0;
+        if (state.tab === 'tactic') {
+          cnt = m.slug === 'ancient' ? filterTactics().length : 0;
+        } else if (state.tab === 'play') {
+          if (m.slug === 'ancient') {
+            cnt = state.playView === 'guide'
+              ? filterPlaystyles().length
+              : state.playView === 'quiz'
+                ? filterQuizzes().length
+                : (filterPlaystyles().length + filterQuizzes().length);
+          }
+        } else {
+          cnt = filterItemsForMap(m).length;
+        }
         return `
           <button class="map-item ${m.slug === state.activeMap ? 'active' : ''}" data-map="${m.slug}">
             <img src="${m.icon}" alt="" />
@@ -6454,7 +11447,502 @@
       `;
     }
 
+    function renderTacticPilotEmpty(map, label) {
+      const ws = document.getElementById('workspace');
+      ws.classList.add('no-radar');
+      ws.innerHTML = `
+        <div class="empty-box">
+          <p>「${esc(label)}」当前为 <strong>远古遗迹（Ancient）单图试版</strong>，${esc(map.zh)} 暂未录入。</p>
+          <button class="empty-btn" id="jumpAncientBtn">切到远古遗迹查看</button>
+        </div>
+      `;
+      document.getElementById('jumpAncientBtn').addEventListener('click', () => {
+        state.activeMap = 'ancient';
+        saveState();
+        render();
+      });
+    }
+
+    function renderTacticsWorkspace() {
+      const map = getCurrentMap();
+      const titleEl = document.getElementById('viewTitle');
+      const subEl = document.getElementById('viewSub');
+      const q = state.query.trim();
+      const styleLabel = state.styleFilter === 'standard' ? '常规战术' : '非常规战术';
+
+      titleEl.textContent = q ? `${map.zh} · 战术搜索「${q}」` : `${map.zh} · ${styleLabel}`;
+      subEl.textContent = map.slug === 'ancient'
+        ? '基于现有遗迹雷达标注路线、箭头与分工 · 点击卡片新标签查看完整执行与道具原图'
+        : '单图试版仅上线远古遗迹';
+
+      if (map.slug !== 'ancient') {
+        renderTacticPilotEmpty(map, '战术');
+        return;
+      }
+
+      const items = filterTactics();
+      const ws = document.getElementById('workspace');
+      ws.classList.add('no-radar');
+
+      if (!items.length) {
+        ws.innerHTML = `
+          <div class="empty-box">
+            <p>当前筛选条件下暂无战术条目</p>
+            <button class="empty-btn" id="resetTacticBtn">重置筛选</button>
+          </div>
+        `;
+        document.getElementById('resetTacticBtn').addEventListener('click', () => {
+          state.side = 'all'; state.styleFilter = 'standard'; state.favOnly = false;
+          state.query = ''; document.getElementById('searchInput').value = '';
+          saveState(); render();
+        });
+        return;
+      }
+
+      const cardsHtml = items.map(t => {
+        const fav = isFav(t.id);
+        const href = `#tactic=${encodeURIComponent(t.id)}`;
+        const utilCnt = (t.utilities || []).filter(id => ANCIENT_UTIL_MAP.has(id)).length;
+        return `
+          <article class="tactic-card">
+            <a class="tac-radar-link" href="${href}" target="_blank" rel="noopener">
+              <div class="tac-radar-stage">
+                <img src="assets/radars/ancient.svg" alt="${esc(t.title)} 战术雷达图" loading="lazy" />
+                ${buildTacticRadarSvg(t, false)}
+              </div>
+            </a>
+            <div class="tac-body">
+              <div class="tac-head">
+                <a class="tac-title-link" href="${href}" target="_blank" rel="noopener">
+                  <span class="side-tag ${t.side}">${t.side.toUpperCase()}</span>
+                  <span class="style-tag ${t.style}">${t.style === 'standard' ? '常规' : '非常规'}</span>
+                  <span class="tac-title" title="${esc(t.title)}">${esc(t.title)}</span>
+                </a>
+                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(t.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+              </div>
+              <a href="${href}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px;flex:1 1 auto;">
+                <div class="tac-meta-row">
+                  <span class="tac-chip">${esc(t.players)}</span>
+                  <span class="tac-chip">${esc(t.timing)}</span>
+                  <span class="tac-chip">道具原图 ${utilCnt} 张</span>
+                </div>
+                <div class="tac-callout-mini side-${t.side}">${esc(t.callout)}</div>
+                <div class="tac-foot">
+                  <span>${esc(t.subtitle)}</span>
+                  <span class="tac-foot-open">完整战术 ↗</span>
+                </div>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      ws.innerHTML = `<div class="tactic-grid">${cardsHtml}</div>`;
+
+      ws.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          const id = btn.dataset.fav;
+          if (isFav(id)) state.favs = state.favs.filter(x => x !== id);
+          else state.favs.push(id);
+          saveState(); render();
+        });
+      });
+    }
+
+    function renderPlaystylesWorkspace() {
+      const map = getCurrentMap();
+      const titleEl = document.getElementById('viewTitle');
+      const subEl = document.getElementById('viewSub');
+      const q = state.query.trim();
+      const styleLabel = state.styleFilter === 'standard' ? '常规打法' : '非常规打法';
+
+      titleEl.textContent = q ? `${map.zh} · 打法搜索「${q}」` : `${map.zh} · ${styleLabel}与局势题`;
+      subEl.textContent = map.slug === 'ancient'
+        ? '突出 T 中路/黑屋 · CT 步枪中路/B坡 · CT 狙 B坡/甜甜圈/A 轮换 · 单双排实战视角'
+        : '单图试版仅上线远古遗迹';
+
+      if (map.slug !== 'ancient') {
+        renderTacticPilotEmpty(map, '打法');
+        return;
+      }
+
+      const ws = document.getElementById('workspace');
+      ws.classList.add('no-radar');
+
+      const guides = state.playView === 'quiz' ? [] : filterPlaystyles();
+      const quizzes = state.playView === 'guide' ? [] : filterQuizzes();
+
+      if (!guides.length && !quizzes.length) {
+        ws.innerHTML = `
+          <div class="empty-box">
+            <p>当前筛选条件下暂无打法或思考题</p>
+            <button class="empty-btn" id="resetPlayBtn">重置筛选</button>
+          </div>
+        `;
+        document.getElementById('resetPlayBtn').addEventListener('click', () => {
+          state.side = 'all'; state.styleFilter = 'standard'; state.playView = 'all';
+          state.playZone = 'all'; state.favOnly = false;
+          state.query = ''; document.getElementById('searchInput').value = '';
+          saveState(); render();
+        });
+        return;
+      }
+
+      let guideSectionHtml = '';
+      if (state.playView !== 'quiz') {
+        const zoneChips = [
+          { key: 'all', label: '全位置' },
+          { key: 'core', label: '★ 我的常打位' },
+          { key: '中路', label: '中路' },
+          { key: '黑屋', label: '黑屋' },
+          { key: 'B坡', label: 'B 坡' },
+          { key: '甜甜圈', label: '甜甜圈狙' },
+          { key: 'A区', label: 'A 轮换狙' }
+        ];
+        const zoneStrip = !q ? `
+          <div class="zone-strip" role="group" aria-label="位置筛选">
+            ${zoneChips.map(z => `
+              <button class="zone-chip ${state.playZone === z.key ? (z.key === 'core' ? 'active-core' : 'active') : ''}" data-pzone="${z.key}">${z.label}</button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const guideCards = guides.map(p => {
+          const fav = isFav(p.id);
+          const uncHtml = p.unconventional ? `
+            <div class="play-unc-panel">
+              <div class="play-unc-line l-trig"><strong>触发：</strong>${esc(p.unconventional.trigger)}</div>
+              <div class="play-unc-line l-canc"><strong>取消：</strong>${esc(p.unconventional.cancel)}</div>
+              <div class="play-unc-line l-cnt"><strong>反制：</strong>${esc(p.unconventional.counter)}</div>
+            </div>
+          ` : '';
+          const srcLinks = (p.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ');
+
+          return `
+            <article class="play-card ${p.style === 'unconventional' ? 'is-unc' : ''}">
+              <div class="play-top">
+                <div class="play-badges">
+                  <span class="side-tag ${p.side}">${p.side.toUpperCase()}</span>
+                  <span class="role-pill">${esc(p.role)}</span>
+                  ${p.myCore ? '<span class="core-role-tag">★ 常打位</span>' : ''}
+                  <span class="style-tag ${p.style}">${p.style === 'standard' ? '常规' : '非常规'}</span>
+                </div>
+                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(p.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+              </div>
+              <h3 class="play-title">${esc(p.title)}</h3>
+              <div class="play-points">
+                <div class="play-row"><span class="play-k choice">选择</span><span>${esc(p.choice)}</span></div>
+                <div class="play-row"><span class="play-k info">信息</span><span>${esc(p.info)}</span></div>
+                <div class="play-row"><span class="play-k risk">风险</span><span>${esc(p.risk)}</span></div>
+                <div class="play-row"><span class="play-k retreat">撤退</span><span>${esc(p.retreat)}</span></div>
+              </div>
+              ${uncHtml}
+              ${renderUtilPills(p.utilities)}
+              <div class="play-source">
+                <span>${esc(p.sourceNote)}</span>
+                ${srcLinks ? `<span>参考：${srcLinks}</span>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        guideSectionHtml = `
+          <section>
+            <div class="section-bar">
+              <h2>🎯 个人位置打法 (${guides.length})</h2>
+              <span>按选择 · 信息 · 风险 · 撤退拆解，点击底部道具直开 1920px 原图</span>
+            </div>
+            ${zoneStrip}
+            ${guides.length ? `<div class="play-grid">${guideCards}</div>` : `<div class="empty-box"><p>该位置下暂无匹配打法，可切回「全位置」或切换常规/非常规</p></div>`}
+          </section>
+        `;
+      }
+
+      let quizSectionHtml = '';
+      if (state.playView !== 'guide' && quizzes.length) {
+        const answeredCnt = quizzes.filter(qz => Boolean(quizAnswers[qz.id])).length;
+        const quizCards = quizzes.map(qz => {
+          const pickedKey = quizAnswers[qz.id] || null;
+          const revealed = Boolean(pickedKey);
+          const fav = isFav(qz.id);
+
+          const optsHtml = qz.options.map(opt => {
+            const isPicked = pickedKey === opt.key;
+            const cls = [
+              'quiz-opt-btn',
+              isPicked ? 'picked' : '',
+              revealed && opt.verdict === 'best' ? 'v-best' : '',
+              revealed && opt.verdict === 'high-risk' ? 'v-high-risk' : ''
+            ].filter(Boolean).join(' ');
+
+            return `
+              <button type="button" class="${cls}" data-quiz="${esc(qz.id)}" data-opt="${esc(opt.key)}">
+                <div class="quiz-opt-head">
+                  <span class="quiz-key">${esc(opt.key)}</span>
+                  <span class="quiz-opt-text">${esc(opt.text)}</span>
+                </div>
+                ${revealed ? `
+                  <div class="quiz-verdict-row">
+                    <span class="verdict-pill ${esc(opt.verdict)}">${esc(opt.verdictLabel)}</span>
+                    ${isPicked ? '<span class="picked-badge">你的选择</span>' : ''}
+                  </div>
+                  <div class="quiz-opt-analysis">${esc(opt.analysis)}</div>
+                ` : ''}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="quiz-card">
+              <div class="play-top">
+                <div class="play-badges">
+                  <span class="side-tag ${qz.side}">${qz.side.toUpperCase()}</span>
+                  <span class="style-tag ${qz.style}">${qz.style === 'standard' ? '常规题' : '非常规题'}</span>
+                  <span class="role-pill">${esc(qz.mode)}场景</span>
+                </div>
+                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(qz.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+              </div>
+              <h3 class="play-title">${esc(qz.title)}</h3>
+              <div class="quiz-meta-chips">
+                ${(qz.meta || []).map(m => `<span class="tac-chip">${esc(m)}</span>`).join('')}
+              </div>
+              <p class="quiz-scenario">${esc(qz.scenario)}</p>
+              <div class="quiz-cue">${esc(qz.cue)}</div>
+              <div class="quiz-options">${optsHtml}</div>
+              ${revealed ? `
+                <div class="quiz-footer">
+                  <div class="quiz-takeaway"><strong>实战结论：</strong>${esc(qz.takeaway)}</div>
+                  <div class="quiz-foot-actions">
+                    ${renderUtilPills(qz.utilities)}
+                    <button type="button" class="quiz-reset-btn" data-quiz-reset="${esc(qz.id)}">重选 / 收起解析</button>
+                  </div>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        quizSectionHtml = `
+          <section>
+            <div class="section-bar">
+              <h2>🧠 局势思考题 (${quizzes.length})</h2>
+              <span>先选出你的第一反应，再展开对比多种选择的收益与单双排风险 · 已练 ${answeredCnt}/${quizzes.length}</span>
+            </div>
+            <div class="quiz-grid">${quizCards}</div>
+          </section>
+        `;
+      }
+
+      ws.innerHTML = `<div class="play-stack">${guideSectionHtml}${quizSectionHtml}</div>`;
+
+      ws.querySelectorAll('[data-pzone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.playZone = btn.dataset.pzone;
+          renderPlaystylesWorkspace();
+        });
+      });
+
+      ws.querySelectorAll('[data-quiz]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizAnswers[btn.dataset.quiz] = btn.dataset.opt;
+          renderPlaystylesWorkspace();
+        });
+      });
+
+      ws.querySelectorAll('[data-quiz-reset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          delete quizAnswers[btn.dataset.quizReset];
+          renderPlaystylesWorkspace();
+        });
+      });
+
+      ws.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          const id = btn.dataset.fav;
+          if (isFav(id)) state.favs = state.favs.filter(x => x !== id);
+          else state.favs.push(id);
+          saveState(); render();
+        });
+      });
+    }
+
+    function getRequestedTacticId() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (h.startsWith('tactic=')) {
+        try { return decodeURIComponent(h.slice(7)); } catch (e) { return h.slice(7); }
+      }
+      const sp = new URLSearchParams(window.location.search || '');
+      return sp.get('tactic') || null;
+    }
+
+    function renderTacticDetailPage(tactic) {
+      const root = document.getElementById('tacticDetailRoot');
+      document.title = `${tactic.title} · CS2 天梯手册`;
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+
+      const rolesHtml = (tactic.roles || []).map(r => `
+        <div class="role-item">
+          <span class="role-num ${tactic.side}">${esc(r.badge)}</span>
+          <div>
+            <div class="role-name">${esc(r.name)}</div>
+            <div class="role-task">${esc(r.task)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const stepsHtml = (tactic.steps || []).map((s, idx) => `
+        <li>
+          <span class="step-idx">${idx + 1}</span>
+          <span>${esc(s)}</span>
+        </li>
+      `).join('');
+
+      const uncSection = tactic.unconventional ? `
+        <section class="detail-section unc-box">
+          <h2 class="detail-sec-title">⚠ 非常规触发、取消与反制</h2>
+          <div class="unc-rows">
+            <div class="unc-row"><span class="unc-lbl trigger">触发条件</span><span>${esc(tactic.unconventional.trigger)}</span></div>
+            <div class="unc-row"><span class="unc-lbl cancel">取消条件</span><span>${esc(tactic.unconventional.cancel)}</span></div>
+            <div class="unc-row"><span class="unc-lbl counter">应对反制</span><span>${esc(tactic.unconventional.counter)}</span></div>
+          </div>
+        </section>
+      ` : '';
+
+      const utilsHtml = (tactic.utilities || []).map(uid => {
+        const info = getAncientUtilInfo(uid);
+        if (!info) return '';
+        return `
+          <a class="detail-util-card" href="${esc(info.img)}" target="_blank" rel="noopener noreferrer">
+            <img src="${esc(info.img)}" alt="${esc(info.copy.title)}" loading="lazy" />
+            <div class="detail-util-info">
+              <span class="detail-util-name">${esc(info.copy.title)}</span>
+              <span class="detail-util-meta">${esc(info.copy.meta)}</span>
+            </div>
+          </a>
+        `;
+      }).filter(Boolean).join('');
+
+      const sourcesHtml = (tactic.sources || []).map(s => `
+        <a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>
+      `).join('');
+
+      root.innerHTML = `
+        <header class="detail-header">
+          <div class="detail-header-inner">
+            <a class="detail-back" id="detailBackLink" href="${esc(baseUrl)}">← 返回 CS2 天梯手册</a>
+            <div class="detail-title-wrap">
+              <span class="side-tag ${tactic.side}">${tactic.side.toUpperCase()}</span>
+              <span class="style-tag ${tactic.style}">${tactic.style === 'standard' ? '常规战术' : '非常规战术'}</span>
+              <h1 class="detail-title">${esc(tactic.title)}</h1>
+            </div>
+            <span class="pilot-tag" style="margin-left:auto;">远古遗迹 Ancient</span>
+          </div>
+        </header>
+
+        <div class="detail-main">
+          <div class="detail-left">
+            <div class="detail-radar-card">
+              <div class="detail-radar-box">
+                <img src="assets/radars/ancient.svg" alt="远古遗迹战术雷达底图" />
+                ${buildTacticRadarSvg(tactic, true)}
+              </div>
+              <div class="radar-legend">
+                <span class="legend-item"><span class="legend-line" style="background:${tactic.side === 't' ? '#f59e0b' : '#38bdf8'};"></span>主路线</span>
+                <span class="legend-item"><span class="legend-line" style="background:${tactic.side === 't' ? '#fb923c' : '#60a5fa'};"></span>副路/补枪</span>
+                <span class="legend-item"><span class="legend-line dashed"></span>佯攻/撤退/转点</span>
+                <span class="legend-item">〇 烟 / 闪 / 火 / 雷</span>
+              </div>
+            </div>
+
+            <div class="callout-card side-${tactic.side}">
+              <div class="callout-top">
+                <span>🎙 一句话指挥（开麦直接读）</span>
+                <button type="button" class="copy-btn" id="copyCalloutBtn">复制话术</button>
+              </div>
+              <div class="callout-text">${esc(tactic.callout)}</div>
+            </div>
+          </div>
+
+          <div class="detail-right">
+            <section class="detail-section">
+              <h2 class="detail-sec-title">📋 核心思路与适用条件</h2>
+              <div class="detail-meta-bar">
+                <span class="tac-chip">适用人数：${esc(tactic.players)}</span>
+                <span class="tac-chip">适用时机：${esc(tactic.timing)}</span>
+              </div>
+              <p class="detail-p">${esc(tactic.summary)}</p>
+            </section>
+
+            <section class="detail-section">
+              <h2 class="detail-sec-title">👥 阵型分工（对应左侧编号）</h2>
+              <div class="role-list">${rolesHtml}</div>
+            </section>
+
+            <section class="detail-section">
+              <h2 class="detail-sec-title">⏱ 完整执行步骤</h2>
+              <ol class="step-list">${stepsHtml}</ol>
+            </section>
+
+            ${uncSection}
+
+            <section class="detail-section">
+              <h2 class="detail-sec-title">🔄 失败转向与临场应变</h2>
+              <p class="detail-p">${esc(tactic.fallback)}</p>
+            </section>
+
+            <section class="detail-section">
+              <h2 class="detail-sec-title">💨 配套现有道具原图（点击新标签直开 1920px 大图）</h2>
+              <div class="detail-util-grid">${utilsHtml}</div>
+            </section>
+
+            <section class="detail-section">
+              <h2 class="detail-sec-title">📚 来源引用与天梯改编说明</h2>
+              <div class="source-list">${sourcesHtml}</div>
+              <p class="adapt-note">${esc(tactic.adaptationNote)}</p>
+            </section>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detailBackLink').addEventListener('click', e => {
+        if (window.location.hash.startsWith('#tactic=')) {
+          e.preventDefault();
+          history.replaceState(null, '', baseUrl);
+          state.activeMap = 'ancient';
+          state.tab = 'tactic';
+          syncRoute();
+        }
+      });
+
+      const copyBtn = document.getElementById('copyCalloutBtn');
+      copyBtn.addEventListener('click', () => {
+        const text = tactic.callout;
+        const done = () => {
+          copyBtn.textContent = '已复制 ✓';
+          setTimeout(() => { copyBtn.textContent = '复制话术'; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta); done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      });
+    }
+
     function renderWorkspace() {
+      if (state.tab === 'tactic') { renderTacticsWorkspace(); return; }
+      if (state.tab === 'play') { renderPlaystylesWorkspace(); return; }
+
       const map = getCurrentMap();
       const q = state.query.trim();
       let items = filterItemsForMap(map);
@@ -6594,10 +12082,26 @@
       renderWorkspace();
     }
 
+    function syncRoute() {
+      const tid = getRequestedTacticId();
+      if (tid) {
+        const tactic = ANCIENT_TACTICS.find(t => t.id === tid);
+        if (tactic) {
+          document.body.classList.add('detail-mode');
+          renderTacticDetailPage(tactic);
+          window.scrollTo({ top: 0 });
+          return;
+        }
+      }
+      document.body.classList.remove('detail-mode');
+      document.title = 'CS2 天梯手册';
+      render();
+    }
+
     // Static events
     document.getElementById('brandHome').addEventListener('click', () => {
       state.side = 'all'; state.area = 'all'; state.otherType = 'all';
-      state.favOnly = false; state.query = '';
+      state.playZone = 'all'; state.favOnly = false; state.query = '';
       document.getElementById('searchInput').value = '';
       saveState(); render();
     });
@@ -6607,6 +12111,7 @@
         state.tab = btn.dataset.tab;
         state.area = 'all';
         state.otherType = 'all';
+        state.playZone = 'all';
         saveState(); render();
       });
     });
@@ -6622,6 +12127,7 @@
     });
 
     document.addEventListener('keydown', e => {
+      if (document.body.classList.contains('detail-mode')) return;
       const tag = document.activeElement?.tagName;
       if (e.key === '/' && tag !== 'INPUT') {
         e.preventDefault(); searchInput.focus(); searchInput.select(); return;
@@ -6638,7 +12144,8 @@
       }
     });
 
-    render();
+    window.addEventListener('hashchange', syncRoute);
+    syncRoute();
   </script>
 </body>
 </html>
