@@ -318,7 +318,7 @@
     }
 
     .map-sidebar {
-      width: 192px;
+      width: 204px;
       flex-shrink: 0;
       position: sticky;
       top: 98px;
@@ -381,6 +381,9 @@
       background: rgba(96, 165, 250, 0.2);
       color: #bfdbfe;
     }
+
+    .map-item .key { min-width: 0; padding: 0; border: none; color: var(--text-muted); }
+    @media (max-width: 980px) { .map-item .key { display: none; } }
 
     /* ================= MAIN WORKSPACE ================= */
     .main {
@@ -1717,6 +1720,190 @@
     }
     .quiz-reset-btn:hover { border-color: var(--border-hover); color: var(--text); }
 
+    /* ================= SECOND-SCREEN BOARD (#board=<map>-<side>) ================= */
+    .board-link {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .board-link:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+
+    .key {
+      display: inline-block;
+      min-width: 17px;
+      padding: 0 4px;
+      border: 1px solid var(--border-hover);
+      border-radius: 4px;
+      font: 700 10.5px/15px var(--mono);
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    body.board-mode .topbar,
+    body.board-mode .app-shell { display: none; }
+
+    #boardRoot { display: none; }
+    body.board-mode #boardRoot { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .board-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 46px;
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .board-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .board-btn:hover { background: var(--bg-surface); color: var(--text); }
+    .board-btn img { width: 18px; height: 18px; object-fit: contain; }
+    .board-btn.on { background: var(--bg-card-hover); border-color: var(--border-hover); color: var(--text); }
+    .board-btn.on-t { background: var(--t); color: #111; }
+    .board-btn.on-ct { background: var(--ct); color: #08131c; }
+    .board-btn:disabled { opacity: 0.45; cursor: default; }
+    .board-sep { width: 1px; height: 20px; margin: 0 5px; background: var(--border); }
+    .board-right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+
+    .board-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px;
+    }
+    .board-tile {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .board-tile:hover { border-color: var(--border-hover); }
+    .board-tile:focus-visible { outline: 2px solid var(--ct); outline-offset: 1px; }
+    .board-pic { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #0b1018; }
+
+    /* Standard 1920x1080 single-spot sheet: aim panel at (22,190) 1137x869, stand panel at (1177,190) 723x409.
+       Crops start 3px inside each panel so its coloured border stays hidden.
+       The wrapper shows one panel of the original image, so no extra image files are needed. */
+    .crop-aim, .crop-stand { overflow: hidden; }
+    .crop-aim { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1131 / 863; transform: translateX(-50%); }
+    .board-side { position: absolute; top: 6px; right: 6px; width: 38%; }
+    .crop-stand { position: relative; aspect-ratio: 717 / 403; border-radius: 6px; box-shadow: 0 0 0 2px #0b1018; }
+    .board-desc { display: none; margin: 0; padding: 12px 14px; color: var(--text-secondary); font-size: 15px; }
+    .crop-aim img, .crop-stand img { position: absolute; max-width: none; height: auto; }
+    .crop-aim img { width: calc(1920 / 1131 * 100%); left: calc(-25 / 1131 * 100%); top: calc(-193 / 863 * 100%); }
+    .crop-stand img { width: calc(1920 / 717 * 100%); left: calc(-1180 / 717 * 100%); top: calc(-193 / 403 * 100%); }
+    .board-whole { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+    .board-how {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      min-width: 40%;
+      padding: 5px 12px;
+      border-top-right-radius: 8px;
+      background: #080c12;
+      color: var(--smoke);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .board-how.jump { color: var(--star); }
+    .board-how.plain { min-width: 0; color: var(--text-secondary); font-size: 13px; }
+    .board-cap {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .board-cap b { overflow: hidden; text-overflow: ellipsis; }
+    .board-from { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-size: 13px; font-weight: 500; }
+    .board-kind { flex-shrink: 0; padding: 2px 6px; border-radius: 5px; background: #34d399; color: #080c12; font-size: 12px; font-weight: 800; }
+    .board-kind.flash { background: #fde047; }
+    .board-kind.molotov { background: #fb923c; }
+    .board-kind.he { background: #f87171; }
+    .board-kind.insta-smoke { background: #60a5fa; }
+    .board-star { color: var(--star); }
+
+    /* Four or fewer: bigger tiles, stand picture beside the aim picture instead of on top of it */
+    .board-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .board-grid.few .single .board-pic { display: flex; }
+    .board-grid.few .crop-aim { position: relative; left: auto; transform: none; flex-shrink: 0; }
+    .board-grid.few .board-side { position: static; flex: 1 1 0; min-width: 0; width: auto; }
+    .board-grid.few .crop-stand { border-radius: 0; box-shadow: none; }
+    .board-grid.few .board-desc { display: block; }
+    .board-grid.few .board-how { min-width: 22%; }
+
+    .board-insta { flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; padding: 10px; }
+    .board-list { flex: 0 0 230px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+    .board-pick {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+    }
+    .board-pick:hover { border-color: var(--border-hover); color: var(--text); }
+    .board-pick.on { background: var(--insta-bg); border-color: var(--insta-border); color: var(--text); }
+    .board-pick small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12px; font-weight: 500; }
+    .board-sheet { position: relative; flex: 1 1 auto; min-width: 0; border-radius: 10px; overflow: hidden; background: #0b1018; }
+
+    @media (min-width: 1101px) and (min-height: 600px) {
+      body.board-mode { overflow: hidden; }
+      body.board-mode #boardRoot { height: 100vh; }
+    }
+
+    /* Small windows and phones: no paging, just scroll through every tile */
+    @media (max-width: 1100px), (max-height: 599px) {
+      .board-bar { position: sticky; top: 0; z-index: 5; overflow-x: auto; scrollbar-width: none; }
+      .board-bar::-webkit-scrollbar { display: none; }
+      .board-btn { padding: 6px 8px; font-size: 13px; }
+      .board-btn .key { display: none; }
+      .board-grid, .board-grid.few { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); grid-template-rows: none; }
+      .board-pic { flex: none; aspect-ratio: 1131 / 863; }
+      .board-tile.whole .board-pic { aspect-ratio: 16 / 9; }
+      .board-grid.few .single .board-pic { display: block; }
+      .board-grid.few .crop-aim { position: absolute; left: 50%; transform: translateX(-50%); }
+      .board-grid.few .board-side { position: absolute; width: 38%; }
+      .board-grid.few .crop-stand { border-radius: 6px; box-shadow: 0 0 0 2px #0b1018; }
+      .board-grid.few .board-desc { display: none; }
+    }
+
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1380px) {
       .workspace { grid-template-columns: 280px minmax(0, 1fr); gap: 16px; }
@@ -1795,6 +1982,8 @@
         <button class="mode-tab" data-tab="play">🎯 打法</button>
       </nav>
 
+      <a class="board-link" id="boardLink" href="#board=ancient-t" title="一屏 8 个放大的瞄点，适合放在副屏">📺 看板</a>
+
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
@@ -1825,6 +2014,7 @@
   </div>
 
   <div id="tacticDetailRoot" aria-live="polite"></div>
+  <div id="boardRoot"></div>
 
   <script>
     const STATS_CAPTURED_AT = '2026-12-22';
@@ -10769,6 +10959,7 @@
     let state = loadState();
     let cardSourceOverride = {};
     let expandedExtra = {};
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', page: 0, pick: 0 };
     const quizAnswers = {};
 
     function saveState() {
@@ -10780,6 +10971,7 @@
         v4Src: state.srcMode,
         v5Style: state.styleFilter,
         v5PlayView: state.playView,
+        v6BoardSide: board.side,
         favs: state.favs
       };
       storedRaw = next;
@@ -10866,40 +11058,192 @@
       });
     }
 
+    // ---------- Search ----------
+    // A query is split into map / side / type / area / place words, so「mirage 跳台」「A大 闪」「T 红屋 烟」all work.
+    // To teach the search a new name, add it to SEARCH_PLACES. `q` is what you type, `hit` is what it should match (default: same words).
+    const SEARCH_MAPS = {
+      ancient: ['远古遗迹', '遗迹', '远古', 'ancient'],
+      dust2: ['炙热沙城', '沙城', '沙二', '沙2', 'dust 2', 'dust ii', 'dust', 'd2'],
+      anubis: ['阿努比斯', 'anubis'],
+      mirage: ['荒漠迷城', '迷城', 'mirage'],
+      inferno: ['炼狱小镇', '小镇', '炼狱', 'inferno'],
+      nuke: ['核子危机', '核子', 'nuke'],
+      cache: ['死城之谜', '死城', 'cache'],
+      overpass: ['死亡游乐园', '游乐园', 'overpass']
+    };
+    const SEARCH_TYPES = [
+      ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'insta']],
+      ['flash', ['自助闪', '闪光弹', '闪光', '闪', 'flash']],
+      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '火', 'molly', 'molotov']],
+      ['he', ['消耗雷', '手雷', '雷', 'he']],
+      ['any-smoke', ['烟雾弹', '烟', 'smoke']]
+    ];
+    const SEARCH_PLACES = [
+      { q: ['中路', '控图', '控中', '抢中', 'mid', 'middle'], hit: ['中路', '控中', '抢中', 'mid'] },
+      { q: ['上中路', '中路近点', 'top mid'], hit: ['中路近点', 'top mid'] },
+      { q: ['中门', 'mid doors'] },
+      { q: ['拱门', '丛林', 'jungle'] },
+      { q: ['连接', 'connector', 'con'] },
+      { q: ['跳台', '楼梯', 'stairs'] },
+      { q: ['票亭', '售票处', 'ticket'], hit: ['票亭'] },
+      { q: ['三明治', 'sandwich'] },
+      { q: ['a2楼', 'a二楼', '宫殿', 'palace'], hit: ['a2楼', 'palace'] },
+      { q: ['a1', 'a斜坡', 'a坡', 'a ramp'], hit: ['a1', 'a ramp'] },
+      { q: ['斜坡', 'ramp'] },
+      { q: ['超市', '厨房', 'market', 'kitchen'], hit: ['超市', 'market'] },
+      { q: ['vip', '窗口', '窗户', '窗', 'window'], hit: ['vip', '窗', 'window'] },
+      { q: ['b窗'], hit: ['超市窗', 'market window'] },
+      { q: ['小道', '猫道', 'short', 'catwalk'], hit: ['a小', 'b小', 'short', 'catwalk'] },
+      { q: ['长道', 'long'], hit: ['a大', 'a长', 'b长', 'long'] },
+      { q: ['后巷', '厢房', 'apps', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
+      { q: ['默认', '下包点', 'default'], hit: ['默认', '下包', 'default'] },
+      { q: ['匪家', '匪口', 't家', 't spawn', 't出生点'], hit: ['匪家', 't出生点', 't spawn'] },
+      { q: ['警家', 'ct家', 'ct spawn', 'ct出生点'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
+      { q: ['房顶', '屋顶', 't roof', 'roof'], hit: ['房顶', '屋顶', 'roof'] },
+      { q: ['天堂', 'heaven'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
+      { q: ['红屋', 'red room'] },
+      { q: ['拐角', 'elbow'] },
+      { q: ['黑屋', '洞穴', 'cave', 'jaguar'], hit: ['黑屋', 'cave', 'jaguar'] },
+      { q: ['甜甜圈', 'donut'] },
+      { q: ['大殿', '神庙', '神殿', '寺庙', 'temple'], hit: ['大殿', '神庙', 'temple'] },
+      { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
+      { q: ['废墟', 'ruins'] },
+      { q: ['小船', '船', 'boat'], hit: ['船', 'boat'] },
+      { q: ['主门', '主路', 'main'], hit: ['主门', '大殿', 'main'] },
+      { q: ['狗洞', 'xbox'] },
+      { q: ['外场', 'outside'] },
+      { q: ['铁门', 'squeaky'] },
+      { q: ['红箱', 't red'], hit: ['红箱', 't red'] },
+      { q: ['黄房', 'hut'] },
+      { q: ['管道', '通风口', 'vent'] },
+      { q: ['香蕉道', '香蕉', 'banana'], hit: ['香蕉', 'banana'] },
+      { q: ['棺材', 'coffins'] },
+      { q: ['马棚', '马厩', 'moto'], hit: ['马棚', 'moto'] },
+      { q: ['怪物洞', '怪物', 'monster'], hit: ['怪物洞', 'monster'] },
+      { q: ['厕所', 'toilets'] },
+      { q: ['银行', 'bank'] },
+      { q: ['垃圾箱', '垃圾桶', 'bins', 'dumpster'] },
+      { q: ['短管', 'pipe'] },
+      { q: ['车库', 'garage'] },
+      { q: ['树位', '树', 'tree'], hit: ['树', 'tree'] },
+      { q: ['爆头位', '爆头', 'headshot'], hit: ['爆头', 'headshot'] },
+      { q: ['太阳房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
+      { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec'], hit: ['一点多爆', 'exec'] },
+      { q: ['回防', 'retake'] }
+    ];
+
+    // Latin words must match from a word start ("con" must not hit "second"); Chinese matches anywhere.
+    const isLatin = w => /^[a-z0-9 ]+$/.test(w);
+    const latinRe = (w, whole) => new RegExp('(?<![a-z0-9])' + w.replace(/ /g, '\\s*') + (whole ? '(?![a-z0-9])' : ''));
+    const squeeze = str => str.replace(/[\s·\-_/（）()+,，。、]/g, '');
+    const wordTest = w => { if (!isLatin(w)) return h => h.tight.includes(w); const re = latinRe(w, false); return h => re.test(h.text); };
+    const longestFirst = list => list.sort((a, b) => b.word.length - a.word.length)
+      .map(e => ({ ...e, re: isLatin(e.word) ? latinRe(e.word, true) : null }));
+    const MAP_WORDS = longestFirst(Object.entries(SEARCH_MAPS).flatMap(([slug, ws]) => ws.map(word => ({ word, slug }))));
+    const PLACE_WORDS = longestFirst(SEARCH_PLACES.flatMap(p => {
+      const tests = (p.hit || p.q).map(wordTest);
+      return p.q.map(word => ({ word, test: h => tests.some(t => t(h)) }));
+    }));
+    const TYPE_WORDS = longestFirst(SEARCH_TYPES.flatMap(([type, ws]) => ws.map(word => ({ word, type }))));
+
+    function parseQuery(raw) {
+      const plain = raw.trim().toLowerCase();
+      let rest = ' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
+        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ';
+      // Removes the word and returns its position, or -1
+      const take = e => {
+        const at = e.re ? rest.search(e.re) : rest.indexOf(e.word);
+        if (at < 0) return -1;
+        const len = e.re ? rest.slice(at).match(e.re)[0].length : e.word.length;
+        rest = rest.slice(0, at) + ' ' + rest.slice(at + len);
+        return at;
+      };
+      const out = { plain, tight: squeeze(plain), map: null, type: null, side: null, area: null, tests: [] };
+
+      const mapWord = MAP_WORDS.find(e => take(e) >= 0);
+      if (mapWord) out.map = mapWord.slug;
+
+      for (const e of PLACE_WORDS) if (take(e) >= 0) out.tests.push(e.test);
+
+      // One type only: the longest word wins, then the last one (「炸烟雷」is an HE)
+      let best = null;
+      for (const e of TYPE_WORDS) {
+        const at = e.re ? rest.search(e.re) : rest.lastIndexOf(e.word);
+        if (at >= 0 && (!best || e.word.length > best.word.length || (e.word.length === best.word.length && at > best.at))) best = { ...e, at };
+      }
+      if (best) { out.type = best.type; rest = rest.slice(0, best.at) + ' ' + rest.slice(best.at + best.word.length); }
+
+      rest = rest.replace(/(?<![a-z0-9])(ct|t)方?(?![a-z0-9])/, (_, side) => { out.side = side; return ' '; });
+      rest = rest.replace(/(?<![a-z0-9])([ab])(包点|区|点|包)?(?=\s)/, (_, area) => { out.area = area.toUpperCase(); return ' '; });
+      const filler = /^(点|点位|位|位置|区|处|口|通道|的)$/;
+      for (const w of rest.split(' ').filter(Boolean)) {
+        if (!(filler.test(w) && out.tests.length)) out.tests.push(wordTest(w));
+      }
+      return out;
+    }
+
+    const searchTextCache = new Map();
+    function getSearchText(map, u) {
+      if (!searchTextCache.has(u.id)) {
+        const copy = getCardText(u);
+        const head = [u.zh, u.en, u.shortLabel, copy.title].join(' ').toLowerCase();
+        const text = [
+          map.zh, map.en, map.slug,
+          u.zh, u.en, u.shortLabel, u.subType, u.note, u.fromZone, u.tech,
+          copy.title, copy.meta, copy.desc, u.multiSpot ? '一位多用 一点多用 一点多爆 连招' : '',
+          ...(u.zones || [])
+        ].join(' ').toLowerCase();
+        searchTextCache.set(u.id, { text, tight: squeeze(text), head: { text: head, tight: squeeze(head) } });
+      }
+      return searchTextCache.get(u.id);
+    }
+
+    // 0 = no match. Name matches rank above matches that only appear in the notes.
+    function searchScore(pq, map, u) {
+      if (pq.map && pq.map !== map.slug) return 0;
+      const h = getSearchText(map, u);
+      const typeOk = !pq.type || u.type === pq.type || (pq.type === 'any-smoke' && /smoke/.test(u.type));
+      const areaOk = !pq.area || (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(pq.area))
+        || new RegExp('(^|[^A-Za-z])' + pq.area + '(?![A-Za-z])').test(getCardText(u).title);
+      if (typeOk && areaOk && (!pq.side || u.side === pq.side) && pq.tests.every(t => t(h))) {
+        return pq.tests.every(t => t(h.head)) ? 3 : 2;
+      }
+      // Anything the old plain-text search would have found stays findable
+      return pq.tight.length > 1 && (h.text.includes(pq.plain) || h.tight.includes(pq.tight)) ? 1 : 0;
+    }
+
     function filterItemsForMap(map) {
-      const q = state.query.trim().toLowerCase();
+      if (state.query.trim()) {
+        // Searching looks at the whole map: side and favourite filters only affect the order, never hide a result
+        const pq = parseQuery(state.query);
+        const rank = new Map();
+        for (const u of map.utilities) {
+          const score = searchScore(pq, map, u);
+          if (score) rank.set(u, score * 2 + (state.side === 'all' || u.side === state.side ? 1 : 0));
+        }
+        return sortItems([...rank.keys()]).sort((a, b) => rank.get(b) - rank.get(a));
+      }
 
       return sortItems(map.utilities.filter(u => {
-        // Tab filter (unless searching across types)
-        if (!q) {
-          if (state.tab === 'insta' && u.type !== 'insta-smoke') return false;
-          if (state.tab === 'smoke' && u.type !== 'smoke') return false;
-          if (state.tab === 'other' && (u.type === 'insta-smoke' || u.type === 'smoke')) return false;
-        }
+        if (state.tab === 'insta' && u.type !== 'insta-smoke') return false;
+        if (state.tab === 'smoke' && u.type !== 'smoke') return false;
+        if (state.tab === 'other' && (u.type === 'insta-smoke' || u.type === 'smoke')) return false;
 
         if (state.side !== 'all' && u.side !== state.side) return false;
         if (state.favOnly && !isFav(u.id)) return false;
 
-        if (!q) {
-          if (state.tab === 'smoke') {
-            if (!matchesArea(u)) return false;
-          }
-          if (state.tab === 'other') {
-            if (!matchesArea(u)) return false;
-            if (state.otherType !== 'all' && u.type !== state.otherType) return false;
-          }
-        } else {
-          const copy = getCardText(u);
-          const hay = [
-            map.zh, map.en, map.slug,
-            u.zh, u.en, u.shortLabel, u.subType, u.note, u.fromZone, u.tech,
-            copy.title, copy.meta, copy.desc, u.multiSpot ? '一位多用 一点多用 一点多爆 连招' : '',
-            ...(u.zones || [])
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
+        if (state.tab === 'smoke' || state.tab === 'other') {
+          if (!matchesArea(u)) return false;
         }
+        if (state.tab === 'other' && state.otherType !== 'all' && u.type !== state.otherType) return false;
         return true;
       }));
+    }
+
+    // Tactics / playstyles: every typed word has to appear somewhere
+    function matchesWords(parts, q) {
+      const hay = parts.join(' ').toLowerCase();
+      return q.split(/\s+/).every(w => hay.includes(w));
     }
 
     // Split into primary (core) + foldable secondary items only when browsing unfiltered overview
@@ -11080,17 +11424,16 @@
       const q = state.query.trim().toLowerCase();
 
       return ANCIENT_TACTICS.filter(t => {
-        if (state.side !== 'all' && t.side !== state.side) return false;
+        if (!q && state.side !== 'all' && t.side !== state.side) return false;
         if (!q && !ignoreStyle && t.style !== styleTarget) return false;
-        if (state.favOnly && !isFav(t.id)) return false;
+        if (!q && state.favOnly && !isFav(t.id)) return false;
         if (q) {
-          const hay = [
+          return matchesWords([
             t.title, t.subtitle, t.callout, t.summary, t.players, t.timing, t.fallback,
             ...(t.roles || []).map(r => r.name + ' ' + r.task),
             ...(t.steps || []),
             t.unconventional ? Object.values(t.unconventional).join(' ') : ''
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
+          ], q);
         }
         return true;
       });
@@ -11102,19 +11445,18 @@
       const q = state.query.trim().toLowerCase();
 
       return ANCIENT_PLAYSTYLES.filter(p => {
-        if (state.side !== 'all' && p.side !== state.side) return false;
+        if (!q && state.side !== 'all' && p.side !== state.side) return false;
         if (!q && !ignoreStyle && p.style !== styleTarget) return false;
-        if (state.favOnly && !isFav(p.id)) return false;
+        if (!q && state.favOnly && !isFav(p.id)) return false;
         if (!q && state.playZone !== 'all') {
           if (state.playZone === 'core' && !p.myCore) return false;
           if (state.playZone !== 'core' && !p.zone.includes(state.playZone) && !p.role.includes(state.playZone)) return false;
         }
         if (q) {
-          const hay = [
+          return matchesWords([
             p.title, p.role, p.zone, p.choice, p.info, p.risk, p.retreat, p.sourceNote,
             p.unconventional ? Object.values(p.unconventional).join(' ') : ''
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
+          ], q);
         }
         return true;
       });
@@ -11126,16 +11468,15 @@
       const q = state.query.trim().toLowerCase();
 
       return ANCIENT_QUIZZES.filter(qz => {
-        if (state.side !== 'all' && qz.side !== state.side) return false;
+        if (!q && state.side !== 'all' && qz.side !== state.side) return false;
         if (!q && !ignoreStyle && qz.style !== styleTarget) return false;
-        if (state.favOnly && !isFav(qz.id)) return false;
+        if (!q && state.favOnly && !isFav(qz.id)) return false;
         if (q) {
-          const hay = [
+          return matchesWords([
             qz.title, qz.mode, qz.scenario, qz.cue, qz.takeaway,
             ...(qz.meta || []),
             ...(qz.options || []).map(o => o.text + ' ' + o.analysis)
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
+          ], q);
         }
         return true;
       });
@@ -11146,7 +11487,7 @@
         const info = getAncientUtilInfo(uid);
         if (!info) return '';
         const glyph = TYPE_PIN[info.u.type] || '烟';
-        return `<a class="util-pill" href="${esc(info.img)}" target="_blank" rel="noopener noreferrer" title="新标签打开原图：${esc(info.copy.title)}">[${glyph}] ${esc(info.copy.title)} ↗</a>`;
+        return `<a class="util-pill" href="${esc(info.img)}" target="nade" title="新标签打开原图：${esc(info.copy.title)}">[${glyph}] ${esc(info.copy.title)} ↗</a>`;
       }).filter(Boolean).join('');
       return pills ? `<div class="util-pills">${pills}</div>` : '';
     }
@@ -11280,7 +11621,7 @@
 
     function renderSidebar() {
       const list = document.getElementById('mapList');
-      list.innerHTML = MAPS.map(m => {
+      list.innerHTML = MAPS.map((m, i) => {
         let cnt = 0;
         if (state.tab === 'tactic') {
           cnt = m.slug === 'ancient' ? filterTactics().length : 0;
@@ -11296,7 +11637,8 @@
           cnt = filterItemsForMap(m).length;
         }
         return `
-          <button class="map-item ${m.slug === state.activeMap ? 'active' : ''}" data-map="${m.slug}">
+          <button class="map-item ${m.slug === state.activeMap ? 'active' : ''}" data-map="${m.slug}" title="按数字键 ${i + 1} 切换">
+            <span class="key" aria-hidden="true">${i + 1}</span>
             <img src="${m.icon}" alt="" />
             <span class="m-name">${esc(m.zh)}</span>
             <span class="m-cnt">${cnt}</span>
@@ -11334,12 +11676,12 @@
 
       return `
         <article class="card" data-idx="${idx}">
-          <a class="card-thumb" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
+          <a class="card-thumb" href="${esc(img)}" target="nade">
             <img src="${esc(img)}" alt="${esc(displayTitle)}" loading="lazy" />
           </a>
           <div class="card-body">
             <div class="card-row1">
-              <a class="card-title-link" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
+              <a class="card-title-link" href="${esc(img)}" target="nade">
                 <span class="side-tag ${u.side}">${u.side.toUpperCase()}</span>
                 ${u.multiSpot ? '<span class="multi-tag">一位多用</span>' : ''}
                 <span class="card-title">${esc(displayTitle)}</span>
@@ -11349,7 +11691,7 @@
                 <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(u.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
               </div>
             </div>
-            <a class="card-sub-link" href="${esc(img)}" target="_blank" rel="noopener noreferrer">
+            <a class="card-sub-link" href="${esc(img)}" target="nade">
               <div class="card-meta">${metaHtml}</div>
               <div class="card-desc">${esc(copy.desc)}</div>
             </a>
@@ -11725,7 +12067,7 @@
         const info = getAncientUtilInfo(uid);
         if (!info) return '';
         return `
-          <a class="detail-util-card" href="${esc(info.img)}" target="_blank" rel="noopener noreferrer">
+          <a class="detail-util-card" href="${esc(info.img)}" target="nade">
             <img src="${esc(info.img)}" alt="${esc(info.copy.title)}" loading="lazy" />
             <div class="detail-util-info">
               <span class="detail-util-name">${esc(info.copy.title)}</span>
@@ -11861,14 +12203,16 @@
       const isExpanded = Boolean(expandedExtra[foldKey]);
       const visibleItems = (part.extra.length && isExpanded) ? [...part.primary, ...part.extra] : part.primary;
       let crossMapEntries = null;
+      let otherMapEntries = [];
 
-      // Cross-map search fallback if current map has 0 hits
-      if (q && !part.all.length) {
+      // Hits on other maps: shown directly when this map has none, otherwise folded below this map's hits
+      if (q) {
         const hits = [];
         for (const mp of MAPS) {
-          for (const u of filterItemsForMap(mp)) hits.push({ u, map: mp });
+          if (mp !== map) for (const u of filterItemsForMap(mp)) hits.push({ u, map: mp });
         }
-        if (hits.length) crossMapEntries = hits;
+        if (part.all.length) otherMapEntries = hits;
+        else if (hits.length) crossMapEntries = hits;
       }
 
       const tabNames = { insta: '开局快烟', smoke: '实用烟', other: '闪 / 火 / 雷' };
@@ -11877,7 +12221,8 @@
 
       if (q) {
         titleEl.textContent = crossMapEntries ? `全图搜索「${q}」` : `${map.zh} · 搜索「${q}」`;
-        subEl.textContent = `共 ${crossMapEntries ? crossMapEntries.length : part.all.length} 条 · 点击图片直接新标签打开大图`;
+        const ignored = [state.side !== 'all' ? '阵营' : '', state.favOnly ? '收藏' : ''].filter(Boolean).join('和');
+        subEl.textContent = `共 ${crossMapEntries ? crossMapEntries.length : part.all.length} 条${ignored ? ` · 搜索时不受${ignored}筛选限制` : ''} · 点击图片打开大图`;
       } else {
         titleEl.textContent = `${map.zh} · ${tabNames[state.tab]}`;
         if (part.extra.length) {
@@ -11908,8 +12253,7 @@
             <a class="radar-pin"
                data-idx="${n.idx}"
                href="${esc(img)}"
-               target="_blank"
-               rel="noopener noreferrer"
+               target="nade"
                style="left:${(n.x * 100).toFixed(2)}%;top:${(n.y * 100).toFixed(2)}%;"
                title="${esc(getCardText(n.u).title)}">
               <span class="pin-dot side-${n.u.side} ${n.u.multiSpot ? 'multi' : ''}">${glyph}</span>
@@ -11959,7 +12303,30 @@
             `;
           }
         }
+        if (otherMapEntries.length) {
+          const open = Boolean(expandedExtra.search);
+          const perMap = MAPS.map(m => ({ m, n: otherMapEntries.filter(e => e.map === m).length })).filter(x => x.n).map(x => `${x.m.zh} ${x.n}`).join(' · ');
+          foldHtml = `
+            <button type="button" class="extra-fold-bar ${open ? 'is-open' : ''} accent-smoke" id="toggleOtherMapsBtn" aria-expanded="${open}">
+              <span class="extra-fold-main">
+                ${open ? '' : '<span class="extra-fold-chev">▾</span>'}
+                <span class="extra-fold-label">${open ? '' : '展开'}其他地图 (${otherMapEntries.length})</span>
+              </span>
+              ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
+            </button>
+            ${open ? `<div class="cards-grid extra-grid">${otherMapEntries.map((e, i) => renderCard(e.u, part.all.length + i, e.map.zh)).join('')}</div>` : ''}
+          `;
+        }
         colInnerHtml = `<div class="cards-grid">${primaryHtml}</div>${foldHtml}`;
+      } else if (q) {
+        colInnerHtml = `
+          <div class="cards-grid">
+            <div class="empty-box">
+              <p>8 张地图里都没有找到「${esc(q)}」，换个叫法或少写几个字试试</p>
+              <button class="empty-btn" id="clearQueryBtn">清空搜索</button>
+            </div>
+          </div>
+        `;
       } else {
         const hint = state.tab === 'other' && !map.utilities.some(u => u.type !== 'insta-smoke' && u.type !== 'smoke')
           ? `${map.zh} 暂未录入闪/火/雷，请切回「实用烟」或「开局快烟」`
@@ -11997,11 +12364,21 @@
         });
       });
 
+      const otherMapsBtn = document.getElementById('toggleOtherMapsBtn');
+      if (otherMapsBtn) {
+        otherMapsBtn.addEventListener('click', () => {
+          expandedExtra.search = !expandedExtra.search;
+          renderWorkspace();
+        });
+      }
+      const clearQueryBtn = document.getElementById('clearQueryBtn');
+      if (clearQueryBtn) clearQueryBtn.addEventListener('click', clearSearch);
+
       ws.querySelectorAll('[data-swap]').forEach(btn => {
         btn.addEventListener('click', e => {
           e.preventDefault(); e.stopPropagation();
           const id = btn.dataset.swap;
-          const u = map.utilities.find(x => x.id === id);
+          const u = MAPS.flatMap(m => m.utilities).find(x => x.id === id);
           if (!u) return;
           const cur = getActiveSource(u);
           cardSourceOverride[id] = cur === 'nades' ? 'setpos' : 'nades';
@@ -12032,11 +12409,212 @@
       }
     }
 
+    // =========================================================================
+    // SECOND-SCREEN BOARD
+    // =========================================================================
+    const BOARD_PAGE = 8;
+    const boardPaged = window.matchMedia('(min-width: 1101px) and (min-height: 600px)');
+
+    // Only standard single-spot sheets can be cropped; multi-spot sheets and collages are shown whole
+    function isCroppable(u) {
+      return u.type !== 'insta-smoke' && !u.multiSpot && isSingleSpot(u);
+    }
+
+    function getBoardItems(map, side) {
+      const mine = new Set((map.defaultMyZones || {})[side] || []);
+      const near = u => (u.zones || []).some(z => mine.has(z)) ? 1 : 0;
+      const kind = u => isCroppable(u) ? 0 : u.multiSpot ? 1 : 2;
+      const by = (f) => (a, b) => f(b) - f(a);
+      const rules = [
+        by(u => isFav(u.id) ? 1 : 0),
+        (a, b) => kind(a) - kind(b),
+        by(u => CORE_SMOKE_IDS.has(u.id) ? 1 : 0),
+        (a, b) => (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9),
+        by(near),
+        by(u => u.proCount ?? -1)
+      ];
+      const sorted = map.utilities.filter(u => u.side === side)
+        .sort((a, b) => { for (const r of rules) { const d = r(a, b); if (d) return d; } return 0; });
+      return {
+        fixed: sorted.filter(u => u.type !== 'insta-smoke'),
+        insta: sorted.filter(u => u.type === 'insta-smoke')
+      };
+    }
+
+    function renderBoardTile(u) {
+      const copy = getCardText(u);
+      const img = getImg(u);
+      const single = isCroppable(u);
+      const [from, ...rest] = copy.meta.split(' · ');
+      const how = rest.join(' · ').trim();
+      const label = `${copy.title}，站位 ${from}${how ? '，' + how : ''}`;
+      const pic = single
+        ? `<div class="crop-aim"><img src="${esc(img)}" alt="" /></div>
+           <div class="board-side"><div class="crop-stand"><img src="${esc(img)}" alt="" /></div><p class="board-desc">${esc(copy.desc)}</p></div>
+           <div class="board-how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>`
+        : `<img class="board-whole" src="${esc(img)}" alt="" />
+           <div class="board-how plain">${u.type === 'insta-smoke' ? '按出生位选' : '多点合图 · 点开看'}</div>`;
+      return `
+        <a class="board-tile ${single ? 'single' : 'whole'}" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
+          <div class="board-pic">${pic}</div>
+          <div class="board-cap">
+            <span class="board-kind ${u.type}">${TYPE_PIN[u.type] || '烟'}</span>
+            <b>${isFav(u.id) ? '<span class="board-star">★</span> ' : ''}${esc(copy.title)}</b>
+            <span class="board-from">站：${esc(from)}</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function boardHash() {
+      return `#board=${state.activeMap}-${board.side}${board.view === 'insta' ? '-insta' : ''}`;
+    }
+
+    // What is on screen right now; a side without insta smokes falls back to the fixed-spot page
+    function getBoardView() {
+      const map = getCurrentMap();
+      const items = getBoardItems(map, board.side);
+      const view = board.view === 'insta' && items.insta.length ? 'insta' : 'fixed';
+      const pages = !boardPaged.matches ? 1
+        : view === 'insta' ? items.insta.length
+        : Math.max(1, Math.ceil(items.fixed.length / BOARD_PAGE));
+      return { map, items, view, pages };
+    }
+
+    function renderBoard() {
+      const { map, items, view, pages } = getBoardView();
+      const cur = view === 'insta' ? 'pick' : 'page';
+      board[cur] = Math.min(board[cur], pages - 1);
+      document.title = `看板 · ${map.zh} ${board.side.toUpperCase()} · CS2 天梯手册`;
+
+      const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
+      const viewBtn = (v, name, n) => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${n ? '' : 'disabled'}>${name} ${n}</button>`;
+      const bar = `
+        <div class="board-bar">
+          ${MAPS.map((m, i) => `
+            <button class="board-btn ${m === map ? 'on' : ''}" data-bmap="${m.slug}" title="${esc(m.zh)}" aria-label="${esc(m.zh)}" aria-pressed="${m === map}">
+              <span class="key" aria-hidden="true">${i + 1}</span><img src="${esc(m.icon)}" alt="" />${m === map ? esc(m.zh) : ''}
+            </button>`).join('')}
+          <div class="board-right">
+            <span class="key" aria-hidden="true">Q</span>${sideBtn('t', 'T')}${sideBtn('ct', 'CT')}
+            <span class="board-sep"></span>
+            <span class="key" aria-hidden="true">W</span>${viewBtn('fixed', '固定点位', items.fixed.length)}${viewBtn('insta', '开局快烟', items.insta.length)}
+            <span class="board-sep"></span>
+            ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'insta' ? '下一张' : '下一页'} ${board[cur] + 1}/${pages}</button>` : ''}
+            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>退出</button>
+          </div>
+        </div>
+      `;
+
+      let body = '';
+      if (view === 'insta' && boardPaged.matches) {
+        const u = items.insta[board.pick];
+        body = `
+          <div class="board-insta">
+            <div class="board-list">
+              ${items.insta.map((x, i) => `
+                <button class="board-pick ${i === board.pick ? 'on' : ''}" data-bpick="${i}" aria-pressed="${i === board.pick}">
+                  ${isFav(x.id) ? '<span class="board-star">★</span> ' : ''}${esc(getCardText(x).title)}
+                  ${x.spawns && x.spawns.length ? `<small>出生位 ${x.spawns.join(' · ')}</small>` : ''}
+                </button>`).join('')}
+            </div>
+            <a class="board-sheet" href="${esc(getImg(u))}" target="nade" aria-label="打开原图：${esc(getCardText(u).title)}">
+              <img class="board-whole" src="${esc(getImg(u))}" alt="${esc(getCardText(u).title)}" />
+            </a>
+          </div>
+        `;
+      } else {
+        const list = !boardPaged.matches ? items[view]
+          : items.fixed.slice(board.page * BOARD_PAGE, (board.page + 1) * BOARD_PAGE);
+        body = `<div class="board-grid ${list.length <= BOARD_PAGE / 2 ? 'few' : ''}">${list.map(renderBoardTile).join('')}</div>`;
+      }
+
+      const root = document.getElementById('boardRoot');
+      root.innerHTML = bar + body;
+      root.querySelectorAll('[data-bmap]').forEach(b => b.addEventListener('click', () => updateBoard({ map: b.dataset.bmap })));
+      root.querySelectorAll('[data-bside]').forEach(b => b.addEventListener('click', () => updateBoard({ side: b.dataset.bside })));
+      root.querySelectorAll('[data-bview]').forEach(b => b.addEventListener('click', () => updateBoard({ view: b.dataset.bview })));
+      root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
+      root.querySelector('[data-bnext]')?.addEventListener('click', () => stepBoard(1));
+      root.querySelector('[data-bexit]').addEventListener('click', exitBoard);
+    }
+
+    function updateBoard({ map, side, view }) {
+      if (map) state.activeMap = map;
+      if (side) board.side = side;
+      if (view) board.view = view;
+      board.page = 0; board.pick = 0;
+      saveState();
+      replaceHash(boardHash());
+      renderBoard();
+      window.scrollTo({ top: 0 });
+    }
+
+    function stepBoard(dir) {
+      const { view, pages } = getBoardView();
+      const cur = view === 'insta' ? 'pick' : 'page';
+      board[cur] = (board[cur] + dir + pages) % pages;
+      renderBoard();
+    }
+
+    function exitBoard() {
+      window.location.hash = listHash();
+    }
+
+    function handleBoardKey(e) {
+      if (/^[1-8]$/.test(e.key)) {
+        if (MAPS[e.key - 1]) updateBoard({ map: MAPS[e.key - 1].slug });
+      } else if (e.code === 'KeyQ') {
+        updateBoard({ side: board.side === 't' ? 'ct' : 't' });
+      } else if (e.code === 'KeyW') {
+        const { view, items } = getBoardView();
+        if (items.insta.length) updateBoard({ view: view === 'insta' ? 'fixed' : 'insta' });
+      } else if (e.key === 'ArrowRight' || (e.key === ' ' && !document.activeElement?.closest('button, a'))) {
+        e.preventDefault(); stepBoard(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault(); stepBoard(-1);
+      } else if (e.key === 'Escape') {
+        exitBoard();
+      }
+    }
+
+    // =========================================================================
+    // URL STATE: #map=mirage&tab=smoke&side=t  |  #board=mirage-t[-insta]  |  #tactic=<id>
+    // =========================================================================
+    function listHash() {
+      return `#map=${state.activeMap}&tab=${state.tab}&side=${state.side}`;
+    }
+
+    function replaceHash(hash) {
+      if (window.location.hash === hash) return;
+      try { history.replaceState(null, '', hash); } catch (e) {}
+    }
+
+    function readHash() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      const b = h.match(/^board=([a-z0-9]+)-(t|ct)(-insta)?$/);
+      if (b && MAPS.some(m => m.slug === b[1])) return { board: true, map: b[1], side: b[2], view: b[3] ? 'insta' : 'fixed' };
+      const p = new URLSearchParams(h);
+      return {
+        map: MAPS.some(m => m.slug === p.get('map')) ? p.get('map') : null,
+        tab: ['insta', 'smoke', 'other', 'tactic', 'play'].includes(p.get('tab')) ? p.get('tab') : null,
+        side: ['all', 't', 'ct'].includes(p.get('side')) ? p.get('side') : null
+      };
+    }
+
     function render() {
       renderTopTabs();
       renderSubbar();
       renderSidebar();
       renderWorkspace();
+      document.getElementById('boardLink').href = `#board=${state.activeMap}-${state.side === 'all' ? board.side : state.side}`;
+      replaceHash(listHash());
+    }
+
+    function clearSearch() {
+      state.query = ''; expandedExtra.search = false;
+      document.getElementById('searchInput').value = '';
+      render();
     }
 
     function syncRoute() {
@@ -12044,6 +12622,7 @@
       if (tid) {
         const tactic = ANCIENT_TACTICS.find(t => t.id === tid);
         if (tactic) {
+          document.body.classList.remove('board-mode');
           document.body.classList.add('detail-mode');
           renderTacticDetailPage(tactic);
           window.scrollTo({ top: 0 });
@@ -12051,7 +12630,19 @@
         }
       }
       document.body.classList.remove('detail-mode');
+      const req = readHash();
+      if (req.map) state.activeMap = req.map;
+      document.body.classList.toggle('board-mode', Boolean(req.board));
+      if (req.board) {
+        Object.assign(board, { side: req.side, view: req.view, page: 0, pick: 0 });
+        saveState();
+        renderBoard();
+        return;
+      }
+      if (req.tab) state.tab = req.tab;
+      if (req.side) state.side = req.side;
       document.title = 'CS2 天梯手册';
+      document.getElementById('boardRoot').innerHTML = '';
       render();
     }
 
@@ -12077,21 +12668,26 @@
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', () => {
       state.query = searchInput.value;
+      if (!state.query.trim()) expandedExtra.search = false;
       render();
     });
 
     document.getElementById('searchClear').addEventListener('click', () => {
-      state.query = ''; searchInput.value = ''; searchInput.focus(); render();
+      clearSearch(); searchInput.focus();
     });
 
     document.addEventListener('keydown', e => {
       if (document.body.classList.contains('detail-mode')) return;
+      if (document.body.classList.contains('board-mode')) {
+        if (!e.ctrlKey && !e.metaKey && !e.altKey) handleBoardKey(e);
+        return;
+      }
       const tag = document.activeElement?.tagName;
       if (e.key === '/' && tag !== 'INPUT') {
         e.preventDefault(); searchInput.focus(); searchInput.select(); return;
       }
       if (e.key === 'Escape' && state.query.trim()) {
-        state.query = ''; searchInput.value = ''; searchInput.blur(); render(); return;
+        clearSearch(); searchInput.blur(); return;
       }
       if (tag === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^[1-8]$/.test(e.key)) {
@@ -12102,6 +12698,9 @@
       }
     });
 
+    boardPaged.addEventListener('change', () => {
+      if (document.body.classList.contains('board-mode')) renderBoard();
+    });
     window.addEventListener('hashchange', syncRoute);
     syncRoute();
   </script>
