@@ -1720,7 +1720,7 @@
     }
     .quiz-reset-btn:hover { border-color: var(--border-hover); color: var(--text); }
 
-    /* ================= SECOND-SCREEN BOARD (#board=<map>-<side>) ================= */
+    /* ================= BOARD (#board=<map>-<side>): one screen, second screen or phone ================= */
     .board-link {
       flex-shrink: 0;
       padding: 7px 13px;
@@ -1789,8 +1789,8 @@
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+      grid-template-rows: repeat(var(--rows, 2), minmax(0, 1fr));
       gap: 10px;
       padding: 10px;
     }
@@ -1807,13 +1807,14 @@
     }
     .board-tile:hover { border-color: var(--border-hover); }
     .board-tile:focus-visible { outline: 2px solid var(--ct); outline-offset: 1px; }
-    .board-pic { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #0b1018; }
+    .board-pic { container-type: size; position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #0b1018; }
 
     /* Standard 1920x1080 single-spot sheet: aim panel at (22,190) 1137x869, stand panel at (1177,190) 723x409.
        Crops start 3px inside each panel so its coloured border stays hidden.
        The wrapper shows one panel of the original image, so no extra image files are needed. */
     .crop-aim, .crop-stand { overflow: hidden; }
-    .crop-aim { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1131 / 863; transform: translateX(-50%); }
+    /* Fills the tile height, but never cuts off more than about 18% of the width */
+    .crop-aim { position: absolute; top: 0; left: 50%; height: 100%; height: min(100cqh, 93cqw); aspect-ratio: 1131 / 863; transform: translateX(-50%); }
     .board-side { position: absolute; top: 6px; right: 6px; width: 38%; }
     .crop-stand { position: relative; aspect-ratio: 717 / 403; border-radius: 6px; box-shadow: 0 0 0 2px #0b1018; }
     .board-desc { display: none; margin: 0; padding: 12px 14px; color: var(--text-secondary); font-size: 15px; }
@@ -1856,9 +1857,8 @@
     .board-star { color: var(--star); }
 
     /* Four or fewer: bigger tiles, stand picture beside the aim picture instead of on top of it */
-    .board-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .board-grid.few .single .board-pic { display: flex; }
-    .board-grid.few .crop-aim { position: relative; left: auto; transform: none; flex-shrink: 0; }
+    .board-grid.few .crop-aim { position: relative; left: auto; height: 100%; transform: none; flex-shrink: 0; }
     .board-grid.few .board-side { position: static; flex: 1 1 0; min-width: 0; width: auto; }
     .board-grid.few .crop-stand { border-radius: 0; box-shadow: none; }
     .board-grid.few .board-desc { display: block; }
@@ -1883,25 +1883,54 @@
     .board-pick small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12px; font-weight: 500; }
     .board-sheet { position: relative; flex: 1 1 auto; min-width: 0; border-radius: 10px; overflow: hidden; background: #0b1018; }
 
-    @media (min-width: 1101px) and (min-height: 600px) {
-      body.board-mode { overflow: hidden; }
-      body.board-mode #boardRoot { height: 100vh; }
-    }
+    /* Paged: everything fits the window, renderBoard() picks columns and rows */
+    body.board-mode.board-paged { overflow: hidden; }
+    body.board-paged #boardRoot { height: 100vh; height: 100dvh; }
 
-    /* Small windows and phones: no paging, just scroll through every tile */
-    @media (max-width: 1100px), (max-height: 599px) {
-      .board-bar { position: sticky; top: 0; z-index: 5; overflow-x: auto; scrollbar-width: none; }
-      .board-bar::-webkit-scrollbar { display: none; }
-      .board-btn { padding: 6px 8px; font-size: 13px; }
-      .board-btn .key { display: none; }
-      .board-grid, .board-grid.few { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); grid-template-rows: none; }
-      .board-pic { flex: none; aspect-ratio: 1131 / 863; }
-      .board-tile.whole .board-pic { aspect-ratio: 16 / 9; }
-      .board-grid.few .single .board-pic { display: block; }
-      .board-grid.few .crop-aim { position: absolute; left: 50%; transform: translateX(-50%); }
-      .board-grid.few .board-side { position: absolute; width: 38%; }
-      .board-grid.few .crop-stand { border-radius: 6px; box-shadow: 0 0 0 2px #0b1018; }
-      .board-grid.few .board-desc { display: none; }
+    /* Phones, and 快烟 sheets in narrow windows: scroll through every tile */
+    body:not(.board-paged) .board-bar { position: sticky; top: 0; z-index: 5; }
+    body:not(.board-paged) .board-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); grid-template-rows: none; }
+    body:not(.board-paged) .board-grid.sheets { grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); }
+    body:not(.board-paged) .board-pic { flex: none; aspect-ratio: 1131 / 863; max-height: calc(100vh - 100px); max-height: calc(100svh - 100px); }
+    body:not(.board-paged) .board-tile.whole .board-pic { aspect-ratio: 16 / 9; max-height: none; }
+
+    /* Laptops and other low windows: thinner bars, more room for pictures */
+    @media (max-height: 760px) {
+      .board-bar { min-height: 38px; padding-block: 3px; }
+      .board-btn { padding-block: 4px; }
+      .board-grid, .board-insta { gap: 6px; padding: 6px; }
+      .board-cap { padding-block: 3px; font-size: 15px; }
+      .board-how { padding-block: 3px; font-size: 15px; }
+    }
+    /* Narrow windows: maps on one row, side and view on the next, so nothing hides off screen */
+    @media (max-width: 1239px) {
+      .board-bar { flex-wrap: wrap; }
+      .board-right { flex: 1 0 100%; margin-left: 0; }
+      .board-right [data-bexit] { margin-left: auto; }
+    }
+    @media (pointer: coarse) { .board-btn { min-height: 40px; } }
+    /* Phones: finger-sized buttons, no key hints */
+    @media (max-width: 699px), (max-height: 479px) {
+      .board-bar { gap: 2px; min-height: 0; padding: 4px 6px; }
+      .board-btn { min-height: 40px; padding: 4px 9px; font-size: 13px; }
+      .board-btn[data-bmap] { flex: 1 0 auto; justify-content: center; padding-inline: 4px; }
+      .board-btn img { width: 22px; height: 22px; }
+      .board-bar .key { display: none; }
+      .board-sep { margin: 0 2px; }
+    }
+    @media (max-width: 345px) {
+      .board-btn { padding-inline: 5px; font-size: 12px; }
+      .board-btn[data-bmap] { padding-inline: 2px; }
+      .board-btn img { width: 18px; height: 18px; }
+    }
+    /* Small phone held sideways: the two-row bar scrolls away, otherwise a picture would not fit */
+    @media (max-width: 699px) and (max-height: 479px) {
+      body:not(.board-paged) .board-bar { position: static; }
+    }
+    @media (min-width: 700px) and (max-height: 479px) {
+      .board-bar { flex-wrap: nowrap; }
+      .board-right { flex: 0 0 auto; margin-left: auto; }
+      .board-btn[data-bmap] { flex: 0 1 auto; }
     }
 
     /* ================= RESPONSIVE ================= */
@@ -1982,7 +2011,7 @@
         <button class="mode-tab" data-tab="play">🎯 打法</button>
       </nav>
 
-      <a class="board-link" id="boardLink" href="#board=ancient-t" title="一屏 8 个放大的瞄点，适合放在副屏">📺 看板</a>
+      <a class="board-link" id="boardLink" href="#board=ancient-t" title="一屏看多个放大的瞄点，单屏、副屏、手机都能用">📺 看板</a>
 
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -12410,10 +12439,32 @@
     }
 
     // =========================================================================
-    // SECOND-SCREEN BOARD
+    // BOARD: enlarged aim points for one map and side, sized to the window
     // =========================================================================
-    const BOARD_PAGE = 8;
-    const boardPaged = window.matchMedia('(min-width: 1101px) and (min-height: 600px)');
+    const BOARD_MAX = 8;          // most tiles on one screen
+    const BOARD_MIN_AIM = 300;    // narrowest visible aim picture in CSS px; below this show fewer tiles
+    const boardPhone = window.matchMedia('(max-width: 699px), (max-height: 479px)');
+
+    // Columns and rows that show n tiles with the biggest aim picture in this window
+    function fitBoard(n, maxCols = 4) {
+      const w = window.innerWidth, h = window.innerHeight, low = h <= 760;
+      const gap = low ? 6 : 10, cap = low ? 30 : 37, bar = (low ? 38 : 46) * (w < 1240 ? 2 : 1);   // same width as the two-row bar in the CSS
+      let best = null;
+      for (let cols = maxCols; cols >= 1; cols--) {
+        const rows = Math.ceil(n / cols);
+        const tileW = (w - gap * (cols + 1)) / cols;
+        const picH = (h - bar - gap * (rows + 1)) / rows - cap;
+        const aim = Math.min(picH * 1131 / 863, tileW / 0.82);
+        if (!best || aim > best.aim + 1) best = { cols, rows, aim, seen: Math.min(aim, tileW), spare: tileW - aim };
+      }
+      return best;
+    }
+
+    function getBoardPageSize() {
+      let n = BOARD_MAX;
+      while (n > 1 && fitBoard(n).seen < BOARD_MIN_AIM) n--;
+      return n;
+    }
 
     // Only standard single-spot sheets can be cropped; multi-spot sheets and collages are shown whole
     function isCroppable(u) {
@@ -12475,16 +12526,22 @@
       const map = getCurrentMap();
       const items = getBoardItems(map, board.side);
       const view = board.view === 'insta' && items.insta.length ? 'insta' : 'fixed';
-      const pages = !boardPaged.matches ? 1
+      const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth > 1100);
+      const size = getBoardPageSize();
+      const pages = !paged ? 1
         : view === 'insta' ? items.insta.length
-        : Math.max(1, Math.ceil(items.fixed.length / BOARD_PAGE));
-      return { map, items, view, pages };
+        : Math.max(1, Math.ceil(items.fixed.length / size));
+      return { map, items, view, paged, size, pages };
     }
 
     function renderBoard() {
-      const { map, items, view, pages } = getBoardView();
+      const { map, items, view, paged, size, pages } = getBoardView();
       const cur = view === 'insta' ? 'pick' : 'page';
+      // Window changed: stay on the page that holds the first tile seen before
+      if (board.size && board.size !== size) board.page = Math.floor(board.page * board.size / size);
+      board.size = size;
       board[cur] = Math.min(board[cur], pages - 1);
+      document.body.classList.toggle('board-paged', paged);
       document.title = `看板 · ${map.zh} ${board.side.toUpperCase()} · CS2 天梯手册`;
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
@@ -12507,7 +12564,7 @@
       `;
 
       let body = '';
-      if (view === 'insta' && boardPaged.matches) {
+      if (view === 'insta' && paged) {
         const u = items.insta[board.pick];
         body = `
           <div class="board-insta">
@@ -12524,9 +12581,12 @@
           </div>
         `;
       } else {
-        const list = !boardPaged.matches ? items[view]
-          : items.fixed.slice(board.page * BOARD_PAGE, (board.page + 1) * BOARD_PAGE);
-        body = `<div class="board-grid ${list.length <= BOARD_PAGE / 2 ? 'few' : ''}">${list.map(renderBoardTile).join('')}</div>`;
+        const list = paged ? items.fixed.slice(board.page * size, (board.page + 1) * size) : items[view];
+        // Four or fewer with room to spare: stand picture beside the aim picture
+        const wide = fitBoard(4, 2);
+        const few = paged && list.length <= 4 && wide.cols === 2 && wide.spare >= 240 && wide.aim >= BOARD_MIN_AIM;
+        const { cols, rows } = few ? wide : fitBoard(list.length);
+        body = `<div class="board-grid ${few ? 'few' : ''} ${view === 'insta' ? 'sheets' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
       }
 
       const root = document.getElementById('boardRoot');
@@ -12537,6 +12597,17 @@
       root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
       root.querySelector('[data-bnext]')?.addEventListener('click', () => stepBoard(1));
       root.querySelector('[data-bexit]').addEventListener('click', exitBoard);
+    }
+
+    // A phone on the desk would go dark mid-round; browsers without this feature just skip it
+    let boardWake = null;
+    async function keepBoardAwake() {
+      const want = document.body.classList.contains('board-mode') && document.visibilityState === 'visible'
+        && window.matchMedia('(pointer: coarse)').matches;
+      try {
+        if (want && (!boardWake || boardWake.released)) boardWake = await navigator.wakeLock?.request('screen');
+        else if (!want && boardWake) { const w = boardWake; boardWake = null; await w.release(); }
+      } catch (e) {}
     }
 
     function updateBoard({ map, side, view }) {
@@ -12569,12 +12640,14 @@
       } else if (e.code === 'KeyW') {
         const { view, items } = getBoardView();
         if (items.insta.length) updateBoard({ view: view === 'insta' ? 'fixed' : 'insta' });
-      } else if (e.key === 'ArrowRight' || (e.key === ' ' && !document.activeElement?.closest('button, a'))) {
-        e.preventDefault(); stepBoard(1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault(); stepBoard(-1);
       } else if (e.key === 'Escape') {
         exitBoard();
+      } else if (getBoardView().pages > 1) {   // otherwise leave these keys to normal scrolling
+        if (e.key === 'ArrowRight' || (e.key === ' ' && !document.activeElement?.closest('button, a'))) {
+          e.preventDefault(); stepBoard(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault(); stepBoard(-1);
+        }
       }
     }
 
@@ -12698,11 +12771,19 @@
       }
     });
 
-    boardPaged.addEventListener('change', () => {
-      if (document.body.classList.contains('board-mode')) renderBoard();
+    let boardResize = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(boardResize);
+      boardResize = requestAnimationFrame(() => {
+        // Phones fire resize while scrolling (address bar); their list needs no new layout
+        const phoneList = boardPhone.matches && !document.body.classList.contains('board-paged');
+        if (document.body.classList.contains('board-mode') && !phoneList) renderBoard();
+      });
     });
-    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('hashchange', () => { syncRoute(); keepBoardAwake(); });
+    document.addEventListener('visibilitychange', keepBoardAwake);
     syncRoute();
+    keepBoardAwake();
   </script>
 </body>
 </html>
