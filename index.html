@@ -501,10 +501,99 @@
     .radar-pin.highlight .pin-label.hide-idle { opacity: 1; }
 
     /* ================= CARDS GRID ================= */
+    .cards-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
+    }
+
+    .extra-fold-bar {
+      width: 100%;
+      margin-top: 16px;
+      padding: 11px 16px;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      background: rgba(18, 27, 42, 0.6);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .extra-fold-bar:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      color: var(--text);
+    }
+
+    .extra-fold-bar.is-open {
+      margin-top: 22px;
+      margin-bottom: 14px;
+      padding: 9px 14px;
+      border-style: solid;
+      border-color: var(--border);
+      background: rgba(15, 22, 35, 0.78);
+    }
+
+    .extra-fold-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .extra-fold-chev {
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .extra-fold-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .extra-fold-bar.accent-smoke .extra-fold-chev,
+    .extra-fold-bar.accent-smoke:not(.is-open) .extra-fold-label { color: var(--smoke); }
+
+    .extra-fold-bar.accent-insta .extra-fold-chev,
+    .extra-fold-bar.accent-insta:not(.is-open) .extra-fold-label { color: var(--insta); }
+
+    .extra-fold-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .extra-fold-action {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+      transition: color 0.14s, border-color 0.14s;
+    }
+
+    .extra-fold-bar:hover .extra-fold-action {
+      color: var(--text);
+      border-color: var(--border-hover);
     }
 
     .card {
@@ -1679,6 +1768,9 @@
       .search-wrap { flex: 1 1 160px; max-width: none; }
       .cards-grid, .tactic-grid, .detail-util-grid { grid-template-columns: 1fr; }
       .view-head, .section-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .extra-fold-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .extra-fold-bar.is-open { flex-direction: row; align-items: center; }
+      .extra-fold-preview { width: 100%; }
     }
   </style>
 </head>
@@ -10806,8 +10898,6 @@
         styleFilter: 'standard', // 'standard' (default) | 'unconventional'
         playView: 'all',      // 'all' | 'guide' | 'quiz'
         playZone: 'all',      // 'all' | 'core' | zone name
-        hideRareInsta: true,  // earlier beloved default: hide C/D rare spawn insta-smokes
-        coreSmokeOnly: true,  // default: each map's 4-6 most important smokes first
         srcMode: 'nades',     // 'nades' | 'setpos' (for insta-smokes)
         favOnly: false,
         query: '',
@@ -10832,8 +10922,6 @@
             srcMode: validSrc,
             styleFilter: validStyle,
             playView: validPlayView,
-            hideRareInsta: typeof storedRaw.v4HideRare === 'boolean' ? storedRaw.v4HideRare : true,
-            coreSmokeOnly: typeof storedRaw.v4CoreOnly === 'boolean' ? storedRaw.v4CoreOnly : true,
             favs: Array.isArray(storedRaw.favs) ? storedRaw.favs : []
           };
         } catch (e) {}
@@ -10849,6 +10937,7 @@
 
     let state = loadState();
     let cardSourceOverride = {};
+    let expandedExtra = {};
     const quizAnswers = {};
 
     function saveState() {
@@ -10858,8 +10947,6 @@
         v4Tab: state.tab,
         v4Side: state.side,
         v4Src: state.srcMode,
-        v4HideRare: state.hideRareInsta,
-        v4CoreOnly: state.coreSmokeOnly,
         v5Style: state.styleFilter,
         v5PlayView: state.playView,
         favs: state.favs
@@ -10948,9 +11035,7 @@
       });
     }
 
-    function filterItemsForMap(map, opts = {}) {
-      const ignoreCore = Boolean(opts.ignoreCore);
-      const ignoreRare = Boolean(opts.ignoreRare);
+    function filterItemsForMap(map) {
       const q = state.query.trim().toLowerCase();
 
       return sortItems(map.utilities.filter(u => {
@@ -10965,12 +11050,8 @@
         if (state.favOnly && !isFav(u.id)) return false;
 
         if (!q) {
-          if (state.tab === 'insta' && state.hideRareInsta && !ignoreRare) {
-            if (u.tier !== 'S' && u.tier !== 'A') return false;
-          }
           if (state.tab === 'smoke') {
             if (!matchesArea(u)) return false;
-            if (state.coreSmokeOnly && !ignoreCore && !CORE_SMOKE_IDS.has(u.id)) return false;
           }
           if (state.tab === 'other') {
             if (!matchesArea(u)) return false;
@@ -10988,6 +11069,30 @@
         }
         return true;
       }));
+    }
+
+    // Split into primary (core) + foldable secondary items only when browsing unfiltered overview
+    function partitionItemsForMap(map) {
+      const all = filterItemsForMap(map);
+      const q = state.query.trim();
+      if (q || state.favOnly) {
+        return { all, primary: all, extra: [], label: '', accent: '' };
+      }
+      if (state.tab === 'smoke' && state.area === 'all') {
+        const primary = all.filter(u => CORE_SMOKE_IDS.has(u.id));
+        const extra = all.filter(u => !CORE_SMOKE_IDS.has(u.id));
+        if (primary.length && extra.length) {
+          return { all, primary, extra, label: '其余实用烟', accent: 'smoke' };
+        }
+      }
+      if (state.tab === 'insta') {
+        const primary = all.filter(u => u.tier === 'S' || u.tier === 'A');
+        const extra = all.filter(u => u.tier !== 'S' && u.tier !== 'A');
+        if (primary.length && extra.length) {
+          return { all, primary, extra, label: '冷门出生位快烟', accent: 'insta' };
+        }
+      }
+      return { all, primary: all, extra: [], label: '', accent: '' };
     }
 
     function layoutRadarPins(items) {
@@ -11251,16 +11356,6 @@
       let rightExtra = '';
 
       if (state.tab === 'insta') {
-        const allInstaCnt = filterItemsForMap(map, { ignoreRare: true }).length;
-        const coreInstaCnt = map.utilities.filter(u => u.type === 'insta-smoke' && (state.side === 'all' || u.side === state.side) && (!state.favOnly || isFav(u.id)) && (u.tier === 'S' || u.tier === 'A')).length;
-        const hiddenRare = Math.max(0, allInstaCnt - coreInstaCnt);
-
-        midHtml = `
-          <button id="toggleRareBtn" class="pill-btn ${!state.hideRareInsta ? 'active-blue' : ''}" title="默认隐藏冷门出生位快烟，点击可展开全部">
-            ${state.hideRareInsta ? (hiddenRare > 0 ? `🙈 已隐冷门快烟 (+${hiddenRare})` : '⚡ 仅看重要快烟') : `👁 已显示全部快烟 (${allInstaCnt})`}
-          </button>
-        `;
-
         rightExtra = `
           <div class="seg" role="group" aria-label="快烟图源">
             <button data-src="nades" class="${state.srcMode === 'nades' ? 'active-nades' : ''}">nades 优先</button>
@@ -11268,10 +11363,6 @@
           </div>
         `;
       } else if (state.tab === 'smoke') {
-        const allSmokeCnt = filterItemsForMap(map, { ignoreCore: true }).length;
-        const coreSmokeCnt = filterItemsForMap(map, { ignoreCore: false }).length;
-        const extraSmoke = Math.max(0, allSmokeCnt - coreSmokeCnt);
-
         midHtml = `
           <div class="seg" role="group" aria-label="区域">
             <button data-area="all" class="${state.area === 'all' ? 'active' : ''}">全区</button>
@@ -11279,9 +11370,6 @@
             <button data-area="Mid" class="${state.area === 'Mid' ? 'active' : ''}">中路</button>
             <button data-area="B" class="${state.area === 'B' ? 'active' : ''}">B 区</button>
           </div>
-          <button id="toggleCoreSmokeBtn" class="pill-btn ${!state.coreSmokeOnly ? 'active' : ''}" title="默认优先显示本图最核心的 4-6 颗固定点烟">
-            ${state.coreSmokeOnly ? (extraSmoke > 0 ? `★ 核心烟（展开其余 +${extraSmoke}）` : '★ 本图核心烟') : `已展开全部实用烟 (${allSmokeCnt})`}
-          </button>
         `;
       } else if (state.tab === 'other') {
         midHtml = `
@@ -11354,14 +11442,6 @@
       el.querySelectorAll('[data-pview]').forEach(b => b.addEventListener('click', () => {
         state.playView = b.dataset.pview; saveState(); render();
       }));
-      const rareBtn = document.getElementById('toggleRareBtn');
-      if (rareBtn) rareBtn.addEventListener('click', () => {
-        state.hideRareInsta = !state.hideRareInsta; saveState(); render();
-      });
-      const coreBtn = document.getElementById('toggleCoreSmokeBtn');
-      if (coreBtn) coreBtn.addEventListener('click', () => {
-        state.coreSmokeOnly = !state.coreSmokeOnly; saveState(); render();
-      });
       document.getElementById('favOnlyBtn').addEventListener('click', () => {
         state.favOnly = !state.favOnly; render();
       });
@@ -11945,11 +12025,14 @@
 
       const map = getCurrentMap();
       const q = state.query.trim();
-      let items = filterItemsForMap(map);
+      const part = partitionItemsForMap(map);
+      const foldKey = `${map.slug}:${state.tab}`;
+      const isExpanded = Boolean(expandedExtra[foldKey]);
+      const visibleItems = (part.extra.length && isExpanded) ? [...part.primary, ...part.extra] : part.primary;
       let crossMapEntries = null;
 
       // Cross-map search fallback if current map has 0 hits
-      if (q && !items.length) {
+      if (q && !part.all.length) {
         const hits = [];
         for (const mp of MAPS) {
           for (const u of filterItemsForMap(mp)) hits.push({ u, map: mp });
@@ -11963,14 +12046,20 @@
 
       if (q) {
         titleEl.textContent = crossMapEntries ? `全图搜索「${q}」` : `${map.zh} · 搜索「${q}」`;
-        subEl.textContent = `共 ${crossMapEntries ? crossMapEntries.length : items.length} 条 · 点击图片直接新标签打开大图`;
+        subEl.textContent = `共 ${crossMapEntries ? crossMapEntries.length : part.all.length} 条 · 点击图片直接新标签打开大图`;
       } else {
         titleEl.textContent = `${map.zh} · ${tabNames[state.tab]}`;
-        subEl.textContent = state.tab === 'insta'
-          ? '按出生位开局直扔 · 点击直接新标签开大图'
-          : state.tab === 'smoke'
-            ? '固定站位不挑身位 · 点击直接新标签开大图'
-            : '自助闪 / 清点火 / 消耗雷 · 点击直接新标签开大图';
+        if (part.extra.length) {
+          subEl.textContent = isExpanded
+            ? `已展开全部 ${part.all.length} 颗（核心 ${part.primary.length} + ${part.label} ${part.extra.length}）· 点击直接开大图`
+            : `优先显示 ${part.primary.length} 颗核心 · 下方可展开${part.label} +${part.extra.length}（共 ${part.all.length} 颗）`;
+        } else {
+          subEl.textContent = state.tab === 'insta'
+            ? `共 ${part.all.length} 颗 · 按出生位开局直扔 · 点击直接新标签开大图`
+            : state.tab === 'smoke'
+              ? `共 ${part.all.length} 颗 · 固定站位不挑身位 · 点击直接新标签开大图`
+              : `共 ${part.all.length} 颗 · 自助闪 / 清点火 / 消耗雷 · 点击直接新标签开大图`;
+        }
       }
 
       const ws = document.getElementById('workspace');
@@ -11979,7 +12068,7 @@
 
       let radarHtml = '';
       if (!isCross) {
-        const pins = layoutRadarPins(items);
+        const pins = layoutRadarPins(visibleItems);
         const pinsHtml = pins.map(n => {
           const img = getImg(n.u);
           const lbl = n.u.shortLabel || getCardText(n.u).title;
@@ -12008,27 +12097,64 @@
         `;
       }
 
-      let cardsHtml = '';
+      let colInnerHtml = '';
       if (isCross) {
-        cardsHtml = crossMapEntries.map((e, idx) => renderCard(e.u, idx, e.map.zh)).join('');
-      } else if (items.length) {
-        cardsHtml = items.map((u, idx) => renderCard(u, idx, null)).join('');
+        colInnerHtml = `<div class="cards-grid">${crossMapEntries.map((e, idx) => renderCard(e.u, idx, e.map.zh)).join('')}</div>`;
+      } else if (part.all.length) {
+        const primaryHtml = part.primary.map((u, idx) => renderCard(u, idx, null)).join('');
+        let foldHtml = '';
+        if (part.extra.length) {
+          if (!isExpanded) {
+            const previewNames = part.extra.slice(0, 5).map(u => getCardText(u).title).join(' · ') + (part.extra.length > 5 ? ' …' : '');
+            foldHtml = `
+              <button type="button" class="extra-fold-bar accent-${part.accent}" id="toggleExtraBtn" aria-expanded="false">
+                <span class="extra-fold-main">
+                  <span class="extra-fold-chev">▾</span>
+                  <span class="extra-fold-label">展开${part.label} (+${part.extra.length})</span>
+                </span>
+                <span class="extra-fold-preview">${esc(previewNames)}</span>
+              </button>
+            `;
+          } else {
+            const extraCardsHtml = part.extra.map((u, i) => renderCard(u, part.primary.length + i, null)).join('');
+            foldHtml = `
+              <button type="button" class="extra-fold-bar is-open accent-${part.accent}" id="toggleExtraBtn" aria-expanded="true">
+                <span class="extra-fold-main">
+                  <span class="extra-fold-label">${part.label} (${part.extra.length})</span>
+                </span>
+                <span class="extra-fold-action">收起 ▴</span>
+              </button>
+              <div class="cards-grid extra-grid">${extraCardsHtml}</div>
+            `;
+          }
+        }
+        colInnerHtml = `<div class="cards-grid">${primaryHtml}</div>${foldHtml}`;
       } else {
         const hint = state.tab === 'other' && !map.utilities.some(u => u.type !== 'insta-smoke' && u.type !== 'smoke')
           ? `${map.zh} 暂未录入闪/火/雷，请切回「实用烟」或「开局快烟」`
           : '当前筛选条件下暂无道具';
-        cardsHtml = `
-          <div class="empty-box">
-            <p>${esc(hint)}</p>
-            <button class="empty-btn" id="resetEmptyBtn">重置筛选</button>
+        colInnerHtml = `
+          <div class="cards-grid">
+            <div class="empty-box">
+              <p>${esc(hint)}</p>
+              <button class="empty-btn" id="resetEmptyBtn">重置筛选</button>
+            </div>
           </div>
         `;
       }
 
       ws.innerHTML = `
         ${radarHtml}
-        <div class="cards-grid">${cardsHtml}</div>
+        <div class="cards-col">${colInnerHtml}</div>
       `;
+
+      const foldBtn = document.getElementById('toggleExtraBtn');
+      if (foldBtn) {
+        foldBtn.addEventListener('click', () => {
+          expandedExtra[foldKey] = !expandedExtra[foldKey];
+          renderWorkspace();
+        });
+      }
 
       ws.querySelectorAll('[data-fav]').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -12065,7 +12191,7 @@
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           state.side = 'all'; state.area = 'all'; state.otherType = 'all';
-          state.favOnly = false; state.hideRareInsta = false; state.coreSmokeOnly = false;
+          state.favOnly = false; expandedExtra = {};
           state.query = ''; document.getElementById('searchInput').value = '';
           if (state.tab === 'other' && !map.utilities.some(u => u.type !== 'insta-smoke' && u.type !== 'smoke')) {
             state.tab = 'smoke';
@@ -12102,6 +12228,7 @@
     document.getElementById('brandHome').addEventListener('click', () => {
       state.side = 'all'; state.area = 'all'; state.otherType = 'all';
       state.playZone = 'all'; state.favOnly = false; state.query = '';
+      expandedExtra = {};
       document.getElementById('searchInput').value = '';
       saveState(); render();
     });
