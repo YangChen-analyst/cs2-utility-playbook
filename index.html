@@ -1809,19 +1809,14 @@
     .board-tile:focus-visible { outline: 2px solid var(--ct); outline-offset: 1px; }
     .board-pic { container-type: size; position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #0b1018; }
 
-    /* Standard 1920x1080 single-spot sheet: aim panel at (22,190) 1137x869, stand panel at (1177,190) 723x409.
-       Crops start 3px inside each panel so its coloured border stays hidden.
-       The wrapper shows one panel of the original image, so no extra image files are needed. */
-    .crop-aim, .crop-stand { overflow: hidden; }
+    /* One picture cut out of a 1920x1080 sheet: renderCrop() sets --x --y --w --h, so no extra image files are needed */
+    .crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
+    .crop img { position: absolute; max-width: none; height: auto; width: calc(1920 / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
     /* Fills the tile height, but never cuts off more than about 18% of the width */
-    .crop-aim { position: absolute; top: 0; left: 50%; height: 100%; height: min(100cqh, 93cqw); aspect-ratio: 1131 / 863; transform: translateX(-50%); }
+    .crop-aim { position: absolute; top: 0; left: 50%; height: 100%; height: min(100cqh, 93cqw); transform: translateX(-50%); }
     .board-side { position: absolute; top: 6px; right: 6px; width: 38%; }
-    .crop-stand { position: relative; aspect-ratio: 717 / 403; border-radius: 6px; box-shadow: 0 0 0 2px #0b1018; }
+    .board-side .crop { border-radius: 6px; box-shadow: 0 0 0 2px #0b1018; }
     .board-desc { display: none; margin: 0; padding: 12px 14px; color: var(--text-secondary); font-size: 15px; }
-    .crop-aim img, .crop-stand img { position: absolute; max-width: none; height: auto; }
-    .crop-aim img { width: calc(1920 / 1131 * 100%); left: calc(-25 / 1131 * 100%); top: calc(-193 / 863 * 100%); }
-    .crop-stand img { width: calc(1920 / 717 * 100%); left: calc(-1180 / 717 * 100%); top: calc(-193 / 403 * 100%); }
-    .board-whole { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
     .board-how {
       position: absolute;
@@ -1836,7 +1831,6 @@
       font-weight: 800;
     }
     .board-how.jump { color: var(--star); }
-    .board-how.plain { min-width: 0; color: var(--text-secondary); font-size: 13px; }
     .board-cap {
       flex-shrink: 0;
       display: flex;
@@ -1857,15 +1851,17 @@
     .board-star { color: var(--star); }
 
     /* Four or fewer: bigger tiles, stand picture beside the aim picture instead of on top of it */
-    .board-grid.few .single .board-pic { display: flex; }
+    .board-grid.few .board-pic { display: flex; }
     .board-grid.few .crop-aim { position: relative; left: auto; height: 100%; transform: none; flex-shrink: 0; }
     .board-grid.few .board-side { position: static; flex: 1 1 0; min-width: 0; width: auto; }
-    .board-grid.few .crop-stand { border-radius: 0; box-shadow: none; }
+    .board-grid.few .board-side .crop { border-radius: 0; box-shadow: none; }
     .board-grid.few .board-desc { display: block; }
     .board-grid.few .board-how { min-width: 22%; }
 
-    .board-insta { flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; padding: 10px; }
-    .board-list { flex: 0 0 230px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+    /* 合集 and 快烟: one sheet at a time. List and maps on the left, its aim pictures cut out and enlarged on the right */
+    .board-sheet { flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; padding: 10px; }
+    .board-col { flex: 0 0 clamp(250px, 17vw, 330px); display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .board-list { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }
     .board-pick {
       padding: 9px 11px;
       border: 1px solid var(--border);
@@ -1881,24 +1877,55 @@
     .board-pick:hover { border-color: var(--border-hover); color: var(--text); }
     .board-pick.on { background: var(--insta-bg); border-color: var(--insta-border); color: var(--text); }
     .board-pick small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12px; font-weight: 500; }
-    .board-sheet { position: relative; flex: 1 1 auto; min-width: 0; border-radius: 10px; overflow: hidden; background: #0b1018; }
+    .board-swap { flex-shrink: 0; padding: 7px 11px; border: 1px dashed var(--border-hover); border-radius: 8px; background: none; color: var(--insta); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+    .board-swap:hover { background: var(--bg-surface); }
+    .board-info { flex-shrink: 0; color: var(--text-secondary); font-size: 12px; }
+    .board-info .crop { margin-top: 4px; border-radius: 8px; max-width: calc(var(--tall, 100vh) * var(--r)); }   /* --tall: height limit */
+    .board-panels {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 1), minmax(0, var(--tile, 100%)));
+      grid-auto-rows: max-content;   /* never squeeze a row to fit the window, scroll instead */
+      gap: 10px;
+      align-content: start;
+      overflow-y: auto;
+    }
+    .board-panel { position: relative; display: block; grid-column: span var(--span, 1); overflow: hidden; border-radius: 10px; background: #0b1018; }
+    .board-panel:hover, .board-info:hover .crop { opacity: 0.88; }
+    .board-panel.whole { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    body.board-paged .board-panel.whole { position: absolute; inset: 0; aspect-ratio: auto; }
+    .board-panel.whole img { width: 100%; height: 100%; object-fit: contain; }
 
     /* Paged: everything fits the window, renderBoard() picks columns and rows */
     body.board-mode.board-paged { overflow: hidden; }
     body.board-paged #boardRoot { height: 100vh; height: 100dvh; }
 
-    /* Phones, and 快烟 sheets in narrow windows: scroll through every tile */
+    /* Phones, and sheets in narrow windows: scroll through every tile */
     body:not(.board-paged) .board-bar { position: sticky; top: 0; z-index: 5; }
     body:not(.board-paged) .board-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); grid-template-rows: none; }
-    body:not(.board-paged) .board-grid.sheets { grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); }
     body:not(.board-paged) .board-pic { flex: none; aspect-ratio: 1131 / 863; max-height: calc(100vh - 100px); max-height: calc(100svh - 100px); }
-    body:not(.board-paged) .board-tile.whole .board-pic { aspect-ratio: 16 / 9; max-height: none; }
+    /* The list becomes a strip to swipe; pictures follow in reading order: spawn map, aims, landing */
+    body:not(.board-paged) .board-sheet { flex: none; flex-wrap: wrap; }
+    body:not(.board-paged) .board-col { display: contents; }
+    body:not(.board-paged) .board-list { flex: 0 0 100%; flex-direction: row; overflow-x: auto; }
+    body:not(.board-paged) .board-pick { flex: 0 0 auto; }
+    body:not(.board-paged) .board-swap { flex: 0 0 100%; min-height: 40px; }
+    body:not(.board-paged) .board-info { --tall: min(300px, 60vh); flex: 0 1 calc(var(--tall) * var(--r)); order: 1; }
+    body:not(.board-paged) .board-info.last { --tall: 500px; order: 3; }
+    @media (min-width: 600px) { body:not(.board-paged) .board-info.land { --tall: min(300px, 60vh); order: 1; } }
+    body:not(.board-paged) .board-panels { flex: 0 0 100%; order: 2; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    /* A picture fits the screen height, unless that makes it too small to read */
+    body:not(.board-paged) .board-panel { grid-column: auto; max-width: max(300px, (100vh - 56px) * var(--r)); max-width: max(300px, (100svh - 56px) * var(--r)); }
 
     /* Laptops and other low windows: thinner bars, more room for pictures */
     @media (max-height: 760px) {
       .board-bar { min-height: 38px; padding-block: 3px; }
       .board-btn { padding-block: 4px; }
-      .board-grid, .board-insta { gap: 6px; padding: 6px; }
+      .board-grid, .board-sheet { gap: 6px; padding: 6px; }
+      .board-panels, .board-col { gap: 6px; }
+      .board-pick { padding-block: 5px; }
       .board-cap { padding-block: 3px; font-size: 15px; }
       .board-how { padding-block: 3px; font-size: 15px; }
     }
@@ -1915,7 +1942,7 @@
       .board-btn { min-height: 40px; padding: 4px 9px; font-size: 13px; }
       .board-btn[data-bmap] { flex: 1 0 auto; justify-content: center; padding-inline: 4px; }
       .board-btn img { width: 22px; height: 22px; }
-      .board-bar .key { display: none; }
+      .board-bar .key, .board-btn[data-bnext] { display: none; }
       .board-sep { margin: 0 2px; }
     }
     @media (max-width: 345px) {
@@ -3680,7 +3707,7 @@
         "en": "Long Doors Insta",
         "proCount": null,
         "statsSource": "nades.ai",
-        "note": "CT 1-5 全身位覆盖，开局遮挡 A 大门拖延抢 A 大。",
+        "note": "开局遮挡 A 大门，拖延 T 抢 A 大。nades 图只有 2 个出生位，切到 setpos 图有 5 个。",
         "spawns": [
           1,
           2,
@@ -3939,7 +3966,7 @@
         "en": "Con Water Side Insta",
         "proCount": 213,
         "statsSource": "nades.ai",
-        "note": "阿努比斯 T 方控水下高频开局快烟，10 个身位覆盖，切断 CT 水下支援。",
+        "note": "T 控水下的高频开局快烟，切断 CT 水下支援。nades 图有 5 个出生位，切到 setpos 图有 10 个。",
         "spawns": [
           1,
           2,
@@ -6347,6 +6374,85 @@
         "nadesPage": "https://nades.ai/zh/cache/smoke/a-main-from-truck-standing-throw"
       },
       {
+        "id": "cache-ct-a-main-quad",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "A包石墙角",
+        "zh": "CT A 包点补 A 厅门烟（守 A 拖延）",
+        "shortLabel": "CT包点A厅门烟",
+        "en": "CT A Main Door Smoke (Quad)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 包最里面石墙和绿栏杆的夹角，原地左键挡住 A 厅门口，落点比卡车位那颗更靠门口。教程点位，没有职业投掷统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.437,
+          "y": 0.27
+        },
+        "nadesImg": "assets/nades/cache__ct-a-main-quad.jpg",
+        "nadesPage": "https://csnades.gg/cache/smokes/a-main-from-quad"
+      },
+      {
+        "id": "cache-ct-b-halls-connector",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "中路",
+          "B厅"
+        ],
+        "fromZone": "连接栏杆",
+        "zh": "CT 连接封 B 厅口烟（挡车库后院通 B 厅的门）",
+        "shortLabel": "CT连接B厅口烟",
+        "en": "CT B Halls Door Smoke (Garbage from Connector)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "连接出口贴住栏杆中间的竖杆，原地跳投挡住车库后院通 B 厅的门，拖住从中路转 B 的 T。教程点位，没有职业投掷统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.532,
+          "y": 0.646
+        },
+        "nadesImg": "assets/nades/cache__ct-garbage-connector.jpg",
+        "nadesPage": "https://csnades.gg/cache/smokes/garbage-from-connector"
+      },
+      {
+        "id": "cache-ct-molly-boost-connector",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "连接栏杆右角",
+        "zh": "CT 连接烧中路双架位火",
+        "shortLabel": "双架位火",
+        "en": "CT Mid Boost Molotov (Connector)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "连接出口栏杆和墙的夹角，原地跳投烧到绿铁门上方的小屋顶，逼走双架在上面的人。教程点位，没有职业投掷统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.515,
+          "y": 0.478
+        },
+        "nadesImg": "assets/nades/cache__ct-molly-boost-connector.jpg",
+        "nadesPage": "https://csnades.gg/cache/molotovs/boost-from-connector-b"
+      },
+      {
         "id": "cache-b-tree-smoke-t",
         "type": "smoke",
         "subType": "常规烟",
@@ -6425,7 +6531,7 @@
         "en": "Z / Connector Insta",
         "proCount": 66,
         "statsSource": "nades.ai",
-        "note": "T 抢中路高频基础烟，8 个出生位覆盖，遮挡 CT 中路 Z 字狙位。",
+        "note": "T 抢中路高频基础烟，遮挡 CT 中路 Z 字狙位。",
         "spawns": [
           1,
           2,
@@ -7014,9 +7120,9 @@
       // Nuke (4: T2 + CT2)
       'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t',
       'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default',
-      // Cache (5: T4 incl. A 2-exec & B 3-exec + CT1)
+      // Cache (7: T4 incl. A 2-exec + CT3)
       'cache-a-04-multi-exec-t', 'cache-b-heaven-smoke-t', 'cache-b-tree-smoke-t', 'cache-highway-smoke-t',
-      'cache-ct-a-main-truck',
+      'cache-ct-a-main-truck', 'cache-ct-a-main-quad', 'cache-ct-b-halls-connector',
       // Overpass (6: T4 + CT2)
       'overpass-toilets', 'overpass-heaven', 'overpass-bins', 'overpass-bank',
       'overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels'
@@ -7152,6 +7258,9 @@
       'dust2-flash-bsite-tunnels-t':    { title: 'B1 天窗进点闪',  meta: 'B1 层内 · 原地跳投',          desc: '配 B 外双烟过天窗高爆，不白队友' },
       'anubis-flash-asite-boat-t':      { title: '小船进 A 闪',    meta: 'A 外小船 · 原地跳投',         desc: '配水下 A 双烟高爆，同步拉出 A 大' },
       'cache-ct-a-main-truck':          { title: '卡车 A 厅烟',    meta: 'A 包卡车位 · 原地左键',    desc: '安全位直封 A 厅，拖延 A 区进攻' },
+      'cache-ct-a-main-quad':           { title: '包点 A 厅门烟',  meta: 'A 包石墙角 · 原地左键',    desc: '比卡车位那颗更贴门口，守包点时补封' },
+      'cache-ct-b-halls-connector':     { title: 'B 厅口烟',       meta: '连接栏杆 · 原地跳投',      desc: '挡住车库后院通 B 厅的门，拖慢中路转 B' },
+      'cache-ct-molly-boost-connector': { title: '中路双架位火',   meta: '连接栏杆右角 · 原地跳投',  desc: '烧绿铁门上方的小屋顶，逼走双架的人' },
 
       // Overpass Smokes
       'overpass-toilets':               { title: '厕所控图烟',     meta: '喷泉坡顶 · 原地跳投',      desc: '遮挡厕所出口架枪，控中与 A 大核心' },
@@ -11023,6 +11132,115 @@
       return s === 'douyin' ? u.douyinImg : s === 'nades' ? u.nadesImg : u.setposImg;
     }
 
+    // 快烟 often exist as a nades.ai and a setpos.gg picture, which cover different spawns
+    function canSwapSource(u) {
+      return u.type === 'insta-smoke' && Boolean(u.nadesImg && u.setposImg);
+    }
+
+    // ---------- Sheets with several throws ----------
+    // Where the pictures sit inside each 1920x1080 sheet, as [x, y, w, h]. The board shows these crops enlarged,
+    // so nobody has to open the original. A sheet that is missing here is shown whole.
+    // aims = aim pictures, stands = stand picture of each aim, info = maps and other pictures, whole = readable uncropped on big windows
+    const cells = (xs, ys, w, h) => ys.flatMap(y => xs.map(x => [x, y, w, h]));
+    // nades.ai 快烟
+    const SPAWN_GRIDS = {
+      A: { aims: cells([41, 459, 876], [232, 567], 394, 302), info: [[1310, 265, 570, 282], [1310, 604, 570, 318]] },
+      B: { aims: cells([235], [162, 592], 711, 400), info: [[986, 196, 700, 347], [986, 600, 700, 357]] },
+      C: { aims: cells([41, 665], [161, 594], 599, 399), info: [[1304, 196, 576, 284], [1304, 538, 576, 321]] },
+      D: { aims: cells([42, 449, 857], [162, 450, 737], 384, 255), info: [[1280, 196, 600, 296], [1280, 550, 600, 334]] },
+      E: { aims: cells([41, 532, 1023], [202, 594], 467, 359), info: [[1530, 236, 350, 349], [1530, 642, 350, 194]] },
+      F: { aims: cells([41, 778], [258], 713, 550), info: [[1530, 293, 350, 350], [1530, 700, 350, 194]] },
+      G: { aims: cells([41, 778], [161, 594], 711, 399), info: [[1528, 196, 352, 351], [1528, 605, 352, 195]] },
+      H: { aims: cells([42, 521, 1000], [162, 450, 736], 456, 256), info: [[1496, 196, 384, 383], [1496, 637, 384, 213]] }
+    };
+    // nades.ai 五合一: each throw is a stand picture with its aim picture on the right; c = [stand x, aim x, y]
+    const pairs = (list, map, w = 305, h = 172) => ({
+      aims: list.map(c => [c[1], c[2], w, h]), stands: list.map(c => [c[0], c[2], w + 2, h]), info: [map]
+    });
+    const PAIR_GRIDS = {
+      five: pairs([[569, 892, 212], [1240, 1563, 212], [569, 892, 470], [1240, 1563, 470], [569, 892, 728]], [40, 234, 488, 673]),
+      four: pairs([[569, 892, 341], [1240, 1563, 341], [569, 892, 599], [1240, 1563, 599]], [40, 364, 488, 415]),
+      'anubis__mid-flashes-t': pairs([[569, 892, 212], [1240, 1563, 212], [569, 892, 470], [569, 892, 728], [569, 1215, 728]], [40, 234, 488, 673]),
+      'dust2__top-mid-flashes-t': pairs([[569, 892, 212], [569, 892, 470], [569, 1215, 470], [569, 892, 728], [1240, 1563, 728]], [40, 234, 488, 673]),
+      'dust2__b-close-flashes-t': pairs([[772, 1143, 170], [772, 1143, 456], [772, 1515, 456], [772, 1143, 742], [772, 1515, 742]], [40, 194, 692, 754], 354, 199)
+    };
+    // Our own 一位多用 sheets: one stand, 2 to 4 aims
+    const ONE_SPOT = aims => ({ whole: true, aims, info: [[20, 84, 526, 455]] });
+    const ONE_SPOT_GRIDS = {
+      two: ONE_SPOT(cells([561], [84, 580], 856, 483)),
+      three: ONE_SPOT(cells([561], [84, 414, 744], 856, 317)),
+      four: ONE_SPOT(cells([561, 1236], [84, 580], 664, 483)),
+      a04: { whole: true, aims: cells([598], [92, 585], 785, 476), info: [[20, 92, 562, 541]] }
+    };
+    // setpos.gg: rows from top to bottom, each digit is the width share of one picture; the last cell holds the spawn map
+    const setposGrid = (rows, map) => {
+      const list = rows.split('/'), h = 1080 / list.length;
+      const all = list.flatMap((row, r) => {
+        const unit = 1920 / [...row].reduce((sum, d) => sum + Number(d), 0);
+        let x = 0;
+        return [...row].map(d => { const w = d * unit; x += w; return [x - w + 7, r * h + 7, w - 14, h - 14]; });
+      });
+      return { whole: true, aims: all.slice(0, -1), info: [map] };
+    };
+
+    // Grid letter and the spawn numbers printed on the aim pictures. (`spawns` in MAPS belongs to the setpos.gg
+    // sheets, and the two sites number the spawns differently.)
+    const SPAWN_SHEETS = {
+      'ancient__b-doors-ct': 'A 1 2 3 4 5', 'ancient__elbow-ct': 'A 1 2 3 4 5', 'ancient__red-room-t': 'A 1 2 3 4 5',
+      'ancient__block-molly-heaven-t': 'B 3 5', 'ancient__block-molly-jungle-ct': 'B 1 2', 'ancient__shallow-elbow-ct': 'B 1 3',
+      'ancient__deep-ramp-ct': 'C 1 2 4', 'ancient__donut-t': 'C 2 3 4 5', 'ancient__jaguar-cave-t': 'C 1 3 4 5',
+      'dust2__long-doors-ct': 'B 2 3', 'dust2__mid-doors-t': 'D 2 3 11 12 13 14 15', 'dust2__long-corner-t': 'E 9 11 12 13 14 15',
+      'dust2__xbox-t': 'F 13 14',
+      'anubis__con-water-side-t': 'A 1 2 3 4 5', 'anubis__con-water-side-close-mid-t': 'C 6 7 8 10', 'anubis__window-t': 'D 1 2 3 4 6 7 8 9 10',
+      'anubis__t-stairs-ct': 'C 2 3 4 5', 'anubis__t-stairs-close-arches-ct': 'C 2 3 4',
+      'mirage__window-t': 'E 5 6 7 8 9 10', 'mirage__top-mid-t': 'H 1 2 5 6 7 8 9 10',
+      'inferno__bottom-mid-ct': 'E 1 2 3 4 5 6', 'inferno__deep-banana-ct': 'G 2 3 5',
+      'nuke__outside-t': 'B 2 8', 'nuke__t-red-t': 'B 6 7', 'nuke__outside-close-main-t': 'C 2 3 5 8', 'nuke__squeaky-lurk-t': 'C 1 2 3 5',
+      'cache__b-main-t': 'A 1 2 3 4 5', 'cache__z-2-t': 'B 3 6', 'cache__mid-boost-t': 'C 5 6 8', 'cache__z-t': 'D 2 3 4 5 6 7 8',
+      'cache__garage-ct': 'E 1 2 3 4 5', 'overpass__monster-ct': 'E 1 2 3 4 5'
+    };
+
+    const SHEET_LAYOUTS = {};   // by picture file name without folder and extension
+    const addSheets = (grid, names) => names.split(' ').forEach(f => { SHEET_LAYOUTS[f] = grid; });
+    for (const [name, code] of Object.entries(SPAWN_SHEETS)) {
+      const [letter, ...spawns] = code.split(' '), grid = SPAWN_GRIDS[letter];
+      addSheets({ ...grid, aims: grid.aims.slice(0, spawns.length), spawns: spawns.map(Number) }, name.replace(/-(t|ct)$/, '-insta-smokes-$1'));
+    }
+    addSheets(PAIR_GRIDS.five, 'ancient__elbow-hes-t ancient__heaven-flashes-ct ancient__mid-flashes-t ancient__pillar-molotovs-t ancient__ramp-flashes-ct anubis__mid-flashes-ct anubis__water-flashes-ct dust2__a-short-flashes-t dust2__mid-doors-hes-ct dust2__mid-flashes-ct');
+    addSheets(PAIR_GRIDS.four, 'ancient__cave-flashes-t anubis__con-flashes-t dust2__close-mid-doors-molotovs-t');
+    for (const f of ['anubis__mid-flashes-t', 'dust2__top-mid-flashes-t', 'dust2__b-close-flashes-t']) addSheets(PAIR_GRIDS[f], f);
+    addSheets(ONE_SPOT_GRIDS.two, 'dust2__b-outside-2exec-t anubis__a-water-2exec-t');
+    addSheets(ONE_SPOT_GRIDS.three, 'anubis__b-tspawn-3exec-t mirage__a-ramp-3exec-t mirage__b-backalley-3exec-t');
+    addSheets(ONE_SPOT_GRIDS.four, 'anubis__b-ruins-4exec-t');
+    addSheets(ONE_SPOT_GRIDS.a04, 'cache__a-04-multi-exec-t');
+    for (const [rows, maps] of Object.entries({
+      '21/1111': { 'ancient__b-doors': [1465, 841, 432, 153] },
+      '111': { 'ancient__catwalk': [1305, 547, 591, 209], 'ancient__mid-cubby': [1305, 547, 591, 209], 'dust2__xbox': [1305, 564, 591, 147], 'inferno__half-wall': [1373, 426, 442, 424], 'inferno__ramp': [1373, 426, 442, 424] },
+      '11/11': { 'ancient__cave': [1095, 671, 518, 279], 'ancient__construction': [1010, 671, 518, 279], 'ancient__donut': [1094, 671, 519, 279], 'cache__boost': [1147, 565, 416, 491], 'inferno__banana': [1108, 599, 441, 423], 'nuke__t-red': [1196, 623, 325, 285] },
+      '11/111': { 'ancient__elbow': [1305, 818, 591, 209], 'anubis__shallow-stairs': [1362, 757, 477, 302], 'anubis__stairs': [1362, 757, 477, 302], 'nuke__outside-main': [1288, 641, 289, 338] },
+      '12/2111': { 'ancient__red-room': [1556, 795, 345, 186] },
+      '1111/1111/221': { 'anubis__conn': [1613, 882, 231, 172] },
+      '1111/1111': { 'anubis__mid': [1488, 754, 385, 285] },
+      '111/1111': { 'anubis__outside-conn': [1488, 754, 385, 285], 'inferno__mid': [1517, 755, 318, 305], 'mirage__catwalk': [1600, 755, 170, 305] },
+      '12/111/2111': { 'cache__connector': [1649, 882, 157, 183] },
+      '11/11/31': { 'cache__garage': [1495, 774, 221, 254] },
+      '1/41': { 'cache__tree-room': [1580, 712, 297, 352] },
+      '111/111': { 'dust2__long-corner': [1305, 835, 591, 147], 'mirage__window': [1366, 565, 273, 491] },
+      '1/11/221': { 'dust2__long-doors': [1615, 882, 227, 183] },
+      '12/1111': { 'dust2__mid-doors': [1465, 854, 432, 107] },
+      '11/1111': { 'nuke__vent': [1549, 753, 266, 307] }
+    })) for (const [name, map] of Object.entries(maps)) addSheets(setposGrid(rows, map), name);
+
+    // The layout of a picture, undefined if it is not listed
+    function getSheet(img) {
+      return SHEET_LAYOUTS[img.replace(/^.*\//, '').replace(/\.\w+$/, '')];
+    }
+
+    // Spawn numbers as printed on the picture of that source
+    function getSpawns(u, source = getActiveSource(u)) {
+      return (source === 'nades' ? getSheet(u.nadesImg)?.spawns : u.spawns) || [];
+    }
+
     function isSingleSpot(u) {
       return Boolean(u.nadesImg && u.nadesImg.endsWith('.jpg'));
     }
@@ -11107,56 +11325,84 @@
       ['he', ['消耗雷', '手雷', '雷', 'he']],
       ['any-smoke', ['烟雾弹', '烟', 'smoke']]
     ];
+    // Covers the site's own names, the game's official Chinese names and common nicknames.
     const SEARCH_PLACES = [
       { q: ['中路', '控图', '控中', '抢中', 'mid', 'middle'], hit: ['中路', '控中', '抢中', 'mid'] },
-      { q: ['上中路', '中路近点', 'top mid'], hit: ['中路近点', 'top mid'] },
+      { q: ['上中路', '上路中路', '上中区', '中路上方', '中路近点', 'top mid'], hit: ['中路近点', 'top mid'] },
       { q: ['中门', 'mid doors'] },
       { q: ['拱门', '丛林', 'jungle'] },
-      { q: ['连接', 'connector', 'con'] },
-      { q: ['跳台', '楼梯', 'stairs'] },
-      { q: ['票亭', '售票处', 'ticket'], hit: ['票亭'] },
+      { q: ['连接', '连接器', '连接通道', 'connector', 'con'], hit: ['连接', 'connector', 'con'] },
+      { q: ['跳台'], hit: ['跳台', '楼梯', 'stairs', '落差', 'drop'] },
+      { q: ['楼梯', '阶梯', 'stairs'], hit: ['跳台', '楼梯', 'stairs'] },
+      { q: ['落差', '下降点', 'drop'], hit: ['落差', 'drop'] },
+      { q: ['票亭', '售票处', '售票亭', 'ticket'], hit: ['票亭'] },
       { q: ['三明治', 'sandwich'] },
-      { q: ['a2楼', 'a二楼', '宫殿', 'palace'], hit: ['a2楼', 'palace'] },
-      { q: ['a1', 'a斜坡', 'a坡', 'a ramp'], hit: ['a1', 'a ramp'] },
-      { q: ['斜坡', 'ramp'] },
-      { q: ['超市', '厨房', 'market', 'kitchen'], hit: ['超市', 'market'] },
+      { q: ['a2楼', 'a二楼', '宫殿', '皇宫', 'palace'], hit: ['a2楼', 'palace'] },
+      { q: ['a1', 'a斜坡', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp'] },
+      { q: ['斜坡', '坡道', '铁板', 'ramp'], hit: ['斜坡', '铁板', 'ramp'] },
+      { q: ['超市', '市场', '厨房', 'market', 'kitchen'], hit: ['超市', 'market'] },
       { q: ['vip', '窗口', '窗户', '窗', 'window'], hit: ['vip', '窗', 'window'] },
       { q: ['b窗'], hit: ['超市窗', 'market window'] },
-      { q: ['小道', '猫道', 'short', 'catwalk'], hit: ['a小', 'b小', 'short', 'catwalk'] },
-      { q: ['长道', 'long'], hit: ['a大', 'a长', 'b长', 'long'] },
-      { q: ['后巷', '厢房', 'apps', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
+      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', 'short', 'catwalk'], hit: ['a小', 'b小', '栈道', 'short', 'catwalk'] },
+      { q: ['长道', '长路', '长廊', 'a长', 'b长', 'long'], hit: ['a大', 'a长', 'b长', '长廊', 'long'] },
+      { q: ['大道'], hit: ['a大', 'a长', 'b长', 'long', 'main'] },
+      { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
+      { q: ['巷道', '巷子', '小巷', 'alley'], hit: ['后巷', '小巷', 'alley'] },
+      { q: ['侧道', '第二中路', 'alt mid'], hit: ['侧道', 'alt mid'] },
       { q: ['默认', '下包点', 'default'], hit: ['默认', '下包', 'default'] },
-      { q: ['匪家', '匪口', 't家', 't spawn', 't出生点'], hit: ['匪家', 't出生点', 't spawn'] },
-      { q: ['警家', 'ct家', 'ct spawn', 'ct出生点'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
-      { q: ['房顶', '屋顶', 't roof', 'roof'], hit: ['房顶', '屋顶', 'roof'] },
+      { q: ['匪家', '匪口', '土匪家', 't家', 't spawn'], hit: ['匪家', 't出生点', 't spawn'] },
+      { q: ['警家', '警察家', 'ct家', 'ct spawn'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
+      { q: ['房顶', '屋顶', '屋檐', 't roof', 'roof'], hit: ['房顶', '屋顶', 'roof'] },
       { q: ['天堂', 'heaven'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
-      { q: ['红屋', 'red room'] },
+      { q: ['红屋', '红房', 'red room'], hit: ['红屋', 'red room'] },
       { q: ['拐角', 'elbow'] },
-      { q: ['黑屋', '洞穴', 'cave', 'jaguar'], hit: ['黑屋', 'cave', 'jaguar'] },
+      { q: ['黑屋', '洞穴', '山洞', 'cave', 'jaguar'], hit: ['黑屋', 'cave', 'jaguar'] },
       { q: ['甜甜圈', 'donut'] },
+      { q: ['凹槽', 'cubby'] },
+      { q: ['蓝布', '工地', '建设工地', 'construction'], hit: ['蓝布', 'construction'] },
       { q: ['大殿', '神庙', '神殿', '寺庙', 'temple'], hit: ['大殿', '神庙', 'temple'] },
       { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
       { q: ['废墟', 'ruins'] },
       { q: ['小船', '船', 'boat'], hit: ['船', 'boat'] },
-      { q: ['主门', '主路', 'main'], hit: ['主门', '大殿', 'main'] },
-      { q: ['狗洞', 'xbox'] },
-      { q: ['外场', 'outside'] },
+      { q: ['桥', 'bridge'] },
+      { q: ['水下', '水道', '水渠', '运河', 'water', 'canal'], hit: ['水下', 'water', 'canal'] },
+      { q: ['下水道', '下水', 'underpass'], hit: ['下水', 'underpass'] },
+      { q: ['主门', '主路', '主道', '主屋', '大厅', 'main'], hit: ['主门', '大殿', 'main'] },
+      { q: ['大门', '双门', 'door', 'doors'], hit: ['大门', '双门', 'b门', 'door'] },
+      { q: ['大门外', 'outside long'], hit: ['a门外', 'outside long'] },
+      { q: ['隧道', '地道', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'tunnel'] },
+      { q: ['暗道', '自杀道', 'suicide'], hit: ['暗道', 'suicide'] },
+      { q: ['xbox'] },
+      { q: ['狗洞'], hit: ['狗洞', 'xbox', 'vent'] },
+      { q: ['外场', '室外', 'outside'], hit: ['外场', 'outside'] },
+      { q: ['a外', 'a厅外'], hit: ['a外', 'outside a'] },
+      { q: ['b外', 'b厅外'], hit: ['b外', 'b洞外', 'outside b'] },
       { q: ['铁门', 'squeaky'] },
-      { q: ['红箱', 't red'], hit: ['红箱', 't red'] },
-      { q: ['黄房', 'hut'] },
-      { q: ['管道', '通风口', 'vent'] },
+      { q: ['红箱', '红区', '集装箱', '红色集装箱', 't red'], hit: ['红箱', 't red'] },
+      { q: ['黄房', '黄屋', '小屋', 'hut'], hit: ['黄房', 'hut'] },
+      { q: ['秘道', '秘密通道', '秘密地点', 'secret'], hit: ['秘道', 'secret'] },
+      { q: ['奖杯室', '陈列室', '纪念品陈列室', 'trophy'], hit: ['奖杯室', 'trophy'] },
+      { q: ['管道', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', 'vent', '短管', 'pipe'] },
       { q: ['香蕉道', '香蕉', 'banana'], hit: ['香蕉', 'banana'] },
       { q: ['棺材', 'coffins'] },
       { q: ['马棚', '马厩', 'moto'], hit: ['马棚', 'moto'] },
+      { q: ['半墙', '围墙', 'half wall'], hit: ['半墙', 'half wall'] },
+      { q: ['三箱', '新箱', '新盒子', 'new box'], hit: ['三箱', 'new box'] },
+      { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一二箱', 'orange'] },
+      { q: ['大箱', '大盒子', 'big box'], hit: ['大箱', 'big box'] },
+      { q: ['车位', '汽车', 'car'], hit: ['车位', 'car'] },
+      { q: ['油桶', '桶子', 'barrels'], hit: ['油桶', 'barrels'] },
       { q: ['怪物洞', '怪物', 'monster'], hit: ['怪物洞', 'monster'] },
-      { q: ['厕所', 'toilets'] },
+      { q: ['厕所', '卫生间', '浴室', 'toilets'], hit: ['厕所', 'toilets'] },
       { q: ['银行', 'bank'] },
-      { q: ['垃圾箱', '垃圾桶', 'bins', 'dumpster'] },
-      { q: ['短管', 'pipe'] },
+      { q: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage'] },
+      { q: ['短管', '水管', 'pipe'], hit: ['短管', 'pipe'] },
       { q: ['车库', 'garage'] },
-      { q: ['树位', '树', 'tree'], hit: ['树', 'tree'] },
+      { q: ['卡车', '货车', '手拉车', '车头', 'truck', 'cart'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
+      { q: ['双架位', '双架', 'boost'], hit: ['双架', 'boost'] },
+      { q: ['树位', '树屋', '树房', '树', 'tree'], hit: ['树', 'tree'] },
       { q: ['爆头位', '爆头', 'headshot'], hit: ['爆头', 'headshot'] },
-      { q: ['太阳房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
+      { q: ['太阳房', '阳光房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
       { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec'], hit: ['一点多爆', 'exec'] },
       { q: ['回防', 'retake'] }
     ];
@@ -11171,13 +11417,16 @@
     const MAP_WORDS = longestFirst(Object.entries(SEARCH_MAPS).flatMap(([slug, ws]) => ws.map(word => ({ word, slug }))));
     const PLACE_WORDS = longestFirst(SEARCH_PLACES.flatMap(p => {
       const tests = (p.hit || p.q).map(wordTest);
-      return p.q.map(word => ({ word, test: h => tests.some(t => t(h)) }));
+      const test = h => tests.some(t => t(h));
+      return p.q.map(word => ({ word, test }));
     }));
     const TYPE_WORDS = longestFirst(SEARCH_TYPES.flatMap(([type, ws]) => ws.map(word => ({ word, type }))));
 
     function parseQuery(raw) {
       const plain = raw.trim().toLowerCase();
       let rest = ' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
+        .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
+        .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
         .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ';
       // Removes the word and returns its position, or -1
       const take = e => {
@@ -11187,12 +11436,12 @@
         rest = rest.slice(0, at) + ' ' + rest.slice(at + len);
         return at;
       };
-      const out = { plain, tight: squeeze(plain), map: null, type: null, side: null, area: null, tests: [] };
+      const out = { plain, tight: squeeze(plain), map: null, type: null, side: null, area: null, places: [], others: [], dropped: [] };
 
       const mapWord = MAP_WORDS.find(e => take(e) >= 0);
       if (mapWord) out.map = mapWord.slug;
 
-      for (const e of PLACE_WORDS) if (take(e) >= 0) out.tests.push(e.test);
+      for (const e of PLACE_WORDS) if (take(e) >= 0) out.places.push(e);
 
       // One type only: the longest word wins, then the last one (「炸烟雷」is an HE)
       let best = null;
@@ -11206,7 +11455,7 @@
       rest = rest.replace(/(?<![a-z0-9])([ab])(包点|区|点|包)?(?=\s)/, (_, area) => { out.area = area.toUpperCase(); return ' '; });
       const filler = /^(点|点位|位|位置|区|处|口|通道|的)$/;
       for (const w of rest.split(' ').filter(Boolean)) {
-        if (!(filler.test(w) && out.tests.length)) out.tests.push(wordTest(w));
+        if (!(filler.test(w) && (out.places.length || out.others.length))) out.others.push({ word: w, test: wordTest(w) });
       }
       return out;
     }
@@ -11234,17 +11483,45 @@
       const typeOk = !pq.type || u.type === pq.type || (pq.type === 'any-smoke' && /smoke/.test(u.type));
       const areaOk = !pq.area || (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(pq.area))
         || new RegExp('(^|[^A-Za-z])' + pq.area + '(?![A-Za-z])').test(getCardText(u).title);
-      if (typeOk && areaOk && (!pq.side || u.side === pq.side) && pq.tests.every(t => t(h))) {
-        return pq.tests.every(t => t(h.head)) ? 3 : 2;
+      const words = [...pq.places, ...pq.others];
+      if (typeOk && areaOk && (!pq.side || u.side === pq.side) && words.every(w => w.test(h))) {
+        return words.every(w => w.test(h.head)) ? 3 : 2;
       }
       // Anything the old plain-text search would have found stays findable
       return pq.tight.length > 1 && (h.text.includes(pq.plain) || h.tight.includes(pq.tight)) ? 1 : 0;
     }
 
+    // A place the search knows, but no result: try again with less. The heading says what was dropped.
+    function relaxQuery(pq) {
+      if (!pq.places.length) return pq;
+      const here = pq.map ? MAPS.filter(m => m.slug === pq.map) : [getCurrentMap()];
+      const finds = (q, maps) => maps.some(m => m.utilities.some(u => searchScore(q, m, u)));
+      const without = (words, change) => ({ ...pq, ...change, dropped: [...pq.dropped, ...words] });
+      // Words the search does not know:「棺材旁边」finds 棺材
+      if (pq.others.length && !finds(pq, MAPS)) pq = without(pq.others.map(w => w.word), { others: [] });
+      // T / CT can be part of a place name:「T 坡」is also smoked by the CTs
+      if (pq.side && !finds(pq, here)) {
+        const less = without([pq.side.toUpperCase()], { side: null });
+        if (finds(less, here)) pq = less;
+      }
+      // Two names, but nothing has both:「Monster 隧道」. Keeps the longer name if possible.
+      if (pq.places.length > 1 && !finds(pq, MAPS)) {
+        pq = pq.places.map(p => without([p.word], { places: pq.places.filter(x => x !== p) })).reverse().find(q => finds(q, here)) || pq;
+      }
+      return pq;
+    }
+
+    let lastQuery = { key: null, pq: null };
+    function getQuery() {
+      const key = state.activeMap + '|' + state.query;
+      if (lastQuery.key !== key) lastQuery = { key, pq: relaxQuery(parseQuery(state.query)) };
+      return lastQuery.pq;
+    }
+
     function filterItemsForMap(map) {
       if (state.query.trim()) {
         // Searching looks at the whole map: side and favourite filters only affect the order, never hide a result
-        const pq = parseQuery(state.query);
+        const pq = getQuery();
         const rank = new Map();
         for (const u of map.utilities) {
           const score = searchScore(pq, map, u);
@@ -11690,13 +11967,13 @@
       const copy = getCardText(u);
       const fav = isFav(u.id);
       const activeSrc = getActiveSource(u);
-      const canSwap = u.type === 'insta-smoke' && Boolean(u.nadesImg && u.setposImg);
       const displayTitle = mapPrefix ? `${mapPrefix} · ${copy.title}` : copy.title;
 
       let metaHtml = '';
       if (u.type === 'insta-smoke') {
-        const chips = (u.spawns && u.spawns.length)
-          ? `<span>身位</span>` + u.spawns.slice(0, 6).map(s => `<span class="spawn-chip">${s}</span>`).join('') + (u.spawns.length > 6 ? '<span>…</span>' : '')
+        const spawns = getSpawns(u);
+        const chips = spawns.length
+          ? '<span>身位</span>' + spawns.map(s => `<span class="spawn-chip">${s}</span>`).join('')
           : '<span>开局出生位</span>';
         metaHtml = chips + (u.tech ? `<span>· ${esc(u.tech)}</span>` : '');
       } else {
@@ -11716,7 +11993,7 @@
                 <span class="card-title">${esc(displayTitle)}</span>
               </a>
               <div class="card-actions-mini">
-                ${canSwap ? `<button class="src-swap" data-swap="${esc(u.id)}" title="切换 nades / setpos 图源">${activeSrc === 'nades' ? 'setpos' : 'nades'}</button>` : ''}
+                ${canSwapSource(u) ? `<button class="src-swap" data-swap="${esc(u.id)}" title="切换 nades / setpos 图源">${activeSrc === 'nades' ? 'setpos' : 'nades'}</button>` : ''}
                 <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(u.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
               </div>
             </div>
@@ -12251,7 +12528,8 @@
       if (q) {
         titleEl.textContent = crossMapEntries ? `全图搜索「${q}」` : `${map.zh} · 搜索「${q}」`;
         const ignored = [state.side !== 'all' ? '阵营' : '', state.favOnly ? '收藏' : ''].filter(Boolean).join('和');
-        subEl.textContent = `共 ${crossMapEntries ? crossMapEntries.length : part.all.length} 条${ignored ? ` · 搜索时不受${ignored}筛选限制` : ''} · 点击图片打开大图`;
+        const dropped = getQuery().dropped;
+        subEl.textContent = `共 ${crossMapEntries ? crossMapEntries.length : part.all.length} 条${dropped.length ? ` · 没有完全匹配，已忽略「${dropped.join(' ')}」` : ''}${ignored ? ` · 搜索时不受${ignored}筛选限制` : ''} · 点击图片打开大图`;
       } else {
         titleEl.textContent = `${map.zh} · ${tabNames[state.tab]}`;
         if (part.extra.length) {
@@ -12466,7 +12744,7 @@
       return n;
     }
 
-    // Only standard single-spot sheets can be cropped; multi-spot sheets and collages are shown whole
+    // Standard single-spot sheets get a tile each; everything else has several aim pictures (SHEET_LAYOUTS)
     function isCroppable(u) {
       return u.type !== 'insta-smoke' && !u.multiSpot && isSingleSpot(u);
     }
@@ -12474,11 +12752,10 @@
     function getBoardItems(map, side) {
       const mine = new Set((map.defaultMyZones || {})[side] || []);
       const near = u => (u.zones || []).some(z => mine.has(z)) ? 1 : 0;
-      const kind = u => isCroppable(u) ? 0 : u.multiSpot ? 1 : 2;
       const by = (f) => (a, b) => f(b) - f(a);
       const rules = [
         by(u => isFav(u.id) ? 1 : 0),
-        (a, b) => kind(a) - kind(b),
+        by(u => u.multiSpot ? 1 : 0),
         by(u => CORE_SMOKE_IDS.has(u.id) ? 1 : 0),
         (a, b) => (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9),
         by(near),
@@ -12487,27 +12764,33 @@
       const sorted = map.utilities.filter(u => u.side === side)
         .sort((a, b) => { for (const r of rules) { const d = r(a, b); if (d) return d; } return 0; });
       return {
-        fixed: sorted.filter(u => u.type !== 'insta-smoke'),
+        fixed: sorted.filter(isCroppable),
+        multi: sorted.filter(u => u.type !== 'insta-smoke' && !isCroppable(u)),
         insta: sorted.filter(u => u.type === 'insta-smoke')
       };
+    }
+
+    const BOARD_VIEWS = { fixed: '固定点', multi: '合集', insta: '快烟' };
+    // Pictures inside a standard single-spot sheet (aim at 22,190 1137x869, stand at 1177,190 723x409), 3px in to hide the frame
+    const SPOT_AIM = [25, 193, 1131, 863], SPOT_STAND = [1180, 193, 717, 403];
+
+    function renderCrop(img, [x, y, w, h], cls = '') {
+      return `<div class="crop ${cls}" style="--x:${x};--y:${y};--w:${w};--h:${h}"><img src="${esc(img)}" alt="" /></div>`;
     }
 
     function renderBoardTile(u) {
       const copy = getCardText(u);
       const img = getImg(u);
-      const single = isCroppable(u);
       const [from, ...rest] = copy.meta.split(' · ');
       const how = rest.join(' · ').trim();
       const label = `${copy.title}，站位 ${from}${how ? '，' + how : ''}`;
-      const pic = single
-        ? `<div class="crop-aim"><img src="${esc(img)}" alt="" /></div>
-           <div class="board-side"><div class="crop-stand"><img src="${esc(img)}" alt="" /></div><p class="board-desc">${esc(copy.desc)}</p></div>
-           <div class="board-how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>`
-        : `<img class="board-whole" src="${esc(img)}" alt="" />
-           <div class="board-how plain">${u.type === 'insta-smoke' ? '按出生位选' : '多点合图 · 点开看'}</div>`;
       return `
-        <a class="board-tile ${single ? 'single' : 'whole'}" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
-          <div class="board-pic">${pic}</div>
+        <a class="board-tile" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
+          <div class="board-pic">
+            ${renderCrop(img, SPOT_AIM, 'crop-aim')}
+            <div class="board-side">${renderCrop(img, SPOT_STAND)}<p class="board-desc">${esc(copy.desc)}</p></div>
+            <div class="board-how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>
+          </div>
           <div class="board-cap">
             <span class="board-kind ${u.type}">${TYPE_PIN[u.type] || '烟'}</span>
             <b>${isFav(u.id) ? '<span class="board-star">★</span> ' : ''}${esc(copy.title)}</b>
@@ -12517,26 +12800,79 @@
       `;
     }
 
-    function boardHash() {
-      return `#board=${state.activeMap}-${board.side}${board.view === 'insta' ? '-insta' : ''}`;
+    function renderBoardPick(u, i) {
+      const copy = getCardText(u), sheet = getSheet(getImg(u));
+      const small = u.type === 'insta-smoke' ? (getSpawns(u).length ? `出生位 ${getSpawns(u).join(' · ')}` : '')
+        : u.multiSpot ? `站：${copy.meta.split(' · ')[0]}`
+        : sheet ? `${sheet.aims.length} 个站位` : '';
+      return `
+        <button class="board-pick ${i === board.pick ? 'on' : ''}" data-bpick="${i}" aria-pressed="${i === board.pick}">
+          ${u.type === 'insta-smoke' ? '' : `<span class="board-kind ${u.type}">${TYPE_PIN[u.type] || '烟'}</span> `}${isFav(u.id) ? '<span class="board-star">★</span> ' : ''}${esc(copy.title)}
+          ${small ? `<small>${esc(small)}</small>` : ''}
+        </button>`;
     }
 
-    // What is on screen right now; a side without insta smokes falls back to the fixed-spot page
+    // Cuts the chosen sheet into its aim pictures and makes them as big as the free space allows.
+    // Runs after the frame is in the page, because it measures that space.
+    function fillBoardSheet(u, paged) {
+      const col = document.querySelector('.board-col'), area = document.querySelector('.board-panels');
+      const img = getImg(u), sheet = getSheet(img), title = getCardText(u).title;
+      const w = area.clientWidth, h = area.clientHeight, gap = parseFloat(getComputedStyle(area).columnGap) || 0;
+      const link = (cls, style, label, inner) =>
+        `<a class="${cls}" style="${style}" href="${esc(img)}" target="nade" aria-label="${esc(title)}，${label}，打开原图">${inner}</a>`;
+
+      // Our own one-spot sheets explain more as a whole, so keep them whole while the aim pictures are big enough
+      const scale = Math.min(w / 1920, h / 1080);
+      if (!sheet || (paged && sheet.whole && Math.min(...sheet.aims.map(a => a[2])) * scale >= BOARD_MIN_AIM)) {
+        area.innerHTML = link('board-panel whole', '', '整张', `<img src="${esc(img)}" alt="" />`);
+        return;
+      }
+
+      const ratios = sheet.aims.map(a => a[2] / a[3]), ratio = Math.min(...ratios);
+      const spans = ratios.map(r => Math.round(r / ratio));   // setpos.gg has some extra wide pictures with two steps
+      const mapTop = col.lastElementChild.getBoundingClientRect().bottom;
+      let cols = 1;
+      if (paged) {
+        // Biggest tiles that show everything at once; if they get too small, wider ones that scroll
+        let tile = 0;
+        for (let c = spans.reduce((a, b) => a + b, 0); c >= 1; c--) {
+          let rows = 1, used = 0;
+          for (const s of spans) { const k = Math.min(s, c); if (used + k > c) { rows++; used = 0; } used += k; }
+          const size = Math.min((w - gap * (c - 1)) / c, (h - gap * (rows - 1)) / rows * ratio);
+          if (size > tile * 1.02) { cols = c; tile = size; }
+        }
+        if (tile < BOARD_MIN_AIM) { cols = Math.max(1, Math.floor((w - 16 + gap) / (BOARD_MIN_AIM + gap))); tile = w; }
+        area.style.setProperty('--cols', cols);
+        area.style.setProperty('--tile', Math.floor(tile) + 'px');
+        // The map shrinks a little if that keeps it in view below the list
+        col.style.setProperty('--tall', Math.max(200, col.getBoundingClientRect().bottom - mapTop - 36) + 'px');
+      }
+      area.innerHTML = sheet.aims.map((a, i) => link('board-panel', `--r:${ratios[i]};--span:${Math.min(spans[i], cols)}`, `瞄点 ${sheet.spawns ? sheet.spawns[i] : i + 1}`,
+        renderCrop(img, a) + (sheet.stands ? `<div class="board-side">${renderCrop(img, sheet.stands[i])}</div>` : ''))).join('');
+
+      const names = sheet.stands ? ['站位和落点'] : u.type === 'insta-smoke' ? ['你的出生点', '落点'] : ['站位'];
+      col.insertAdjacentHTML('beforeend', sheet.info.map((r, i) =>
+        link(`board-info ${sheet.stands ? 'last' : i ? 'last land' : ''}`, `--r:${r[2] / r[3]}`, names[i], names[i] + renderCrop(img, r))).join(''));
+    }
+
+    function boardHash() {
+      return `#board=${state.activeMap}-${board.side}${board.view === 'fixed' ? '' : '-' + board.view}`;
+    }
+
+    // What is on screen right now; a side without the chosen kind falls back to one that has something
     function getBoardView() {
       const map = getCurrentMap();
       const items = getBoardItems(map, board.side);
-      const view = board.view === 'insta' && items.insta.length ? 'insta' : 'fixed';
-      const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth > 1100);
+      const view = items[board.view].length ? board.view : Object.keys(BOARD_VIEWS).find(v => items[v].length) || 'fixed';
+      const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth >= 900);
       const size = getBoardPageSize();
-      const pages = !paged ? 1
-        : view === 'insta' ? items.insta.length
-        : Math.max(1, Math.ceil(items.fixed.length / size));
+      const pages = view !== 'fixed' ? items[view].length : paged ? Math.max(1, Math.ceil(items.fixed.length / size)) : 1;
       return { map, items, view, paged, size, pages };
     }
 
     function renderBoard() {
       const { map, items, view, paged, size, pages } = getBoardView();
-      const cur = view === 'insta' ? 'pick' : 'page';
+      const cur = view === 'fixed' ? 'page' : 'pick';
       // Window changed: stay on the page that holds the first tile seen before
       if (board.size && board.size !== size) board.page = Math.floor(board.page * board.size / size);
       board.size = size;
@@ -12545,7 +12881,7 @@
       document.title = `看板 · ${map.zh} ${board.side.toUpperCase()} · CS2 天梯手册`;
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
-      const viewBtn = (v, name, n) => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${n ? '' : 'disabled'}>${name} ${n}</button>`;
+      const viewBtn = v => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${items[v].length ? '' : 'disabled'}>${BOARD_VIEWS[v]} ${items[v].length}</button>`;
       const bar = `
         <div class="board-bar">
           ${MAPS.map((m, i) => `
@@ -12555,46 +12891,46 @@
           <div class="board-right">
             <span class="key" aria-hidden="true">Q</span>${sideBtn('t', 'T')}${sideBtn('ct', 'CT')}
             <span class="board-sep"></span>
-            <span class="key" aria-hidden="true">W</span>${viewBtn('fixed', '固定点位', items.fixed.length)}${viewBtn('insta', '开局快烟', items.insta.length)}
+            <span class="key" aria-hidden="true">W</span>${Object.keys(BOARD_VIEWS).map(viewBtn).join('')}
             <span class="board-sep"></span>
-            ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'insta' ? '下一张' : '下一页'} ${board[cur] + 1}/${pages}</button>` : ''}
+            ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'fixed' ? '下一页' : '下一张'} ${board[cur] + 1}/${pages}</button>` : ''}
             <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>退出</button>
           </div>
         </div>
       `;
 
+      const sheetItem = items[view][board.pick];   // for 合集 and 快烟
       let body = '';
-      if (view === 'insta' && paged) {
-        const u = items.insta[board.pick];
-        body = `
-          <div class="board-insta">
-            <div class="board-list">
-              ${items.insta.map((x, i) => `
-                <button class="board-pick ${i === board.pick ? 'on' : ''}" data-bpick="${i}" aria-pressed="${i === board.pick}">
-                  ${isFav(x.id) ? '<span class="board-star">★</span> ' : ''}${esc(getCardText(x).title)}
-                  ${x.spawns && x.spawns.length ? `<small>出生位 ${x.spawns.join(' · ')}</small>` : ''}
-                </button>`).join('')}
-            </div>
-            <a class="board-sheet" href="${esc(getImg(u))}" target="nade" aria-label="打开原图：${esc(getCardText(u).title)}">
-              <img class="board-whole" src="${esc(getImg(u))}" alt="${esc(getCardText(u).title)}" />
-            </a>
-          </div>
-        `;
-      } else {
-        const list = paged ? items.fixed.slice(board.page * size, (board.page + 1) * size) : items[view];
+      if (view === 'fixed') {
+        const list = paged ? items.fixed.slice(board.page * size, (board.page + 1) * size) : items.fixed;
         // Four or fewer with room to spare: stand picture beside the aim picture
         const wide = fitBoard(4, 2);
         const few = paged && list.length <= 4 && wide.cols === 2 && wide.spare >= 240 && wide.aim >= BOARD_MIN_AIM;
         const { cols, rows } = few ? wide : fitBoard(list.length);
-        body = `<div class="board-grid ${few ? 'few' : ''} ${view === 'insta' ? 'sheets' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
+        body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
+      } else {
+        const other = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
+        const swap = canSwapSource(sheetItem) ? `<button class="board-swap" data-bswap="${other}">没有你的出生点？换 ${other} 图（${getSpawns(sheetItem, other).length} 个）</button>` : '';
+        body = `
+          <div class="board-sheet">
+            <div class="board-col"><div class="board-list">${items[view].map(renderBoardPick).join('')}</div>${swap}</div>
+            <div class="board-panels"></div>
+          </div>
+        `;
       }
 
       const root = document.getElementById('boardRoot');
       root.innerHTML = bar + body;
+      if (view !== 'fixed') {
+        fillBoardSheet(sheetItem, paged);
+        root.querySelector('.board-pick.on').scrollIntoView({ block: 'nearest', inline: 'center' });
+        if (pages > 1) new Image().src = getImg(items[view][(board.pick + 1) % pages]);   // so the next one appears at once
+      }
       root.querySelectorAll('[data-bmap]').forEach(b => b.addEventListener('click', () => updateBoard({ map: b.dataset.bmap })));
       root.querySelectorAll('[data-bside]').forEach(b => b.addEventListener('click', () => updateBoard({ side: b.dataset.bside })));
       root.querySelectorAll('[data-bview]').forEach(b => b.addEventListener('click', () => updateBoard({ view: b.dataset.bview })));
       root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
+      root.querySelector('[data-bswap]')?.addEventListener('click', e => { cardSourceOverride[sheetItem.id] = e.currentTarget.dataset.bswap; renderBoard(); });
       root.querySelector('[data-bnext]')?.addEventListener('click', () => stepBoard(1));
       root.querySelector('[data-bexit]').addEventListener('click', exitBoard);
     }
@@ -12623,9 +12959,21 @@
 
     function stepBoard(dir) {
       const { view, pages } = getBoardView();
-      const cur = view === 'insta' ? 'pick' : 'page';
+      const cur = view === 'fixed' ? 'page' : 'pick';
       board[cur] = (board[cur] + dir + pages) % pages;
       renderBoard();
+      window.scrollTo({ top: 0 });
+    }
+
+    // Space first scrolls through a sheet that is taller than the window, then goes to the next one
+    function scrollBoardSheet(e) {
+      const panels = document.querySelector('.board-panels');
+      if (!panels) return false;
+      const paged = document.body.classList.contains('board-paged');
+      const box = paged ? panels : document.scrollingElement;
+      if (box.scrollTop + box.clientHeight >= box.scrollHeight - 8) return false;
+      if (paged) { e.preventDefault(); box.scrollBy({ top: box.clientHeight * 0.8, behavior: 'smooth' }); }
+      return true;   // otherwise the browser scrolls the page itself
     }
 
     function exitBoard() {
@@ -12639,20 +12987,20 @@
         updateBoard({ side: board.side === 't' ? 'ct' : 't' });
       } else if (e.code === 'KeyW') {
         const { view, items } = getBoardView();
-        if (items.insta.length) updateBoard({ view: view === 'insta' ? 'fixed' : 'insta' });
+        const views = Object.keys(BOARD_VIEWS).filter(v => items[v].length);
+        if (views.length > 1) updateBoard({ view: views[(views.indexOf(view) + 1) % views.length] });
       } else if (e.key === 'Escape') {
         exitBoard();
-      } else if (getBoardView().pages > 1) {   // otherwise leave these keys to normal scrolling
-        if (e.key === 'ArrowRight' || (e.key === ' ' && !document.activeElement?.closest('button, a'))) {
-          e.preventDefault(); stepBoard(1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault(); stepBoard(-1);
-        }
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') {
+        if (e.key === ' ' && (document.activeElement?.closest('button, a') || scrollBoardSheet(e))) return;
+        if (getBoardView().pages < 2) return;   // leave the key to normal scrolling
+        e.preventDefault();
+        stepBoard(e.key === 'ArrowLeft' ? -1 : 1);
       }
     }
 
     // =========================================================================
-    // URL STATE: #map=mirage&tab=smoke&side=t  |  #board=mirage-t[-insta]  |  #tactic=<id>
+    // URL STATE: #map=mirage&tab=smoke&side=t  |  #board=mirage-t[-multi|-insta]  |  #tactic=<id>
     // =========================================================================
     function listHash() {
       return `#map=${state.activeMap}&tab=${state.tab}&side=${state.side}`;
@@ -12665,8 +13013,8 @@
 
     function readHash() {
       const h = (window.location.hash || '').replace(/^#/, '');
-      const b = h.match(/^board=([a-z0-9]+)-(t|ct)(-insta)?$/);
-      if (b && MAPS.some(m => m.slug === b[1])) return { board: true, map: b[1], side: b[2], view: b[3] ? 'insta' : 'fixed' };
+      const b = h.match(/^board=([a-z0-9]+)-(t|ct)(?:-(multi|insta))?$/);
+      if (b && MAPS.some(m => m.slug === b[1])) return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed' };
       const p = new URLSearchParams(h);
       return {
         map: MAPS.some(m => m.slug === p.get('map')) ? p.get('map') : null,
