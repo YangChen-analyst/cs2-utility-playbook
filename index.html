@@ -452,10 +452,9 @@
 
     .radar-pin {
       position: absolute;
+      width: 22px;
+      height: 22px;
       transform: translate(-50%, -50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       z-index: 4;
       cursor: pointer;
       transition: transform 0.14s ease;
@@ -463,7 +462,7 @@
 
     .radar-pin:hover,
     .radar-pin.highlight {
-      transform: translate(-50%, -50%) scale(1.18);
+      transform: translate(-50%, -50%) scale(1.16);
       z-index: 20;
     }
 
@@ -488,17 +487,27 @@
     }
 
     .pin-label {
-      margin-top: 2px;
+      position: absolute;
       padding: 1px 6px;
       border-radius: 4px;
-      background: rgba(8, 12, 18, 0.88);
+      background: rgba(8, 12, 18, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
       font-size: 10.5px;
+      line-height: 1.35;
       font-weight: 600;
       white-space: nowrap;
       pointer-events: none;
     }
+
+    .pin-label.lbl-b  { top: 25px; left: 50%; transform: translateX(-50%); }
+    .pin-label.lbl-t  { bottom: 25px; left: 50%; transform: translateX(-50%); }
+    .pin-label.lbl-r  { left: 26px; top: 50%; transform: translateY(-50%); }
+    .pin-label.lbl-l  { right: 26px; top: 50%; transform: translateY(-50%); }
+    .pin-label.lbl-br { top: 23px; left: 16px; }
+    .pin-label.lbl-bl { top: 23px; right: 16px; }
+    .pin-label.lbl-tr { bottom: 23px; left: 16px; }
+    .pin-label.lbl-tl { bottom: 23px; right: 16px; }
 
     .pin-label.hide-idle { opacity: 0; transition: opacity 0.12s; }
     .radar-pin:hover .pin-label.hide-idle,
@@ -3986,6 +3995,60 @@
         },
         "nadesImg": "assets/nades/dust2__flash-bsite-tunnels-t.jpg",
         "nadesPage": "https://nades.ai/zh/dust2/flash/b-site-from-upper-tunnels"
+      },
+      {
+        "id": "dust2-t-he-middoors-xbox",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "opening",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "XBOX",
+        "zh": "T XBOX 炸中门烟 / 门后雷（原地左键）",
+        "shortLabel": "XBOX炸中门雷",
+        "en": "T Mid Doors HE (XBox)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "贴紧 XBOX 后墙角瞄绿帆布右上尖角原地左键直扔，直接炸散 CT 中门烟或重创门后近点架枪位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.455,
+          "y": 0.355
+        },
+        "nadesImg": "assets/nades/dust2__t-he-middoors-xbox.jpg",
+        "nadesPage": "https://csnades.gg/dust2/hegrenades/mid-doors-from-xbox"
+      },
+      {
+        "id": "dust2-t-he-short-lower",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B洞",
+          "中路",
+          "A小"
+        ],
+        "fromZone": "B洞下层",
+        "zh": "T B 洞下层炸 A 小楼梯雷（原地跳投）",
+        "shortLabel": "下B洞炸A小雷",
+        "en": "T Short Stairs HE (Lower Tunnels)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 洞下层出口右侧石墙角瞄 XBOX 绿帆布右上尖角原地跳投，反弹落 A 小楼梯中段消耗前压与架枪 CT。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.625,
+          "y": 0.365
+        },
+        "nadesImg": "assets/nades/dust2__t-he-short-lower.jpg",
+        "nadesPage": "https://csnades.gg/dust2/hegrenades/short-from-lower-tunnels"
       }
     ]
   },
@@ -4801,6 +4864,32 @@
         },
         "nadesImg": "assets/nades/anubis__flash-asite-boat-t.jpg",
         "nadesPage": "https://nades.ai/zh/anubis/flash/a-site-from-boat-jump-throw"
+      },
+      {
+        "id": "anubis-t-he-bpillar-ruins",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "B外废墟",
+        "zh": "T B 废墟炸 B 柱消耗雷（原地跳投）",
+        "shortLabel": "废墟炸B柱雷",
+        "en": "T B Pillar HE (Ruins)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 外废墟红砖墙角瞄双石柱正中间横梁原地跳投，直炸 B 包柱子主守 CT，配合打 B 爆弹消耗极稳。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.32,
+          "y": 0.515
+        },
+        "nadesImg": "assets/nades/anubis__t-he-bpillar-ruins.jpg",
+        "nadesPage": "https://csnades.gg/anubis/hegrenades/b-pillar-from-ruins"
       }
     ]
   },
@@ -5501,6 +5590,88 @@
         },
         "nadesImg": "assets/nades/mirage__flash-bsite-apps-t.jpg",
         "nadesPage": "https://nades.ai/zh/mirage/flash/b-site-from-b-apartments-crouch-throw"
+      },
+      {
+        "id": "mirage-ct-he-adefault-con",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "retake",
+        "zones": [
+          "拱门",
+          "A区"
+        ],
+        "fromZone": "拱门上段",
+        "zh": "CT 拱门上段炸 A 默认下包雷（原地左键）",
+        "shortLabel": "拱门炸默认雷",
+        "en": "CT A Default HE (Top Connector)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "拱门上段楼梯旁墙角瞄石梯矮墙左上尖角原地左键直扔，高伤炸断 A 包默认箱下包。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.545,
+          "y": 0.785
+        },
+        "nadesImg": "assets/nades/mirage__ct-he-adefault-con.jpg",
+        "nadesPage": "https://csnades.gg/mirage/hegrenades/default-from-top-connector"
+      },
+      {
+        "id": "mirage-ct-he-tetris-jungle",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "opening",
+        "zones": [
+          "拱门",
+          "A区"
+        ],
+        "fromZone": "Jungle",
+        "zh": "CT Jungle 炸俄罗斯方块雷（原地左键）",
+        "shortLabel": "炸俄罗斯方块雷",
+        "en": "CT Tetris HE (Jungle)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "Jungle 拱门内右角瞄前方砖墙立角与木梁交点原地左键直扔，不露大身位消耗 A1 出口俄罗斯方块架枪 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.625,
+          "y": 0.725
+        },
+        "nadesImg": "assets/nades/mirage__ct-he-tetris-jungle.jpg",
+        "nadesPage": "https://csnades.gg/mirage/hegrenades/tetris-from-jungle"
+      },
+      {
+        "id": "mirage-t-he-jungle-underpass",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "opening",
+        "zones": [
+          "下水道",
+          "中路",
+          "拱门"
+        ],
+        "fromZone": "下水道",
+        "zh": "T 下水道炸拱门 / Jungle 雷（原地跳投）",
+        "shortLabel": "下水炸拱门雷",
+        "en": "T Jungle HE (Underpass)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "下水道洞口楼梯拐角瞄红墙竖缝齐平石柱上沿原地跳投，控下水道后高伤消耗拱门与 Jungle 拐角 CT。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.455,
+          "y": 0.605
+        },
+        "nadesImg": "assets/nades/mirage__t-he-jungle-underpass.jpg",
+        "nadesPage": "https://csnades.gg/mirage/hegrenades/jungle-from-underpass"
       }
     ]
   },
@@ -5989,6 +6160,60 @@
         },
         "nadesImg": "assets/nades/inferno__molly-halfwall-ct.jpg",
         "nadesPage": "https://nades.ai/zh/inferno/molotov/half-wall-from-ct-ct"
+      },
+      {
+        "id": "inferno-ct-he-banana-bsite",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "opening",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "B警家通道",
+        "zh": "CT 警家门框炸香蕉道消耗雷（原地左键）",
+        "shortLabel": "炸香蕉道雷",
+        "en": "CT Banana HE (B Site)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 警家通道贴左木门框瞄粉墙右边缘阴影缝原地左键直扔，安全位越墙消耗抢香蕉道 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.47,
+          "y": 0.435
+        },
+        "nadesImg": "assets/nades/inferno__ct-he-banana-bsite.jpg",
+        "nadesPage": "https://tactician.it/nades/inferno/banana-he-from-b-site-e6272510"
+      },
+      {
+        "id": "inferno-t-he-firstorange-car",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "香蕉道车位",
+        "zh": "T 香蕉道车位炸 B 一箱雷（原地左键）",
+        "shortLabel": "车位炸一箱雷",
+        "en": "T First Orange HE (Car)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "抢下香蕉道车位贴木板墙角瞄屋檐白灯罩右边缘原地左键直扔，低暴露高伤消耗 B 包一箱主守 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.445,
+          "y": 0.255
+        },
+        "nadesImg": "assets/nades/inferno__t-he-firstorange-car.jpg",
+        "nadesPage": "https://csnades.gg/inferno/hegrenades/first-orange-from-car"
       }
     ]
   },
@@ -6494,6 +6719,32 @@
         },
         "nadesImg": "assets/nades/nuke__ct-flash-ramp-control.jpg",
         "nadesPage": "https://tactician.it/nades/nuke/control-flash-from-ramp-3481ce43"
+      },
+      {
+        "id": "nuke-t-he-tred-silo",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "opening",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "外场Silo下",
+        "zh": "T 外场黄线角炸红箱雷（原地左键）",
+        "shortLabel": "外场炸红箱雷",
+        "en": "T Red Box HE (Under Silo)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "外场 Silo 下黄色斜纹框角瞄蓝垃圾箱左上方屋顶钢梁角原地左键直扔，抢外场消耗红箱前压与架枪 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.515,
+          "y": 0.715
+        },
+        "nadesImg": "assets/nades/nuke__t-he-tred-silo.jpg",
+        "nadesPage": "https://csnades.gg/nuke/hegrenades/t-red-from-under-silo"
       }
     ]
   },
@@ -7094,6 +7345,33 @@
         },
         "nadesImg": "assets/nades/cache__flash-asite-along-t.jpg",
         "nadesPage": "https://nades.ai/zh/cache/flash/a-site-from-a-long-jump-throw-2"
+      },
+      {
+        "id": "cache-t-he-backsite-sunroom",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B区",
+          "B厅"
+        ],
+        "fromZone": "太阳房",
+        "zh": "T 太阳房炸 B 包后点雷（原地左键）",
+        "shortLabel": "炸B后点雷",
+        "en": "T B Backsite HE (Sun Room)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "太阳房绿铁窗右角瞄路灯杆左侧窗台底部竖框原地左键直扔，配 B 爆头火同步消耗 B 包后点木箱 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.325,
+          "y": 0.82
+        },
+        "nadesImg": "assets/nades/cache__t-he-backsite-sunroom.jpg",
+        "nadesPage": "https://csnades.gg/cache/hegrenades/backsite-from-sun-room"
       }
     ]
   },
@@ -7704,7 +7982,19 @@
       'overpass-molly-short-ct':        { title: '短管防 Rush 火', meta: 'B 桥掩体后 · 右键跳投',    desc: '安全烧断短管出口，拖延快推 B 区' },
       'overpass-ct-flash-monster-bsite':{ title: 'B 包反清怪物洞闪',meta: 'B 包走道栏杆 · 原地左键', desc: '纯左键直落怪物洞口，反抢怪物洞极稳' },
       'overpass-ct-flash-pipe-bsite':   { title: 'B 包反清短管闪', meta: 'B 包石柱后 · 原地跳投',    desc: '飞进短管全白水下推进 T，配短管火雷守 B' },
-      'overpass-ct-flash-asite-backa':  { title: '银行后回防 A 闪',meta: 'A 后银行角 · 原地跳投',    desc: '高爆覆盖 A 包与车头，不白警家回防队友' }
+      'overpass-ct-flash-asite-backa':  { title: '银行后回防 A 闪',meta: 'A 后银行角 · 原地跳投',    desc: '高爆覆盖 A 包与车头，不白警家回防队友' },
+
+      // V5.5 Pure-Static HE Expansion (Mirage/Inferno CT + 6 Maps T)
+      'mirage-ct-he-adefault-con':      { title: '拱门炸 A 默认雷', meta: '拱门楼梯角 · 原地左键',    desc: '纯左键越阶直炸 A 默认下包箱，安全打断下包' },
+      'mirage-ct-he-tetris-jungle':     { title: '炸俄罗斯方块雷',  meta: 'Jungle 门角 · 原地左键',   desc: '不露大身位直炸 A1 出口俄罗斯方块架枪 T' },
+      'mirage-t-he-jungle-underpass':   { title: '下水道炸拱门雷',  meta: '下水道洞角 · 原地跳投',    desc: '控下水道后高伤消耗拱门与 Jungle 拐角 CT' },
+      'inferno-ct-he-banana-bsite':     { title: '警家炸香蕉道雷',  meta: 'B 警家门框 · 原地左键',    desc: '安全位纯左键越墙消耗抢香蕉道前段 T' },
+      'inferno-t-he-firstorange-car':   { title: '车位炸 B 一箱雷', meta: '香蕉道车位 · 原地左键',    desc: '抢下香蕉道后低暴露直炸 B 包一箱主守 CT' },
+      'dust2-t-he-middoors-xbox':       { title: 'XBOX 炸中门雷',   meta: 'XBOX 墙角 · 原地左键',     desc: '纯左键炸散 CT 中门烟或重创门后架枪位' },
+      'dust2-t-he-short-lower':         { title: '下 B 洞炸 A 小雷',meta: 'B 洞下层角 · 原地跳投',    desc: '站定跳投反弹落 A 小楼梯，消耗前压架枪 CT' },
+      'anubis-t-he-bpillar-ruins':      { title: '废墟炸 B 柱雷',   meta: 'B 废墟墙角 · 原地跳投',    desc: '站定跳投直炸 B 柱旁主守 CT，配合打 B 爆弹' },
+      'cache-t-he-backsite-sunroom':    { title: '太阳房炸 B 后点雷',meta: '太阳房窗角 · 原地左键',   desc: '纯左键配 B 爆头火同步消耗 B 包后点木箱 CT' },
+      'nuke-t-he-tred-silo':            { title: '外场炸红箱雷',    meta: 'Silo 下黄线 · 原地左键',   desc: '抢外场纯左键消耗红箱前压与架枪 CT' }
     };
 
     const ZONE_AREA_MAP = {
@@ -11468,14 +11758,2513 @@
   }
 ];
 
+    // Dust II (S-tier main map) playbook data: 10 tactics (T 4+2, CT 2+2) + 12 playstyles (T 4+2, CT 4+2) + 8 quizzes (4+4) = 30 entries
+    const DUST2_TACTICS = [
+  {
+    "id": "d2-tac-t-mid-to-b",
+    "side": "t",
+    "style": "standard",
+    "title": "XBOX 烟 + 警家烟中路夹 B（3-2 标准夹击）",
+    "subtitle": "沙二 T 方最高胜率打法 · 切开中路双线包夹 B 包点",
+    "players": "双排最稳 / 单排可呼",
+    "timing": "长枪局开局或默认转中（1:50–0:55）",
+    "callout": "「我封 XBOX 和警家烟，中路三人穿中门夹 B，B 洞两个听我进门一起出洞！」",
+    "summary": "利用 XBOX 烟与警家过点烟彻底隔绝 A 小和警家狙击支援，由中路 3 人穿中门切入 B 门/狗洞、B1 洞内 2 人同步借高爆闪出洞，让 B 点 1–2 名 CT 同时面对前后夹击无法兼顾。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "中路道具/主攻（你）",
+        "task": "开局封 XBOX（好身位快烟，差身位匪家固定烟），摸到 XBOX 后蹲跳封警家过点烟并带头进中门。"
+      },
+      {
+        "badge": "2",
+        "name": "中路清点/补枪",
+        "task": "在 XBOX 背后给中门高爆闪或下 B 洞烧中门近点火，紧跟 1 号位穿中门清 B 门与狗洞。"
+      },
+      {
+        "badge": "3",
+        "name": "中路断后/下 B 洞",
+        "task": "先架 A 小防 CT 反清跳下，中路穿门后补进下 B 洞清背身或转 B 门补枪。"
+      },
+      {
+        "badge": "4",
+        "name": "B 洞首出破点",
+        "task": "前期在 B1 静音等中路烟落，中路穿中门瞬间借 5 号位 B 洞出口闪或天窗闪拉出清车位/平台。"
+      },
+      {
+        "badge": "5",
+        "name": "B 洞辅助/包匪",
+        "task": "扔 B 洞出口高爆闪或 B1 天窗闪掩护 4 号位出洞，进点后直接安全位下包。"
+      }
+    ],
+    "steps": [
+      "【1:52 封 XBOX】1 号位出匪家直接扔 XBOX 快烟（身位差则用匪家固定 XBOX 烟），切断中门大狙直架视线。",
+      "【1:40 进下 B 洞与控中】2/3 号位安全过中路进入下 B 洞或贴近 XBOX，确认无 A 小前压后 1 号位在 XBOX 蹲下跳投封警家过点烟。",
+      "【1:30 清中门穿入】2 号位下 B 洞烧中门近点火或 XBOX 扔中门闪，1/2/3 号位借闪穿过中门，优先清干净 B 门近点与狗洞位。",
+      "【1:22 双线同步夹 B】中路踩进 B 门外瞬间语音喊「进门了！」，B1 洞内 4/5 号位同步扔 B 洞高爆闪拉出，前后夹死包点 CT 完成下包。"
+    ],
+    "fallback": "若中门被 CT 重火雷拖死或警家烟没封住被大狙架死：切忌硬送中门，中路立刻借 XBOX 烟顺势上 A 小转打 A，B 洞留 1 人断回防即可。",
+    "utilities": [
+      "dust2-xbox",
+      "dust2-xbox-smokes-t",
+      "dust2-ct-mid-smokes-t",
+      "dust2-top-mid-flashes-t",
+      "dust2-close-mid-doors-molotovs-t",
+      "dust2-b-close-flashes-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              400,
+              895
+            ],
+            [
+              468,
+              700
+            ],
+            [
+              472,
+              540
+            ],
+            [
+              470,
+              405
+            ],
+            [
+              452,
+              330
+            ],
+            [
+              340,
+              240
+            ],
+            [
+              260,
+              215
+            ]
+          ],
+          "color": "t",
+          "label": "中路穿门夹B"
+        },
+        {
+          "pts": [
+            [
+              370,
+              890
+            ],
+            [
+              435,
+              680
+            ],
+            [
+              440,
+              500
+            ],
+            [
+              375,
+              425
+            ],
+            [
+              435,
+              360
+            ],
+            [
+              315,
+              250
+            ]
+          ],
+          "color": "t2",
+          "label": "下B洞补枪"
+        },
+        {
+          "pts": [
+            [
+              335,
+              895
+            ],
+            [
+              225,
+              760
+            ],
+            [
+              165,
+              580
+            ],
+            [
+              175,
+              430
+            ],
+            [
+              185,
+              290
+            ],
+            [
+              205,
+              195
+            ]
+          ],
+          "color": "alt",
+          "label": "B洞同步出"
+        }
+      ],
+      "utils": [
+        {
+          "x": 492,
+          "y": 412,
+          "type": "smoke",
+          "label": "XBOX烟"
+        },
+        {
+          "x": 548,
+          "y": 220,
+          "type": "smoke",
+          "label": "警家烟"
+        },
+        {
+          "x": 430,
+          "y": 328,
+          "type": "molotov",
+          "label": "中门火"
+        },
+        {
+          "x": 195,
+          "y": 248,
+          "type": "flash",
+          "label": "B洞闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 476,
+          "y": 518,
+          "side": "t",
+          "text": "1"
+        },
+        {
+          "x": 410,
+          "y": 445,
+          "side": "t",
+          "text": "2"
+        },
+        {
+          "x": 175,
+          "y": 445,
+          "side": "t",
+          "text": "4"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "bo3.gg Dust 2 T 方中路夹 B 战术指南",
+        "url": "https://bo3.gg/games/cs2/maps/dust2"
+      },
+      {
+        "label": "csnades.gg Dust 2 道具库",
+        "url": "https://csnades.gg/dust2"
+      }
+    ],
+    "adaptationNote": "结合常规 CS2 沙二中路夹 B 体系与本站已收录纯静态道具改编，简化为单双排 2 人即可主导执行的话术与节奏。"
+  },
+  {
+    "id": "d2-tac-t-long-control",
+    "side": "t",
+    "style": "standard",
+    "title": "开局闪烟抢 A 大控图 → 过点烟夹 A",
+    "subtitle": "好身位必抢地形 · 拿下蓝箱与大坑直接锁定 A 区主动权",
+    "players": "2–3 人抢 A 大 / 单排看身位喊",
+    "timing": "长枪局开局（1:55–1:10）",
+    "callout": "「我 A 大好身位！给颗过门闪一起抢蓝箱和大坑，拿完别急着冲，等过点烟和 A 小一起夹！」",
+    "summary": "A 大是沙二最具战略价值的边路。趁前排出生位直接用 A 大拐角烟 + A 门外高爆抢 A 大闪压制蓝箱与大坑，稳稳清下 A 大后再补蓝箱过点烟、配合 A 小队友夹击 A 平台。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 大 1 号位破点",
+        "task": "最前身位持枪冲 A 门，背闪贴墙拉出优先清蓝箱近点与大坑。"
+      },
+      {
+        "badge": "2",
+        "name": "A 大道具手（你）",
+        "task": "出匪家可扔 A 大拐角快烟，到 A 门外绿墙扔高爆抢 A 大闪（21% 高频闪），再进场补枪并负责蓝箱 A 大过点烟。"
+      },
+      {
+        "badge": "3",
+        "name": "A 大补枪/架大坑",
+        "task": "跟进补枪后帮 1 号位占住大坑，封过点烟后直架斜坡与平台掩护上包点。"
+      },
+      {
+        "badge": "4",
+        "name": "中路/A 小策应",
+        "task": "封 XBOX 后静摸 A 小，等 A 大过点烟落下后同步抛 A 小推进闪夹击 A 平台。"
+      },
+      {
+        "badge": "5",
+        "name": "B 洞外架前压",
+        "task": "防 CT 偷摸中路或 B 洞绕后，若 CT 重防 A 可在中期单摸进 B 牵制。"
+      }
+    ],
+    "steps": [
+      "【1:53 看身位】确认己方有 1–2 个靠右侧前排身位立即开麦喊抢 A 大；2 号位好身位可先丢 A 大拐角快烟挡掉 CT 大狙直架。",
+      "【1:46 闪光出 A 门】2 号位在 A 门外绿墙扔原地跳投高爆闪，1/3 号位背闪瞬间拉出 A 门清蓝箱、大坑与拐角。",
+      "【1:32 稳控大坑】占住大坑后切勿干拉过点送狙，听清 A 坡与警家动静，等 4 号位摸到 A 小楼梯就位。",
+      "【1:15 夹击打 A】2 号位贴蓝箱扔纯左键 A 大过点烟挡警家狙位，4 号位同步扔 A 小拐角推进闪拉平台，A 大与 A 小双线收割包点。"
+    ],
+    "fallback": "若 CT 开局交 A 大门快烟并双人反清闪重守 A 大：绝不混 A 门烟白给，全员退回 A 门外静听 5 秒，立刻转中路封 XBOX 提速 A 小或夹 B。",
+    "utilities": [
+      "dust2-long-corner",
+      "dust2-flash-along-outlong-t",
+      "dust2-smoke-longcross-blue-t",
+      "dust2-a-short-flashes-t",
+      "dust2-xbox-smokes-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              460,
+              895
+            ],
+            [
+              645,
+              785
+            ],
+            [
+              705,
+              625
+            ],
+            [
+              840,
+              560
+            ],
+            [
+              875,
+              420
+            ],
+            [
+              860,
+              260
+            ],
+            [
+              820,
+              180
+            ]
+          ],
+          "color": "t",
+          "label": "抢A大上坡"
+        },
+        {
+          "pts": [
+            [
+              435,
+              895
+            ],
+            [
+              610,
+              770
+            ],
+            [
+              725,
+              595
+            ],
+            [
+              885,
+              600
+            ]
+          ],
+          "color": "t2",
+          "label": "占大坑架枪"
+        },
+        {
+          "pts": [
+            [
+              410,
+              895
+            ],
+            [
+              475,
+              540
+            ],
+            [
+              505,
+              420
+            ],
+            [
+              635,
+              360
+            ],
+            [
+              665,
+              225
+            ],
+            [
+              770,
+              185
+            ]
+          ],
+          "color": "alt",
+          "label": "A小同步夹"
+        }
+      ],
+      "utils": [
+        {
+          "x": 838,
+          "y": 472,
+          "type": "smoke",
+          "label": "拐角烟"
+        },
+        {
+          "x": 805,
+          "y": 482,
+          "type": "flash",
+          "label": "抢A大闪"
+        },
+        {
+          "x": 782,
+          "y": 230,
+          "type": "smoke",
+          "label": "过点烟"
+        },
+        {
+          "x": 650,
+          "y": 318,
+          "type": "flash",
+          "label": "A小闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 760,
+          "y": 575,
+          "side": "t",
+          "text": "1"
+        },
+        {
+          "x": 695,
+          "y": 640,
+          "side": "t",
+          "text": "2"
+        },
+        {
+          "x": 635,
+          "y": 365,
+          "side": "t",
+          "text": "4"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "bo3.gg Dust 2 A 大控图指南",
+        "url": "https://bo3.gg/games/cs2/maps/dust2"
+      },
+      {
+        "label": "nades.ai Dust 2 道具统计",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ],
+    "adaptationNote": "将经典职业 3 人抢 A 大简化为天梯 2 人即可发动的纯静态闪烟版本，并强制强调「拿完大坑先停 10 秒等过点烟」以减少单排白给。"
+  },
+  {
+    "id": "d2-tac-t-short-exec",
+    "side": "t",
+    "style": "standard",
+    "title": "XBOX 烟 + A 小过点双烟提速打 A",
+    "subtitle": "绕开 A 大重防 · 炸清 A 小楼梯后高爆闪推平 A 平台",
+    "players": "单排极好用 / 3-2 或 4-1 推进",
+    "timing": "长枪局中期 / 经济领先局（1:35–0:45）",
+    "callout": "「别去 A 大送了，我封 XBOX 炸颗 A 小雷，三个人跟我上 A 小过点烟直接推平 A 平台！」",
+    "summary": "当 CT 喜欢重兵守 A 大或架狙时，用 XBOX 烟掩护上 A 小，先用下 B 洞雷消耗 A 小近点，再用 A 小过点烟/瀑布烟挡住警家与 A 坡火力，配 A 小高爆闪直接碾平 A 包点。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 小破点首拉",
+        "task": "借 XBOX 烟快速跳上 A 小，吃队友推进闪拉出清近角、鹅位与 A 平台。"
+      },
+      {
+        "badge": "2",
+        "name": "A 小核心道具手（你）",
+        "task": "先封 XBOX 烟（或下 B 洞炸 A 小雷），上 A 小后在铁门角封 A 小过点烟并丢 A 小拐角推进闪。"
+      },
+      {
+        "badge": "3",
+        "name": "A 小楼梯补烟/包匪",
+        "task": "可视情况补 A 小瀑布过点烟加强掩护，跟进补枪后直接贴箱下 A 小包。"
+      },
+      {
+        "badge": "4",
+        "name": "A 大牵制/骚扰",
+        "task": "在 A 门外造声音或扔假闪吸引 A 大 CT 留在原地，A 小开打后顺势偷上 A 坡抓侧身。"
+      },
+      {
+        "badge": "5",
+        "name": "中路/下 B 洞断后",
+        "task": "架死中门防 CT 前压抄 A 小屁股，确认包点拿下后回撤看中门回防。"
+      }
+    ],
+    "steps": [
+      "【1:45 封 XBOX 上小道】2 号位封 XBOX 烟（开局快烟或匪家固定点），1/2/3 号位安全跳过中路进入 A 小楼梯。",
+      "【1:32 消耗与架点】若对面习惯前压 A 小，先由下 B 洞扔一颗原地跳投炸 A 小楼梯雷逼退近点 CT，5 号位留中路防偷背身。",
+      "【1:22 过点烟 + 推进闪】2 号位贴 A 小铁门角扔 A 小过点烟挡警家与 A 坡，随后在拐角扔纯左键 A 小推进闪白掉平台与鹅位。",
+      "【1:16 拉出下包】1/2/3 号位抱团拉上平台清完鹅位与包点，立刻下 A 小包（露给 A 小守包），4 号位同步压 A 大收割回防。"
+    ],
+    "fallback": "若 A 小楼梯口吃到鹅位火且对面双架反清：立刻退回楼梯下方停火 5 秒，或顺着 XBOX 烟还在直接跳下中路改打中路夹 B。",
+    "utilities": [
+      "dust2-xbox-smokes-t",
+      "dust2-t-he-short-lower",
+      "dust2-a-short-boost-cross-t",
+      "dust2-a-short-waterfall-t",
+      "dust2-a-short-flashes-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              400,
+              895
+            ],
+            [
+              472,
+              540
+            ],
+            [
+              500,
+              415
+            ],
+            [
+              635,
+              360
+            ],
+            [
+              655,
+              220
+            ],
+            [
+              785,
+              175
+            ]
+          ],
+          "color": "t",
+          "label": "A小主推"
+        },
+        {
+          "pts": [
+            [
+              445,
+              895
+            ],
+            [
+              655,
+              760
+            ],
+            [
+              720,
+              580
+            ],
+            [
+              845,
+              480
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "A大牵制"
+        },
+        {
+          "pts": [
+            [
+              370,
+              890
+            ],
+            [
+              450,
+              550
+            ],
+            [
+              435,
+              435
+            ]
+          ],
+          "color": "t2",
+          "label": "断中门"
+        }
+      ],
+      "utils": [
+        {
+          "x": 492,
+          "y": 412,
+          "type": "smoke",
+          "label": "XBOX烟"
+        },
+        {
+          "x": 640,
+          "y": 374,
+          "type": "he",
+          "label": "炸A小雷"
+        },
+        {
+          "x": 692,
+          "y": 210,
+          "type": "smoke",
+          "label": "过点烟"
+        },
+        {
+          "x": 650,
+          "y": 318,
+          "type": "flash",
+          "label": "A小闪"
+        }
+      ],
+      "markers": [
+        {
+          "x": 635,
+          "y": 320,
+          "side": "t",
+          "text": "1"
+        },
+        {
+          "x": 618,
+          "y": 388,
+          "side": "t",
+          "text": "2"
+        },
+        {
+          "x": 725,
+          "y": 585,
+          "side": "t",
+          "text": "4"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "Refrag.gg Dust 2 A 小与中路控图要点",
+        "url": "https://refrag.gg"
+      },
+      {
+        "label": "csnades.gg Dust 2 道具库",
+        "url": "https://csnades.gg/dust2"
+      }
+    ],
+    "adaptationNote": "将下 B 洞炸 A 小纯静态雷纳入推进前消耗，专为天梯中低沟通环境下的抱团提速 A 小优化。"
+  },
+  {
+    "id": "d2-tac-t-b-exec",
+    "side": "t",
+    "style": "standard",
+    "title": "B 洞外一点 2 爆 + 天窗闪标准打 B",
+    "subtitle": "单人不动脚封齐 B 门与狗洞 · 配不白队友天窗闪稳进 B",
+    "players": "单排极强（一人包办全套核心烟闪）",
+    "timing": "长枪局 / 强起局（1:40–0:45）",
+    "callout": "「先别急着撞火！我洞外把 B 门和狗洞全封上，再给天窗高爆闪，闪爆一起冲 B！」",
+    "summary": "克服沙二单排「干冲 B 洞撞火白给」顽疾的标准爆弹。先用 10 秒骗出 CT 开局防 Rush 火，再由 1 人在 B 洞外墙角不动脚连封 B 狗洞窗口 + B 门，配 B1 天窗高爆闪与洞口闪同步拉出占点。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "B 洞外双烟道具手（你）",
+        "task": "在 B 洞外墙角用「一位多用」连扔 B 狗洞烟 + B 门烟，紧接着进 B1 补 B1 天窗进点闪。"
+      },
+      {
+        "badge": "2",
+        "name": "B1 首出破点",
+        "task": "在 B1 门口等开局防 Rush 火散完、双烟落位后，背天窗闪率先拉出清近左、车位与包点大箱。"
+      },
+      {
+        "badge": "3",
+        "name": "B1 补枪/拉白车",
+        "task": "紧跟 2 号位出洞拉向白车与平台，帮 2 号位补枪并架死 B 门烟边缘。"
+      },
+      {
+        "badge": "4",
+        "name": "B1 包匪/补烟",
+        "task": "带包进点，若中期 B 门烟快散可用 B1 纯左键补 B 门烟拖延 CT 回防。"
+      },
+      {
+        "badge": "5",
+        "name": "中路暗道断后/造声",
+        "task": "开局在暗道给中门烟或假动作牵制中路，听 B 点打响后在中路架死警家往 B 回防的背身。"
+      }
+    ],
+    "steps": [
+      "【1:48 骗道具】2/3 号位先在 B1 制造轻微脚步骗出 CT 开局防 Rush 火与手雷，绝不硬踩火出门。",
+      "【1:34 一位双爆】火快灭时，1 号位在 B 洞外墙角用「B 洞外一点 2 爆」连续原地跳投封住 B 狗洞窗口与 B 门，彻底切断 CT 回防视野。",
+      "【1:26 天窗高爆闪】1 号位快步入 B1 扔出原地跳投天窗闪（不白出洞队友），2/3/4 号位闪爆瞬间鱼贯拉出清空包点与白车。",
+      "【1:15 下包守后点】4 号位平台或大箱后下包，全员分散卡 B 洞、白车与 B 门烟边交叉，5 号位中路断警家回防。"
+    ],
+    "fallback": "若双烟刚落就听到 B 点 3 人交出重道具反清（如连闪+补洞口烟）：立刻留 1 人架 B1，其余 3 人顺势经下 B 洞转中路打空虚的 A 点。",
+    "utilities": [
+      "dust2-b-outside-2exec-t",
+      "dust2-flash-bsite-tunnels-t",
+      "dust2-b-close-flashes-t",
+      "dust2-b-doors-smokes-t",
+      "dust2-mid-doors-suicide-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              340,
+              895
+            ],
+            [
+              195,
+              760
+            ],
+            [
+              160,
+              620
+            ],
+            [
+              175,
+              455
+            ],
+            [
+              185,
+              290
+            ],
+            [
+              205,
+              160
+            ]
+          ],
+          "color": "t",
+          "label": "B洞爆弹主攻"
+        },
+        {
+          "pts": [
+            [
+              355,
+              895
+            ],
+            [
+              220,
+              750
+            ],
+            [
+              190,
+              560
+            ],
+            [
+              205,
+              430
+            ],
+            [
+              195,
+              285
+            ],
+            [
+              135,
+              210
+            ]
+          ],
+          "color": "t2",
+          "label": "拉白车补枪"
+        },
+        {
+          "pts": [
+            [
+              420,
+              895
+            ],
+            [
+              475,
+              700
+            ],
+            [
+              470,
+              535
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "中路断回防"
+        }
+      ],
+      "utils": [
+        {
+          "x": 250,
+          "y": 212,
+          "type": "smoke",
+          "label": "狗洞+B门双烟"
+        },
+        {
+          "x": 185,
+          "y": 212,
+          "type": "flash",
+          "label": "天窗闪"
+        },
+        {
+          "x": 462,
+          "y": 355,
+          "type": "smoke",
+          "label": "暗道中门烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 165,
+          "y": 655,
+          "side": "t",
+          "text": "1"
+        },
+        {
+          "x": 175,
+          "y": 385,
+          "side": "t",
+          "text": "2"
+        },
+        {
+          "x": 470,
+          "y": 540,
+          "side": "t",
+          "text": "5"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "nades.ai Dust 2 B 区爆弹与天窗闪统计",
+        "url": "https://nades.ai/zh/dust2"
+      },
+      {
+        "label": "csnades.gg Dust 2 B 洞道具",
+        "url": "https://csnades.gg/dust2"
+      }
+    ],
+    "adaptationNote": "围绕本站「B 洞外一点 2 爆」+「B1 天窗闪」纯静态组合设计，一人即可在单排撑起整套打 B 道具体系。"
+  },
+  {
+    "id": "d2-tac-t-unc-b-lurk-split",
+    "side": "t",
+    "style": "unconventional",
+    "title": "B 洞单摸烟静音渗 B + 中路佯攻转点",
+    "subtitle": "利用 B 洞单摸烟制造视野盲区 · 专门制裁爱提前回防 A 区的 CT",
+    "players": "单排 B 洞主玩者杀手锏 / 双排更稳",
+    "timing": "对手 B 点常单人主守且回防快（1:25–0:45）",
+    "callout": "「中路和 A 大多给道具声音假装打 A，我在 B 洞丢单摸烟静音摸进去偷人，拿到就喊全队转 B！」",
+    "summary": "前期让 3–4 名队友在 A 大/A 小大造声势逼走 B 区协防甚至单 B 主守，你在 B1 用纯左键扔出 B 洞近点或外围单摸烟遮住包点常规架枪线，静步贴烟边渗入抓 CT 切刀回防或拆位背身。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "B 洞单摸手（你）",
+        "task": "先在 B1 静音控信息，等队友 A 侧交火/丢烟后扔 B 洞近点或外围单摸烟，静步绕烟边清近点与平台。"
+      },
+      {
+        "badge": "2",
+        "name": "中路/A 小佯攻主控",
+        "task": "扔 XBOX 烟 + A 小推进闪制造重攻 A 点假象，吸引中路与 B 门 CT 往警家移动。"
+      },
+      {
+        "badge": "3",
+        "name": "A 大佯攻/带包策应",
+        "task": "A 门外给抢 A 大闪造声势但不轻易白给，收到 B 洞拿下信号后立刻带包经匪家/中路转 B。"
+      }
+    ],
+    "steps": [
+      "【1:40 前期静默】你在 B1 静步不暴露脚步，2/3 号位在 A 大与中路交 XBOX 烟、抢 A 大闪打默认拉扯。",
+      "【1:12 扔单摸烟】等 A 侧响起交火或 CT 交出反清道具后，在 B1 纯左键扔 B 洞近点单摸烟（防白车/大箱）或外围单摸烟（更深切开视野）。",
+      "【1:02 贴烟渗入】沿单摸烟未遮死的一侧静步拉出，优先检查洞口近左与车位，拿到 B 点首杀或确认空点立刻语音喊全队转 B。",
+      "【0:48 接包控点】队友转来后立即卡住 B 门与狗洞，用剩余道具拖时间稳稳拿分。"
+    ],
+    "fallback": "若扔出单摸烟瞬间遭到 B 点 2 名 CT 疯狂穿烟或补反清火：说明对面重 B 守死，立刻报「B 重防 2 人！」，让 A 侧队友顺势直接真打空虚的 A 点！",
+    "unconventional": {
+      "trigger": "连续 2 个回合发现对手打法偏向「1 人单守 B、A 侧一有声音 B 主守就往 B 门退」时启用。",
+      "cancel": "若 B 洞开局就被 CT 前压清掉，或你在 A 侧队友还没交道具前就已经暴露 B 洞脚步，立刻取消单摸改正常控图。",
+      "counter": "对手会在 B1 烟边提前架单向位或穿烟；出烟前务必先清近左死角，切勿直接持刀跳出烟雾。"
+    },
+    "utilities": [
+      "dust2-b-close-lurk-t",
+      "dust2-b-outer-lurk-t",
+      "dust2-b-close-flashes-t",
+      "dust2-xbox-smokes-t",
+      "dust2-flash-along-outlong-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              335,
+              895
+            ],
+            [
+              175,
+              620
+            ],
+            [
+              175,
+              430
+            ],
+            [
+              182,
+              275
+            ],
+            [
+              148,
+              220
+            ],
+            [
+              198,
+              155
+            ]
+          ],
+          "color": "t",
+          "label": "单摸烟渗B"
+        },
+        {
+          "pts": [
+            [
+              420,
+              895
+            ],
+            [
+              475,
+              535
+            ],
+            [
+              630,
+              360
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "中路/A小佯攻"
+        },
+        {
+          "pts": [
+            [
+              460,
+              895
+            ],
+            [
+              700,
+              620
+            ],
+            [
+              800,
+              520
+            ]
+          ],
+          "color": "fake",
+          "dashed": true,
+          "label": "A大造声"
+        }
+      ],
+      "utils": [
+        {
+          "x": 175,
+          "y": 272,
+          "type": "smoke",
+          "label": "B洞近点烟"
+        },
+        {
+          "x": 156,
+          "y": 215,
+          "type": "smoke",
+          "label": "外围单摸烟"
+        },
+        {
+          "x": 492,
+          "y": 412,
+          "type": "smoke",
+          "label": "XBOX佯攻"
+        }
+      ],
+      "markers": [
+        {
+          "x": 175,
+          "y": 385,
+          "side": "t",
+          "text": "1"
+        },
+        {
+          "x": 585,
+          "y": 390,
+          "side": "t",
+          "text": "2"
+        },
+        {
+          "x": 715,
+          "y": 595,
+          "side": "t",
+          "text": "3"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "nades.ai Dust 2 B 洞单摸烟点位",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ],
+    "adaptationNote": "围绕你常打的沙二 T 方 B 洞位置定制的单排偷点战术，核心在于「先听队友 A 侧动静再出烟」。"
+  },
+  {
+    "id": "d2-tac-t-unc-xbox-break",
+    "side": "t",
+    "style": "unconventional",
+    "title": "XBOX 炸中门烟 + 反闪强破中门提 B",
+    "subtitle": "CS2 炸烟机制实战 · 专破 CT「封中门烟就放松警惕」习惯",
+    "players": "双排中路爆破最爽",
+    "timing": "CT 爱在中门补烟单架或半起局（1:40–1:10）",
+    "callout": "「对面又封中门烟了！你在 XBOX 背后架枪，我直接雷炸散烟接反闪，一起双拉穿中门冲 B！」",
+    "summary": "利用 CS2 手雷炸散烟雾的机制，专门针对 CT 在中门补烟后放松直架或单人靠烟偷看的习惯。在 XBOX 用纯左键炸中门雷瞬间清空烟雾，紧接 XBOX 背后中门闪强行双拉撕穿中门直冲 B 门。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "XBOX 雷闪爆破手（你）",
+        "task": "贴 XBOX 墙角纯左键扔中门炸烟雷，雷出手后立刻切闪再给 XBOX 背后中门闪。"
+      },
+      {
+        "badge": "2",
+        "name": "中门双拉突破手",
+        "task": "站 XBOX 左侧提前预瞄中门缝与门后近点，烟雾炸散瞬间吃背闪秒抽门后 CT 并冲进 B 门。"
+      },
+      {
+        "badge": "3",
+        "name": "警家封烟/补枪",
+        "task": "紧跟进中门后看情况补警家过点烟或直架警家，掩护队友清 B 点。"
+      },
+      {
+        "badge": "4",
+        "name": "B1 同步接应",
+        "task": "听到中门炸雷瞬间马上准备好出洞，配合中路一波打崩 B 点。"
+      }
+    ],
+    "steps": [
+      "【1:42 就位】1/2 号位借开局暗道/匪家中门烟或 XBOX 烟贴近 XBOX，确认 CT 往中门补了防守烟或在中门架枪。",
+      "【1:32 炸烟开视野】1 号位贴 XBOX 墙角瞄绿帆布尖角纯左键扔出中门雷，直接炸散门缝烟雾并重创门后 CT。",
+      "【1:29 背闪双拉】烟散瞬间 1 号位原地左键扔 XBOX 背后闪，2 号位全速拉进中门收割残血/白屏敌人，随后直压 B 门。",
+      "【1:20 提速拿 B】3 号位封警家或架死警家方向，4 号位从 B1 洞口同步拉出，直接一波打崩 B 区防线。"
+    ],
+    "fallback": "若炸散烟雾瞬间发现中门后站着大狙+步枪 2 人架死：切勿硬冲，2 号位抽完一枪立刻缩回 XBOX 后，留人牵制并迅速转 A 小。",
+    "unconventional": {
+      "trigger": "对手 CT 连续在警家/中门给防守烟拖延，或者中路单防喜欢藏在中门近点听脚步时触发。",
+      "cancel": "若开局中路直接吃到 CT 14 箱炸中门雷 + 中路反清闪，先退暗道回血，取消硬破。",
+      "counter": "CT 可能在警家斜坡后架大狙等烟散反抽；2 号位拉出中门时先清近左门后、勿大身位直接暴露给警家斜坡。"
+    },
+    "utilities": [
+      "dust2-t-he-middoors-xbox",
+      "dust2-top-mid-flashes-t",
+      "dust2-ct-mid-smokes-t",
+      "dust2-close-mid-doors-molotovs-t",
+      "dust2-b-close-flashes-t"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              472,
+              520
+            ],
+            [
+              472,
+              412
+            ],
+            [
+              455,
+              330
+            ],
+            [
+              335,
+              235
+            ],
+            [
+              240,
+              195
+            ]
+          ],
+          "color": "t",
+          "label": "炸烟破中门"
+        },
+        {
+          "pts": [
+            [
+              450,
+              520
+            ],
+            [
+              450,
+              415
+            ],
+            [
+              468,
+              315
+            ],
+            [
+              535,
+              240
+            ]
+          ],
+          "color": "t2",
+          "label": "架警家掩护"
+        },
+        {
+          "pts": [
+            [
+              175,
+              450
+            ],
+            [
+              185,
+              285
+            ],
+            [
+              205,
+              185
+            ]
+          ],
+          "color": "alt",
+          "label": "B洞接应"
+        }
+      ],
+      "utils": [
+        {
+          "x": 462,
+          "y": 362,
+          "type": "he",
+          "label": "XBOX炸烟雷"
+        },
+        {
+          "x": 475,
+          "y": 482,
+          "type": "flash",
+          "label": "XBOX背后闪"
+        },
+        {
+          "x": 548,
+          "y": 220,
+          "type": "smoke",
+          "label": "警家烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 488,
+          "y": 438,
+          "side": "t",
+          "text": "1"
+        },
+        {
+          "x": 442,
+          "y": 432,
+          "side": "t",
+          "text": "2"
+        },
+        {
+          "x": 175,
+          "y": 415,
+          "side": "t",
+          "text": "4"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "csnades.gg Dust 2 XBOX 炸中门雷",
+        "url": "https://csnades.gg/dust2/hegrenades/mid-doors-from-xbox"
+      }
+    ],
+    "adaptationNote": "结合 CS2 炸烟视野机制与新增纯静态 XBOX 炸中门雷设计，双排中路极易打出出其不意的破口。"
+  },
+  {
+    "id": "d2-tac-ct-2long-default",
+    "side": "ct",
+    "style": "standard",
+    "title": "2A 大反抢控图 + 1A 小 + 1中 + 1B 标准防守",
+    "subtitle": "沙二 CT 教科书默认 · 抢下 A 大后立刻释放人力重防中路与 A 小",
+    "players": "天梯 CT 最稳万金油阵型",
+    "timing": "长枪局开局（1:55–1:25）",
+    "callout": "「开局两把枪抢 A 大！A 大过点给反清闪，拿完留一个人蹲大坑看门，另一个立刻回 A 小帮中路！」",
+    "summary": "沙二 CT 最核心的防守逻辑：只要开局两人用 A 大门快烟与反清 A 大拐角闪把 A 大抢下来，只需留 1 人在大坑/蓝箱守 A 门，就能把第 2 名 A 大队员解放回 A 小与警家，形成 1A大-2A小/中-2B 的铁桶防线。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 大首抢/蓝箱主枪",
+        "task": "好身位直冲 A 大拐角，吃 2 号位反清拐角闪直接对枪清 A 门，拿下后退大坑/蓝箱稳守。"
+      },
+      {
+        "badge": "2",
+        "name": "A 大辅助闪/回防位（你）",
+        "task": "开局过点墙纯左键扔反清 A 大拐角闪（29% 高频闪），帮 1 号位拿完 A 大后若无敌情立刻撤回警家/A 小。"
+      },
+      {
+        "badge": "3",
+        "name": "A 小/鹅位主守",
+        "task": "在鹅位备好原地跳投烧 A 小火，盯紧 XBOX 动静，防 T 趁 A 大交火偷摸 A 小。"
+      },
+      {
+        "badge": "4",
+        "name": "中门信息/机动位",
+        "task": "警家 14 箱开局扔中门雷消耗或侦查中路，视情况在中门/B 门间游走补位。"
+      },
+      {
+        "badge": "5",
+        "name": "B 区单人主守",
+        "task": "在 B 点白车/包点保命拖延，不轻易出洞对枪，听到中路夹 B 立刻喊 4 号位协防。"
+      }
+    ],
+    "steps": [
+      "【1:53 极速抢 A 大】好身位可先交 CT A 大门快烟拖慢 T 出门；2 号位在过点墙扔纯左键反清 A 大拐角闪，1 号位同步拉出清蓝箱与 A 门。",
+      "【1:44 中路同步信息】4 号位在警家 14 箱纯左键扔中门雷，同时看清 T 是否过中路或封 XBOX。",
+      "【1:36 收缩阵型】确认 A 门外清空无续推后，留 1 号位架死 A 门，2 号位立刻撤回 A 坡/警家准备支援 A 小或中门。",
+      "【1:10 道具拖延】A 小见人由 3 号位交鹅位火，A 包告急由 2 号位在警家交默认防下包火与回防闪稳住局势。"
+    ],
+    "fallback": "若开局抢 A 大阵亡 1 人丢掉控制权：剩下 1 人立刻退回 A 坡/电梯补一颗警家 A 大门烟拖延，绝不在蓝箱 1 打 3，呼叫队友保枪或重防 A 包点。",
+    "utilities": [
+      "dust2-long-doors",
+      "dust2-flash-longcorner-cross-ct",
+      "dust2-ct-long-doors-elevator",
+      "dust2-ct-molly-short-goose",
+      "dust2-mid-doors-hes-ct",
+      "dust2-ct-molly-asite-ctspawn"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              605,
+              225
+            ],
+            [
+              855,
+              235
+            ],
+            [
+              880,
+              445
+            ],
+            [
+              820,
+              520
+            ]
+          ],
+          "color": "ct",
+          "label": "抢A大"
+        },
+        {
+          "pts": [
+            [
+              820,
+              520
+            ],
+            [
+              860,
+              265
+            ],
+            [
+              665,
+              225
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "拿完撤回A小"
+        },
+        {
+          "pts": [
+            [
+              595,
+              215
+            ],
+            [
+              510,
+              290
+            ],
+            [
+              470,
+              345
+            ]
+          ],
+          "color": "ct2",
+          "label": "中门控信息"
+        },
+        {
+          "pts": [
+            [
+              580,
+              200
+            ],
+            [
+              340,
+              200
+            ],
+            [
+              215,
+              165
+            ]
+          ],
+          "color": "ct2",
+          "label": "主B保命"
+        }
+      ],
+      "utils": [
+        {
+          "x": 706,
+          "y": 572,
+          "type": "smoke",
+          "label": "A大门烟"
+        },
+        {
+          "x": 852,
+          "y": 452,
+          "type": "flash",
+          "label": "反清拐角闪"
+        },
+        {
+          "x": 670,
+          "y": 282,
+          "type": "molotov",
+          "label": "鹅位A小火"
+        },
+        {
+          "x": 466,
+          "y": 384,
+          "type": "he",
+          "label": "14箱中门雷"
+        }
+      ],
+      "markers": [
+        {
+          "x": 865,
+          "y": 495,
+          "side": "ct",
+          "text": "1"
+        },
+        {
+          "x": 845,
+          "y": 360,
+          "side": "ct",
+          "text": "2"
+        },
+        {
+          "x": 785,
+          "y": 115,
+          "side": "ct",
+          "text": "3"
+        },
+        {
+          "x": 510,
+          "y": 285,
+          "side": "ct",
+          "text": "4"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "bo3.gg Dust 2 CT 默认防守站位",
+        "url": "https://bo3.gg/games/cs2/maps/dust2"
+      },
+      {
+        "label": "nades.ai Dust 2 CT 道具统计",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ],
+    "adaptationNote": "整合 V5.4 新增的鹅位火与警家防下包火，打造最适合天梯单双排的 2A 大反抢转收缩防守模板。"
+  },
+  {
+    "id": "d2-tac-ct-mid-b-anchor",
+    "side": "ct",
+    "style": "standard",
+    "title": "放 A 大稳守 A 小 + 中门雷闪控中默认",
+    "subtitle": "克制 T 重抢 A 大 / 弱枪局最稳阵型 · 把战线拉进交叉火力区",
+    "players": "单排极稳（防队友开局去 A 大送首杀）",
+    "timing": "经济偏紧或对手 A 大枪法极硬时（1:55–0:40）",
+    "callout": "「这把别硬抢 A 大了！警家直接封 A 大门放他们进，我们 2 人重防 A 小和中门、2 人守 B，拖到后半段打回防！」",
+    "summary": "当对手每次开局 3 人爆闪强抢 A 大或己方枪械劣势时，主动用电梯/A 坡补 A 大门烟让出大坑，把防线收缩到 A 平台+鹅位+警家交叉，同时在中路用 14 箱雷与反清闪稳控中门，彻底锁死中路夹 B 与 A 小提速。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 平台/鹅位主防（你）",
+        "task": "先在电梯或 A 坡补 A 大门烟拖延，退回鹅位用鹅位火守 A 小、配警家队友交叉清 A 坡。"
+      },
+      {
+        "badge": "2",
+        "name": "警家/斜坡补防与回防道具",
+        "task": "架 A 大过点顺便看中门，备好警家烧 A 默认火与警家回防闪随时反打 A 包。"
+      },
+      {
+        "badge": "3",
+        "name": "中门/B 门游走控中",
+        "task": "开局 14 箱炸中门雷 + 中路反清闪遏制 T 抢中，重点防 T 穿中门夹 B。"
+      },
+      {
+        "badge": "4",
+        "name": "B 区主守",
+        "task": "稳守包点与白车，配合 3 号位守死 B 洞与 B 门。"
+      },
+      {
+        "badge": "5",
+        "name": "B 协防/机动补位",
+        "task": "前期在狗洞/B 门看中路或双架 B 洞，确认打 A 后第一时间从警家带道具回防。"
+      }
+    ],
+    "steps": [
+      "【1:50 战略放 A 大】1 号位在电梯位原地跳投封 A 大门烟拖延 T 节奏，全员不去大坑硬拼开局枪。",
+      "【1:44 控死中门】3 号位在警家 14 箱炸中门雷并视中路压力补中路墙角反清闪，确保 T 无法轻松白嫖中路。",
+      "【1:20 交叉消耗】T 上 A 小立刻交鹅位火，T 压 A 坡则由 1/2 号位在平台与警家形成上下交叉，逼迫 T 交完所有道具。",
+      "【0:45 道具回防】若被迫让出 A 包点，2 号位警家木门扔烧 A 默认火打断下包，等 3/5 号位回防到齐后同步交警家蹲投回防闪清点。"
+    ],
+    "fallback": "若 T 发现 A 大没人后 5 人直接抱团压 A 坡：1 号位在 A 平台切忌死架到底，退至警家斜坡保活，留全员 5v5 配警家火闪打回防胜率远高于各自送掉。",
+    "utilities": [
+      "dust2-ct-long-doors-elevator",
+      "dust2-ct-long-doors-aboost",
+      "dust2-ct-molly-short-goose",
+      "dust2-mid-doors-hes-ct",
+      "dust2-mid-flashes-ct",
+      "dust2-ct-molly-asite-ctspawn",
+      "dust2-flash-aretake-ctspawn-ct"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              605,
+              225
+            ],
+            [
+              720,
+              225
+            ],
+            [
+              815,
+              115
+            ]
+          ],
+          "color": "ct",
+          "label": "放A大守鹅位"
+        },
+        {
+          "pts": [
+            [
+              600,
+              225
+            ],
+            [
+              640,
+              245
+            ]
+          ],
+          "color": "ct2",
+          "label": "警家架过点"
+        },
+        {
+          "pts": [
+            [
+              580,
+              210
+            ],
+            [
+              495,
+              295
+            ],
+            [
+              462,
+              345
+            ]
+          ],
+          "color": "ct2",
+          "label": "雷闪控中门"
+        },
+        {
+          "pts": [
+            [
+              335,
+              215
+            ],
+            [
+              565,
+              215
+            ],
+            [
+              750,
+              210
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "警家道具回防"
+        }
+      ],
+      "utils": [
+        {
+          "x": 706,
+          "y": 560,
+          "type": "smoke",
+          "label": "电梯A大门烟"
+        },
+        {
+          "x": 670,
+          "y": 282,
+          "type": "molotov",
+          "label": "鹅位火"
+        },
+        {
+          "x": 462,
+          "y": 442,
+          "type": "flash",
+          "label": "中路反清闪"
+        },
+        {
+          "x": 790,
+          "y": 195,
+          "type": "molotov",
+          "label": "警家防下包火"
+        }
+      ],
+      "markers": [
+        {
+          "x": 815,
+          "y": 105,
+          "side": "ct",
+          "text": "1"
+        },
+        {
+          "x": 635,
+          "y": 225,
+          "side": "ct",
+          "text": "2"
+        },
+        {
+          "x": 495,
+          "y": 285,
+          "side": "ct",
+          "text": "3"
+        },
+        {
+          "x": 215,
+          "y": 150,
+          "side": "ct",
+          "text": "4"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "bo3.gg Dust 2 CT 防守思路",
+        "url": "https://bo3.gg/games/cs2/maps/dust2"
+      },
+      {
+        "label": "csnades.gg Dust 2 CT 道具",
+        "url": "https://csnades.gg/dust2"
+      }
+    ],
+    "adaptationNote": "针对天梯最常见的「队友开局 A 大连送」痛点设计，用纯静态电梯烟+鹅位火+警家回防火闪把防守稳下来。"
+  },
+  {
+    "id": "d2-tac-ct-unc-3long-aggro",
+    "side": "ct",
+    "style": "unconventional",
+    "title": "开局 3 人双闪强抢 A 大压穿 A 门",
+    "subtitle": "重拳惩罚 T 开局单人摸 A 大或盲冲 A 门 · 10 秒拿满半张图信息",
+    "players": "3 人联动（开局冻结时间一句话即可组织）",
+    "timing": "对手连续抢 A 大得手或长枪反打节奏局（1:55–1:38）",
+    "callout": "「这把三个人直接抢 A 大！前面俩只管背闪大拉，我过点连给两颗反清闪，打完留一个其余立刻撤！」",
+    "summary": "在 T 习惯 1–2 人抢 A 大时，CT 直接派 3 人在 1:52 同步压进 A 大，由第 3 人在过点墙连丢两颗反清拐角闪白光出 A 门的 T，3 人交叉火力强行吃掉蓝箱与 A 门，拿完控图立刻撤回 2 人重防中路/B 区。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "A 大首拉贴近点",
+        "task": "最前身位直冲蓝箱/A 门左角，吃第 1 颗反清闪贴近打近身火力。"
+      },
+      {
+        "badge": "2",
+        "name": "A 大二号拉大坑",
+        "task": "紧跟 1 号位拉大坑方向架 A 门右侧，吃第 2 颗闪直接压进 A 门清人。"
+      },
+      {
+        "badge": "3",
+        "name": "A 大连闪手（你）",
+        "task": "过点墙纯左键连扔 2 颗反清拐角闪，随后顺手补枪并立刻在 1:38 撤回 A 小/警家。"
+      },
+      {
+        "badge": "4",
+        "name": "中路/A 小单卡信息",
+        "task": "在 A 小/中门听脚步不交火，确认 T 是否趁机快提 B 或 A 小，及时报点。"
+      },
+      {
+        "badge": "5",
+        "name": "B 区重道具拖延",
+        "task": "开局备好 B 洞防 Rush 道具，一旦 3A 大扑空立刻全力拖时间等队友极速回防。"
+      }
+    ],
+    "steps": [
+      "【1:55 冻结时间呼应】确认有 2 个靠 A 大身位立刻喊 3 抢 A 大，让 B 点队友准备保命拖延。",
+      "【1:49 第 1 闪】3 号位到达过点墙立刻扔第 1 颗纯左键反清拐角闪，1/2 号位背闪抢占蓝箱与大坑入口。",
+      "【1:46 第 2 闪压门】3 号位紧接着再丢第 2 颗反清闪白掉 T 补枪位，1/2 号位交叉清空 A 门内，甚至可直看匪家外圈。",
+      "【1:38 极速收缩】无论是否拿到击杀，只要确认 A 门清空，2/3 号位立刻刀跑撤回警家/A 小，只留 1 号位在 A 门外/大坑断死 T 绕后。"
+    ],
+    "fallback": "若 3 人扑空（A 大一人没有）：绝不能 3 个人傻站在 A 门外慢慢摸匪家！留 1 号位快速摸匪家拿背身信息，2/3 号位立刻切刀全速经警家驰援 B 区与中路。",
+    "unconventional": {
+      "trigger": "对手连续 2–3 把用 2 人慢抢 A 大得手，或敌方习惯留 1 人在 A 门外单独架枪时效果极佳。",
+      "cancel": "若己方 3 人开局出生全在偏 B 侧（最差 A 大身位），直接取消强抢改常规放 A 大。",
+      "counter": "T 方会在 A 门外躲反闪或双架预瞄；3 号位必须在第 1 颗闪后间隔 2 秒再扔第 2 颗，且 1/2 号位必须交叉站位防被一穿二。"
+    },
+    "utilities": [
+      "dust2-flash-longcorner-cross-ct",
+      "dust2-ct-long-doors-aboost",
+      "dust2-ct-molly-short-goose"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              615,
+              225
+            ],
+            [
+              855,
+              240
+            ],
+            [
+              875,
+              465
+            ],
+            [
+              755,
+              575
+            ],
+            [
+              700,
+              625
+            ]
+          ],
+          "color": "ct",
+          "label": "3人双闪压A门"
+        },
+        {
+          "pts": [
+            [
+              860,
+              440
+            ],
+            [
+              860,
+              245
+            ],
+            [
+              635,
+              220
+            ],
+            [
+              420,
+              200
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "扑空2人速撤"
+        },
+        {
+          "pts": [
+            [
+              580,
+              200
+            ],
+            [
+              340,
+              200
+            ],
+            [
+              215,
+              165
+            ]
+          ],
+          "color": "ct2",
+          "label": "单B拖延"
+        }
+      ],
+      "utils": [
+        {
+          "x": 845,
+          "y": 455,
+          "type": "flash",
+          "label": "双反清拐角闪"
+        },
+        {
+          "x": 706,
+          "y": 565,
+          "type": "smoke",
+          "label": "退守补烟"
+        }
+      ],
+      "markers": [
+        {
+          "x": 790,
+          "y": 530,
+          "side": "ct",
+          "text": "1"
+        },
+        {
+          "x": 875,
+          "y": 555,
+          "side": "ct",
+          "text": "2"
+        },
+        {
+          "x": 852,
+          "y": 380,
+          "side": "ct",
+          "text": "3"
+        },
+        {
+          "x": 215,
+          "y": 150,
+          "side": "ct",
+          "text": "5"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "nades.ai Dust 2 CT 反清 A 大拐角闪（29%）",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ],
+    "adaptationNote": "基于沙二 CT 29% 极高频率的反清拐角闪拓展为 3 人节奏反打，重点写明「扑空后 2 人立即刀跑回防」防止被 T 提速打空 B。"
+  },
+  {
+    "id": "d2-tac-ct-unc-mid-lower-push",
+    "side": "ct",
+    "style": "unconventional",
+    "title": "中门反清闪双拉压下 B 洞清中路",
+    "subtitle": "主动出击撕碎 T 默认 · 一波清掉中路与下 B 洞直接锁死 B 侧",
+    "players": "双排中门+B 门极佳",
+    "timing": "对手爱打慢速默认或中路夹 B（1:42–1:15）",
+    "callout": "「对面每把都慢控中路！我去中门墙角给反清闪，你穿门直接压下 B 洞，清完 B 区空了全去重 A！」",
+    "summary": "当 T 习惯慢控 B 洞与暗道、把中路留给 1 个人慢慢架时，CT 两人配合：1 人在 CT 中门外墙纯左键扔出中路反清闪，另 1 人同步压出中门冲进下 B 洞，强行抓掉控中/摸洞 T，一举清空整个中路与 B 洞信息。",
+    "roles": [
+      {
+        "badge": "1",
+        "name": "中门闪光辅助（你）",
+        "task": "先在警家 14 箱炸中门雷试探或直接到中门外墙扔纯左键中路反清闪，随后在门缝补枪架 XBOX。"
+      },
+      {
+        "badge": "2",
+        "name": "下 B 洞突击位",
+        "task": "贴中门左沿，闪爆瞬间大拉出中门直接清下 B 洞楼梯，拿完信息退回或继续偷 B1 洞口背身。"
+      },
+      {
+        "badge": "3",
+        "name": "B 区呼应位",
+        "task": "在 B1 洞口静听，确认 2 号位安全进入下 B 洞后立刻准备两面夹清 B 洞或回防 A 点。"
+      }
+    ],
+    "steps": [
+      "【1:44 确认无快攻】开局先听 8 秒确认 T 没有直接扔 XBOX 快烟提速中路，也没有快冲 B 洞。",
+      "【1:36 雷闪起手】1 号位站在 CT 中门外墙纯左键扔中路反清闪（白掉中路、XBOX 后与下 B 洞口），2 号位紧贴门边准备拉出。",
+      "【1:34 压进下 B 洞】闪爆瞬间 2 号位优先清下 B 洞入口，1 号位同步探头帮架 XBOX 与暗道，形成 2 打 1 偷人。",
+      "【1:22 信息变现】若下 B 洞与 B1 全空，立刻语音喊「B 洞全空、大概率重 A！」，B 点留 1 人、其余 4 人极速重防 A 小与 A 大。"
+    ],
+    "fallback": "若中路反清闪扔出前 T 已经把 XBOX 烟与警家烟双双封齐：切勿硬穿门送头，立刻取消前压，退回 B 门与警家等 T 进门打交叉。",
+    "unconventional": {
+      "trigger": "T 方连续 2 个回合采取慢默认控 B 洞/暗道、直到 1:10 以后才动身进攻时，前压下 B 洞收益极高。",
+      "cancel": "一旦开局 1:48 前看到 XBOX 烟落地或听到暗道大狙开枪直架中门，立即取消前压。",
+      "counter": "T 方可能在暗道架大狙专抓中门前压；2 号位拉出中门务必先往左侧贴墙进下 B 洞，不要站在中门正中间对枪。"
+    },
+    "utilities": [
+      "dust2-mid-flashes-ct",
+      "dust2-mid-doors-hes-ct",
+      "dust2-ct-molly-short-goose"
+    ],
+    "radar": {
+      "routes": [
+        {
+          "pts": [
+            [
+              540,
+              240
+            ],
+            [
+              472,
+              345
+            ],
+            [
+              442,
+              412
+            ],
+            [
+              372,
+              425
+            ],
+            [
+              275,
+              445
+            ]
+          ],
+          "color": "ct",
+          "label": "反闪压下B洞"
+        },
+        {
+          "pts": [
+            [
+              510,
+              290
+            ],
+            [
+              478,
+              360
+            ]
+          ],
+          "color": "ct2",
+          "label": "门缝架XBOX"
+        },
+        {
+          "pts": [
+            [
+              210,
+              185
+            ],
+            [
+              185,
+              310
+            ],
+            [
+              185,
+              420
+            ]
+          ],
+          "color": "alt",
+          "dashed": true,
+          "label": "B洞双面夹"
+        }
+      ],
+      "utils": [
+        {
+          "x": 462,
+          "y": 442,
+          "type": "flash",
+          "label": "中路反清闪"
+        },
+        {
+          "x": 466,
+          "y": 384,
+          "type": "he",
+          "label": "14箱中门雷"
+        }
+      ],
+      "markers": [
+        {
+          "x": 495,
+          "y": 318,
+          "side": "ct",
+          "text": "1"
+        },
+        {
+          "x": 438,
+          "y": 415,
+          "side": "ct",
+          "text": "2"
+        },
+        {
+          "x": 195,
+          "y": 245,
+          "side": "ct",
+          "text": "3"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "label": "tactician.it Dust 2 CT 中路反清闪",
+        "url": "https://tactician.it/nades/dust-2/mid-flash-e57fa6cb"
+      }
+    ],
+    "adaptationNote": "围绕本站已升级的纯静态 CT 中路墙角反清闪设计，将中门前压细化到「贴左侧墙进下 B 洞避暗道狙」的实操细节。"
+  }
+];
+    const DUST2_PLAYSTYLES = [
+  {
+    "id": "d2-play-t-std-mid-control",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "T 中路开局标准控图（XBOX/中门烟 + 背后闪 + 炸门雷）",
+    "choice": "好身位直接封 XBOX 或中门快烟，身位差则用暗道木箱纯左键中门烟或匪家固定 XBOX 烟；贴到 XBOX 后根据敌情用纯左键中门雷消耗门后，或扔 XBOX 背后闪配合队友压中门/上 A 小。",
+    "info": "开局先看中门缝有没有 CT 往 B 过点人数（1 个还是 2 个），再听 CT 是否往中门交 14 箱炸烟雷或反清闪，判断中路防守投入。",
+    "risk": "中路最容易被暗道大狙穿门抽死、或在 XBOX 拿道具时被 A 小前压 CT 跳下来直接打侧身。",
+    "retreat": "没确认 A 小安全前绝不在 XBOX 空旷处切道具；吃中路反清闪立刻缩回 XBOX 后或退进下 B 洞掩体，绝不盲目干拉中门。",
+    "utilities": [
+      "dust2-xbox",
+      "dust2-xbox-smokes-t",
+      "dust2-mid-doors-suicide-t",
+      "dust2-t-he-middoors-xbox",
+      "dust2-top-mid-flashes-t"
+    ],
+    "sourceNote": "贴合你的沙二 T 方「中路」常打位，全部使用纯静态固定点与快烟组合。",
+    "sources": [
+      {
+        "label": "csnades.gg Dust 2 中路道具",
+        "url": "https://csnades.gg/dust2"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-t-std-b-tunnels",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · B洞",
+    "zone": "B洞",
+    "myCore": true,
+    "title": "T B 洞与下 B 洞联动控图（炸 A 小雷 + 烧中门火）",
+    "choice": "开局控住 B1 洞口防 CT 前压后，顺势摸入下 B 洞：队友要上 A 小就用下 B 洞原地跳投炸 A 小楼梯雷消耗，队友要夹 B 就用下 B 洞原地左右键烧清中门近角藏人。",
+    "info": "在 B1 听清 CT 是否往 B 洞交开局火、白车有没有拆枪/切道具声；在下 B 洞听 A 小楼梯有没有 CT 跳下或前压脚步。",
+    "risk": "下 B 洞口极容易在扔道具时被中门穿出来的 CT 或 A 小直架大狙打死，必须先确认 XBOX 烟或队友帮架中门。",
+    "retreat": "听到中门反清闪飞出立刻背身退回 B1 楼梯拐角，利用楼梯高低差反架前压 CT，不要在平坦的下 B 洞通道硬拼。",
+    "utilities": [
+      "dust2-t-he-short-lower",
+      "dust2-close-mid-doors-molotovs-t",
+      "dust2-b-close-flashes-t",
+      "dust2-ct-mid-smokes-t"
+    ],
+    "sourceNote": "贴合你的沙二 T 方「B 洞」常打位，串联 B1、下 B 洞与中路三条线。",
+    "sources": [
+      {
+        "label": "csnades.gg Dust 2 下 B 洞炸 A 小雷",
+        "url": "https://csnades.gg/dust2/hegrenades/short-from-lower-tunnels"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-t-std-b-lurk",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · B洞",
+    "zone": "B洞",
+    "myCore": true,
+    "title": "T B 洞标准破点与双烟爆弹主导",
+    "choice": "单排打 B 千万别带头盲撞洞口火：先在洞口骗 8 秒道具，随后退到 B 洞外墙角用「一点 2 爆」不动脚封齐 B 狗洞 + B 门，再进 B1 丢天窗闪或洞口闪带队一波出洞。",
+    "info": "数清 CT 在 B 洞交了几颗火和闪；如果 CT 刚交完烟又交火，说明他手头道具见底，正是双烟天窗闪提速的最佳时机。",
+    "risk": "在 B 洞外墙角切烟时最怕队友全冲进 B1 卡死洞口或被 CT 从下 B 洞前压偷背身。",
+    "retreat": "天窗闪爆出后如果前排两人瞬间被交叉打掉，切勿葫芦娃一个个钻出洞送人头，马上后撤保枪或转中路。",
+    "utilities": [
+      "dust2-b-outside-2exec-t",
+      "dust2-flash-bsite-tunnels-t",
+      "dust2-b-close-flashes-t",
+      "dust2-b-doors-smokes-t"
+    ],
+    "sourceNote": "围绕本站「B 洞外一点 2 爆」+「B1 天窗闪」构建的单排打 B 标准节奏。",
+    "sources": [
+      {
+        "label": "nades.ai Dust 2 B1 天窗进点闪（4.1%）",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-t-std-short-entry",
+    "side": "t",
+    "style": "standard",
+    "role": "T 步枪 · A小",
+    "zone": "A小",
+    "myCore": false,
+    "title": "T A 小楼梯推进与过点双烟上平台",
+    "choice": "借 XBOX 烟安全上 A 小，到达铁门角先用左右键同时扔封出 A 小过点烟（或楼梯左键瀑布烟）挡住警家与 A 坡，紧接 A 小拐角纯左键推进闪拉出清鹅位与包点。",
+    "info": "上楼梯前先静听 A 小拐角有没有 CT 蹲近点，同时听鹅位有没有烧楼梯火的声音；若鹅位交了火，说明平台至少有 1 名 CT 坐镇。",
+    "risk": "A 小最常见的死法是「没封过点烟直接上平台，被警家斜坡大狙或 A 坡交叉秒抽」，或者吃鹅位火硬踩掉半血。",
+    "retreat": "楼梯口吃火先退回台阶下沿等火灭，切忌强踩进火堆对枪；如果警家/A 包双人架死且无烟，可顺 XBOX 烟未散直接撤回中路转 B。",
+    "utilities": [
+      "dust2-a-short-boost-cross-t",
+      "dust2-a-short-waterfall-t",
+      "dust2-a-short-flashes-t",
+      "dust2-xbox-smokes-t"
+    ],
+    "sourceNote": "沙二 T 方 A 小经典双烟破点流程，全程免 W 跑跳。",
+    "sources": [
+      {
+        "label": "bo3.gg Dust 2 A 小推进指南",
+        "url": "https://bo3.gg/games/cs2/maps/dust2"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-t-unc-mid-he-break",
+    "side": "t",
+    "style": "unconventional",
+    "role": "T 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "T 中路 XBOX 炸中门烟偷穿门（制裁单架烟边 CT）",
+    "choice": "看到 CT 在中门补了防守烟，不要傻等 18 秒散烟：贴 XBOX 墙角纯左键扔中门雷直接把烟炸散，秒切主枪或补一颗 XBOX 背后闪，趁 CT 没反应过来直接穿门抓背身直奔 B 门。",
+    "info": "看 CT 补中门烟后是否听到 B 门脚步撤走，或者门后只剩 1 个人在贴烟偷听。",
+    "risk": "如果警家斜坡后还蹲着一把大狙直架烟散瞬间，盲目大拉穿门会被一枪带走。",
+    "retreat": "炸烟后先小身位晃看警家方向，发现有大狙红光立刻缩回 XBOX 后改扔警家烟，绝不拿步枪和警家大狙硬对。",
+    "unconventional": {
+      "trigger": "CT 中路习惯补中门烟拖延且未在警家架大狙时效果极佳。",
+      "cancel": "听到警家大狙开镜声或 2 人在中门交叉架烟时立刻取消穿门。",
+      "counter": "CT 可能预判你炸烟提前在门后背闪反拉；炸雷后务必先瞄门后近角再看警家。"
+    },
+    "utilities": [
+      "dust2-t-he-middoors-xbox",
+      "dust2-top-mid-flashes-t",
+      "dust2-ct-mid-smokes-t"
+    ],
+    "sourceNote": "结合 CS2 炸烟机制与新增纯静态 XBOX 炸中门雷定制的中路破局招数。",
+    "sources": [
+      {
+        "label": "csnades.gg Dust 2 XBOX 炸中门雷",
+        "url": "https://csnades.gg/dust2/hegrenades/mid-doors-from-xbox"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-t-unc-b-late-lurk",
+    "side": "t",
+    "style": "unconventional",
+    "role": "T 步枪 · B洞",
+    "zone": "B洞",
+    "myCore": true,
+    "title": "T B 洞延迟单摸烟抓回防（队友真打 A 时的杀招）",
+    "choice": "队友 4 人准备打 A 时你单人静步卡在 B1 不出声、不交道具；等 A 点响起激烈交火 3 秒后，扔一颗 B 洞近点单摸烟静步摸出清 B 点，专门抓主 B 切刀往警家回防的背身或直接断死回防线。",
+    "info": "听到 B 包点内急促脚步往 B 门/狗洞跑就是最佳摸出信号；若洞口仍传来切道具或拉栓声，说明主 B 没走，先稳住别急。",
+    "risk": "单排最怕「队友在 A 还没开打你就提前在 B 洞交火送掉」，或者 A 点队友已经死光你还缩在 B1 没动静。",
+    "retreat": "摸进 B 点拿到 1 个回防背身或占下空点即可，若 A 点已顺利下包立刻卡死 B 门/狗洞拖时间，绝不贪心盲冲警家送残局。",
+    "unconventional": {
+      "trigger": "对手主 B 喜欢一听到 A 大/A 小交火就秒切刀往警家回防时，每局都能抓到致命背身。",
+      "cancel": "若 A 点队友刚出门就被瞬秒 2 人陷入 3v5，立刻取消慢摸，要么快速强偷 B 要么保枪。",
+      "counter": "老练的主 B 会在听到 A 声后先在白车多架 5 秒防单摸；出洞时务必用单摸烟遮白车或先清近点再提速。"
+    },
+    "utilities": [
+      "dust2-b-close-lurk-t",
+      "dust2-b-outer-lurk-t",
+      "dust2-b-close-flashes-t"
+    ],
+    "sourceNote": "沙二天梯单排 B 洞断回防实战节奏（核心：先听 A 声，后出洞）。",
+    "sources": [
+      {
+        "label": "nades.ai Dust 2 B 洞单摸烟点位",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-ct-std-long-hold",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 步枪/狙 · A大",
+    "zone": "A大",
+    "myCore": true,
+    "title": "CT A 大反清闪控图与大坑/蓝箱博弈",
+    "choice": "开局好身位交 A 大门快烟或直接配合过点墙纯左键反清拐角闪拿下 A 大；站稳后优先躲大坑斜坡利用爆头线架 A 门，若被迫退守则在电梯或 A 坡补封 A 大门烟拖时间。",
+    "info": "数清 T 在 A 门外扔了几颗闪和烟；若 T 交了 A 大拐角烟 + 2 颗高爆闪，大概率 3 人重抢，切忌孤军在蓝箱硬拼。",
+    "risk": "独自抢 A 大最容易吃 T 门外高爆闪全白被蓝箱/大坑乱枪收割，或在撤退过点时没烟被大坑狙一枪带走。",
+    "retreat": "发现 2 人以上抢 A 大且己方无队友帮闪时，立刻留一颗过点反清闪逼退一秒，转身退回 A 坡/电梯补大门烟打防守交叉。",
+    "utilities": [
+      "dust2-long-doors",
+      "dust2-flash-longcorner-cross-ct",
+      "dust2-ct-long-doors-elevator",
+      "dust2-ct-long-doors-aboost"
+    ],
+    "sourceNote": "基于 29% 职业高频反清拐角闪与双固定补烟构建的 CT A 大稳健守法。",
+    "sources": [
+      {
+        "label": "nades.ai Dust 2 CT 反清 A 大拐角闪（29%）",
+        "url": "https://nades.ai/zh/dust2"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-ct-std-mid-awp",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 狙/步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "CT 中门信息与反制（14 箱炸门雷 + 墙角反清闪）",
+    "choice": "开局不急着硬对暗道狙：先在警家 14 箱纯左键炸中门雷消耗过点或炸散 T 中门烟，看清中路人数；T 想摸中门或压 XBOX 时，贴中门外墙纯左键扔反清闪配合队友收割。",
+    "info": "开局 5 秒内看清有没有人跳向 B 洞、XBOX 有没有落烟、暗道有没有狙声，把这三个信息报给全队就是中门最大价值。",
+    "risk": "中门缝死架极容易被暗道大狙穿门爆头，或者 T 扔完 XBOX 烟直接下 B 洞配合警家烟把你卡死在 B 门外。",
+    "retreat": "一旦看到 T 封出警家过点烟（夹 B 信号），不要硬钻烟回警家，立刻退进 B 门或狗洞和主 B 形成 2 人交叉死守 B 点。",
+    "utilities": [
+      "dust2-mid-doors-hes-ct",
+      "dust2-mid-flashes-ct"
+    ],
+    "sourceNote": "CT 中门核心在于「活下来报人数 + 夹 B 时第一时间退进 B 门协防」。",
+    "sources": [
+      {
+        "label": "tactician.it Dust 2 警家 14 箱中门雷",
+        "url": "https://tactician.it/nades/dust-2/mid-doors-he-from-ct-spawn-2-e812732c"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-ct-std-short-goose",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 步枪 · A小",
+    "zone": "A小",
+    "myCore": true,
+    "title": "CT A 小 / 鹅位防提速与警家防下包联防",
+    "choice": "守 A 小优先在鹅位或 A 平台错位架枪：听到 A 小楼梯齐步声立刻用鹅位原地跳投火烧断楼梯口；若退守警家则备好警家木门烧 A 默认火与警家回防闪拖延下包。",
+    "info": "紧盯 XBOX 烟是否落地，同时听 A 小台阶有没有踩水/切道具声；若中路静默但 A 大爆发交火，立刻斜架 A 小防双线夹 A。",
+    "risk": "在 A 小楼梯口近架最容易吃 T 一颗 A 小拐角高爆闪全白被一波踩平，导致 A 包点瞬间失守。",
+    "retreat": "交完鹅位火后不要站死在鹅位死角，趁火烧 6 秒立刻拉回 A 平台后箱或跳下警家，保留血量等队友到齐配合回防闪一起打。",
+    "utilities": [
+      "dust2-ct-molly-short-goose",
+      "dust2-ct-molly-asite-ctspawn",
+      "dust2-flash-aretake-ctspawn-ct"
+    ],
+    "sourceNote": "整合 V5.4 新增的两颗沙二 CT 核心纯静态火，强化 A 小与 A 包保命拖延。",
+    "sources": [
+      {
+        "label": "csnades.gg Dust 2 鹅位烧 A 小火",
+        "url": "https://csnades.gg/dust2/molotovs/short-from-goose"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-ct-std-b-anchor",
+    "side": "ct",
+    "style": "standard",
+    "role": "CT 步枪 · B区防守",
+    "zone": "B区",
+    "myCore": false,
+    "title": "CT B 区单人主守拖延与保命交叉",
+    "choice": "单守 B 区切忌每把站死同一个点：在包点大箱、白车、平台死角与狗洞之间每回合轮换站位；听到 Rush 声第一时间交火/烟拖慢洞口节奏，拿到 1 个人头后立刻藏回掩体等中路与警家队友支援。",
+    "info": "分辨「真 Rush B」（3 人以上踩雷顶闪强冲）与「中路夹 B」（B1 静默但中路已封警家烟），后者务必优先提醒中路退进 B 门一起守。",
+    "risk": "单 B 最容易犯的错是「躲在包点正中间吃天窗闪全白被秒」，或开局无道具强行进 B1 对枪送掉整个 B 区。",
+    "retreat": "如果 B 洞外双烟（狗洞+B 门）已经封齐且敌方 4 人出洞，孤身一人切勿硬拼换 0，直接退进狗洞/警家等 4 名队友齐装打 5v5 回防。",
+    "utilities": [
+      "dust2-mid-flashes-ct",
+      "dust2-mid-doors-hes-ct"
+    ],
+    "sourceNote": "沙二单 B 主守天梯保命准则：拖够 8 秒 + 活下来就是胜利。",
+    "sources": [
+      {
+        "label": "bo3.gg Dust 2 B 区主守指南",
+        "url": "https://bo3.gg/games/cs2/maps/dust2"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-ct-unc-mid-push",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 步枪 · 中路",
+    "zone": "中路",
+    "myCore": true,
+    "title": "CT 中路反清闪主动压下 B 洞（偷控中/断后背身）",
+    "choice": "观察到 T 爱打慢默认且中路只有 1 人断后时，在 1:35 左右贴中门外墙纯左键弹出中路反清闪，自己或双排队友直接贴左侧墙压进下 B 洞，抓掉中路或 B1 背身拿满整片左半图信息。",
+    "info": "确认开局前 12 秒无 XBOX 烟、无暗道狙声且 A 大已传来明显交火或道具声时再动手。",
+    "risk": "若暗道藏着断后狙或 XBOX 后正好蹲着 2 个人，单人硬出中门会被秒杀导致中路门户大开。",
+    "retreat": "压进下 B 洞清完没发现人立刻在楼梯口听 3 秒 B1 脚步，确认 B 空后不要盲冲匪家，速退回中门把消息转成重防 A 区。",
+    "unconventional": {
+      "trigger": "T 方习惯开局 3–4 人先抢 A 大、只留 1 人在 B 洞外慢慢摸信息时使用。",
+      "cancel": "中门有烟、XBOX 有烟或队友在 A 大刚掉人时立刻取消前压，稳守中门防转点。",
+      "counter": "T 会在暗道架断后；务必紧贴中门左侧墙角进下 B 洞，勿在中路正中央久留。"
+    },
+    "utilities": [
+      "dust2-mid-flashes-ct",
+      "dust2-mid-doors-hes-ct"
+    ],
+    "sourceNote": "配合纯静态 CT 中路墙角反清闪的单双排主动拿信息打法。",
+    "sources": [
+      {
+        "label": "tactician.it Dust 2 CT 中路反清闪",
+        "url": "https://tactician.it/nades/dust-2/mid-flash-e57fa6cb"
+      }
+    ]
+  },
+  {
+    "id": "d2-play-ct-unc-a-retake-stack",
+    "side": "ct",
+    "style": "unconventional",
+    "role": "CT 步枪 · A大/警家",
+    "zone": "A大",
+    "myCore": false,
+    "title": "CT 警家「防下包火 + 不白队友回防闪」双道具秒清 A 包",
+    "choice": "当 A 点前期失守退回警家时，不要一个接一个上 A 坡白给：先用警家木门纯左键烧 A 默认火逼停下包或把包匪烤出掩体，等队友站上斜坡瞬间原地蹲下左键扔警家回防闪，全员吃背闪同步拉平 A 平台。",
+    "info": "听滴包声响起瞬间就是扔默认火的最佳时机；同时报清 T 下的是默认包还是 A 小包，决定回防路线。",
+    "risk": "警家集结最怕被 A 小楼梯上的 T 向下俯射偷侧身，以及队友不等回防闪就提前拉出去送掉。",
+    "retreat": "如果火烧完仍发现 4 名 T 满血架死 A 大坑与 A 小、己方仅剩 2 人无钳子，果断保枪留长枪打下一局。",
+    "unconventional": {
+      "trigger": "A 点被迫让出、警家集结至少 2–3 名 CT 且手里留有火与闪时立即喊停队友同步执行。",
+      "cancel": "若发现 T 已安全在 A 小方向下完 A 小包且 2 人架死斜坡，改分 1 人走 A 小楼梯双向夹击，勿全堆警家斜坡。",
+      "counter": "T 可能会听警家脚步直接从 A 坡跳下抓切道具 timing；扔默认火和回防闪时尽量让 1 名队友先架住斜坡口。"
+    },
+    "utilities": [
+      "dust2-ct-molly-asite-ctspawn",
+      "dust2-flash-aretake-ctspawn-ct"
+    ],
+    "sourceNote": "围绕本站两颗零暴露警家纯静态回防道具（默认火+回防闪）打造的残局翻盘套路。",
+    "sources": [
+      {
+        "label": "csnades.gg Dust 2 警家烧 A 默认火",
+        "url": "https://csnades.gg/dust2/molotovs/a-site-from-ct-spawn"
+      }
+    ]
+  }
+];
+    const DUST2_QUIZZES = [
+  {
+    "id": "d2-quiz-std-1",
+    "side": "t",
+    "style": "standard",
+    "mode": "单排",
+    "title": "想控中路夹 B，但 CT 中门大狙架死且 XBOX 没封烟",
+    "meta": [
+      "1:46",
+      "5v5 长枪局",
+      "你的位置：匪家/暗道口",
+      "手里：AK + 1 烟 + 1 雷 + 1 闪"
+    ],
+    "scenario": "你想按常规抢中路夹 B，但开局刚探暗道就看到 CT 大狙在中门缝架死，且路人队友没人封 XBOX 烟，3 个人都在 B 洞外和 A 门外各自磨蹭。",
+    "cue": "已知信息：CT 中门至少 1 把大狙死架中路，你手里完整保留烟、雷、闪三件套。",
+    "options": [
+      {
+        "key": "A",
+        "text": "拿着 AK 强行大拉暗道跟 CT 中门大狙对一枪，打赢直接控中路",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险陷阱",
+        "analysis": "沙二中路拿步枪干拉暗道大狙是单排送首杀第一大坑。距离极远、门缝极窄，胜率不足两成，一死队友立刻陷入 4v5。"
+      },
+      {
+        "key": "B",
+        "text": "先在安全位用暗道木箱中门烟或匪家固定 XBOX 烟遮住狙线，再安全贴进 XBOX 用背后闪/炸门雷推进",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "教科书处理！暗道木箱纯左键中门烟和匪家 XBOX 固定烟都是零暴露纯静态投法，封完大狙立刻失效，你还能保留雷和闪继续控中或夹 B。"
+      },
+      {
+        "key": "C",
+        "text": "直接放弃中路，扭头跑去 A 门外跟着路人干冲 A 大",
+        "verdict": "situational",
+        "verdictLabel": "偏被动",
+        "analysis": "虽然不送头，但把中路完全白让给 CT 大狙后，CT 能轻松看清你们转点动向并提前重防 A，白白浪费了手里的一颗控中烟。"
+      }
+    ],
+    "takeaway": "沙二打 T 中路记住铁律：手里有烟就绝不拿步枪干拉大狙——一颗固定点 XBOX 烟或暗道中门烟就能 0 风险废掉对手 $4750 的大狙。",
+    "utilities": [
+      "dust2-xbox-smokes-t",
+      "dust2-mid-doors-suicide-t",
+      "dust2-top-mid-flashes-t"
+    ]
+  },
+  {
+    "id": "d2-quiz-std-2",
+    "side": "t",
+    "style": "standard",
+    "mode": "双排",
+    "title": "0:50 队友在 A 大换掉 1 人被架停，你在 B 洞静摸没听到声怎么选？",
+    "meta": [
+      "0:50",
+      "4v4 长枪局",
+      "你的位置：B1 洞内",
+      "双排队友带包在匪家/中路"
+    ],
+    "scenario": "A 大 2 名路人打掉 1 个 CT 后被 A 坡和电梯架停，目前 4v4。你一直在 B1 静步没露任何声音，刚才听到 B 点里有一段往 B 门走的急促脚步，之后 B 点彻底安静了 5 秒。",
+    "cue": "已知信息：A 点激战正酣，主 B 极可能已往 B 门/警家方向靠拢协防，B 点最多 1 人甚至已经空点。",
+    "options": [
+      {
+        "key": "A",
+        "text": "立刻交 B1 天窗闪大脚步直接冲出 B 洞往白车扫射",
+        "verdict": "viable",
+        "verdictLabel": "可行但易漏人",
+        "analysis": "如果 B 真全空能快速拿点，但一旦 B 门还有人没走远，大脚步+闪光会立刻把他叫回来架死洞口；不如借单摸烟先静步确认。"
+      },
+      {
+        "key": "B",
+        "text": "扔一颗 B 洞近点/外围单摸烟静步贴烟边摸出清白车与平台，确认空点或偷掉背身后立刻喊双排带包转 B",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "信息转化为胜势的最佳操作！单摸烟既能遮住远点可能留守的架枪线，静步又不会吓跑准备回防的 CT，一旦确认 B 空，带包队友 12 秒就能安全落位下包。"
+      },
+      {
+        "key": "C",
+        "text": "觉得时间不多了，立刻放弃 B 洞全速跑回匪家去 A 大帮路人硬打 A",
+        "verdict": "high-risk",
+        "verdictLabel": "浪费空点",
+        "analysis": "你从 B1 绕到 A 大起码要 18 秒，到场时 A 大队友早打完了，且正撞进 CT 3–4 人的重防包围圈，等于亲手把空虚的 B 点拱手相让。"
+      }
+    ],
+    "takeaway": "沙二 B 洞单摸最值钱的瞬间就是「A 大开火 5 秒后」——听到 B 点往外撤的脚步立刻借单摸烟渗入，把对手回防心理变成白捡的包点。",
+    "utilities": [
+      "dust2-b-close-lurk-t",
+      "dust2-b-outer-lurk-t",
+      "dust2-b-doors-smokes-t"
+    ]
+  },
+  {
+    "id": "d2-quiz-std-3",
+    "side": "ct",
+    "style": "standard",
+    "mode": "单排",
+    "title": "CT 抢完 A 大后收到「XBOX 落烟 + 下 B 洞有脚步」，怎么轮换？",
+    "meta": [
+      "1:34",
+      "5v5 长枪局",
+      "你的位置：A 大辅助位（蓝箱旁）",
+      "队友在大坑架 A 门"
+    ],
+    "scenario": "开局你和队友顺利抢下 A 大，确认 A 门外空无一人。此时中路队友急报：「XBOX 落烟了，下 B 洞听到至少两个脚步，可能要夹 B 或提 A 小！」",
+    "cue": "已知信息：A 门外安全无人，敌方主力大概率集中在中路与下 B 洞准备夹 B 或上 A 小。",
+    "options": [
+      {
+        "key": "A",
+        "text": "两人都继续留在 A 大，一起慢慢摸进 A 门去抄 T 匪家大后路",
+        "verdict": "high-risk",
+        "verdictLabel": "高风险慢拍",
+        "analysis": "两个人一起绕匪家太慢！等你摸到匪家时，中路夹 B 早就 4 打 2 把 B 点推平下包了，剩下回防极难打。"
+      },
+      {
+        "key": "B",
+        "text": "留大坑队友 1 人架死 A 门（或单摸拿信息），你立刻切刀经 A 坡撤回 A 小/警家帮中路和 B 区补防",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "沙二 CT 最核心的防守律动！拿完 A 大就是为了只留 1 人锁死 A 门，把第 2 人瞬间释放到 A 小和警家，既防住 A 小提速又能秒支援 B 点。"
+      },
+      {
+        "key": "C",
+        "text": "两人都直接放弃 A 大全撤回 A 包点缩着",
+        "verdict": "situational",
+        "verdictLabel": "白丢控图",
+        "analysis": "好不容易花道具抢下来的 A 大直接白送，如果 T 只是中路佯攻实则回头摸 A 门，你们会完全丢失 A 大信息被双线夹死。"
+      }
+    ],
+    "takeaway": "沙二 CT 抢 A 大不是为了 2 个人在 A 大过日子，而是「抢完留 1 个、撤 1 个」把中路与 A 小防线瞬间加厚。",
+    "utilities": [
+      "dust2-flash-longcorner-cross-ct",
+      "dust2-ct-molly-short-goose"
+    ]
+  },
+  {
+    "id": "d2-quiz-std-4",
+    "side": "ct",
+    "style": "standard",
+    "mode": "双排",
+    "title": "守鹅位听到 A 小楼梯 3 人齐步提速，手里有火有队友怎么打？",
+    "meta": [
+      "1:18",
+      "5v5 长枪局",
+      "你的位置：A 包后鹅位",
+      "双排队友在警家斜坡"
+    ],
+    "scenario": "你在鹅位防守 A 小，突然听到 A 小楼梯传来 3 个人急促脚步和切闪声音，A 小过点烟也刚刚飞出。你手里满血拿步枪 + 1 颗燃烧弹 + 1 闪，双排队友在警家斜坡待命。",
+    "cue": "已知信息：敌方至少 3 人抱团提速 A 小，马上就要出楼梯拐角丢推进闪。",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接站在鹅位正面对准楼梯口硬架枪，争取一口气扫死三个",
+        "verdict": "high-risk",
+        "verdictLabel": "吃闪被秒",
+        "analysis": "对面有 3 人且正在切推进闪，站在鹅位明点硬架极容易全白被秒，一死包点直接沦陷，连手里的燃烧弹都白白浪费。"
+      },
+      {
+        "key": "B",
+        "text": "立刻用鹅位原地跳投火烧断 A 小楼梯口逼停节奏，同时喊警家队友架斜坡防跳下，自己趁火燃烧 6 秒拉回平台后或退警家等队友夹击回防",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "价值最大化！鹅位火瞬间打断 T 的过点烟+推进闪同步，拖出整整 6 秒足够 B/中路队友赶到警家；你保住满血与队友形成交叉，胜率大幅提高。"
+      },
+      {
+        "key": "C",
+        "text": "一颗道具不交直接跳下警家放空 A 包点",
+        "verdict": "situational",
+        "verdictLabel": "浪费拖延",
+        "analysis": "虽然活下来了，但没交鹅位火让 T 零损耗秒下安全包，队友还没赶到警家就被迫打难打的回防残局。"
+      }
+    ],
+    "takeaway": "单守 A 小的核心不是「1 打 3 当英雄」，而是「用一颗鹅位火把对手的提速拆散，保住命等警家和 B 区队友到齐」。",
+    "utilities": [
+      "dust2-ct-molly-short-goose",
+      "dust2-ct-molly-asite-ctspawn",
+      "dust2-flash-aretake-ctspawn-ct"
+    ]
+  },
+  {
+    "id": "d2-quiz-unc-1",
+    "side": "t",
+    "style": "unconventional",
+    "mode": "单排",
+    "title": "CT 每把开局 3 人爆闪强抢 A 大，路人队友还一直去送怎么破？",
+    "meta": [
+      "1:55 冻结时间",
+      "比分 3-6",
+      "你的位置：中路/B 洞",
+      "长枪局"
+    ],
+    "scenario": "对手 CT 连续三回合开局 3 人连闪强抢 A 大，己方路人队友头铁非要往 A 门撞，每把开局 15 秒就变 3v5 劣势。",
+    "cue": "已知信息：CT 开局在 A 大投入了整整 3 名队员和大量反清闪，意味着中路 + B 区最多只有 2 名 CT！",
+    "options": [
+      {
+        "key": "A",
+        "text": "自己也冲去 A 大陪路人 5 人硬碰硬，跟对面拼枪法",
+        "verdict": "high-risk",
+        "verdictLabel": "正中下怀",
+        "analysis": "CT 重兵+反清闪最喜欢你 5 个人挤在窄窄的 A 门里吃闪送团灭，正中对手下怀。"
+      },
+      {
+        "key": "B",
+        "text": "冻结时间一句话喊停：「对面每把 3 抢 A 大，这把别去 A 门！我直接封 XBOX + 警家烟，全员一波中路夹 B 或 B 洞外双烟提速 B！」",
+        "verdict": "best",
+        "verdictLabel": "首选高胜率",
+        "analysis": "最直接的战术惩罚！CT 把 3 个人和道具全砸在空无一人的 A 大时，你们 5 人借 XBOX 烟/B 洞双烟打穿仅剩 1–2 人的 B 区几乎零阻力，拿完分还能把对面逼回常规防守。"
+      },
+      {
+        "key": "C",
+        "text": "不管队友怎么送，自己一个人静静缩在 B1 等残局 1v4",
+        "verdict": "situational",
+        "verdictLabel": "消极放弃",
+        "analysis": "坐视队友白给等于慢性输掉整场，单排用一句简单明确的话把队友带离对手的陷阱区，比打残局容易得多。"
+      }
+    ],
+    "takeaway": "沙二对手 3 人重抢 A 大时，最好的反制不是去 A 门硬刚，而是「直接把 A 大让给他当空气，5 个人提速打爆中路与 B 区」。",
+    "utilities": [
+      "dust2-xbox",
+      "dust2-ct-mid-smokes-t",
+      "dust2-b-outside-2exec-t",
+      "dust2-flash-bsite-tunnels-t"
+    ]
+  },
+  {
+    "id": "d2-quiz-unc-2",
+    "side": "t",
+    "style": "unconventional",
+    "mode": "双排",
+    "title": "XBOX 后刚封烟就被 CT 14 箱炸烟雷炸成 45 血，下一步怎么办？",
+    "meta": [
+      "1:36",
+      "5v5 长枪局",
+      "你的位置：XBOX 背后（45 HP）",
+      "双排队友在下 B 洞满血"
+    ],
+    "scenario": "你和双排队友准备打中路夹 B，中门刚落烟就飞来一颗 CT 14 箱精准中门雷把烟炸散，还把你炸成 45 HP，同时中门缝闪过 CT 枪口。",
+    "cue": "已知信息：CT 已交出中门雷且此刻正架着散烟后的中门缝，你仅剩 45 HP 但手里还有警家烟与背后闪，队友在下 B 洞满血。",
+    "options": [
+      {
+        "key": "A",
+        "text": "趁烟刚散立刻干拉出去和门后 CT 对枪拼命",
+        "verdict": "high-risk",
+        "verdictLabel": "白给送首杀",
+        "analysis": "你只有 45 HP（步枪两发身体或一发穿门就死），且对面刚炸散烟正预瞄着 XBOX 边缘，干拉几乎必死。"
+      },
+      {
+        "key": "B",
+        "text": "先缩回 XBOX 后不要露头，等烟雾 2 秒重新合拢或直接蹲跳封出警家烟，改为扔 XBOX 背后闪掩护满血队友先拉，自己残血打二号位补枪与道具手",
+        "verdict": "best",
+        "verdictLabel": "首选稳妥",
+        "analysis": "残血角色转换的典范！45 HP 不再适合当首拉肉盾，缩墙角把警家烟和背后闪全交出来，让满血队友顶第一枪线，你跟在后面收割补枪价值最大。"
+      },
+      {
+        "key": "C",
+        "text": "直接大脚步往匪家后撤，把下 B 洞的队友单独留在中路",
+        "verdict": "situational",
+        "verdictLabel": "卖掉队友",
+        "analysis": "不打招呼直接撤会让下 B 洞队友被中门反清出来直接包死；先交完手里的闪烟或喊队友一起退才稳妥。"
+      }
+    ],
+    "takeaway": "残血后千万别硬抢首拉位——把血量最少的自己转成「道具手 + 二号补枪」，手里的烟闪和一发爆头威力丝毫没减。",
+    "utilities": [
+      "dust2-ct-mid-smokes-t",
+      "dust2-top-mid-flashes-t",
+      "dust2-t-he-middoors-xbox"
+    ]
+  },
+  {
+    "id": "d2-quiz-unc-3",
+    "side": "ct",
+    "style": "unconventional",
+    "mode": "单排",
+    "title": "CT 半起局（MP9/沙鹰）面对 T 爱打中路夹 B 与 A 小，怎么摆阵翻盘？",
+    "meta": [
+      "1:55 冻结时间",
+      "比分 6-8",
+      "CT 经济约 $2300 半起局"
+    ],
+    "scenario": "对手 T 刚连拿三分且最爱封 XBOX 打中路夹 B 或 A 小提速。CT 这把只够起 MP9/MAC/沙鹰+半甲+少量闪烟，路人看起来又准备 2A 大 1中 2B 散开去跟 AK 远距离对枪。",
+    "cue": "已知信息：沙二 A 大极度空旷，冲锋枪/手枪远距离打 AK 几乎零胜率；而 A 小拐角、B 洞口与中门近点交战距离极短。",
+    "options": [
+      {
+        "key": "A",
+        "text": "按常规派 2 个拿 MP9 的去抢 A 大，赌对面枪法失误",
+        "verdict": "high-risk",
+        "verdictLabel": "送枪送经济",
+        "analysis": "A 大距离超过 40 米，MP9 面对 AK 和大狙几乎毫无还手之力，开局白送两个人头直接葬送翻盘希望。"
+      },
+      {
+        "key": "B",
+        "text": "开麦简洁喊一句：「这把半起全放 A 大！3 人近点守 A 小+中门，2 人缩 B 近角，抓近战收枪！」自己买 MP9+反清闪守中门近点或 A 小近角",
+        "verdict": "best",
+        "verdictLabel": "首选高胜率",
+        "analysis": "沙二 CT 半起翻盘率最高的阵型！放掉长距离的 A 大，把火力全部塞进 A 小拐角、中门后和 B 洞近点，MP9 配合中路反清闪一波近战扫射极易收掉 3 把 AK 翻盘。"
+      },
+      {
+        "key": "C",
+        "text": "喊 5 个人全部起沙鹰抱团藏在 A 大坑赌对面来 A 大",
+        "verdict": "situational",
+        "verdictLabel": "纯赌运气",
+        "analysis": "对手既然爱打中路夹 B 和 A 小，5 人赌 A 大极容易全员扑空，还要拿沙鹰去回防满装 AK 守的 B 点，容错率过低。"
+      }
+    ],
+    "takeaway": "沙二 CT 半起局的核心是「绝不在 A 大跟 AK 打远距离」——放 A 大、重压 A 小/中门/B 洞近角，让冲锋枪的近战威力发挥到极致。",
+    "utilities": [
+      "dust2-mid-flashes-ct",
+      "dust2-ct-long-doors-elevator"
+    ]
+  },
+  {
+    "id": "d2-quiz-unc-4",
+    "side": "ct",
+    "style": "unconventional",
+    "mode": "双排",
+    "title": "2v2 残局 T 正在 A 默认位下包，你和队友都在警家且有火有闪",
+    "meta": [
+      "0:32",
+      "2v2 残局",
+      "你的位置：警家木门角",
+      "手里：1 火 + 1 闪 + 拆弹器"
+    ],
+    "scenario": "A 包点刚刚响起滴包声（默认箱位置），你和双排队友都在警家满血且有钳子。敌方 2 名 T 大概率 1 人在默认箱下包、1 人在 A 平台或 A 小架斜坡。",
+    "cue": "已知信息：你站位就在警家，手里正好有警家木门烧 A 默认火 + 警家蹲投回防闪，两颗均为零暴露纯静态投法。",
+    "options": [
+      {
+        "key": "A",
+        "text": "趁滴包声直接 2 个人大脚步冲上 A 坡拼枪抢抓包匪",
+        "verdict": "high-risk",
+        "verdictLabel": "易被一穿二",
+        "analysis": "A 坡无掩体且仰角吃亏，负责掩护下包的另一名 T 正预瞄着斜坡口，两个人盲冲极易被一穿二直接丢掉大好残局。"
+      },
+      {
+        "key": "B",
+        "text": "立刻先在警家木门扔烧 A 默认火打断下包并烤出包匪，紧接在警家角蹲下左键扔不白队友回防闪，闪爆瞬间双人同步拉平 A 平台清人",
+        "verdict": "best",
+        "verdictLabel": "首选高胜率",
+        "analysis": "残局满分教科书！默认火要么烧死强下包的包匪、要么逼他中断下包狼狈位移；紧接的不白队友高爆回防闪直接全白架斜坡的掩护 T，2v2 瞬间变成白打局！"
+      },
+      {
+        "key": "C",
+        "text": "让队友单独走 A 坡吸引火力，你自己慢慢静步绕去 A 小楼梯打背身",
+        "verdict": "situational",
+        "verdictLabel": "节奏脱节",
+        "analysis": "绕 A 小需要 15 秒以上，等你绕到时包早下完、队友也可能已经 1 打 2 阵亡，浪费了手里最致命的警家默认火+回防闪同步窗口。"
+      }
+    ],
+    "takeaway": "警家残局手里留有「警家烧 A 默认火 + 警家回防闪」时，千万别省道具硬冲斜坡——先火断包、后闪同步双拉，2v2 胜率直接翻倍。",
+    "utilities": [
+      "dust2-ct-molly-asite-ctspawn",
+      "dust2-flash-aretake-ctspawn-ct"
+    ]
+  }
+];
+
     for (const m of MAPS) {
       for (const u of m.utilities) {
         if (TIER_OVERRIDES[u.id]) u.tier = TIER_OVERRIDES[u.id];
       }
     }
 
-    const ANCIENT_MAP = MAPS.find(m => m.slug === 'ancient');
-    const ANCIENT_UTIL_MAP = new Map((ANCIENT_MAP ? ANCIENT_MAP.utilities : []).map(u => [u.id, u]));
+    const ALL_UTIL_MAP = new Map(MAPS.flatMap(m => m.utilities).map(u => [u.id, u]));
 
     // State with full localStorage preservation
     let storedRaw = {};
@@ -11811,7 +14600,7 @@
       { q: ['马棚', '马厩', 'moto'], hit: ['马棚', 'moto'] },
       { q: ['半墙', '围墙', 'half wall'], hit: ['半墙', 'half wall'] },
       { q: ['三箱', '新箱', '新盒子', 'new box', 'triple'], hit: ['三箱', 'new box', 'triple'] },
-      { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一二箱', 'orange'] },
+      { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一箱', '一二箱', 'orange'] },
       { q: ['大箱', '大盒子', 'big box'], hit: ['大箱', 'big box'] },
       { q: ['车位', '汽车', 'car'], hit: ['车位', 'car'] },
       { q: ['油桶', '桶子', 'barrels'], hit: ['油桶', 'barrels'] },
@@ -11832,6 +14621,9 @@
       { q: ['鹅位', '大鹅', '鹅', 'goose'], hit: ['鹅', 'goose'] },
       { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', 'sniper'] },
       { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec'], hit: ['一点多爆', 'exec'] },
+      { q: ['俄罗斯方块', '方块', 'tetris'], hit: ['俄罗斯方块', 'tetris'] },
+      { q: ['后点', '包后', 'backsite'], hit: ['后点', 'backsite'] },
+      { q: ['silo', '大罐', '铁管', '黄线'], hit: ['silo', '黄线'] },
       { q: ['回防', 'retake'] }
     ];
 
@@ -12009,8 +14801,9 @@
         .map((u, idx) => u.land ? { u, idx, tx: u.land.x, ty: u.land.y, x: u.land.x, y: u.land.y } : null)
         .filter(Boolean);
 
-      const minDist = 0.068;
-      for (let iter = 0; iter < 28; iter++) {
+      // Spread clustered pins cleanly so adjacent dots never overlap
+      const minDist = 0.084;
+      for (let iter = 0; iter < 36; iter++) {
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             let dx = nodes[j].x - nodes[i].x;
@@ -12023,7 +14816,7 @@
               dist = 0.002;
             }
             if (dist < minDist) {
-              const push = (minDist - dist) * 0.45;
+              const push = (minDist - dist) * 0.48;
               const ux = dx / dist, uy = dy / dist;
               nodes[i].x -= ux * push; nodes[i].y -= uy * push;
               nodes[j].x += ux * push; nodes[j].y += uy * push;
@@ -12031,27 +14824,90 @@
           }
         }
         for (const n of nodes) {
-          n.x += (n.tx - n.x) * 0.09;
-          n.y += (n.ty - n.y) * 0.09;
-          n.x = Math.max(0.075, Math.min(0.925, n.x));
-          n.y = Math.max(0.075, Math.min(0.905, n.y));
+          n.x += (n.tx - n.x) * 0.08;
+          n.y += (n.ty - n.y) * 0.08;
+          n.x = Math.max(0.065, Math.min(0.935, n.x));
+          n.y = Math.max(0.065, Math.min(0.935, n.y));
         }
       }
 
+      // Multi-direction collision-aware label placement sized conservatively for 280px-320px radar frames
+      const overlaps = (a, b) => !(a.x1 <= b.x0 || a.x0 >= b.x1 || a.y1 <= b.y0 || a.y0 >= b.y1);
+      const dotR = 0.044;
+      const dotBoxes = nodes.map(n => ({ x0: n.x - dotR, x1: n.x + dotR, y0: n.y - dotR, y1: n.y + dotR }));
+
+      // Compute local cluster repulsion vector per node so dense clusters fan outward
+      const order = nodes.map((n, i) => {
+        let rx = 0, ry = 0, near = 0;
+        for (let j = 0; j < nodes.length; j++) {
+          if (i === j) continue;
+          const dx = n.x - nodes[j].x, dy = n.y - nodes[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 0.24 && d > 0.0001) { near++; rx += dx / (d * d); ry += dy / (d * d); }
+        }
+        return { n, i, near, rx, ry };
+      }).sort((a, b) => b.near - a.near || a.n.y - b.n.y || a.n.x - b.n.x);
+
       const placed = [];
-      for (const n of nodes) {
+      for (const { n, i, near, rx, ry } of order) {
         const lbl = n.u.shortLabel || getCardText(n.u).title;
-        const halfW = Math.min(0.145, Math.max(0.06, lbl.length * 0.017));
-        const box = { x0: n.x - halfW, x1: n.x + halfW, y0: n.y + 0.026, y1: n.y + 0.088 };
-        const collides = placed.some(b => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
-        n.showLabel = !collides || nodes.length <= 6;
-        if (n.showLabel) placed.push(box);
+        const estPx = [...lbl].reduce((s, ch) => s + (ch.charCodeAt(0) > 127 ? 11.4 : 6.6), 18);
+        const lw = Math.min(0.56, estPx / 276);
+        const lh = 0.082; // covers 280px..320px vertical span with breathing margin
+        const pad = 0.006;
+
+        const cands = [
+          { pos: 'b',  dx:  0,   dy:  1,   pen: 0.00, box: { x0: n.x - lw / 2 - pad, x1: n.x + lw / 2 + pad, y0: n.y + 0.042, y1: n.y + 0.042 + lh } },
+          { pos: 't',  dx:  0,   dy: -1,   pen: 0.08, box: { x0: n.x - lw / 2 - pad, x1: n.x + lw / 2 + pad, y0: n.y - 0.042 - lh, y1: n.y - 0.042 } },
+          { pos: 'r',  dx:  1,   dy:  0,   pen: 0.12, box: { x0: n.x + 0.044, x1: n.x + 0.044 + lw + pad, y0: n.y - lh / 2, y1: n.y + lh / 2 } },
+          { pos: 'l',  dx: -1,   dy:  0,   pen: 0.12, box: { x0: n.x - 0.044 - lw - pad, x1: n.x - 0.044, y0: n.y - lh / 2, y1: n.y + lh / 2 } },
+          { pos: 'br', dx:  0.7, dy:  0.7, pen: 0.25, box: { x0: n.x + 0.012, x1: n.x + 0.012 + lw + pad, y0: n.y + 0.036, y1: n.y + 0.036 + lh } },
+          { pos: 'bl', dx: -0.7, dy:  0.7, pen: 0.25, box: { x0: n.x - 0.012 - lw - pad, x1: n.x - 0.012, y0: n.y + 0.036, y1: n.y + 0.036 + lh } },
+          { pos: 'tr', dx:  0.7, dy: -0.7, pen: 0.30, box: { x0: n.x + 0.012, x1: n.x + 0.012 + lw + pad, y0: n.y - 0.036 - lh, y1: n.y - 0.036 } },
+          { pos: 'tl', dx: -0.7, dy: -0.7, pen: 0.30, box: { x0: n.x - 0.012 - lw - pad, x1: n.x - 0.012, y0: n.y - 0.036 - lh, y1: n.y - 0.036 } }
+        ];
+
+        const rLen = Math.hypot(rx, ry);
+        const rux = rLen > 0.001 ? rx / rLen : 0;
+        const ruy = rLen > 0.001 ? ry / rLen : 0;
+
+        let bestClean = null;
+        let bestFallback = null;
+        for (const c of cands) {
+          const b = c.box;
+          const inBounds = b.x0 >= 0.012 && b.x1 <= 0.988 && b.y0 >= 0.012 && b.y1 <= 0.988;
+          let dotHits = 0;
+          for (let j = 0; j < dotBoxes.length; j++) {
+            if (j !== i && overlaps(b, dotBoxes[j])) dotHits++;
+          }
+          let lblHits = 0;
+          for (const pb of placed) if (overlaps(b, pb)) lblHits++;
+
+          // Prefer outward direction when clustered; default bottom when isolated
+          const alignBonus = near > 0 ? -(c.dx * rux + c.dy * ruy) * 0.45 : 0;
+          const score = c.pen + alignBonus;
+
+          if (inBounds && dotHits === 0 && lblHits === 0) {
+            if (!bestClean || score < bestClean.score) bestClean = { ...c, score };
+          }
+          const fbCost = (inBounds ? 0 : 100) + lblHits * 10 + dotHits * 5 + score;
+          if (!bestFallback || fbCost < bestFallback.fbCost) bestFallback = { ...c, fbCost };
+        }
+
+        if (bestClean) {
+          n.lblPos = bestClean.pos;
+          n.showLabel = true;
+          placed.push(bestClean.box);
+        } else {
+          n.lblPos = bestFallback.pos;
+          n.showLabel = false;
+        }
       }
       return nodes;
     }
 
     // =========================================================================
-    // ANCIENT TACTICS / PLAYSTYLES / QUIZZES HELPERS
+    // MULTI-MAP TACTICS / PLAYSTYLES / QUIZZES REGISTRY (Ancient + Dust II)
     // =========================================================================
     const ROUTE_COLORS = {
       t: '#f59e0b',
@@ -12075,15 +14931,79 @@
       { x: 494, y: 888, text: '匪家' }
     ];
 
-    function getAncientUtilInfo(uid) {
-      const u = ANCIENT_UTIL_MAP.get(uid);
+    const DUST2_ZONE_WATERMARKS = [
+      { x: 208, y: 145, text: 'B点' },
+      { x: 292, y: 232, text: 'B门' },
+      { x: 165, y: 465, text: 'B洞' },
+      { x: 365, y: 428, text: '下B洞' },
+      { x: 460, y: 345, text: '中门' },
+      { x: 486, y: 446, text: 'XBOX' },
+      { x: 472, y: 575, text: '中路' },
+      { x: 598, y: 215, text: '警家' },
+      { x: 642, y: 345, text: 'A小' },
+      { x: 810, y: 175, text: 'A点' },
+      { x: 878, y: 470, text: 'A大' },
+      { x: 398, y: 918, text: '匪家' }
+    ];
+
+    const PLAYBOOK_MAPS = {
+      ancient: {
+        slug: 'ancient', zh: '远古遗迹', en: 'Ancient',
+        radar: 'assets/radars/ancient.svg',
+        tactics: ANCIENT_TACTICS, playstyles: ANCIENT_PLAYSTYLES, quizzes: ANCIENT_QUIZZES,
+        watermarks: ANCIENT_ZONE_WATERMARKS,
+        tacticSub: '基于现有遗迹雷达标注路线、箭头与分工 · 点击卡片新标签查看完整执行与道具原图',
+        playSub: '突出 T 中路/黑屋 · CT 步枪中路/B坡 · CT 狙 B坡/甜甜圈/A 轮换 · 单双排实战视角',
+        zoneChips: [
+          { key: 'all', label: '全位置' },
+          { key: 'core', label: '★ 我的常打位' },
+          { key: '中路', label: '中路' },
+          { key: '黑屋', label: '黑屋' },
+          { key: 'B坡', label: 'B 坡' },
+          { key: '甜甜圈', label: '甜甜圈狙' },
+          { key: 'A区', label: 'A 轮换狙' }
+        ]
+      },
+      dust2: {
+        slug: 'dust2', zh: '炙热沙城 II', en: 'Dust II',
+        radar: 'assets/radars/dust2.svg',
+        tactics: DUST2_TACTICS, playstyles: DUST2_PLAYSTYLES, quizzes: DUST2_QUIZZES,
+        watermarks: DUST2_ZONE_WATERMARKS,
+        tacticSub: '基于现有沙二雷达标注路线、箭头与分工 · 点击卡片新标签查看完整执行与道具原图',
+        playSub: '突出 T 方 B 洞/中路主控 · CT 方 A 大/中路/A 小/B 区防守 · 单双排实战视角',
+        zoneChips: [
+          { key: 'all', label: '全位置' },
+          { key: 'core', label: '★ 我的常打位' },
+          { key: 'B洞', label: 'B 洞' },
+          { key: '中路', label: '中路' },
+          { key: 'A大', label: 'A 大' },
+          { key: 'A小', label: 'A 小' },
+          { key: 'B区', label: 'B 区' }
+        ]
+      }
+    };
+
+    const hasPlaybook = slug => Boolean(PLAYBOOK_MAPS[slug]);
+    const getPlaybook = (slug = state.activeMap) => PLAYBOOK_MAPS[slug] || null;
+    let lastPlaybookMap = 'ancient';
+
+    function findTacticEntry(tid) {
+      for (const pb of Object.values(PLAYBOOK_MAPS)) {
+        const tactic = pb.tactics.find(t => t.id === tid);
+        if (tactic) return { pb, tactic };
+      }
+      return null;
+    }
+
+    function getUtilInfo(uid) {
+      const u = ALL_UTIL_MAP.get(uid);
       if (!u) return null;
       const img = u.nadesImg || u.douyinImg || u.setposImg;
       const copy = getCardText(u);
       return { u, img, copy };
     }
 
-    function buildTacticRadarSvg(tactic, detailed) {
+    function buildTacticRadarSvg(tactic, detailed, watermarksList = ANCIENT_ZONE_WATERMARKS) {
       const uid = `${tactic.id}-${detailed ? 'd' : 'c'}`;
       const r = tactic.radar || { routes: [], utils: [], markers: [] };
 
@@ -12093,7 +15013,7 @@
         </marker>
       `).join('');
 
-      const watermarks = detailed ? ANCIENT_ZONE_WATERMARKS.map(z => `
+      const watermarks = detailed ? (watermarksList || []).map(z => `
         <text x="${z.x}" y="${z.y}" text-anchor="middle" font-size="23" font-weight="700" fill="rgba(226,232,240,0.34)" font-family="system-ui, sans-serif">${esc(z.text)}</text>
       `).join('') : '';
 
@@ -12153,11 +15073,13 @@
     }
 
     function filterTactics(opts = {}) {
+      const pb = getPlaybook(opts.map || state.activeMap);
+      if (!pb) return [];
       const ignoreStyle = Boolean(opts.ignoreStyle);
       const styleTarget = opts.style || state.styleFilter;
       const q = state.query.trim().toLowerCase();
 
-      return ANCIENT_TACTICS.filter(t => {
+      return pb.tactics.filter(t => {
         if (!q && state.side !== 'all' && t.side !== state.side) return false;
         if (!q && !ignoreStyle && t.style !== styleTarget) return false;
         if (!q && state.favOnly && !isFav(t.id)) return false;
@@ -12174,15 +15096,18 @@
     }
 
     function filterPlaystyles(opts = {}) {
+      const pb = getPlaybook(opts.map || state.activeMap);
+      if (!pb) return [];
       const ignoreStyle = Boolean(opts.ignoreStyle);
       const styleTarget = opts.style || state.styleFilter;
       const q = state.query.trim().toLowerCase();
+      const applyZone = !opts.ignoreZone && (!opts.map || opts.map === state.activeMap);
 
-      return ANCIENT_PLAYSTYLES.filter(p => {
+      return pb.playstyles.filter(p => {
         if (!q && state.side !== 'all' && p.side !== state.side) return false;
         if (!q && !ignoreStyle && p.style !== styleTarget) return false;
         if (!q && state.favOnly && !isFav(p.id)) return false;
-        if (!q && state.playZone !== 'all') {
+        if (!q && applyZone && state.playZone !== 'all') {
           if (state.playZone === 'core' && !p.myCore) return false;
           if (state.playZone !== 'core' && !p.zone.includes(state.playZone) && !p.role.includes(state.playZone)) return false;
         }
@@ -12197,11 +15122,13 @@
     }
 
     function filterQuizzes(opts = {}) {
+      const pb = getPlaybook(opts.map || state.activeMap);
+      if (!pb) return [];
       const ignoreStyle = Boolean(opts.ignoreStyle);
       const styleTarget = opts.style || state.styleFilter;
       const q = state.query.trim().toLowerCase();
 
-      return ANCIENT_QUIZZES.filter(qz => {
+      return pb.quizzes.filter(qz => {
         if (!q && state.side !== 'all' && qz.side !== state.side) return false;
         if (!q && !ignoreStyle && qz.style !== styleTarget) return false;
         if (!q && state.favOnly && !isFav(qz.id)) return false;
@@ -12218,7 +15145,7 @@
 
     function renderUtilPills(ids) {
       const pills = (ids || []).map(uid => {
-        const info = getAncientUtilInfo(uid);
+        const info = getUtilInfo(uid);
         if (!info) return '';
         const glyph = TYPE_PIN[info.u.type] || '烟';
         return `<a class="util-pill" href="${esc(info.img)}" target="nade" title="新标签打开原图：${esc(info.copy.title)}">[${glyph}] ${esc(info.copy.title)} ↗</a>`;
@@ -12232,19 +15159,25 @@
     let lastUtilTab = 'smoke';
     function renderTopTabs() {
       if (['insta', 'smoke', 'other'].includes(state.tab)) lastUtilTab = state.tab;
-      const isAnc = state.activeMap === 'ancient';
+      if (hasPlaybook(state.activeMap)) lastPlaybookMap = state.activeMap;
+      const hasPb = hasPlaybook(state.activeMap);
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const t = btn.dataset.tab;
         btn.classList.remove('active-insta', 'active-smoke', 'active-other', 'active-tactic', 'active-play');
         if (t === state.tab) btn.classList.add('active-' + t);
-        if (t === 'tactic') btn.textContent = isAnc ? '🧭 战术' : '🧭 战术·遗迹';
-        if (t === 'play') btn.textContent = isAnc ? '🎯 打法' : '🎯 打法·遗迹';
+        if (t === 'tactic') btn.textContent = hasPb ? '🧭 战术' : '🧭 战术·遗迹/沙二';
+        if (t === 'play') btn.textContent = hasPb ? '🎯 打法' : '🎯 打法·遗迹/沙二';
       });
       const input = document.getElementById('searchInput');
+      const pb = getPlaybook();
       if (state.tab === 'tactic') {
-        input.placeholder = '搜遗迹战术、指挥话术、分工、假打...';
+        input.placeholder = pb && pb.slug === 'dust2'
+          ? '搜沙二战术、夹B、抢A大、A小、指挥话术...'
+          : '搜遗迹战术、指挥话术、分工、假打...';
       } else if (state.tab === 'play') {
-        input.placeholder = '搜位置打法、中路、黑屋、B坡、狙、思考题...';
+        input.placeholder = pb && pb.slug === 'dust2'
+          ? '搜沙二打法、B洞、中路、A大、A小、思考题...'
+          : '搜位置打法、中路、黑屋、B坡、狙、思考题...';
       } else {
         input.placeholder = '搜点位或站位：红屋、XBOX、B门、跳台...';
       }
@@ -12306,8 +15239,10 @@
             <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
           </div>
         `;
-        rightExtra = `<span class="pilot-tag">单图试版 · 远古遗迹</span>`;
+        const pb = getPlaybook();
+        rightExtra = `<span class="pilot-tag">${pb ? pb.zh + ' · 已上线遗迹 / 沙二' : '已上线 · 远古遗迹 / 沙二'}</span>`;
       } else {
+        const pb = getPlaybook();
         const stdCnt = filterPlaystyles({ style: 'standard' }).length + filterQuizzes({ style: 'standard' }).length;
         const uncCnt = filterPlaystyles({ style: 'unconventional' }).length + filterQuizzes({ style: 'unconventional' }).length;
         const guideCnt = filterPlaystyles().length;
@@ -12323,7 +15258,7 @@
             <button data-pview="quiz" class="${state.playView === 'quiz' ? 'active' : ''}">局势思考题 (${quizCnt})</button>
           </div>
         `;
-        rightExtra = `<span class="pilot-tag">单图试版 · 远古遗迹</span>`;
+        rightExtra = `<span class="pilot-tag">${pb ? pb.zh + ' · 已上线遗迹 / 沙二' : '已上线 · 远古遗迹 / 沙二'}</span>`;
       }
 
       el.innerHTML = `
@@ -12362,16 +15297,14 @@
       const list = document.getElementById('mapList');
       list.innerHTML = MAPS.map((m, i) => {
         let cnt = 0;
-        const pilotOnly = (state.tab === 'tactic' || state.tab === 'play') && m.slug !== 'ancient';
+        const pilotOnly = (state.tab === 'tactic' || state.tab === 'play') && !hasPlaybook(m.slug);
         if (state.tab === 'tactic') {
-          cnt = m.slug === 'ancient' ? filterTactics().length : 0;
+          cnt = hasPlaybook(m.slug) ? filterTactics({ map: m.slug }).length : 0;
         } else if (state.tab === 'play') {
-          if (m.slug === 'ancient') {
-            cnt = state.playView === 'guide'
-              ? filterPlaystyles().length
-              : state.playView === 'quiz'
-                ? filterQuizzes().length
-                : (filterPlaystyles().length + filterQuizzes().length);
+          if (hasPlaybook(m.slug)) {
+            const g = filterPlaystyles({ map: m.slug, ignoreZone: m.slug !== state.activeMap }).length;
+            const qz = filterQuizzes({ map: m.slug }).length;
+            cnt = state.playView === 'guide' ? g : state.playView === 'quiz' ? qz : (g + qz);
           }
         } else {
           cnt = filterItemsForMap(m).length;
@@ -12388,8 +15321,10 @@
 
       list.querySelectorAll('.map-item').forEach(btn => {
         btn.addEventListener('click', () => {
+          const prev = state.activeMap;
           state.activeMap = btn.dataset.map;
-          if ((state.tab === 'tactic' || state.tab === 'play') && state.activeMap !== 'ancient') {
+          if (prev !== state.activeMap) state.playZone = 'all';
+          if ((state.tab === 'tactic' || state.tab === 'play') && !hasPlaybook(state.activeMap)) {
             state.tab = lastUtilTab;
           }
           saveState();
@@ -12448,30 +15383,33 @@
       ws.classList.add('no-radar');
       ws.innerHTML = `
         <div class="empty-box">
-          <p>「${esc(label)}」当前为 <strong>远古遗迹（Ancient）单图试版</strong>，${esc(map.zh)} 暂未录入。</p>
-          <button class="empty-btn" id="jumpAncientBtn">切到远古遗迹查看</button>
+          <p>「${esc(label)}」目前已上线 <strong>远古遗迹（Ancient）</strong> 与 <strong>炙热沙城 II（Dust II）</strong>，${esc(map.zh)} 暂未录入。</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+            <button class="empty-btn" data-jump-pb="ancient">切到远古遗迹</button>
+            <button class="empty-btn" data-jump-pb="dust2">切到炙热沙城 II</button>
+          </div>
         </div>
       `;
-      document.getElementById('jumpAncientBtn').addEventListener('click', () => {
-        state.activeMap = 'ancient';
+      ws.querySelectorAll('[data-jump-pb]').forEach(b => b.addEventListener('click', () => {
+        state.activeMap = b.dataset.jumpPb;
+        state.playZone = 'all';
         saveState();
         render();
-      });
+      }));
     }
 
     function renderTacticsWorkspace() {
       const map = getCurrentMap();
+      const pb = getPlaybook();
       const titleEl = document.getElementById('viewTitle');
       const subEl = document.getElementById('viewSub');
       const q = state.query.trim();
       const styleLabel = state.styleFilter === 'standard' ? '常规战术' : '非常规战术';
 
       titleEl.textContent = q ? `${map.zh} · 战术搜索「${q}」` : `${map.zh} · ${styleLabel}`;
-      subEl.textContent = map.slug === 'ancient'
-        ? '基于现有遗迹雷达标注路线、箭头与分工 · 点击卡片新标签查看完整执行与道具原图'
-        : '单图试版仅上线远古遗迹';
+      subEl.textContent = pb ? pb.tacticSub : '目前已上线远古遗迹与炙热沙城 II';
 
-      if (map.slug !== 'ancient') {
+      if (!pb) {
         renderTacticPilotEmpty(map, '战术');
         return;
       }
@@ -12498,13 +15436,13 @@
       const cardsHtml = items.map(t => {
         const fav = isFav(t.id);
         const href = `#tactic=${encodeURIComponent(t.id)}`;
-        const utilCnt = (t.utilities || []).filter(id => ANCIENT_UTIL_MAP.has(id)).length;
+        const utilCnt = (t.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length;
         return `
           <article class="tactic-card">
             <a class="tac-radar-link" href="${href}" target="_blank" rel="noopener">
               <div class="tac-radar-stage">
-                <img src="assets/radars/ancient.svg" alt="${esc(t.title)} 战术雷达图" loading="lazy" />
-                ${buildTacticRadarSvg(t, false)}
+                <img src="${esc(pb.radar)}" alt="${esc(t.title)} 战术雷达图" loading="lazy" />
+                ${buildTacticRadarSvg(t, false, pb.watermarks)}
               </div>
             </a>
             <div class="tac-body">
@@ -12548,17 +15486,16 @@
 
     function renderPlaystylesWorkspace() {
       const map = getCurrentMap();
+      const pb = getPlaybook();
       const titleEl = document.getElementById('viewTitle');
       const subEl = document.getElementById('viewSub');
       const q = state.query.trim();
       const styleLabel = state.styleFilter === 'standard' ? '常规打法' : '非常规打法';
 
       titleEl.textContent = q ? `${map.zh} · 打法搜索「${q}」` : `${map.zh} · ${styleLabel}与局势题`;
-      subEl.textContent = map.slug === 'ancient'
-        ? '突出 T 中路/黑屋 · CT 步枪中路/B坡 · CT 狙 B坡/甜甜圈/A 轮换 · 单双排实战视角'
-        : '单图试版仅上线远古遗迹';
+      subEl.textContent = pb ? pb.playSub : '目前已上线远古遗迹与炙热沙城 II';
 
-      if (map.slug !== 'ancient') {
+      if (!pb) {
         renderTacticPilotEmpty(map, '打法');
         return;
       }
@@ -12587,15 +15524,7 @@
 
       let guideSectionHtml = '';
       if (state.playView !== 'quiz') {
-        const zoneChips = [
-          { key: 'all', label: '全位置' },
-          { key: 'core', label: '★ 我的常打位' },
-          { key: '中路', label: '中路' },
-          { key: '黑屋', label: '黑屋' },
-          { key: 'B坡', label: 'B 坡' },
-          { key: '甜甜圈', label: '甜甜圈狙' },
-          { key: 'A区', label: 'A 轮换狙' }
-        ];
+        const zoneChips = pb.zoneChips;
         const zoneStrip = !q ? `
           <div class="zone-strip" role="group" aria-label="位置筛选">
             ${zoneChips.map(z => `
@@ -12773,7 +15702,7 @@
       return sp.get('tactic') || null;
     }
 
-    function renderTacticDetailPage(tactic) {
+    function renderTacticDetailPage(tactic, pb = PLAYBOOK_MAPS.ancient) {
       const root = document.getElementById('tacticDetailRoot');
       document.title = `${tactic.title} · CS2 天梯手册`;
       const baseUrl = window.location.href.split('#')[0].split('?')[0];
@@ -12807,7 +15736,7 @@
       ` : '';
 
       const utilsHtml = (tactic.utilities || []).map(uid => {
-        const info = getAncientUtilInfo(uid);
+        const info = getUtilInfo(uid);
         if (!info) return '';
         return `
           <a class="detail-util-card" href="${esc(info.img)}" target="nade">
@@ -12833,7 +15762,7 @@
               <span class="style-tag ${tactic.style}">${tactic.style === 'standard' ? '常规战术' : '非常规战术'}</span>
               <h1 class="detail-title">${esc(tactic.title)}</h1>
             </div>
-            <span class="pilot-tag" style="margin-left:auto;">远古遗迹 Ancient</span>
+            <span class="pilot-tag" style="margin-left:auto;">${esc(pb.zh)} ${esc(pb.en)}</span>
           </div>
         </header>
 
@@ -12841,8 +15770,8 @@
           <div class="detail-left">
             <div class="detail-radar-card">
               <div class="detail-radar-box">
-                <img src="assets/radars/ancient.svg" alt="远古遗迹战术雷达底图" />
-                ${buildTacticRadarSvg(tactic, true)}
+                <img src="${esc(pb.radar)}" alt="${esc(pb.zh)}战术雷达底图" />
+                ${buildTacticRadarSvg(tactic, true, pb.watermarks)}
               </div>
               <div class="radar-legend">
                 <span class="legend-item"><span class="legend-line" style="background:${tactic.side === 't' ? '#f59e0b' : '#38bdf8'};"></span>主路线</span>
@@ -12906,7 +15835,7 @@
         if (window.location.hash.startsWith('#tactic=')) {
           e.preventDefault();
           history.replaceState(null, '', baseUrl);
-          state.activeMap = 'ancient';
+          state.activeMap = pb.slug;
           state.tab = 'tactic';
           syncRoute();
         }
@@ -13001,7 +15930,7 @@
                style="left:${(n.x * 100).toFixed(2)}%;top:${(n.y * 100).toFixed(2)}%;"
                title="${esc(getCardText(n.u).title)}">
               <span class="pin-dot side-${n.u.side} ${n.u.multiSpot ? 'multi' : ''}">${glyph}</span>
-              <span class="pin-label ${n.showLabel ? '' : 'hide-idle'}">${esc(lbl)}</span>
+              <span class="pin-label lbl-${n.lblPos || 'b'} ${n.showLabel ? '' : 'hide-idle'}">${esc(lbl)}</span>
             </a>
           `;
         }).join('');
@@ -13478,11 +16407,11 @@
     function syncRoute() {
       const tid = getRequestedTacticId();
       if (tid) {
-        const tactic = ANCIENT_TACTICS.find(t => t.id === tid);
-        if (tactic) {
+        const hit = findTacticEntry(tid);
+        if (hit) {
           document.body.classList.remove('board-mode');
           document.body.classList.add('detail-mode');
-          renderTacticDetailPage(tactic);
+          renderTacticDetailPage(hit.tactic, hit.pb);
           window.scrollTo({ top: 0 });
           return;
         }
@@ -13516,7 +16445,7 @@
     document.querySelectorAll('.mode-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         state.tab = btn.dataset.tab;
-        if (state.tab === 'tactic' || state.tab === 'play') state.activeMap = 'ancient';
+        if ((state.tab === 'tactic' || state.tab === 'play') && !hasPlaybook(state.activeMap)) state.activeMap = lastPlaybookMap;
         state.area = 'all';
         state.otherType = 'all';
         state.playZone = 'all';
@@ -13552,8 +16481,9 @@
       if (/^[1-8]$/.test(e.key)) {
         const idx = Number(e.key) - 1;
         if (MAPS[idx]) {
+          if (state.activeMap !== MAPS[idx].slug) state.playZone = 'all';
           state.activeMap = MAPS[idx].slug;
-          if ((state.tab === 'tactic' || state.tab === 'play') && state.activeMap !== 'ancient') state.tab = lastUtilTab;
+          if ((state.tab === 'tactic' || state.tab === 'play') && !hasPlaybook(state.activeMap)) state.tab = lastUtilTab;
           saveState(); render();
         }
       }
