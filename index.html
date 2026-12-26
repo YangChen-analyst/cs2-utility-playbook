@@ -69,6 +69,7 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
+    button, a.board-tile, a.board-panel, a.board-info, .board-link, .map-item, .card { touch-action: manipulation; }
 
     /* ================= STICKY HEADER ================= */
     .topbar {
@@ -1750,7 +1751,7 @@
     body.board-mode .app-shell { display: none; }
 
     #boardRoot { display: none; }
-    body.board-mode #boardRoot { display: flex; flex-direction: column; min-height: 100vh; }
+    body.board-mode #boardRoot { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 
     .board-bar {
       flex-shrink: 0;
@@ -1904,12 +1905,12 @@
 
     /* Phones, and sheets in narrow windows: scroll through every tile */
     body:not(.board-paged) .board-bar { position: sticky; top: 0; z-index: 5; }
-    body:not(.board-paged) .board-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); grid-template-rows: none; }
+    body:not(.board-paged) .board-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); grid-template-rows: none; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     body:not(.board-paged) .board-pic { flex: none; aspect-ratio: 1131 / 863; max-height: calc(100vh - 100px); max-height: calc(100svh - 100px); }
     /* The list becomes a strip to swipe; pictures follow in reading order: spawn map, aims, landing */
-    body:not(.board-paged) .board-sheet { flex: none; flex-wrap: wrap; }
+    body:not(.board-paged) .board-sheet { flex: none; flex-wrap: wrap; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     body:not(.board-paged) .board-col { display: contents; }
-    body:not(.board-paged) .board-list { flex: 0 0 100%; flex-direction: row; overflow-x: auto; }
+    body:not(.board-paged) .board-list { flex: 0 0 100%; flex-direction: row; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
     body:not(.board-paged) .board-pick { flex: 0 0 auto; }
     body:not(.board-paged) .board-swap { flex: 0 0 100%; min-height: 40px; }
     body:not(.board-paged) .board-info { --tall: min(300px, 60vh); flex: 0 1 calc(var(--tall) * var(--r)); order: 1; }
@@ -1982,7 +1983,7 @@
         border-right: none;
         border-bottom: 1px solid var(--border);
       }
-      .map-list { flex-direction: row; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+      .map-list { flex-direction: row; overflow-x: auto; gap: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
       .map-list::-webkit-scrollbar { display: none; }
       .map-item { width: auto; flex-shrink: 0; padding: 6px 10px; }
       .main { width: 100%; padding: 16px 14px 32px; }
@@ -2438,13 +2439,14 @@
         "zones": [
           "中路"
         ],
-        "fromZone": "T中路/拐角",
-        "zh": "中路自助 / 控图闪",
+        "fromZone": "T中路石牌",
+        "zh": "T 中路石牌控图闪（原地左键）",
         "shortLabel": "中路闪",
-        "en": "Mid Flashes (T)",
-        "proCount": 6328,
-        "statsSource": "nades.ai",
-        "note": "极高频！单人控中路主动 Peek 前弹出，压制红屋与甜甜圈近点架枪。",
+        "en": "Mid Flash from T Mid (T)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "T 中路 A/B 牌石墙角原地左键直扔，越过木梁爆闪压制红屋与拐角架枪。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "单人/双人均可",
           "timing": "红屋烟落后清中路前",
@@ -2454,8 +2456,8 @@
           "x": 0.475,
           "y": 0.485
         },
-        "nadesImg": "assets/nades/ancient__mid-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/ancient/sheets/mid-flashes-t"
+        "nadesImg": "assets/nades/ancient__flash-mid-tmid-t.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/mid-from-t-mid"
       },
       {
         "id": "ancient-cave-flashes-t",
@@ -2468,13 +2470,14 @@
         "zones": [
           "黑屋"
         ],
-        "fromZone": "中路/B坡",
-        "zh": "黑屋清点 / 自助闪",
+        "fromZone": "B外门框",
+        "zh": "T 黑屋清点 / 自助闪（原地左键）",
         "shortLabel": "黑屋闪",
-        "en": "Cave Flashes (T)",
-        "proCount": 436,
-        "statsSource": "nades.ai",
-        "note": "T 进黑屋抢控制权核心闪，白掉黑屋架过点与小台防守位。",
+        "en": "Jaguar / Cave Flash from Catwalk (T)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 外门框石墙角原地左键直扔，弹进黑屋白掉近角与小台防守位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "支持单人切入",
           "timing": "控中转黑屋或 B 坡夹黑屋",
@@ -2484,8 +2487,8 @@
           "x": 0.635,
           "y": 0.465
         },
-        "nadesImg": "assets/nades/ancient__cave-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/ancient/sheets/cave-flashes-t"
+        "nadesImg": "assets/nades/ancient__flash-cave-catwalk-t.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/jaguar-from-catwalk"
       },
       {
         "id": "ancient-ramp-flashes-ct",
@@ -2498,13 +2501,14 @@
         "zones": [
           "B坡"
         ],
-        "fromZone": "B区/黑屋",
-        "zh": "B 坡反清闪",
+        "fromZone": "黑屋内角",
+        "zh": "CT 黑屋反清 B 坡闪（原地左键）",
         "shortLabel": "B坡反清闪",
-        "en": "Ramp Flashes (CT)",
-        "proCount": 554,
-        "statsSource": "nades.ai",
-        "note": "CT B 坡步枪/狙击反清神闪！配合 B 门烟或丢控后重新拿回 B 坡信息。",
+        "en": "B Ramp Flash from Cave (CT)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "黑屋内贴木板墙角原地左键直扔，弹出黑屋口反清 B 坡与蓝布推进 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "步枪/狙击反清",
           "timing": "听见 B 坡脚步或准备前压",
@@ -2514,8 +2518,8 @@
           "x": 0.795,
           "y": 0.53
         },
-        "nadesImg": "assets/nades/ancient__ramp-flashes-ct.webp",
-        "nadesPage": "https://nades.ai/zh/ancient/sheets/ramp-flashes-ct"
+        "nadesImg": "assets/nades/ancient__flash-ramp-cave-ct.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/b-ramp-from-cave"
       },
       {
         "id": "ancient-heaven-flashes-ct",
@@ -2526,27 +2530,27 @@
         "tier": "A",
         "phase": "midround",
         "zones": [
-          "B坡",
-          "中路"
+          "B坡"
         ],
-        "fromZone": "B小/红屋",
-        "zh": "CT B 坡 / 中路双线反清闪",
-        "shortLabel": "B坡/中路闪",
-        "en": "Heaven / B Ramp Flashes (CT)",
-        "proCount": 367,
-        "statsSource": "nades.ai",
-        "note": "nades.ai 的 Heaven 对应 B 坡/蓝布入口（含 3 颗 B 小反清 B 坡闪 + 2 颗红屋反清中路闪）。",
+        "fromZone": "B长石墙",
+        "zh": "CT B 长反清 B 坡闪（左右键跳投）",
+        "shortLabel": "B长反清闪",
+        "en": "B Ramp Flash from B Long (CT)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 长廊左侧斜坡石墙角原地左右键跳投，越坡低空爆闪反清 B 坡与蓝布口，与黑屋反清闪配合打双交叉。教程点位，无职业使用统计。",
+        "tech": "左右键跳投",
         "flashMeta": {
           "solo": "单人/配合均可",
-          "timing": "B 门烟快散或听见 B 坡/中路近点脚步",
-          "followUp": "爆闪拉出清 B 坡蓝布或拐角近点"
+          "timing": "B 门烟快散或听见 B 坡近点脚步",
+          "followUp": "爆闪配合黑屋队友同步拉出清 B 坡"
         },
         "land": {
           "x": 0.74,
           "y": 0.56
         },
-        "nadesImg": "assets/nades/ancient__heaven-flashes-ct.webp",
-        "nadesPage": "https://nades.ai/zh/ancient/sheets/heaven-flashes-ct"
+        "nadesImg": "assets/nades/ancient__flash-ramp-blong-ct.jpg",
+        "nadesPage": "https://tactician.it/nades/ancient/ramp-flash-from-long-5f3d9a63"
       },
       {
         "id": "ancient-a-retake-flash-jt-ct",
@@ -2680,13 +2684,14 @@
           "B坡",
           "黑屋"
         ],
-        "fromZone": "B坡/B外",
-        "zh": "B 柱子 / 近点清点火",
+        "fromZone": "B门洞口",
+        "zh": "T B 门烧 B 柱子清点火（原地左键）",
         "shortLabel": "B柱子火",
-        "en": "Pillar Molotovs (T)",
-        "proCount": 1080,
-        "statsSource": "nades.ai",
-        "note": "打 B 或清 B 坡近点常用清点火，逼出柱子后与近角架枪 CT。",
+        "en": "Pillar Molotov from B Doors (T)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 门拱门右侧石墙原地左键直扔，烧透 B 柱后与近角架枪 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "mollyMeta": {
           "role": "清点火",
           "checkLeft": "扔完仍需清黑屋口与短道反架"
@@ -2695,8 +2700,8 @@
           "x": 0.715,
           "y": 0.345
         },
-        "nadesImg": "assets/nades/ancient__pillar-molotovs-t.webp",
-        "nadesPage": "https://nades.ai/zh/ancient/sheets/pillar-molotovs-t"
+        "nadesImg": "assets/nades/ancient__molly-pillar-bdoors-t.jpg",
+        "nadesPage": "https://csnades.gg/ancient/molotovs/pillar-from-b-doors"
       },
       {
         "id": "ancient-heaven-hes-ct",
@@ -2735,19 +2740,20 @@
         "zones": [
           "中路"
         ],
-        "fromZone": "T中路/拐角",
-        "zh": "中路拐角 / 反炸烟雷",
-        "shortLabel": "T中路雷",
-        "en": "Elbow HE (T)",
-        "proCount": 106,
-        "statsSource": "nades.ai",
-        "note": "炸散 CT 拐角烟抢视野，或消耗前压中路近点的 CT。",
+        "fromZone": "T中路蕨草墙",
+        "zh": "T 中路炸拐角烟 / 消耗雷（原地跳投）",
+        "shortLabel": "T炸拐角雷",
+        "en": "Elbow HE from Outside (T)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "T 中路入口青苔石墙蕨草旁原地跳投，炸散 CT 拐角烟抢视野或消耗近点 CT。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
         "land": {
           "x": 0.385,
           "y": 0.565
         },
-        "nadesImg": "assets/nades/ancient__elbow-hes-t.webp",
-        "nadesPage": "https://nades.ai/zh/ancient/sheets/elbow-hes-t"
+        "nadesImg": "assets/nades/ancient__he-elbow-outside-t.jpg",
+        "nadesPage": "https://tactician.it/nades/ancient/elbow-he-from-outside-68e1f4f1"
       },
       {
         "id": "ancient-jaguar-smokes-t",
@@ -3444,13 +3450,14 @@
         "zones": [
           "B洞"
         ],
-        "fromZone": "B洞",
-        "zh": "B 洞出口自助 / 清点闪",
-        "shortLabel": "B洞自助闪",
-        "en": "B Close Flashes (T)",
-        "proCount": 1069,
-        "statsSource": "nades.ai",
-        "note": "B 洞单人控图核心闪！白掉 B 包点近角、狗洞与车位直架，创造出洞对枪优势。",
+        "fromZone": "B1入口拐角",
+        "zh": "T B 洞出口高爆闪（原地跳投）",
+        "shortLabel": "B洞出口闪",
+        "en": "B Close Flash from Upper Tunnels (T)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B1 入口左侧拐角贴墙原地跳投，在洞口屋顶瞬爆白掉 B 近角与车位架枪。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
         "flashMeta": {
           "solo": "单人自助出洞",
           "timing": "准备出 B 洞拿信息或提速前",
@@ -3460,8 +3467,8 @@
           "x": 0.195,
           "y": 0.24
         },
-        "nadesImg": "assets/nades/dust2__b-close-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/dust2/sheets/b-close-flashes-t"
+        "nadesImg": "assets/nades/dust2__flash-bclose-tunnels-t.jpg",
+        "nadesPage": "https://tactician.it/nades/dust-2/b-site-flash-from-upper-tunnel-39b0f087"
       },
       {
         "id": "dust2-top-mid-flashes-t",
@@ -3474,24 +3481,25 @@
         "zones": [
           "中路"
         ],
-        "fromZone": "T中路",
-        "zh": "中路控图自助闪",
-        "shortLabel": "中路自助闪",
-        "en": "Top Mid Flashes (T)",
-        "proCount": 196,
-        "statsSource": "nades.ai",
-        "note": "T 抢中路主动对枪核心闪，压制中门狙位与 A 小前压步枪手。",
+        "fromZone": "XBOX背后",
+        "zh": "T XBOX 背后闪中门（原地左键）",
+        "shortLabel": "XBOX中门闪",
+        "en": "Mid Doors Flash from XBox (T)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "贴住 XBOX 背后绿布角原地左键直扔，越箱瞬爆白掉中门直架狙位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "单人可用",
-          "timing": "准备拉中路或配合队友进中",
-          "followUp": "闪爆后清 A 小楼梯与中门左侧"
+          "timing": "准备中路对枪或夹 B 进中门前",
+          "followUp": "闪爆后拉出清中门左侧与门缝"
         },
         "land": {
           "x": 0.465,
           "y": 0.485
         },
-        "nadesImg": "assets/nades/dust2__top-mid-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/dust2/sheets/top-mid-flashes-t"
+        "nadesImg": "assets/nades/dust2__flash-middoors-xbox-t.jpg",
+        "nadesPage": "https://csnades.gg/dust2/flashbangs/mid-doors-from-xbox"
       },
       {
         "id": "dust2-a-short-flashes-t",
@@ -3505,24 +3513,25 @@
           "中路",
           "A小"
         ],
-        "fromZone": "中路/A小",
-        "zh": "A 小推进自助闪",
-        "shortLabel": "A小自助闪",
-        "en": "A Short Flashes (T)",
-        "proCount": 1635,
-        "statsSource": "nades.ai",
-        "note": "从 XBOX 上 A 小后常用！白掉楼梯口、鹅卵石与 A 平台架枪。",
+        "fromZone": "A小拐角",
+        "zh": "T A 小拐角推进闪（原地左键）",
+        "shortLabel": "A小推进闪",
+        "en": "A Site Flash from Short (T)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 小拐角 A 指示牌绿铁门旁原地左键直扔，高爆白掉鹅卵石与 A 平台架枪。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "单人/双人推进",
-          "timing": "刚上 A 小楼梯准备清近点",
+          "timing": "刚上 A 小拐角准备清近点与平台",
           "followUp": "爆闪拉出清楼梯近角再看 A 平台"
         },
         "land": {
           "x": 0.635,
           "y": 0.31
         },
-        "nadesImg": "assets/nades/dust2__a-short-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/dust2/sheets/a-short-flashes-t"
+        "nadesImg": "assets/nades/dust2__flash-ashort-short-t.jpg",
+        "nadesPage": "https://csnades.gg/dust2/flashbangs/a-site-from-short"
       },
       {
         "id": "dust2-ct-mid-smokes-t",
@@ -3563,13 +3572,14 @@
           "中路",
           "B洞"
         ],
-        "fromZone": "T中路/B洞外",
-        "zh": "中门近点清点火",
+        "fromZone": "B洞下层",
+        "zh": "T B 洞下层烧中门近点（原地左右键）",
         "shortLabel": "中门近点火",
-        "en": "Close Mid Doors Molotovs (T)",
-        "proCount": 371,
-        "statsSource": "nades.ai",
-        "note": "夹 B 进中门前清掉门后近角藏人，防止被近点双杀。",
+        "en": "Close Mid Doors Molotov from Lower (T)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 洞下层石柱右侧墙角原地左右键投掷，烧满中门门后近角藏人位。教程点位，无职业使用统计。",
+        "tech": "原地左右键",
         "mollyMeta": {
           "role": "清点火",
           "checkLeft": "仍需小心 B 门内与狗洞架枪"
@@ -3578,8 +3588,8 @@
           "x": 0.42,
           "y": 0.32
         },
-        "nadesImg": "assets/nades/dust2__close-mid-doors-molotovs-t.webp",
-        "nadesPage": "https://nades.ai/zh/dust2/sheets/close-mid-doors-molotovs-t"
+        "nadesImg": "assets/nades/dust2__molly-middoors-lower-t.jpg",
+        "nadesPage": "https://tactician.it/nades/dust-2/mid-molly-from-under-1-36bdf16c"
       },
       {
         "id": "dust2-b-doors-smokes-t",
@@ -3645,19 +3655,20 @@
         "zones": [
           "中路"
         ],
-        "fromZone": "CT中门",
-        "zh": "CT 中门消耗雷",
+        "fromZone": "警家14箱",
+        "zh": "CT 警家 14 箱炸中门雷（原地左键）",
         "shortLabel": "中门雷",
-        "en": "Mid Doors HE (CT)",
-        "proCount": 604,
-        "statsSource": "nades.ai",
-        "note": "炸散 T 中门烟或消耗抢中路/下 B 洞的敌人，简单好用。",
+        "en": "Mid Doors HE from CT Spawn (CT)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "CT 警家 14 号白箱右侧原地左键直扔，精准炸中门过点与炸散 T 中门烟。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "land": {
           "x": 0.455,
           "y": 0.375
         },
-        "nadesImg": "assets/nades/dust2__mid-doors-hes-ct.webp",
-        "nadesPage": "https://nades.ai/zh/dust2/sheets/mid-doors-hes-ct"
+        "nadesImg": "assets/nades/dust2__he-middoors-ctspawn-ct.jpg",
+        "nadesPage": "https://tactician.it/nades/dust-2/mid-doors-he-from-ct-spawn-2-e812732c"
       },
       {
         "id": "dust2-mid-flashes-ct",
@@ -3671,13 +3682,14 @@
           "中路",
           "B洞"
         ],
-        "fromZone": "CT中门",
-        "zh": "CT 中路反清闪",
+        "fromZone": "CT中门外墙",
+        "zh": "CT 中路墙角反清闪（原地左键）",
         "shortLabel": "中路反清闪",
-        "en": "Mid Flashes (CT)",
-        "proCount": 180,
-        "statsSource": "nades.ai",
-        "note": "CT 从中门反清中路与下 B 洞入口，夺回中路信息。",
+        "en": "Mid Pop Flash from CT Mid (CT)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "CT 中门外卡车旁砖墙角原地左键直扔，弹出中门白掉中路与下 B 洞 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "单人/狙击反清",
           "timing": "中路静默或对面控 XBOX 时",
@@ -3687,8 +3699,8 @@
           "x": 0.45,
           "y": 0.435
         },
-        "nadesImg": "assets/nades/dust2__mid-flashes-ct.webp",
-        "nadesPage": "https://nades.ai/zh/dust2/sheets/mid-flashes-ct"
+        "nadesImg": "assets/nades/dust2__flash-mid-ctmid-ct.jpg",
+        "nadesPage": "https://tactician.it/nades/dust-2/mid-flash-e57fa6cb"
       },
       {
         "id": "dust2-long-doors",
@@ -4038,13 +4050,14 @@
           "中路",
           "水下"
         ],
-        "fromZone": "中路/连接",
-        "zh": "CT 水下反清闪",
+        "fromZone": "天堂红布墙",
+        "zh": "CT 天堂反清水下闪（原地左键）",
         "shortLabel": "水下反清闪",
-        "en": "Water Flashes (CT)",
-        "proCount": 807,
-        "statsSource": "nades.ai",
-        "note": "阿努比斯 CT 最高频闪！从中路/连接反清跳水 T，主动抢回水下控制。",
+        "en": "Water Flash from Heaven (CT)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "天堂/连接口红布旁贴墙原地左键直扔，直射水下反清跳水 T 抢回控制权。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "单人/双人反清",
           "timing": "听见跳水声或配合连接前压",
@@ -4054,8 +4067,8 @@
           "x": 0.555,
           "y": 0.595
         },
-        "nadesImg": "assets/nades/anubis__water-flashes-ct.webp",
-        "nadesPage": "https://nades.ai/zh/anubis/sheets/water-flashes-ct"
+        "nadesImg": "assets/nades/anubis__flash-water-heaven-ct.jpg",
+        "nadesPage": "https://csnades.gg/anubis/flashbangs/water-from-heaven"
       },
       {
         "id": "anubis-mid-flashes-t",
@@ -4068,13 +4081,14 @@
         "zones": [
           "中路"
         ],
-        "fromZone": "T中路/桥",
-        "zh": "T 中路自助 / 控图闪",
+        "fromZone": "中桥前废墟",
+        "zh": "T 桥前墙角抢中路闪（原地跳投）",
         "shortLabel": "T中路闪",
-        "en": "Mid Flashes (T)",
-        "proCount": 526,
-        "statsSource": "nades.ai",
-        "note": "T 过桥抢中路核心自助闪，压制中门与双门 CT 对枪。",
+        "en": "Bridge Mid Flash from Ruins (T)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "中桥前废墟藤蔓石墙角原地跳投，高爆中桥压制中门与双门 CT 对枪。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
         "flashMeta": {
           "solo": "单人控中可用",
           "timing": "准备过桥抢中路前",
@@ -4084,8 +4098,8 @@
           "x": 0.54,
           "y": 0.51
         },
-        "nadesImg": "assets/nades/anubis__mid-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/anubis/sheets/mid-flashes-t"
+        "nadesImg": "assets/nades/anubis__flash-mid-ruins-t.jpg",
+        "nadesPage": "https://csnades.gg/anubis/flashbangs/bridge-from-ruins"
       },
       {
         "id": "anubis-mid-flashes-ct",
@@ -4098,13 +4112,14 @@
         "zones": [
           "中路"
         ],
-        "fromZone": "CT中门/A连",
-        "zh": "CT 中路反清闪",
+        "fromZone": "CT中路连接",
+        "zh": "CT 连接反清中桥闪（原地跳投）",
         "shortLabel": "CT中路闪",
-        "en": "Mid Flashes (CT)",
-        "proCount": 236,
-        "statsSource": "nades.ai",
-        "note": "CT 守中路步枪/狙击常用！丢控后反清过桥 T 或掩护前压拿信息。",
+        "en": "Bridge Flash from Connector (CT)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 中路连接口右侧墙边原地跳投，越门瞬爆反清过桥进攻 T。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
         "flashMeta": {
           "solo": "步枪/狙击适用",
           "timing": "中门烟快散或听见桥上脚步",
@@ -4114,8 +4129,8 @@
           "x": 0.545,
           "y": 0.44
         },
-        "nadesImg": "assets/nades/anubis__mid-flashes-ct.webp",
-        "nadesPage": "https://nades.ai/zh/anubis/sheets/mid-flashes-ct"
+        "nadesImg": "assets/nades/anubis__flash-mid-ctmid-ct.jpg",
+        "nadesPage": "https://csnades.gg/anubis/flashbangs/bridge-from-connector"
       },
       {
         "id": "anubis-con-flashes-t",
@@ -4128,13 +4143,14 @@
         "zones": [
           "水下"
         ],
-        "fromZone": "水下",
-        "zh": "T 水下连接自助闪",
+        "fromZone": "水下荷叶池",
+        "zh": "T 水下反清连接 / 小黑屋闪（原地左键）",
         "shortLabel": "连接闪",
-        "en": "Con Flashes (T)",
-        "proCount": 145,
-        "statsSource": "nades.ai",
-        "note": "水下进攻连接/小黑屋前清点闪，压制黑屋近角防守位。",
+        "en": "Connector Flash from Water (T)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "水下池边贴砖墙原地左键直扔，贴墙瞬爆白掉小黑屋/连接架枪 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
         "flashMeta": {
           "solo": "单人摸黑屋可用",
           "timing": "下水后准备抢连接控制权",
@@ -4144,8 +4160,8 @@
           "x": 0.395,
           "y": 0.575
         },
-        "nadesImg": "assets/nades/anubis__con-flashes-t.webp",
-        "nadesPage": "https://nades.ai/zh/anubis/sheets/con-flashes-t"
+        "nadesImg": "assets/nades/anubis__flash-con-water-t.jpg",
+        "nadesPage": "https://tactician.it/nades/anubis/connector-flash-from-water-76a1a8fa"
       },
       {
         "id": "anubis-con-smokes-t",
@@ -6453,6 +6469,85 @@
         "nadesPage": "https://csnades.gg/cache/molotovs/boost-from-connector-b"
       },
       {
+        "id": "cache-ct-flash-amain-asite",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "A包白墙后",
+        "zh": "CT A 包白墙反清 A 厅闪（原地左键）",
+        "shortLabel": "反清A厅闪",
+        "en": "CT A Main Pop Flash (A Site)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 包点右侧白墙拐角原地左键直扔，弹进 A 厅出口白掉推进 T，掩护自己或队友反清 A 厅。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.465,
+          "y": 0.245
+        },
+        "nadesImg": "assets/nades/cache__ct-flash-amain-asite.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/a-main-flash-from-a-site-2-04750c53"
+      },
+      {
+        "id": "cache-ct-he-adefault-truck",
+        "type": "he",
+        "subType": "防下包雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "A包卡车位",
+        "zh": "CT 卡车炸 A 默认下包位雷（原地左键）",
+        "shortLabel": "炸A默认雷",
+        "en": "CT A Default HE (Truck)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 包卡车车头与墙夹角原地左键直扔，精准高伤直炸 A 红箱默认下包位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.315,
+          "y": 0.32
+        },
+        "nadesImg": "assets/nades/cache__ct-he-adefault-truck.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/a-default-he-from-truck-8f2e78ad"
+      },
+      {
+        "id": "cache-ct-he-checkers-bsite",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": false,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "B区",
+          "B厅"
+        ],
+        "fromZone": "B包三箱",
+        "zh": "CT B 包三箱炸剧毒 / B 厅雷（原地跳投）",
+        "shortLabel": "炸剧毒雷",
+        "en": "CT Checkers / Toxic HE (B Triple)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 包点三箱旁原地跳投，越过破窗直炸剧毒/B 厅下层消耗架枪或卡点 T。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.435,
+          "y": 0.715
+        },
+        "nadesImg": "assets/nades/cache__ct-he-checkers-bsite.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/toxic-he-from-tripple-92678a7d"
+      },
+      {
         "id": "cache-b-tree-smoke-t",
         "type": "smoke",
         "subType": "常规烟",
@@ -6602,15 +6697,28 @@
         "en": "B Main Insta",
         "proCount": 344,
         "statsSource": "nades.ai",
-        "note": "T 方高频开局烟，抢 B 厅防 CT 狙击前压抽人。",
-        "spawns": [],
-        "tech": "开局快烟",
+        "note": "T 方高频开局烟，抢 B 厅防 CT 狙击前压抽人（nades 图含 1–5 号，换 setpos 图可看 1–10 全出生位）。",
+        "spawns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "tech": "跑动W跳投",
         "land": {
           "x": 0.545,
           "y": 0.775
         },
         "nadesImg": "assets/nades/cache__b-main-insta-smokes-t.webp",
-        "nadesPage": "https://nades.ai/zh/cache/sheets/b-main-insta-smokes-t"
+        "nadesPage": "https://nades.ai/zh/cache/sheets/b-main-insta-smokes-t",
+        "setposImg": "assets/setpos/cache__b-main.jpg",
+        "setposPage": "https://setpos.gg/zh/cache/b-main"
       },
       {
         "id": "cache-z2",
@@ -7155,6 +7263,12 @@
       'ancient-b-doors-bsite-ct':       { title: 'B 包补 B 门烟',  meta: 'B 包点蓝板 · 原地左键',    desc: '不挑出生位补封 B 门，守 B 拖延进攻' },
 
       // Ancient Other
+      'ancient-mid-flashes-t':          { title: '中路石牌控图闪', meta: 'T 中路石牌 · 原地左键',     desc: '纯左键越梁爆闪，压制红屋与拐角架枪' },
+      'ancient-cave-flashes-t':         { title: '黑屋清点自助闪', meta: 'B 外门框 · 原地左键',       desc: '纯左键弹进黑屋，白掉近角与小台 CT' },
+      'ancient-ramp-flashes-ct':        { title: '黑屋反清 B 坡闪', meta: '黑屋内角 · 原地左键',      desc: '贴墙纯左键弹出黑屋口，反清 B 坡推进' },
+      'ancient-heaven-flashes-ct':      { title: 'B 长反清 B 坡闪', meta: 'B 长石墙 · 左右键跳投',    desc: '低空越坡白掉蓝布与 B 坡，配黑屋双交叉' },
+      'ancient-pillar-molotovs-t':      { title: 'B 门烧柱子清点火',meta: 'B 门拱门 · 原地左键',      desc: '纯左键直烧 B 柱后与近角防守位' },
+      'ancient-elbow-hes-t':            { title: '中路炸拐角烟雷', meta: 'T 中路蕨草墙 · 原地跳投',   desc: '炸散 CT 拐角烟抢视野或消耗近点 CT' },
       'ancient-he-topmid-elbow-t':      { title: '中路消耗雷',     meta: '拐角台阶 · 原地跳投',      desc: '开局炸红屋前压 CT，配合抢中路' },
       'ancient-flash-elbow-redroom-ct': { title: '红屋反清中路闪', meta: '红屋门口 · 原地左键',      desc: '与拐角烟同站位，反清拐角抢中路' },
       'ancient-he-redroom-break-ct':    { title: '炸红屋烟雷',     meta: '连接/甜甜圈 · 左右键跳投', desc: '炸散 T 红屋快烟，抓中路推进时机' },
@@ -7165,6 +7279,12 @@
       'ancient-a-retake-flash-jt-ct':   { title: 'A 区回防闪',     meta: '警家石阶 · 原地跳投',      desc: '高爆覆盖包点与 A 大，辅助回防' },
 
       // Dust II Smokes & Other
+      'dust2-b-close-flashes-t':        { title: 'B 洞出口高爆闪', meta: 'B1 入口拐角 · 原地跳投',   desc: '洞口屋顶瞬爆白掉近角与车位，单人出洞' },
+      'dust2-top-mid-flashes-t':        { title: 'XBOX 背后闪中门',meta: 'XBOX 背后 · 原地左键',     desc: '纯左键越箱瞬爆，压制中门狙位架枪' },
+      'dust2-a-short-flashes-t':        { title: 'A 小拐角推进闪', meta: 'A 小铁门旁 · 原地左键',    desc: '纯左键高爆覆盖鹅卵石与 A 平台架枪' },
+      'dust2-close-mid-doors-molotovs-t':{ title: 'B 洞下层烧中门火',meta: 'B 洞下层角 · 原地左右键', desc: '夹 B 进中门前烧清门后近角藏人' },
+      'dust2-mid-doors-hes-ct':         { title: '警家 14 箱炸中门雷',meta: '警家 14 箱 · 原地左键',  desc: '纯左键精准炸中门过点与炸散中门烟' },
+      'dust2-mid-flashes-ct':           { title: 'CT 中路墙角反清闪',meta: 'CT 中门外墙 · 原地左键', desc: '纯左键弹出中门反清中路与下 B 洞 T' },
       'dust2-smoke-longcross-blue-t':   { title: 'A 大过点烟',     meta: 'A 大蓝箱旁 · 原地左键',    desc: '纯左键遮挡警家狙位，掩护过点上 A 坡' },
       'dust2-flash-along-outlong-t':    { title: 'A 门外抢 A 大闪',meta: 'A 门外绿墙 · 原地跳投',    desc: '全白蓝箱与大坑，标准抢 A 大闪（21%）' },
       'dust2-flash-longcorner-cross-ct':{ title: '反清 A 大拐角闪',meta: 'A 大过点墙 · 原地左键',    desc: '纯左键反清出 A 门敌人，CT 标准闪（29%）' },
@@ -7190,6 +7310,10 @@
       'anubis-a-camera-smoke-t':        { title: 'A 摄像头烟',     meta: 'A 外落差位 · 原地左键',    desc: '切断中路连接协防，配合推进 A 点' },
       'anubis-t-stairs-bct-ct':         { title: '水下楼梯固定烟', meta: 'B 警家墙角 · 原地跳投',    desc: '不挑出生位封水下楼梯，辅助前压' },
       'anubis-b-main-ctcave-ct':        { title: '黑屋封 B 主门烟', meta: '黑屋安全位 · 原地左键',   desc: '低暴露直封 B 主门，拖延打 B 节奏' },
+      'anubis-water-flashes-ct':        { title: '天堂反清水下闪', meta: '天堂红布墙 · 原地左键',    desc: '纯左键直射水下反清跳水 T，抢回控水' },
+      'anubis-mid-flashes-t':           { title: '桥前墙角抢中路闪',meta: '中桥前废墟 · 原地跳投',   desc: '高爆中桥压制中门与双门 CT 对枪' },
+      'anubis-mid-flashes-ct':          { title: '连接反清中桥闪', meta: 'CT 中路连接 · 原地跳投',   desc: '越门瞬爆反清过桥进攻 T，掩护反拉' },
+      'anubis-con-flashes-t':           { title: '水下反清连接闪', meta: '水下荷叶池 · 原地左键',    desc: '贴墙瞬爆白掉小黑屋/连接架枪 CT' },
       'anubis-molly-bpillar-cat-t':     { title: 'B 柱清点火',      meta: '水下栈道 · 原地跳投',     desc: '原地跳投烤出 B 柱主守 CT（4.0%）' },
       'anubis-molly-abacksite-water-t': { title: 'A 包后点清点火',  meta: 'A 外陶罐旁 · 原地跳投',   desc: '配水下 A 双烟烤出包点后方 CT（5.3%）' },
 
@@ -7261,6 +7385,9 @@
       'cache-ct-a-main-quad':           { title: '包点 A 厅门烟',  meta: 'A 包石墙角 · 原地左键',    desc: '比卡车位那颗更贴门口，守包点时补封' },
       'cache-ct-b-halls-connector':     { title: 'B 厅口烟',       meta: '连接栏杆 · 原地跳投',      desc: '挡住车库后院通 B 厅的门，拖慢中路转 B' },
       'cache-ct-molly-boost-connector': { title: '中路双架位火',   meta: '连接栏杆右角 · 原地跳投',  desc: '烧绿铁门上方的小屋顶，逼走双架的人' },
+      'cache-ct-flash-amain-asite':     { title: '白墙反清 A 厅闪', meta: 'A 包白墙后 · 原地左键',   desc: '纯左键弹进 A 厅出口，反清推进 T' },
+      'cache-ct-he-adefault-truck':     { title: '卡车炸 A 默认雷', meta: 'A 包卡车位 · 原地左键',   desc: '纯左键高伤直炸 A 红箱默认下包位' },
+      'cache-ct-he-checkers-bsite':     { title: '三箱炸剧毒雷',   meta: 'B 包三箱 · 原地跳投',      desc: '越窗直炸剧毒与 B 厅下层，消耗卡点 T' },
 
       // Overpass Smokes
       'overpass-toilets':               { title: '厕所控图烟',     meta: '喷泉坡顶 · 原地跳投',      desc: '遮挡厕所出口架枪，控中与 A 大核心' },
@@ -11153,17 +11280,6 @@
       G: { aims: cells([41, 778], [161, 594], 711, 399), info: [[1528, 196, 352, 351], [1528, 605, 352, 195]] },
       H: { aims: cells([42, 521, 1000], [162, 450, 736], 456, 256), info: [[1496, 196, 384, 383], [1496, 637, 384, 213]] }
     };
-    // nades.ai 五合一: each throw is a stand picture with its aim picture on the right; c = [stand x, aim x, y]
-    const pairs = (list, map, w = 305, h = 172) => ({
-      aims: list.map(c => [c[1], c[2], w, h]), stands: list.map(c => [c[0], c[2], w + 2, h]), info: [map]
-    });
-    const PAIR_GRIDS = {
-      five: pairs([[569, 892, 212], [1240, 1563, 212], [569, 892, 470], [1240, 1563, 470], [569, 892, 728]], [40, 234, 488, 673]),
-      four: pairs([[569, 892, 341], [1240, 1563, 341], [569, 892, 599], [1240, 1563, 599]], [40, 364, 488, 415]),
-      'anubis__mid-flashes-t': pairs([[569, 892, 212], [1240, 1563, 212], [569, 892, 470], [569, 892, 728], [569, 1215, 728]], [40, 234, 488, 673]),
-      'dust2__top-mid-flashes-t': pairs([[569, 892, 212], [569, 892, 470], [569, 1215, 470], [569, 892, 728], [1240, 1563, 728]], [40, 234, 488, 673]),
-      'dust2__b-close-flashes-t': pairs([[772, 1143, 170], [772, 1143, 456], [772, 1515, 456], [772, 1143, 742], [772, 1515, 742]], [40, 194, 692, 754], 354, 199)
-    };
     // Our own 一位多用 sheets: one stand, 2 to 4 aims
     const ONE_SPOT = aims => ({ whole: true, aims, info: [[20, 84, 526, 455]] });
     const ONE_SPOT_GRIDS = {
@@ -11206,13 +11322,15 @@
       const [letter, ...spawns] = code.split(' '), grid = SPAWN_GRIDS[letter];
       addSheets({ ...grid, aims: grid.aims.slice(0, spawns.length), spawns: spawns.map(Number) }, name.replace(/-(t|ct)$/, '-insta-smokes-$1'));
     }
-    addSheets(PAIR_GRIDS.five, 'ancient__elbow-hes-t ancient__heaven-flashes-ct ancient__mid-flashes-t ancient__pillar-molotovs-t ancient__ramp-flashes-ct anubis__mid-flashes-ct anubis__water-flashes-ct dust2__a-short-flashes-t dust2__mid-doors-hes-ct dust2__mid-flashes-ct');
-    addSheets(PAIR_GRIDS.four, 'ancient__cave-flashes-t anubis__con-flashes-t dust2__close-mid-doors-molotovs-t');
-    for (const f of ['anubis__mid-flashes-t', 'dust2__top-mid-flashes-t', 'dust2__b-close-flashes-t']) addSheets(PAIR_GRIDS[f], f);
     addSheets(ONE_SPOT_GRIDS.two, 'dust2__b-outside-2exec-t anubis__a-water-2exec-t');
     addSheets(ONE_SPOT_GRIDS.three, 'anubis__b-tspawn-3exec-t mirage__a-ramp-3exec-t mirage__b-backalley-3exec-t');
     addSheets(ONE_SPOT_GRIDS.four, 'anubis__b-ruins-4exec-t');
     addSheets(ONE_SPOT_GRIDS.a04, 'cache__a-04-multi-exec-t');
+    SHEET_LAYOUTS['cache__b-main'] = {
+      aims: [...cells([3, 483, 963, 1443], [3, 363], 474, 354), [3, 723, 474, 354], [483, 723, 474, 354]],
+      spawns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      info: [[1553, 805, 254, 260], [963, 723, 474, 354]]
+    };
     for (const [rows, maps] of Object.entries({
       '21/1111': { 'ancient__b-doors': [1465, 841, 432, 153] },
       '111': { 'ancient__catwalk': [1305, 547, 591, 209], 'ancient__mid-cubby': [1305, 547, 591, 209], 'dust2__xbox': [1305, 564, 591, 147], 'inferno__half-wall': [1373, 426, 442, 424], 'inferno__ramp': [1373, 426, 442, 424] },
@@ -11387,7 +11505,7 @@
       { q: ['棺材', 'coffins'] },
       { q: ['马棚', '马厩', 'moto'], hit: ['马棚', 'moto'] },
       { q: ['半墙', '围墙', 'half wall'], hit: ['半墙', 'half wall'] },
-      { q: ['三箱', '新箱', '新盒子', 'new box'], hit: ['三箱', 'new box'] },
+      { q: ['三箱', '新箱', '新盒子', 'new box', 'triple'], hit: ['三箱', 'new box', 'triple'] },
       { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一二箱', 'orange'] },
       { q: ['大箱', '大盒子', 'big box'], hit: ['大箱', 'big box'] },
       { q: ['车位', '汽车', 'car'], hit: ['车位', 'car'] },
@@ -11403,6 +11521,9 @@
       { q: ['树位', '树屋', '树房', '树', 'tree'], hit: ['树', 'tree'] },
       { q: ['爆头位', '爆头', 'headshot'], hit: ['爆头', 'headshot'] },
       { q: ['太阳房', '阳光房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
+      { q: ['剧毒', 'b下层', '棋盘', 'toxic', 'checkers'], hit: ['剧毒', 'checkers', 'toxic'] },
+      { q: ['a厅', 'a main'], hit: ['a厅', 'a main'] },
+      { q: ['b厅', 'b main'], hit: ['b厅', 'b main'] },
       { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec'], hit: ['一点多爆', 'exec'] },
       { q: ['回防', 'retake'] }
     ];
