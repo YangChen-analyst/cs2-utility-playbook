@@ -810,6 +810,7 @@ const ANCIENT_TACTICS = [
 "utilities": [
   "ancient-a-ct-smoke-t",
   "ancient-a-donut-smoke-t",
+  "ancient-t-smoke-temple-outa",
   "ancient-redroom-tspawn-t"
 ],
 "radar": {
@@ -4016,6 +4017,7 @@ const DUST2_TACTICS = [
 "utilities": [
   "dust2-long-corner",
   "dust2-flash-along-outlong-t",
+  "dust2-t-flash-pit-longdoors",
   "dust2-smoke-longcross-blue-t",
   "dust2-a-short-flashes-t",
   "dust2-xbox-smokes-t",
@@ -6511,6 +6513,7 @@ const ANUBIS_TACTICS = [
   "anubis-con-flashes-t",
   "anubis-molly-bpillar-cat-t",
   "anubis-b-ruins-4exec-t",
+  "anubis-t-flash-bsite-ruins",
   "anubis-t-he-bpillar-ruins",
   "anubis-b-left-ct-smoke-t"
 ],
@@ -8526,6 +8529,7 @@ const MIRAGE_TACTICS = [
   "mirage-top-mid-regular-t",
   "mirage-vip-cart-regular-t",
   "mirage-flash-top-mid-cubby-t",
+  "mirage-t-flash-con-topmid",
   "mirage-t-he-jungle-underpass"
 ],
 "radar": {
@@ -11719,6 +11723,7 @@ const INFERNO_TACTICS = [
   "inferno-ct-he-banana-bsite",
   "inferno-molly-halfwall-ct",
   "inferno-flash-car-ct",
+  "inferno-ct-flash-bentrance-ct",
   "inferno-ct-flash-topmid-long",
   "inferno-ct-molly-boiler-minipit",
   "inferno-ct-flash-short-pit",
@@ -11898,6 +11903,7 @@ const INFERNO_TACTICS = [
   "inferno-ct-smoke-topmid",
   "inferno-ct-flash-topmid-long",
   "inferno-ct-molly-boiler-minipit",
+  "inferno-ct-molly-minipit-short",
   "inferno-ct-flash-short-pit"
 ],
 "radar": {

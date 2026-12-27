@@ -1467,6 +1467,12 @@
     }
     .mini-board-btn:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.55); color: #e0f2fe; }
     .play-head-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .quiz-reset-all {
+      margin-left: 6px; padding: 1px 7px; border-radius: 5px;
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      font-size: 11px; font-weight: 600; cursor: pointer; vertical-align: middle;
+    }
+    .quiz-reset-all:hover { color: var(--text); border-color: var(--border-hover); background: var(--bg-elevated); }
 
     .play-badges {
       display: flex;
@@ -2432,11 +2438,11 @@
       overpass: ['死亡游乐园', '游乐园', 'de overpass', 'overpass', 'ovp', 'siwangyouleyuan', 'youleyuan', 'yly']
     };
     const SEARCH_TYPES = [
-      ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'insta', 'kuaiyan', 'ky']],
-      ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flash', 'fl', 'shanguang', 'shan']],
-      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', 'incendiary', 'molotov', 'molly', 'molo', 'inc', 'ranshao', 'huo']],
-      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', 'frag', 'nade', 'he', 'shoulei', 'lei']],
-      ['any-smoke', ['烟雾弹', '烟弹', '烟', 'smoke', 'smk', 'yanwu', 'yan']]
+      ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'instas', 'insta', 'kuaiyan', 'ky']],
+      ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flashes', 'flash', 'fl', 'shanguang', 'shan']],
+      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', 'incendiaries', 'incendiary', 'molotovs', 'molotov', 'mollies', 'molly', 'molos', 'molo', 'inc', 'ranshao', 'huo']],
+      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', 'grenades', 'grenade', 'frags', 'frag', 'nades', 'nade', 'hes', 'he', 'shoulei', 'lei']],
+      ['any-smoke', ['烟雾弹', '烟弹', '烟', 'smokes', 'smoke', 'smk', 'yanwu', 'yan']]
     ];
     // Covers the site's own names, the game's official Chinese names, common nicknames, pinyin, initials and IME typos.
     const SEARCH_PLACES = [
@@ -2453,7 +2459,7 @@
       { q: ['票亭', '售票处', '售票亭', 'ticket'], hit: ['票亭'] },
       { q: ['三明治', '三明志', '三明智', 'sandwich', 'sanmingzhi', 'smz'], hit: ['三明治', 'sandwich'] },
       { q: ['a2楼', 'a二楼'], hit: ['a2楼', 'palace'] },
-      { q: ['b2楼', 'b二楼', 'b2', 'berlou', 'erlou'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
+      { q: ['b2楼', 'b二楼', 'b2', 'b apts', 'b apps', 'berlou', 'erlou'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
       { q: ['宫殿', '皇宫', 'palace'], hit: ['a2楼', 'palace', 'a大', 'a main', 'a天堂'] },
       { q: ['a1', 'a斜坡', 'a斜', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp', 'a大', 'a main'] },
       { q: ['b斜坡', 'b斜', 'b坡', '飞机场', 'b ramp'], hit: ['b坡', 'b ramp', 'b长', 'b小'] },
@@ -2527,6 +2533,7 @@
       { q: ['太阳房', '太阳防', '阳光房', 'sunroom', 'sun room', 'taiyangfang', 'tyf'], hit: ['太阳房', 'sun room'] },
       { q: ['剧毒', '毒气室', 'b下层', 'b后路', '棋盘', 'toxic', 'checkers'], hit: ['剧毒', 'checkers', 'toxic'] },
       { q: ['a门', 'a大门', 'long doors'], hit: ['a大门', 'a门', 'long doors'] },
+      { q: ['b门', 'b doors', 'b door'], hit: ['b门', 'b doors'] },
       { q: ['a平台', 'a包点', 'quad', 'a site'], hit: ['quad', 'a包', 'a默认', 'a点', 'a site'] },
       { q: ['b平台', '后平台', 'back plat', 'b plat'], hit: ['b平台', '后平台', 'back plat', 'b plat', 'b包'] },
       { q: ['a厅', 'a通', 'a大', 'a main'], hit: ['a厅', 'a大', 'a main', 'a long'] },
@@ -2597,12 +2604,43 @@
     }));
     const TYPE_WORDS = longestFirst(SEARCH_TYPES.flatMap(([type, ws]) => ws.map(word => ({ word, type }))));
 
+    // Exact-decomposition compound splitter for zero-space Latin/Pinyin inputs (e.g. "hongwuyan", "mcvipyan", "bdoorsmolly", "redroomsmoke")
+    const COMPOUND_MAP = new Map();
+    for (const w of [
+      ...Object.values(SEARCH_MAPS).flat(),
+      ...SEARCH_PLACES.flatMap(p => p.q),
+      ...SEARCH_TYPES.flatMap(([, ws]) => ws)
+    ]) {
+      if (!isLatin(w)) continue;
+      const flat = w.replace(/ /g, '');
+      if (flat.length >= 2 && !COMPOUND_MAP.has(flat)) COMPOUND_MAP.set(flat, w);
+    }
+    const COMPOUND_KEYS = [...COMPOUND_MAP.keys()].sort((a, b) => b.length - a.length);
+    function expandCompounds(rest) {
+      return rest.replace(/(?<![a-z0-9])([a-z0-9]{4,})(?![a-z0-9])/g, tok => {
+        if (COMPOUND_MAP.has(tok)) return COMPOUND_MAP.get(tok);
+        const n = tok.length;
+        const dp = new Array(n + 1).fill(null);
+        dp[0] = [];
+        for (let i = 0; i < n; i++) {
+          if (!dp[i]) continue;
+          for (const k of COMPOUND_KEYS) {
+            if (i + k.length <= n && tok.startsWith(k, i)) {
+              const cand = [...dp[i], COMPOUND_MAP.get(k)];
+              if (!dp[i + k.length] || cand.length < dp[i + k.length].length) dp[i + k.length] = cand;
+            }
+          }
+        }
+        return dp[n] ? dp[n].join(' ') : tok;
+      });
+    }
+
     function parseQuery(raw) {
       const plain = raw.trim().toLowerCase();
-      let rest = ' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
+      let rest = expandCompounds(' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
         .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
         .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
-        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ';
+        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ');
       // Removes the word and returns its position, or -1
       const take = e => {
         const at = e.re ? rest.search(e.re) : rest.indexOf(e.word);
@@ -3040,10 +3078,10 @@
     function parsePlaybookQuery(raw) {
       const plain = raw.trim().toLowerCase();
       if (!plain) return { plain: '', tight: '', map: null, side: null, places: [], terms: [] };
-      let rest = ' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
+      let rest = expandCompounds(' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
         .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
         .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
-        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ';
+        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ');
       const take = e => {
         const at = e.re ? rest.search(e.re) : rest.indexOf(e.word);
         if (at < 0) return -1;
@@ -3838,7 +3876,7 @@
           <section>
             <div class="section-bar">
               <h2>🧠 局势思考题 (${activeQuizzes.length})</h2>
-              <span>先选出你的第一反应，再展开对比多种选择的收益与单双排风险 · 已练 ${answeredCnt}/${activeQuizzes.length}</span>
+              <span>先选出你的第一反应，再展开对比多种选择的收益与单双排风险 · 已练 ${answeredCnt}/${activeQuizzes.length}${answeredCnt ? `<button type="button" class="quiz-reset-all" id="resetMapQuizzesBtn">重置本页</button>` : ''}</span>
             </div>
             <div class="quiz-grid">${quizCards}</div>
           </section>
@@ -3900,6 +3938,15 @@
           renderPlaystylesWorkspace();
         });
       });
+
+      const resetAllQuizBtn = document.getElementById('resetMapQuizzesBtn');
+      if (resetAllQuizBtn) {
+        resetAllQuizBtn.addEventListener('click', () => {
+          for (const e of activeQuizzes) delete quizAnswers[e.qz.id];
+          saveState();
+          renderPlaystylesWorkspace();
+        });
+      }
 
       ws.querySelectorAll('[data-fav]').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -3982,7 +4029,7 @@
               <h1 class="detail-title">${esc(tactic.title)}</h1>
             </div>
             <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <a class="detail-back" href="${esc(baseUrl)}#board=${encodeURIComponent(pb.slug)}-${tactic.side}&tactic=${encodeURIComponent(tactic.id)}" title="在看板中一屏查看本战术配套的放大瞄点">📺 配套看板 (${(tactic.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length})</a>
+              <a class="detail-back" id="detailBoardLink" href="${esc(baseUrl)}#board=${encodeURIComponent(pb.slug)}-${tactic.side}&tactic=${encodeURIComponent(tactic.id)}" title="按 B 在看板中一屏查看本战术配套的放大瞄点">📺 配套看板 (${(tactic.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length})</a>
               <span class="pilot-tag">${esc(pb.zh)} ${esc(pb.en)}</span>
             </div>
           </div>
@@ -4744,6 +4791,12 @@
         }
       } else if (e.key === 'Escape') {
         exitBoard();
+      } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && document.body.classList.contains('board-paged')) {
+        const { view, pages } = getBoardView();
+        if (view !== 'fixed' && pages > 1) {
+          e.preventDefault();
+          stepBoard(e.key === 'ArrowUp' ? -1 : 1);
+        }
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') {
         if (e.key === ' ' && (document.activeElement?.closest('button, a') || scrollBoardSheet(e))) return;
         if (getBoardView().pages < 2) return;   // leave the key to normal scrolling
@@ -4895,8 +4948,15 @@
 
     document.addEventListener('keydown', e => {
       if (document.body.classList.contains('detail-mode')) {
-        if (e.key === 'Escape' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          document.getElementById('detailBackLink')?.click();
+        if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+          if (e.key === 'Escape') document.getElementById('detailBackLink')?.click();
+          else if (e.code === 'KeyB') {
+            const href = document.getElementById('detailBoardLink')?.getAttribute('href') || '';
+            const hi = href.indexOf('#');
+            if (hi >= 0) window.location.hash = href.slice(hi);
+          } else if (e.code === 'KeyC' && !(window.getSelection?.().toString())) {
+            document.getElementById('copyCalloutBtn')?.click();
+          }
         }
         return;
       }

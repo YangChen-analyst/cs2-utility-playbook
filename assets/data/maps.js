@@ -1241,6 +1241,32 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/ancient__ct-smoke-bramp-ctspawn.jpg",
         "nadesPage": "https://csnades.gg/ancient/smokes/b-ramp-from-ct-spawn"
+      },
+      {
+        "id": "ancient-t-smoke-temple-outa",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A外石阶矮草墙",
+        "zh": "T 打 A 核心烟：A 外封大殿 Temple 烟（原地跳投）",
+        "shortLabel": "A外大殿烟",
+        "en": "T A Temple Smoke (Outside A)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 外石阶贴墙对准矮草丛正中站定，瞄正前方门廊上方突出石砖尖端原地跳投，严密封满 A 大殿入口，与 A 警家烟、深甜甜圈烟构成完整打 A 三烟。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.255,
+          "y": 0.315
+        },
+        "nadesImg": "assets/nades/ancient__t-smoke-temple-outa.jpg",
+        "nadesPage": "https://csnades.gg/ancient/smokes/temple-from-outside-a"
       }
 ]
   },
@@ -2393,6 +2419,32 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/dust2__ct-molly-platbox-bdoors.jpg",
     "nadesPage": "https://csnades.gg/dust2/molotovs/plat-box-from-b-doors"
+  },
+  {
+    "id": "dust2-t-flash-pit-longdoors",
+    "type": "flash",
+    "subType": "进点闪",
+    "side": "t",
+    "personalCore": true,
+    "tier": "S",
+    "phase": "early",
+    "zones": [
+      "A大"
+    ],
+    "fromZone": "A门内白墙角",
+    "zh": "T A 门内墙角纯左键闪 A 大坑（原地左键）",
+    "shortLabel": "A门内闪大坑",
+    "en": "T A Long Pit Pop-Flash (Long Doors)",
+    "proCount": null,
+    "statsSource": "csnades.gg",
+    "note": "A 门内侧白墙与门框拐角站定，瞄 A 门外蓝色铁桶顶部中心纯左键直扔，零暴露飞出 A 门全白大坑与蓝箱架枪 CT，安全掩护队友拉出 A 大。教程点位，无职业使用统计。",
+    "tech": "原地左键",
+    "land": {
+      "x": 0.855,
+      "y": 0.56
+    },
+    "nadesImg": "assets/nades/dust2__t-flash-pit-longdoors.jpg",
+    "nadesPage": "https://csnades.gg/dust2/flashbangs/pit-from-long-doors"
   }
 ]
   },
@@ -3445,6 +3497,33 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/anubis__ct-smoke-bmain-ctspawn.jpg",
         "nadesPage": "https://csnades.gg/anubis/smokes/b-main-from-ct-spawn"
+      },
+      {
+        "id": "anubis-t-flash-bsite-ruins",
+        "type": "flash",
+        "subType": "进点闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B区",
+          "B外"
+        ],
+        "fromZone": "B外废墟铁栏门",
+        "zh": "T 废墟纯左键进 B 包高爆闪（原地左键）",
+        "shortLabel": "废墟进B高爆闪",
+        "en": "T B Site Pop-Flash (Ruins)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 外废墟拱形铁栏门正中央贴壁站定，瞄中石柱顶莲花柱头左侧阴影棱角纯左键直扔，越柱凌空高爆全白 B 柱、后点与神庙口架枪 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.305,
+          "y": 0.495
+        },
+        "nadesImg": "assets/nades/anubis__t-flash-bsite-ruins.jpg",
+        "nadesPage": "https://csnades.gg/anubis/flashbangs/b-site-from-ruins"
       }
 ]
   },
@@ -4467,6 +4546,33 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/mirage__ct-flash-tetris-underbalc.jpg",
         "nadesPage": "https://csnades.gg/mirage/flashbangs/tetris-from-under-balcony"
+      },
+      {
+        "id": "mirage-t-flash-con-topmid",
+        "type": "flash",
+        "subType": "控中闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "mid",
+        "zones": [
+          "中路",
+          "拱门"
+        ],
+        "fromZone": "中路货车纸箱角",
+        "zh": "T 中路货车角纯左键闪拱门（原地左键）",
+        "shortLabel": "货车闪拱门",
+        "en": "T Connector Pop-Flash (Top Mid Boxes)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "中路货车与纸箱夹角后方站定，瞄货车木架交叉竖杆中段左侧纯左键直扔，零暴露直飞拱门楼梯与上段瞬间全白，压制拱门 CT 掩护控中与夹 A。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.505,
+          "y": 0.565
+        },
+        "nadesImg": "assets/nades/mirage__t-flash-con-topmid.jpg",
+        "nadesPage": "https://csnades.gg/mirage/flashbangs/connector-from-top-mid-boxes"
       }
 ]
   },
@@ -5335,6 +5441,60 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/inferno__t-smoke-pit-altmid.jpg",
         "nadesPage": "https://csnades.gg/inferno/smokes/pit-from-alt-mid"
+      },
+      {
+        "id": "inferno-ct-flash-bentrance-ct",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "CT警家小窗角",
+        "zh": "CT 警家纯左键反清 B 包入口闪（原地左键）",
+        "shortLabel": "警家反清B口闪",
+        "en": "CT B Entrance Pop-Flash (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家蓝箭头路牌旁小窗墙角站定，瞄黄墙竖管固定卡箍接墙处纯左键直扔，零暴露越墙高爆全白香蕉道进 B 包口与三箱前，保 B 拖延或反清极稳。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.465,
+          "y": 0.285
+        },
+        "nadesImg": "assets/nades/inferno__ct-flash-bentrance-ct.jpg",
+        "nadesPage": "https://csnades.gg/inferno/flashbangs/b-entrance-from-ct"
+      },
+      {
+        "id": "inferno-ct-molly-minipit-short",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "mid",
+        "zones": [
+          "A大",
+          "A区"
+        ],
+        "fromZone": "A小墙角花盆",
+        "zh": "CT A 小花盆烧小坑防推 / 回防火（原地跳投）",
+        "shortLabel": "A小烧小坑火",
+        "en": "CT Mini Pit Molotov (A Short)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "站上 A 小墙角红陶花盆正上方，瞄木长凳右端上方紧贴石墙边缘原地跳投，烧满小坑掩体与阳台下方死角，阻断 A1 推进或辅助回防清点。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.855,
+          "y": 0.775
+        },
+        "nadesImg": "assets/nades/inferno__ct-molly-minipit-short.jpg",
+        "nadesPage": "https://csnades.gg/inferno/molotovs/mini-pit-from-short"
       }
 ]
   },
@@ -7937,8 +8097,8 @@ const MAPS = [
 ];
 
 const CORE_SMOKE_IDS = new Set([
-  // Ancient (8: T4 + CT4)
-  'ancient-redroom-tspawn-t', 'ancient-jaguar-smokes-t', 'ancient-b-short-smoke-t', 'ancient-a-ct-smoke-t',
+  // Ancient (9: T5 + CT4)
+  'ancient-redroom-tspawn-t', 'ancient-jaguar-smokes-t', 'ancient-b-short-smoke-t', 'ancient-a-ct-smoke-t', 'ancient-t-smoke-temple-outa',
   'ancient-elbow-redroom-smoke-ct', 'ancient-b-doors-bsite-ct', 'ancient-ct-smoke-amain-bigbox', 'ancient-ct-smoke-bramp-ctspawn',
   // Dust II (6: T5 incl. B 2-exec + CT1)
   'dust2-b-outside-2exec-t', 'dust2-mid-doors-suicide-t', 'dust2-xbox-smokes-t', 'dust2-ct-mid-smokes-t',
@@ -8260,7 +8420,15 @@ const CARD_COPY = {
   'overpass-t-smoke-truck-divider': { title: '厕所封 A 车头烟',   meta: '分岔长椅角 · 原地左键',    desc: '免跳投纯左键封满 A 包卡车车头，切断银行与垃圾箱协防' },
   'overpass-t-flash-water-alley':   { title: '暗巷高爆抢水闪',    meta: '暗巷黄警示牌 · 原地左键',  desc: '纯左键越墙高爆全白水下与短管架枪 CT，掩护安全抢水' },
   'inferno-t-smoke-pit-altmid':     { title: '侧道封 A 大坑烟',   meta: '侧道扫帚花盆角 · 原地跳投', desc: '封死小镇最难清的 A 大坑守位，配二楼阳台闪轻松破 A' },
-  'anubis-ct-smoke-bmain-ctspawn':  { title: '警家封 B 主门烟',   meta: 'CT 警家石墙角 · 原地跳投', desc: '警家零暴露开局或轮换远程封严 B 主门入口，防快提打 B' }
+  'anubis-ct-smoke-bmain-ctspawn':  { title: '警家封 B 主门烟',   meta: 'CT 警家石墙角 · 原地跳投', desc: '警家零暴露开局或轮换远程封严 B 主门入口，防快提打 B' },
+
+  // V6.9 Pure-Static Ancient / Anubis / Dust II / Mirage / Inferno Expansion (6 spots — 300+ sheets!)
+  'ancient-t-smoke-temple-outa':    { title: 'A 外大殿烟',       meta: 'A 外矮草墙 · 原地跳投',    desc: '补齐打 A 三烟最后一块，严密封死大殿狙击与回防通道' },
+  'anubis-t-flash-bsite-ruins':     { title: '废墟进 B 高爆闪',  meta: 'B 外铁栏门 · 原地左键',    desc: '纯左键越柱凌空高爆全白 B 柱、后点与神庙口架枪 CT' },
+  'dust2-t-flash-pit-longdoors':    { title: 'A 门内闪大坑',     meta: 'A 门内白墙角 · 原地左键',  desc: '门内零暴露纯左键直出 A 门全白大坑与蓝箱，助队友拉出' },
+  'mirage-t-flash-con-topmid':      { title: '货车闪拱门',       meta: '中路货车角 · 原地左键',    desc: '货车掩体后零暴露纯左键直飞拱门，压制拱门 CT 控中夹 A' },
+  'inferno-ct-flash-bentrance-ct':  { title: '警家反清 B 口闪',  meta: '警家小窗墙角 · 原地左键',  desc: '警家零暴露越墙高爆全白香蕉道进 B 包口，保 B 拖延极稳' },
+  'inferno-ct-molly-minipit-short': { title: 'A 小烧小坑火',     meta: 'A 小墙角花盆 · 原地跳投',  desc: '烧满小坑掩体与阳台下方死角，阻断 A1 推进或辅助回防' }
 };
 
 const ZONE_AREA_MAP = {
