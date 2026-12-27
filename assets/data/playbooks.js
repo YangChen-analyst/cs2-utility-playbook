@@ -629,7 +629,8 @@ const ANCIENT_TACTICS = [
   "ancient-b-short-smoke-t",
   "ancient-b-long-smoke-t",
   "ancient-pillar-molotovs-t",
-  "ancient-block-molly-heaven"
+  "ancient-block-molly-heaven",
+  "ancient-t-flash-bsite-ruins"
 ],
 "radar": {
   "routes": [
@@ -1530,7 +1531,8 @@ const ANCIENT_TACTICS = [
   "ancient-heaven-molotovs-ct",
   "ancient-heaven-hes-ct",
   "ancient-b-doors",
-  "ancient-a-main-flash-temple-ct"
+  "ancient-a-main-flash-temple-ct",
+  "ancient-ct-smoke-amain-bigbox"
 ],
 "radar": {
   "routes": [
@@ -1745,7 +1747,8 @@ const ANCIENT_TACTICS = [
   "ancient-elbow",
   "ancient-elbow-redroom-smoke-ct",
   "ancient-flash-elbow-redroom-ct",
-  "ancient-he-redroom-break-ct"
+  "ancient-he-redroom-break-ct",
+  "ancient-ct-molly-elbow-topmid"
 ],
 "radar": {
   "routes": [
@@ -2107,7 +2110,8 @@ const ANCIENT_TACTICS = [
 "utilities": [
   "ancient-a-main-flash-temple-ct",
   "ancient-a-main-flash-act-ct",
-  "ancient-a-retake-flash-jt-ct"
+  "ancient-a-retake-flash-jt-ct",
+  "ancient-ct-smoke-amain-bigbox"
 ],
 "radar": {
   "routes": [
@@ -2885,7 +2889,8 @@ const ANCIENT_PLAYSTYLES = [
   "ancient-b-short-smoke-t",
   "ancient-b-long-smoke-t",
   "ancient-a-ct-smoke-t",
-  "ancient-a-donut-smoke-t"
+  "ancient-a-donut-smoke-t",
+  "ancient-t-flash-bsite-ruins"
 ],
 "sourceNote": "天梯单排高胜率补位心法（全用站内纯静态单点烟，不挑身位）。",
 "sources": [
@@ -3028,7 +3033,8 @@ const ANCIENT_PLAYSTYLES = [
 "utilities": [
   "ancient-elbow",
   "ancient-elbow-redroom-smoke-ct",
-  "ancient-flash-elbow-redroom-ct"
+  "ancient-flash-elbow-redroom-ct",
+  "ancient-ct-molly-elbow-topmid"
 ],
 "sourceNote": "站内红屋补拐角烟与反清闪完全同站位，单排 CT 守中路必练核心循环。",
 "sources": [
@@ -3129,7 +3135,8 @@ const ANCIENT_PLAYSTYLES = [
 "utilities": [
   "ancient-elbow",
   "ancient-flash-elbow-redroom-ct",
-  "ancient-a-retake-flash-jt-ct"
+  "ancient-a-retake-flash-jt-ct",
+  "ancient-ct-flash-donut-donut"
 ],
 "sourceNote": "贴合你常打的 CT 狙甜甜圈位：发挥 Ancient 甜甜圈 2 秒切援 A/中路的天然枢纽优势。",
 "sources": [
@@ -3154,7 +3161,8 @@ const ANCIENT_PLAYSTYLES = [
 "utilities": [
   "ancient-a-main-flash-temple-ct",
   "ancient-a-main-flash-act-ct",
-  "ancient-a-retake-flash-jt-ct"
+  "ancient-a-retake-flash-jt-ct",
+  "ancient-ct-smoke-amain-bigbox"
 ],
 "sourceNote": "贴合你常打的 CT 狙 A 点轮换位，配合站内大殿 0 误伤反清闪与警家回防闪。",
 "sources": [
@@ -3273,7 +3281,8 @@ const ANCIENT_PLAYSTYLES = [
 },
 "utilities": [
   "ancient-flash-elbow-redroom-ct",
-  "ancient-he-redroom-break-ct"
+  "ancient-he-redroom-break-ct",
+  "ancient-ct-flash-donut-donut"
 ],
 "sourceNote": "结合站内红屋反清闪与炸红屋烟雷，打造双排甜甜圈狙主动进攻变招。",
 "sources": [
@@ -4006,7 +4015,8 @@ const DUST2_TACTICS = [
   "dust2-flash-along-outlong-t",
   "dust2-smoke-longcross-blue-t",
   "dust2-a-short-flashes-t",
-  "dust2-xbox-smokes-t"
+  "dust2-xbox-smokes-t",
+  "dust2-t-molly-car-longdoors"
 ],
 "radar": {
   "routes": [
@@ -5109,7 +5119,8 @@ const DUST2_TACTICS = [
   "dust2-mid-doors-hes-ct",
   "dust2-mid-flashes-ct",
   "dust2-ct-molly-asite-ctspawn",
-  "dust2-flash-aretake-ctspawn-ct"
+  "dust2-flash-aretake-ctspawn-ct",
+  "dust2-ct-smoke-botmid-ctmid"
 ],
 "radar": {
   "routes": [
@@ -5589,7 +5600,8 @@ const DUST2_PLAYSTYLES = [
   "dust2-xbox-smokes-t",
   "dust2-mid-doors-suicide-t",
   "dust2-t-he-middoors-xbox",
-  "dust2-top-mid-flashes-t"
+  "dust2-top-mid-flashes-t",
+  "dust2-mid-doors-tspawn-t"
 ],
 "sourceNote": "贴合你的沙二 T 方「中路」常打位，全部使用纯静态固定点与快烟组合。",
 "sources": [
@@ -5615,7 +5627,8 @@ const DUST2_PLAYSTYLES = [
   "dust2-t-he-short-lower",
   "dust2-close-mid-doors-molotovs-t",
   "dust2-b-close-flashes-t",
-  "dust2-ct-mid-smokes-t"
+  "dust2-ct-mid-smokes-t",
+  "dust2-t-molly-short-lower"
 ],
 "sourceNote": "贴合你的沙二 T 方「B 洞」常打位，串联 B1、下 B 洞与中路三条线。",
 "sources": [
@@ -5777,7 +5790,9 @@ const DUST2_PLAYSTYLES = [
 "retreat": "一旦看到 T 封出警家过点烟（夹 B 信号），不要硬钻烟回警家，立刻退进 B 门或狗洞和主 B 形成 2 人交叉死守 B 点。",
 "utilities": [
   "dust2-mid-doors-hes-ct",
-  "dust2-mid-flashes-ct"
+  "dust2-mid-flashes-ct",
+  "dust2-ct-smoke-botmid-ctmid",
+  "dust2-ct-molly-catwalk-middoors"
 ],
 "sourceNote": "CT 中门核心在于「活下来报人数 + 夹 B 时第一时间退进 B 门协防」。",
 "sources": [
@@ -5802,7 +5817,9 @@ const DUST2_PLAYSTYLES = [
 "utilities": [
   "dust2-ct-molly-short-goose",
   "dust2-ct-molly-asite-ctspawn",
-  "dust2-flash-aretake-ctspawn-ct"
+  "dust2-flash-aretake-ctspawn-ct",
+  "dust2-ct-flash-short-short",
+  "dust2-ct-molly-catwalk-middoors"
 ],
 "sourceNote": "整合两颗沙二 CT 核心纯静态火，强化 A 小与 A 包保命拖延。",
 "sources": [
@@ -7229,7 +7246,9 @@ const ANUBIS_TACTICS = [
   "anubis-t-stairs-bct-ct",
   "anubis-water-flashes-ct",
   "anubis-mid-flashes-ct",
-  "anubis-ct-he-amain-plat"
+  "anubis-ct-he-amain-plat",
+  "anubis-ct-smoke-amain-asite",
+  "anubis-ct-smoke-bridge-mid"
 ],
 "radar": {
   "routes": [
@@ -7385,7 +7404,8 @@ const ANUBIS_TACTICS = [
   "anubis-ct-molly-con-pillar",
   "anubis-ct-he-con-pillar",
   "anubis-b-main-ctcave-ct",
-  "anubis-ct-molly-bdefault-sniper"
+  "anubis-ct-molly-bdefault-sniper",
+  "anubis-ct-flash-blong-ct"
 ],
 "radar": {
   "routes": [
@@ -7681,7 +7701,9 @@ const ANUBIS_TACTICS = [
 "utilities": [
   "anubis-ct-he-amain-plat",
   "anubis-mid-flashes-ct",
-  "anubis-ct-molly-con-pillar"
+  "anubis-ct-molly-con-pillar",
+  "anubis-ct-smoke-amain-asite",
+  "anubis-ct-molly-amain-camera"
 ],
 "radar": {
   "routes": [
@@ -7945,7 +7967,8 @@ const ANUBIS_PLAYSTYLES = [
 "retreat": "中门被封且水下同时落烟时，立刻退进神庙或 A 摄像头，绝不孤身留在中门门洞吃夹击。",
 "utilities": [
   "anubis-mid-flashes-ct",
-  "anubis-t-stairs-bct-ct"
+  "anubis-t-stairs-bct-ct",
+  "anubis-ct-smoke-bridge-mid"
 ],
 "sourceNote": "贴合你的阿努比斯 CT 步枪「中路」常打位。",
 "sources": [
@@ -7970,7 +7993,9 @@ const ANUBIS_PLAYSTYLES = [
 "utilities": [
   "anubis-mid-flashes-ct",
   "anubis-water-flashes-ct",
-  "anubis-ct-molly-bdefault-sniper"
+  "anubis-ct-molly-bdefault-sniper",
+  "anubis-ct-smoke-bridge-mid",
+  "anubis-ct-flash-asite-heaven"
 ],
 "sourceNote": "贴合你的阿努比斯 CT 狙击「中路」常打位，强调一枪即换位保狙。",
 "sources": [
@@ -7996,7 +8021,8 @@ const ANUBIS_PLAYSTYLES = [
   "anubis-ct-molly-con-pillar",
   "anubis-ct-he-con-pillar",
   "anubis-b-main-ctcave-ct",
-  "anubis-ct-molly-bdefault-sniper"
+  "anubis-ct-molly-bdefault-sniper",
+  "anubis-ct-flash-blong-ct"
 ],
 "sourceNote": "整合三颗纯左键 B 区核心防守道具，守 B 极稳。",
 "sources": [
@@ -8013,14 +8039,17 @@ const ANUBIS_PLAYSTYLES = [
 "role": "CT 步枪 · A区",
 "zone": "A区",
 "myCore": false,
-"title": "CT A 区主守（A 台炸 A 大雷 + 天堂反清水下闪联动）",
+"title": "CT A 区主守（橙布 A 大烟 + 摄像头火 + 天堂回防闪 + A 台雷）",
 "choice": "开局先在 A 包平台角原地跳投炸 A 大消耗雷试探，或在天堂红布墙帮中水队友给一颗纯左键反清水下闪；平时在天堂、喷泉、A 台三点每回合轮换站位，不让 T 靠单一后点火烤死你。",
 "info": "盯紧天堂烟和平台烟是否同时飞来（水下 A 2 爆信号），第一时间喊中路和 B 区补防。",
 "risk": "老蹲在 A 包后点死角极容易吃 T 陶罐后点火被迫狼狈出掩体，或站在喷泉正中吃小船高爆闪全白。",
 "retreat": "看到水下 A 双烟全封死且 A 大 3 人拉出时，切忌在喷泉 1 打 3，退回警家/摄像头等队友到齐打回防。",
 "utilities": [
   "anubis-ct-he-amain-plat",
-  "anubis-water-flashes-ct"
+  "anubis-water-flashes-ct",
+  "anubis-ct-smoke-amain-asite",
+  "anubis-ct-molly-amain-camera",
+  "anubis-ct-flash-asite-heaven"
 ],
 "sourceNote": "A 主守既能保住 A 点又能用天堂反水闪支援你的中路核心。",
 "sources": [

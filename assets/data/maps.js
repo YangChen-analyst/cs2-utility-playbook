@@ -1056,7 +1056,112 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/ancient__b-doors-bsite-ct.jpg",
     "nadesPage": "https://nades.ai/zh/ancient/smoke/b-doors-from-b-site"
-  }
+  },
+      {
+        "id": "ancient-ct-smoke-amain-bigbox",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A包大箱",
+        "zh": "CT A 包大箱纯左键封 A 大门烟（原地左键）",
+        "shortLabel": "A包封A大门烟",
+        "en": "CT A Main Smoke (Big Box)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 包点大箱后侧石墙角瞄大箱正上方远墙拱门顶沿中心原地左键，零难度补封 A 大门入口拖延进攻。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.215,
+          "y": 0.445
+        },
+        "nadesImg": "assets/nades/ancient__ct-smoke-amain-bigbox.jpg",
+        "nadesPage": "https://csnades.gg/ancient/smokes/a-main-from-big-box"
+      },
+      {
+        "id": "ancient-ct-molly-elbow-topmid",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "红屋前",
+        "zh": "CT 红屋前烧拐角防抢中火（原地跳投）",
+        "shortLabel": "烧拐角防抢中火",
+        "en": "CT Elbow Molotov (Top Mid)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "红屋前右侧石砖墙柱角贴墙站定，瞄右侧低墙石台转角顶点原地跳投，烧满拐角入口逼退开局抢中 T。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.38,
+          "y": 0.585
+        },
+        "nadesImg": "assets/nades/ancient__ct-molly-elbow-topmid.jpg",
+        "nadesPage": "https://csnades.gg/ancient/molotovs/elbow-from-top-mid"
+      },
+      {
+        "id": "ancient-ct-flash-donut-donut",
+        "type": "flash",
+        "subType": "自助闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "甜甜圈",
+          "中路"
+        ],
+        "fromZone": "甜甜圈",
+        "zh": "CT 甜甜圈纯左键自助反清闪（原地左键）",
+        "shortLabel": "甜甜圈自助闪",
+        "en": "CT Donut Self Pop-Flash (Donut)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "甜甜圈内雕花石柱右侧贴位，瞄窗台石板阴影交界拐角原地左键，出圈口瞬爆全白中路与圈口架枪 T，狙与步枪单人反清极稳。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.42,
+          "y": 0.42
+        },
+        "nadesImg": "assets/nades/ancient__ct-flash-donut-donut.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/donut-from-donut"
+      },
+      {
+        "id": "ancient-t-flash-bsite-ruins",
+        "type": "flash",
+        "subType": "进点闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B坡"
+        ],
+        "fromZone": "B外遗迹箱",
+        "zh": "T B 遗迹白箱进 B 包高爆闪（原地跳投）",
+        "shortLabel": "遗迹箱进B闪",
+        "en": "T B Site Pop-Flash (Ruins Box)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "站上 B 门外遗迹白布箱顶面，瞄右侧木门门扇内侧上沿原地跳投，翻越 B 门高爆覆盖整个 B 包与一二柱，不白进门队友。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.765,
+          "y": 0.43
+        },
+        "nadesImg": "assets/nades/ancient__t-flash-bsite-ruins.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/b-site-from-ruins-box"
+      }
 ]
   },
   {
@@ -3023,7 +3128,138 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/anubis__t-he-bpillar-ruins.jpg",
     "nadesPage": "https://csnades.gg/anubis/hegrenades/b-pillar-from-ruins"
-  }
+  },
+      {
+        "id": "anubis-ct-smoke-amain-asite",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A包橙布后",
+        "zh": "CT A 包橙布后封 A 大门烟（原地左键）",
+        "shortLabel": "A包封A大门烟",
+        "en": "CT A Main Smoke (A Site)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 包石柱旁橙布左侧拐角零暴露站定，瞄橙布旁绿藤上方铁架缺口处原地左键，严密封死 A 大门入口拖延进攻。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.775,
+          "y": 0.425
+        },
+        "nadesImg": "assets/nades/anubis__ct-smoke-amain-asite.jpg",
+        "nadesPage": "https://tactician.it/nades/anubis/main-smoke-from-a-site-7f20658f"
+      },
+      {
+        "id": "anubis-ct-molly-amain-camera",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "摄像头墙角",
+        "zh": "CT 摄像头烧 A 大门防 Rush 火（左右键跳投）",
+        "shortLabel": "摄像头烧A大火",
+        "en": "CT A Main Entrance Molotov (Camera)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "躲在 A 摄像头内侧石墙拐角零暴露站定，瞄右侧砖墙横梁竖缝交界处左右键跳投，精准烧满 A 大门口与小船石阶阻断提速。教程点位，无职业使用统计。",
+        "tech": "左右键跳投",
+        "land": {
+          "x": 0.76,
+          "y": 0.485
+        },
+        "nadesImg": "assets/nades/anubis__ct-molly-amain-camera.jpg",
+        "nadesPage": "https://tactician.it/nades/anubis/a-main-entrance-molly-from-camera-76def574"
+      },
+      {
+        "id": "anubis-ct-flash-asite-heaven",
+        "type": "flash",
+        "subType": "回防闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "retake",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A天堂",
+        "zh": "CT 天堂窗反清 / 回防 A 包闪（原地跳投）",
+        "shortLabel": "天堂回防A包闪",
+        "en": "CT A Site / Headshot Retake Flash (Heaven)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 天堂后侧彩绘石柱旁站定，瞄天堂石阶顶端与墙面交角原地跳投，穿窗口高爆全白 A 包点与爆头位且不白天堂队友。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.71,
+          "y": 0.295
+        },
+        "nadesImg": "assets/nades/anubis__ct-flash-asite-heaven.jpg",
+        "nadesPage": "https://tactician.it/nades/anubis/headshot-flash-from-heaven-2-d45ece89"
+      },
+      {
+        "id": "anubis-ct-smoke-bridge-mid",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "中门木箱",
+        "zh": "CT 中门木箱纯左键封中桥烟（原地左键）",
+        "shortLabel": "中门封中桥烟",
+        "en": "CT Bridge Smoke (Mid)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 中门旁木箱左端角站定，瞄中门石柱右边缘上沿处纯左键直扔，秒封中桥通道截断 T 抢中，中路步枪与狙击控中必会。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.525,
+          "y": 0.55
+        },
+        "nadesImg": "assets/nades/anubis__ct-smoke-bridge-mid.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/bridge-from-mid"
+      },
+      {
+        "id": "anubis-ct-flash-blong-ct",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": false,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "B区",
+          "B外"
+        ],
+        "fromZone": "CT警家",
+        "zh": "CT 警家高抛反清 B 外 / B 长闪（原地跳投）",
+        "shortLabel": "警家反清B外闪",
+        "en": "CT B Long Flash (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家走廊左侧石墙边站定，瞄右侧石柱顶檐左上拐角原地跳投，翻越外墙高爆全白 B 外废墟与 B 长架枪 T，掩护 B 点队友前压或反清。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.265,
+          "y": 0.625
+        },
+        "nadesImg": "assets/nades/anubis__ct-flash-blong-ct.jpg",
+        "nadesPage": "https://csnades.gg/anubis/flashbangs/b-long-from-ct"
+      }
 ]
   },
   {
@@ -6554,14 +6790,14 @@ const MAPS = [
 const CORE_SMOKE_IDS = new Set([
   // Ancient (6: T4 + CT2)
   'ancient-redroom-tspawn-t', 'ancient-jaguar-smokes-t', 'ancient-b-short-smoke-t', 'ancient-a-ct-smoke-t',
-  'ancient-elbow-redroom-smoke-ct', 'ancient-b-doors-bsite-ct',
+  'ancient-elbow-redroom-smoke-ct', 'ancient-b-doors-bsite-ct', 'ancient-ct-smoke-amain-bigbox',
   // Dust II (6: T5 incl. B 2-exec + CT1)
   'dust2-b-outside-2exec-t', 'dust2-mid-doors-suicide-t', 'dust2-xbox-smokes-t', 'dust2-ct-mid-smokes-t',
   'dust2-a-short-boost-cross-t', 'dust2-ct-long-doors-elevator', 'dust2-ct-smoke-tunnels-bplat', 'dust2-ct-smoke-botmid-ctmid',
   // Anubis (7: T5 incl. 3 multi-execs + CT2)
   'anubis-b-tspawn-3exec-t', 'anubis-b-ruins-4exec-t', 'anubis-a-water-2exec-t',
   'anubis-con-smokes-t', 'anubis-window-smokes-t',
-  'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct',
+  'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct', 'anubis-ct-smoke-amain-asite', 'anubis-ct-smoke-bridge-mid',
   // Mirage (6: T4 incl. A 3-exec & B 3-exec + CT2)
   'mirage-a-ramp-3exec-t', 'mirage-b-backalley-3exec-t', 'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t',
   'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke', 'mirage-ct-smoke-bapts',
@@ -6805,7 +7041,18 @@ const CARD_COPY = {
   'dust2-ct-molly-backplat-bdoors': { title: 'B 门外烧后平台火',  meta: 'B 门外箱角 · 原地跳投',    desc: '零暴露烧满 B 包后平台与大箱死角，回防清点' },
   'dust2-ct-molly-catwalk-middoors':{ title: '中门烧 A 小火',     meta: 'CT 中门后角 · 原地跳投',   desc: '站定跳投烧满 A 小过道，截断 T 快提 A 小' },
   'dust2-ct-smoke-botmid-ctmid':    { title: '警中封中门外烟',    meta: '警中卡车木箱 · 原地左键',  desc: '纯左键零暴露封死中门外与 XBOX 前视野' },
-  'dust2-ct-flash-short-short':     { title: 'A 小自助反清闪',    meta: 'A 小楼梯陶罐 · 原地左键',  desc: '纯左键凌空瞬爆全白 A 小推进 T，单守极稳' }
+  'dust2-ct-flash-short-short':     { title: 'A 小自助反清闪',    meta: 'A 小楼梯陶罐 · 原地左键',  desc: '纯左键凌空瞬爆全白 A 小推进 T，单守极稳' },
+
+  // V6.0 Pure-Static Ancient & Anubis Priority S/A Expansion (9 spots)
+  'ancient-ct-smoke-amain-bigbox':  { title: 'A 包封 A 大门烟',   meta: 'A 包大箱后角 · 原地左键',  desc: '纯左键零难度补封 A 大门入口，守 A 拖延必会' },
+  'ancient-ct-molly-elbow-topmid':  { title: '红屋烧拐角火',      meta: '红屋前石墙角 · 原地跳投',  desc: '贴墙站定跳投烧满拐角入口，截断 T 开局抢中' },
+  'ancient-ct-flash-donut-donut':   { title: '甜甜圈自助反清闪',  meta: '甜甜圈石柱角 · 原地左键',  desc: '纯左键出圈口瞬爆全白中路与圈口，单人反清极稳' },
+  'ancient-t-flash-bsite-ruins':    { title: '遗迹箱进 B 高爆闪', meta: 'B 门外白布箱 · 原地跳投',  desc: '翻越 B 门高爆覆盖 B 包与一二柱，不白进门队友' },
+  'anubis-ct-smoke-amain-asite':    { title: 'A 包橙布封 A 大烟', meta: 'A 包柱后橙布 · 原地左键',  desc: '躲在橙布后零暴露，纯左键严密封死 A 大门入口' },
+  'anubis-ct-molly-amain-camera':   { title: '摄像头烧 A 大火',   meta: '摄像头石墙角 · 左右键跳投', desc: '零暴露烧满 A 大门口与小船石阶，阻断 A 大提速' },
+  'anubis-ct-flash-asite-heaven':   { title: '天堂窗回防 A 包闪', meta: 'A 天堂彩绘柱 · 原地跳投',  desc: '穿窗高爆全白 A 包与爆头位，不白天堂队友' },
+  'anubis-ct-smoke-bridge-mid':     { title: '中门木箱封中桥烟',  meta: '中门旁木箱角 · 原地左键',  desc: '纯左键秒封中桥截断抢中，中路步枪与狙击必会' },
+  'anubis-ct-flash-blong-ct':       { title: '警家反清 B 外闪',   meta: '警家走廊墙边 · 原地跳投',  desc: '警家安全过墙高爆全白 B 外废墟与 B 长推进 T' }
 };
 
 const ZONE_AREA_MAP = {

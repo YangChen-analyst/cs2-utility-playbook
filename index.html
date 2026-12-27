@@ -2405,7 +2405,7 @@
       { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
       { q: ['废墟', 'ruins'] },
       { q: ['小船', '船', 'boat'], hit: ['船', 'boat'] },
-      { q: ['b桥', '桥下', '桥', 'bridge'], hit: ['b桥', '桥', 'bridge', '水下'] },
+      { q: ['中桥', 'b桥', '桥下', '桥', 'bridge'], hit: ['中桥', 'b桥', '桥', 'bridge', '水下'] },
       { q: ['水下', '水路', 'b水', '水道', '水渠', '运河', 'water', 'canal'], hit: ['水下', 'water', 'canal'] },
       { q: ['下水道', '下水', '地下道', 'underpass'], hit: ['下水', '侧道', 'underpass'] },
       { q: ['主门', '主路', '主道', '主通道', '主屋', '大厅', 'main'], hit: ['主门', 'b门', 'a1', 'a大', '大殿', 'main'] },
@@ -2466,7 +2466,9 @@
       { q: ['叉车', 'forklift'], hit: ['叉车', 'forklift'] },
       { q: ['喷泉', '喷泉坡', '游乐场', '公园', '阶梯', 'fountain', 'playground', 'park', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
       { q: ['z字', 'z侧', 'z字口'], hit: ['z字', 'z侧', 'connector', '连接'] },
-      { q: ['回防', 'retake'] }
+      { q: ['回防', 'retake'] },
+      { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
+      { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] }
     ];
 
     // Latin words must match from a word start ("con" must not hit "second"); Chinese matches anywhere.
@@ -2898,73 +2900,132 @@
       `;
     }
 
+    // Playbook search: supports map nicknames (e.g.「迷城 爆弹」「沙二 ct」) and standalone T/CT filters
+    function parsePlaybookQuery(raw) {
+      const plain = raw.trim().toLowerCase();
+      if (!plain) return { plain: '', map: null, side: null, terms: [] };
+      let rest = ' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
+        .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct') + ' ';
+      let map = null;
+      for (const e of MAP_WORDS) {
+        const at = e.re ? rest.search(e.re) : rest.indexOf(e.word);
+        if (at >= 0) {
+          const len = e.re ? rest.slice(at).match(e.re)[0].length : e.word.length;
+          map = e.slug;
+          rest = rest.slice(0, at) + ' ' + rest.slice(at + len);
+          break;
+        }
+      }
+      let side = null;
+      rest = rest.replace(/(?<![a-z0-9])(ct|t)方?(?![a-z0-9])/, (_, s) => { side = s; return ' '; });
+      const terms = rest.trim().split(/\s+/).filter(Boolean);
+      return { plain, map, side, terms };
+    }
+
+    function matchesPlaybookTerms(parts, pq) {
+      if (!pq.terms.length) return true;
+      const hay = parts.join(' ').toLowerCase();
+      return pq.terms.every(w => hay.includes(w));
+    }
+
     function filterTactics(opts = {}) {
-      const pb = getPlaybook(opts.map || state.activeMap);
+      const slug = opts.map || state.activeMap;
+      const pb = getPlaybook(slug);
       if (!pb) return [];
       const ignoreStyle = Boolean(opts.ignoreStyle);
       const styleTarget = opts.style || state.styleFilter;
-      const q = state.query.trim().toLowerCase();
+      const q = state.query.trim();
 
-      return pb.tactics.filter(t => {
-        if (!q && state.side !== 'all' && t.side !== state.side) return false;
-        if (!q && !ignoreStyle && t.style !== styleTarget) return false;
-        if (!q && state.favOnly && !isFav(t.id)) return false;
-        if (q) {
-          return matchesWords([
+      if (q) {
+        const pq = parsePlaybookQuery(q);
+        if (pq.map && pq.map !== slug) return [];
+        return pb.tactics.filter(t => {
+          if (opts.style && t.style !== opts.style) return false;
+          if (pq.side && t.side !== pq.side) return false;
+          return matchesPlaybookTerms([
+            pb.zh, pb.en, pb.slug,
             t.title, t.subtitle, t.callout, t.summary, t.players, t.timing, t.fallback,
+            t.style === 'standard' ? '常规' : '非常规',
             ...(t.roles || []).map(r => r.name + ' ' + r.task),
             ...(t.steps || []),
             t.unconventional ? Object.values(t.unconventional).join(' ') : ''
-          ], q);
-        }
+          ], pq);
+        });
+      }
+
+      return pb.tactics.filter(t => {
+        if (state.side !== 'all' && t.side !== state.side) return false;
+        if (!ignoreStyle && t.style !== styleTarget) return false;
+        if (state.favOnly && !isFav(t.id)) return false;
         return true;
       });
     }
 
     function filterPlaystyles(opts = {}) {
-      const pb = getPlaybook(opts.map || state.activeMap);
+      const slug = opts.map || state.activeMap;
+      const pb = getPlaybook(slug);
       if (!pb) return [];
       const ignoreStyle = Boolean(opts.ignoreStyle);
       const styleTarget = opts.style || state.styleFilter;
-      const q = state.query.trim().toLowerCase();
+      const q = state.query.trim();
       const applyZone = !opts.ignoreZone && (!opts.map || opts.map === state.activeMap);
 
+      if (q) {
+        const pq = parsePlaybookQuery(q);
+        if (pq.map && pq.map !== slug) return [];
+        return pb.playstyles.filter(p => {
+          if (opts.style && p.style !== opts.style) return false;
+          if (pq.side && p.side !== pq.side) return false;
+          return matchesPlaybookTerms([
+            pb.zh, pb.en, pb.slug,
+            p.title, p.role, p.zone, p.choice, p.info, p.risk, p.retreat, p.sourceNote,
+            p.style === 'standard' ? '常规' : '非常规',
+            p.myCore ? '常打位' : '',
+            p.unconventional ? Object.values(p.unconventional).join(' ') : ''
+          ], pq);
+        });
+      }
+
       return pb.playstyles.filter(p => {
-        if (!q && state.side !== 'all' && p.side !== state.side) return false;
-        if (!q && !ignoreStyle && p.style !== styleTarget) return false;
-        if (!q && state.favOnly && !isFav(p.id)) return false;
-        if (!q && applyZone && state.playZone !== 'all') {
+        if (state.side !== 'all' && p.side !== state.side) return false;
+        if (!ignoreStyle && p.style !== styleTarget) return false;
+        if (state.favOnly && !isFav(p.id)) return false;
+        if (applyZone && state.playZone !== 'all') {
           if (state.playZone === 'core' && !p.myCore) return false;
           if (state.playZone !== 'core' && !p.zone.includes(state.playZone) && !p.role.includes(state.playZone)) return false;
-        }
-        if (q) {
-          return matchesWords([
-            p.title, p.role, p.zone, p.choice, p.info, p.risk, p.retreat, p.sourceNote,
-            p.unconventional ? Object.values(p.unconventional).join(' ') : ''
-          ], q);
         }
         return true;
       });
     }
 
     function filterQuizzes(opts = {}) {
-      const pb = getPlaybook(opts.map || state.activeMap);
+      const slug = opts.map || state.activeMap;
+      const pb = getPlaybook(slug);
       if (!pb) return [];
       const ignoreStyle = Boolean(opts.ignoreStyle);
       const styleTarget = opts.style || state.styleFilter;
-      const q = state.query.trim().toLowerCase();
+      const q = state.query.trim();
 
-      return pb.quizzes.filter(qz => {
-        if (!q && state.side !== 'all' && qz.side !== state.side) return false;
-        if (!q && !ignoreStyle && qz.style !== styleTarget) return false;
-        if (!q && state.favOnly && !isFav(qz.id)) return false;
-        if (q) {
-          return matchesWords([
+      if (q) {
+        const pq = parsePlaybookQuery(q);
+        if (pq.map && pq.map !== slug) return [];
+        return pb.quizzes.filter(qz => {
+          if (opts.style && qz.style !== opts.style) return false;
+          if (pq.side && qz.side !== pq.side) return false;
+          return matchesPlaybookTerms([
+            pb.zh, pb.en, pb.slug,
             qz.title, qz.mode, qz.scenario, qz.cue, qz.takeaway,
+            qz.style === 'standard' ? '常规 思考题' : '非常规 思考题',
             ...(qz.meta || []),
             ...(qz.options || []).map(o => o.text + ' ' + o.analysis)
-          ], q);
-        }
+          ], pq);
+        });
+      }
+
+      return pb.quizzes.filter(qz => {
+        if (state.side !== 'all' && qz.side !== state.side) return false;
+        if (!ignoreStyle && qz.style !== styleTarget) return false;
+        if (state.favOnly && !isFav(qz.id)) return false;
         return true;
       });
     }
@@ -2986,7 +3047,6 @@
     function renderTopTabs() {
       if (['insta', 'smoke', 'other'].includes(state.tab)) lastUtilTab = state.tab;
       if (hasPlaybook(state.activeMap)) lastPlaybookMap = state.activeMap;
-      const hasPb = hasPlaybook(state.activeMap);
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const t = btn.dataset.tab;
         btn.classList.remove('active-insta', 'active-smoke', 'active-other', 'active-tactic', 'active-play');
@@ -3061,10 +3121,7 @@
             <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
           </div>
         `;
-        const pb = getPlaybook();
-        rightExtra = `<span class="pilot-tag">${pb ? pb.zh + ' · 全 8 图已上线' : '全 8 图已上线'}</span>`;
       } else {
-        const pb = getPlaybook();
         const stdCnt = filterPlaystyles({ style: 'standard' }).length + filterQuizzes({ style: 'standard' }).length;
         const uncCnt = filterPlaystyles({ style: 'unconventional' }).length + filterQuizzes({ style: 'unconventional' }).length;
         const guideCnt = filterPlaystyles().length;
@@ -3080,7 +3137,6 @@
             <button data-pview="quiz" class="${state.playView === 'quiz' ? 'active' : ''}">局势思考题 (${quizCnt})</button>
           </div>
         `;
-        rightExtra = `<span class="pilot-tag">${pb ? pb.zh + ' · 全 8 图已上线' : '全 8 图已上线'}</span>`;
       }
 
       el.innerHTML = `
@@ -3205,13 +3261,9 @@
       ws.classList.add('no-radar');
       ws.innerHTML = `
         <div class="empty-box">
-          <p>「${esc(label)}」现已覆盖全部 <strong>8 张地图</strong>，请选择任意地图查看。</p>
+          <p>「${esc(label)}」已覆盖全部 <strong>8 张地图</strong>，请选择任意地图查看。</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
-            <button class="empty-btn" data-jump-pb="ancient">远古遗迹</button>
-            <button class="empty-btn" data-jump-pb="dust2">炙热沙城 II</button>
-            <button class="empty-btn" data-jump-pb="anubis">阿努比斯</button>
-            <button class="empty-btn" data-jump-pb="mirage">荒漠迷城</button>
-            <button class="empty-btn" data-jump-pb="inferno">炼狱小镇</button>
+            ${MAPS.map(m => `<button class="empty-btn" data-jump-pb="${esc(m.slug)}">${esc(m.zh)}</button>`).join('')}
           </div>
         </div>
       `;
@@ -3223,6 +3275,45 @@
       }));
     }
 
+    function renderTacticCardHtml(t, cardPb, showMapBadge) {
+      const fav = isFav(t.id);
+      const href = `#tactic=${encodeURIComponent(t.id)}`;
+      const utilCnt = (t.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length;
+      return `
+        <article class="tactic-card">
+          <a class="tac-radar-link" href="${href}" target="_blank" rel="noopener">
+            <div class="tac-radar-stage">
+              <img src="${esc(cardPb.radar)}" alt="${esc(t.title)} 战术雷达图" />
+              ${buildTacticRadarSvg(t, false, cardPb.watermarks)}
+            </div>
+          </a>
+          <div class="tac-body">
+            <div class="tac-head">
+              <a class="tac-title-link" href="${href}" target="_blank" rel="noopener">
+                ${showMapBadge ? `<span class="role-pill">${esc(cardPb.zh)}</span>` : ''}
+                <span class="side-tag ${t.side}">${t.side.toUpperCase()}</span>
+                <span class="style-tag ${t.style}">${t.style === 'standard' ? '常规' : '非常规'}</span>
+                <span class="tac-title" title="${esc(t.title)}">${esc(t.title)}</span>
+              </a>
+              <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(t.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+            </div>
+            <a href="${href}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px;flex:1 1 auto;">
+              <div class="tac-meta-row">
+                <span class="tac-chip">${esc(t.players)}</span>
+                <span class="tac-chip">${esc(t.timing)}</span>
+                <span class="tac-chip">道具原图 ${utilCnt} 张</span>
+              </div>
+              <div class="tac-callout-mini side-${t.side}">${esc(t.callout)}</div>
+              <div class="tac-foot">
+                <span>${esc(t.subtitle)}</span>
+                <span class="tac-foot-open">完整战术 ↗</span>
+              </div>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
     function renderTacticsWorkspace() {
       const map = getCurrentMap();
       const pb = getPlaybook();
@@ -3231,26 +3322,53 @@
       const q = state.query.trim();
       const styleLabel = state.styleFilter === 'standard' ? '常规战术' : '非常规战术';
 
-      titleEl.textContent = q ? `${map.zh} · 战术搜索「${q}」` : `${map.zh} · ${styleLabel}`;
-      subEl.textContent = pb ? pb.tacticSub : '全 8 张地图战术已上线';
-
       if (!pb) {
         renderTacticPilotEmpty(map, '战术');
         return;
       }
 
       const items = filterTactics();
+      let crossEntries = null;
+      let otherEntries = [];
+      if (q) {
+        const hits = [];
+        for (const mp of MAPS) {
+          if (mp === map) continue;
+          const mpb = getPlaybook(mp.slug);
+          if (!mpb) continue;
+          for (const t of filterTactics({ map: mp.slug })) hits.push({ t, pb: mpb, map: mp });
+        }
+        if (items.length) otherEntries = hits;
+        else if (hits.length) crossEntries = hits;
+      }
+
+      if (q) {
+        const pq = parsePlaybookQuery(q);
+        const targetMapObj = pq.map ? MAPS.find(m => m.slug === pq.map) : null;
+        if (crossEntries) {
+          titleEl.textContent = targetMapObj ? `${targetMapObj.zh} · 战术搜索「${q}」` : `全图战术搜索「${q}」`;
+          subEl.textContent = `共 ${crossEntries.length} 条 · 搜索时同时检索常规与非常规 · 点击卡片打开完整战术页`;
+        } else {
+          titleEl.textContent = `${map.zh} · 战术搜索「${q}」`;
+          subEl.textContent = `当前地图 ${items.length} 条${otherEntries.length ? `（其他地图另有 ${otherEntries.length} 条）` : ''} · 搜索时同时检索常规与非常规`;
+        }
+      } else {
+        titleEl.textContent = `${map.zh} · ${styleLabel}`;
+        subEl.textContent = pb.tacticSub || '全 8 张地图战术已上线';
+      }
+
       const ws = document.getElementById('workspace');
       ws.classList.add('no-radar');
 
-      if (!items.length) {
+      if (!items.length && !crossEntries) {
         ws.innerHTML = `
           <div class="empty-box">
-            <p>当前筛选条件下暂无战术条目</p>
-            <button class="empty-btn" id="resetTacticBtn">重置筛选</button>
+            <p>${q ? `8 张地图的战术里都没有找到「${esc(q)}」，换个关键词试试` : '当前筛选条件下暂无战术条目'}</p>
+            <button class="empty-btn" id="resetTacticBtn">${q ? '清空搜索' : '重置筛选'}</button>
           </div>
         `;
         document.getElementById('resetTacticBtn').addEventListener('click', () => {
+          if (q) { clearSearch(); return; }
           state.side = 'all'; state.styleFilter = 'standard'; state.favOnly = false;
           state.query = ''; document.getElementById('searchInput').value = '';
           saveState(); render();
@@ -3258,45 +3376,36 @@
         return;
       }
 
-      const cardsHtml = items.map(t => {
-        const fav = isFav(t.id);
-        const href = `#tactic=${encodeURIComponent(t.id)}`;
-        const utilCnt = (t.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length;
-        return `
-          <article class="tactic-card">
-            <a class="tac-radar-link" href="${href}" target="_blank" rel="noopener">
-              <div class="tac-radar-stage">
-                <img src="${esc(pb.radar)}" alt="${esc(t.title)} 战术雷达图" />
-                ${buildTacticRadarSvg(t, false, pb.watermarks)}
-              </div>
-            </a>
-            <div class="tac-body">
-              <div class="tac-head">
-                <a class="tac-title-link" href="${href}" target="_blank" rel="noopener">
-                  <span class="side-tag ${t.side}">${t.side.toUpperCase()}</span>
-                  <span class="style-tag ${t.style}">${t.style === 'standard' ? '常规' : '非常规'}</span>
-                  <span class="tac-title" title="${esc(t.title)}">${esc(t.title)}</span>
-                </a>
-                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(t.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
-              </div>
-              <a href="${href}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px;flex:1 1 auto;">
-                <div class="tac-meta-row">
-                  <span class="tac-chip">${esc(t.players)}</span>
-                  <span class="tac-chip">${esc(t.timing)}</span>
-                  <span class="tac-chip">道具原图 ${utilCnt} 张</span>
-                </div>
-                <div class="tac-callout-mini side-${t.side}">${esc(t.callout)}</div>
-                <div class="tac-foot">
-                  <span>${esc(t.subtitle)}</span>
-                  <span class="tac-foot-open">完整战术 ↗</span>
-                </div>
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
+      let html = '';
+      if (crossEntries) {
+        html = `<div class="tactic-grid">${crossEntries.map(e => renderTacticCardHtml(e.t, e.pb, true)).join('')}</div>`;
+      } else {
+        html = `<div class="tactic-grid">${items.map(t => renderTacticCardHtml(t, pb, false)).join('')}</div>`;
+        if (otherEntries.length) {
+          const open = Boolean(expandedExtra.searchTactic);
+          const perMap = MAPS.map(m => ({ m, n: otherEntries.filter(e => e.map === m).length })).filter(x => x.n).map(x => `${x.m.zh} ${x.n}`).join(' · ');
+          html += `
+            <button type="button" class="extra-fold-bar ${open ? 'is-open' : ''} accent-smoke" id="toggleOtherTacticsBtn" aria-expanded="${open}" style="margin-top:16px;">
+              <span class="extra-fold-main">
+                ${open ? '' : '<span class="extra-fold-chev">▾</span>'}
+                <span class="extra-fold-label">${open ? '' : '展开'}其他地图战术 (${otherEntries.length})</span>
+              </span>
+              ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
+            </button>
+            ${open ? `<div class="tactic-grid" style="margin-top:14px;">${otherEntries.map(e => renderTacticCardHtml(e.t, e.pb, true)).join('')}</div>` : ''}
+          `;
+        }
+      }
 
-      ws.innerHTML = `<div class="tactic-grid">${cardsHtml}</div>`;
+      ws.innerHTML = html;
+
+      const otherBtn = document.getElementById('toggleOtherTacticsBtn');
+      if (otherBtn) {
+        otherBtn.addEventListener('click', () => {
+          expandedExtra.searchTactic = !expandedExtra.searchTactic;
+          renderTacticsWorkspace();
+        });
+      }
 
       ws.querySelectorAll('[data-fav]').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -3309,6 +3418,108 @@
       });
     }
 
+    function renderPlayCardHtml(p, mapBadge) {
+      const fav = isFav(p.id);
+      const uncHtml = p.unconventional ? `
+        <div class="play-unc-panel">
+          <div class="play-unc-line l-trig"><strong>触发：</strong>${esc(p.unconventional.trigger)}</div>
+          <div class="play-unc-line l-canc"><strong>取消：</strong>${esc(p.unconventional.cancel)}</div>
+          <div class="play-unc-line l-cnt"><strong>反制：</strong>${esc(p.unconventional.counter)}</div>
+        </div>
+      ` : '';
+      const srcLinks = (p.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ');
+
+      return `
+        <article class="play-card ${p.style === 'unconventional' ? 'is-unc' : ''}">
+          <div class="play-top">
+            <div class="play-badges">
+              ${mapBadge ? `<span class="role-pill">${esc(mapBadge)}</span>` : ''}
+              <span class="side-tag ${p.side}">${p.side.toUpperCase()}</span>
+              <span class="role-pill">${esc(p.role)}</span>
+              ${p.myCore ? '<span class="core-role-tag">★ 常打位</span>' : ''}
+              <span class="style-tag ${p.style}">${p.style === 'standard' ? '常规' : '非常规'}</span>
+            </div>
+            <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(p.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+          </div>
+          <h3 class="play-title">${esc(p.title)}</h3>
+          <div class="play-points">
+            <div class="play-row"><span class="play-k choice">选择</span><span>${esc(p.choice)}</span></div>
+            <div class="play-row"><span class="play-k info">信息</span><span>${esc(p.info)}</span></div>
+            <div class="play-row"><span class="play-k risk">风险</span><span>${esc(p.risk)}</span></div>
+            <div class="play-row"><span class="play-k retreat">撤退</span><span>${esc(p.retreat)}</span></div>
+          </div>
+          ${uncHtml}
+          ${renderUtilPills(p.utilities)}
+          <div class="play-source">
+            <span>${esc(p.sourceNote)}</span>
+            ${srcLinks ? `<span>参考：${srcLinks}</span>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuizCardHtml(qz, mapBadge) {
+      const pickedKey = quizAnswers[qz.id] || null;
+      const revealed = Boolean(pickedKey);
+      const fav = isFav(qz.id);
+
+      const optsHtml = qz.options.map(opt => {
+        const isPicked = pickedKey === opt.key;
+        const cls = [
+          'quiz-opt-btn',
+          isPicked ? 'picked' : '',
+          revealed && opt.verdict === 'best' ? 'v-best' : '',
+          revealed && opt.verdict === 'high-risk' ? 'v-high-risk' : ''
+        ].filter(Boolean).join(' ');
+
+        return `
+          <button type="button" class="${cls}" data-quiz="${esc(qz.id)}" data-opt="${esc(opt.key)}">
+            <div class="quiz-opt-head">
+              <span class="quiz-key">${esc(opt.key)}</span>
+              <span class="quiz-opt-text">${esc(opt.text)}</span>
+            </div>
+            ${revealed ? `
+              <div class="quiz-verdict-row">
+                <span class="verdict-pill ${esc(opt.verdict)}">${esc(opt.verdictLabel)}</span>
+                ${isPicked ? '<span class="picked-badge">你的选择</span>' : ''}
+              </div>
+              <div class="quiz-opt-analysis">${esc(opt.analysis)}</div>
+            ` : ''}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article class="quiz-card">
+          <div class="play-top">
+            <div class="play-badges">
+              ${mapBadge ? `<span class="role-pill">${esc(mapBadge)}</span>` : ''}
+              <span class="side-tag ${qz.side}">${qz.side.toUpperCase()}</span>
+              <span class="style-tag ${qz.style}">${qz.style === 'standard' ? '常规题' : '非常规题'}</span>
+              <span class="role-pill">${esc(qz.mode)}场景</span>
+            </div>
+            <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(qz.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+          </div>
+          <h3 class="play-title">${esc(qz.title)}</h3>
+          <div class="quiz-meta-chips">
+            ${(qz.meta || []).map(m => `<span class="tac-chip">${esc(m)}</span>`).join('')}
+          </div>
+          <p class="quiz-scenario">${esc(qz.scenario)}</p>
+          <div class="quiz-cue">${esc(qz.cue)}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          ${revealed ? `
+            <div class="quiz-footer">
+              <div class="quiz-takeaway"><strong>实战结论：</strong>${esc(qz.takeaway)}</div>
+              <div class="quiz-foot-actions">
+                ${renderUtilPills(qz.utilities)}
+                <button type="button" class="quiz-reset-btn" data-quiz-reset="${esc(qz.id)}">重选 / 收起解析</button>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
     function renderPlaystylesWorkspace() {
       const map = getCurrentMap();
       const pb = getPlaybook();
@@ -3316,9 +3527,6 @@
       const subEl = document.getElementById('viewSub');
       const q = state.query.trim();
       const styleLabel = state.styleFilter === 'standard' ? '常规打法' : '非常规打法';
-
-      titleEl.textContent = q ? `${map.zh} · 打法搜索「${q}」` : `${map.zh} · ${styleLabel}与局势题`;
-      subEl.textContent = pb ? pb.playSub : '全 8 张地图打法已上线';
 
       if (!pb) {
         renderTacticPilotEmpty(map, '打法');
@@ -3331,14 +3539,45 @@
       const guides = state.playView === 'quiz' ? [] : filterPlaystyles();
       const quizzes = state.playView === 'guide' ? [] : filterQuizzes();
 
-      if (!guides.length && !quizzes.length) {
+      let crossGuides = [], crossQuizzes = [];
+      let otherGuides = [], otherQuizzes = [];
+      if (q) {
+        const og = [], oq = [];
+        for (const mp of MAPS) {
+          if (mp === map) continue;
+          if (state.playView !== 'quiz') for (const p of filterPlaystyles({ map: mp.slug, ignoreZone: true })) og.push({ p, map: mp });
+          if (state.playView !== 'guide') for (const qz of filterQuizzes({ map: mp.slug })) oq.push({ qz, map: mp });
+        }
+        if (guides.length || quizzes.length) { otherGuides = og; otherQuizzes = oq; }
+        else if (og.length || oq.length) { crossGuides = og; crossQuizzes = oq; }
+      }
+
+      const isCross = Boolean(crossGuides.length || crossQuizzes.length);
+      if (q) {
+        const pq = parsePlaybookQuery(q);
+        const targetMapObj = pq.map ? MAPS.find(m => m.slug === pq.map) : null;
+        if (isCross) {
+          titleEl.textContent = targetMapObj ? `${targetMapObj.zh} · 打法搜索「${q}」` : `全图打法搜索「${q}」`;
+          subEl.textContent = `共 ${crossGuides.length + crossQuizzes.length} 条（打法 ${crossGuides.length} + 思考题 ${crossQuizzes.length}）· 同时检索常规与非常规`;
+        } else {
+          const otherCnt = otherGuides.length + otherQuizzes.length;
+          titleEl.textContent = `${map.zh} · 打法搜索「${q}」`;
+          subEl.textContent = `当前地图 ${guides.length + quizzes.length} 条${otherCnt ? `（其他地图另有 ${otherCnt} 条）` : ''} · 同时检索常规与非常规`;
+        }
+      } else {
+        titleEl.textContent = `${map.zh} · ${styleLabel}与局势题`;
+        subEl.textContent = pb.playSub || '全 8 张地图打法已上线';
+      }
+
+      if (!guides.length && !quizzes.length && !isCross) {
         ws.innerHTML = `
           <div class="empty-box">
-            <p>当前筛选条件下暂无打法或思考题</p>
-            <button class="empty-btn" id="resetPlayBtn">重置筛选</button>
+            <p>${q ? `8 张地图的打法与思考题里都没有找到「${esc(q)}」，换个关键词试试` : '当前筛选条件下暂无打法或思考题'}</p>
+            <button class="empty-btn" id="resetPlayBtn">${q ? '清空搜索' : '重置筛选'}</button>
           </div>
         `;
         document.getElementById('resetPlayBtn').addEventListener('click', () => {
+          if (q) { clearSearch(); return; }
           state.side = 'all'; state.styleFilter = 'standard'; state.playView = 'all';
           state.playZone = 'all'; state.favOnly = false;
           state.query = ''; document.getElementById('searchInput').value = '';
@@ -3348,7 +3587,8 @@
       }
 
       let guideSectionHtml = '';
-      if (state.playView !== 'quiz') {
+      const activeGuides = isCross ? crossGuides : guides.map(p => ({ p, map: null }));
+      if (state.playView !== 'quiz' && (!isCross || activeGuides.length)) {
         const zoneChips = pb.zoneChips;
         const zoneStrip = !q ? `
           <div class="zone-strip" role="group" aria-label="位置筛选">
@@ -3358,133 +3598,67 @@
           </div>
         ` : '';
 
-        const guideCards = guides.map(p => {
-          const fav = isFav(p.id);
-          const uncHtml = p.unconventional ? `
-            <div class="play-unc-panel">
-              <div class="play-unc-line l-trig"><strong>触发：</strong>${esc(p.unconventional.trigger)}</div>
-              <div class="play-unc-line l-canc"><strong>取消：</strong>${esc(p.unconventional.cancel)}</div>
-              <div class="play-unc-line l-cnt"><strong>反制：</strong>${esc(p.unconventional.counter)}</div>
-            </div>
-          ` : '';
-          const srcLinks = (p.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ');
-
-          return `
-            <article class="play-card ${p.style === 'unconventional' ? 'is-unc' : ''}">
-              <div class="play-top">
-                <div class="play-badges">
-                  <span class="side-tag ${p.side}">${p.side.toUpperCase()}</span>
-                  <span class="role-pill">${esc(p.role)}</span>
-                  ${p.myCore ? '<span class="core-role-tag">★ 常打位</span>' : ''}
-                  <span class="style-tag ${p.style}">${p.style === 'standard' ? '常规' : '非常规'}</span>
-                </div>
-                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(p.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
-              </div>
-              <h3 class="play-title">${esc(p.title)}</h3>
-              <div class="play-points">
-                <div class="play-row"><span class="play-k choice">选择</span><span>${esc(p.choice)}</span></div>
-                <div class="play-row"><span class="play-k info">信息</span><span>${esc(p.info)}</span></div>
-                <div class="play-row"><span class="play-k risk">风险</span><span>${esc(p.risk)}</span></div>
-                <div class="play-row"><span class="play-k retreat">撤退</span><span>${esc(p.retreat)}</span></div>
-              </div>
-              ${uncHtml}
-              ${renderUtilPills(p.utilities)}
-              <div class="play-source">
-                <span>${esc(p.sourceNote)}</span>
-                ${srcLinks ? `<span>参考：${srcLinks}</span>` : ''}
-              </div>
-            </article>
-          `;
-        }).join('');
-
+        const guideCards = activeGuides.map(e => renderPlayCardHtml(e.p, e.map ? e.map.zh : null)).join('');
         guideSectionHtml = `
           <section>
             <div class="section-bar">
-              <h2>🎯 个人位置打法 (${guides.length})</h2>
+              <h2>🎯 个人位置打法 (${activeGuides.length})</h2>
               <span>按选择 · 信息 · 风险 · 撤退拆解，点击底部道具直开 1920px 原图</span>
             </div>
             ${zoneStrip}
-            ${guides.length ? `<div class="play-grid">${guideCards}</div>` : `<div class="empty-box"><p>该位置下暂无匹配打法，可切回「全位置」或切换常规/非常规</p></div>`}
+            ${activeGuides.length ? `<div class="play-grid">${guideCards}</div>` : `<div class="empty-box"><p>该位置下暂无匹配打法，可切回「全位置」或切换常规/非常规</p></div>`}
           </section>
         `;
       }
 
       let quizSectionHtml = '';
-      if (state.playView !== 'guide' && quizzes.length) {
-        const answeredCnt = quizzes.filter(qz => Boolean(quizAnswers[qz.id])).length;
-        const quizCards = quizzes.map(qz => {
-          const pickedKey = quizAnswers[qz.id] || null;
-          const revealed = Boolean(pickedKey);
-          const fav = isFav(qz.id);
-
-          const optsHtml = qz.options.map(opt => {
-            const isPicked = pickedKey === opt.key;
-            const cls = [
-              'quiz-opt-btn',
-              isPicked ? 'picked' : '',
-              revealed && opt.verdict === 'best' ? 'v-best' : '',
-              revealed && opt.verdict === 'high-risk' ? 'v-high-risk' : ''
-            ].filter(Boolean).join(' ');
-
-            return `
-              <button type="button" class="${cls}" data-quiz="${esc(qz.id)}" data-opt="${esc(opt.key)}">
-                <div class="quiz-opt-head">
-                  <span class="quiz-key">${esc(opt.key)}</span>
-                  <span class="quiz-opt-text">${esc(opt.text)}</span>
-                </div>
-                ${revealed ? `
-                  <div class="quiz-verdict-row">
-                    <span class="verdict-pill ${esc(opt.verdict)}">${esc(opt.verdictLabel)}</span>
-                    ${isPicked ? '<span class="picked-badge">你的选择</span>' : ''}
-                  </div>
-                  <div class="quiz-opt-analysis">${esc(opt.analysis)}</div>
-                ` : ''}
-              </button>
-            `;
-          }).join('');
-
-          return `
-            <article class="quiz-card">
-              <div class="play-top">
-                <div class="play-badges">
-                  <span class="side-tag ${qz.side}">${qz.side.toUpperCase()}</span>
-                  <span class="style-tag ${qz.style}">${qz.style === 'standard' ? '常规题' : '非常规题'}</span>
-                  <span class="role-pill">${esc(qz.mode)}场景</span>
-                </div>
-                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(qz.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
-              </div>
-              <h3 class="play-title">${esc(qz.title)}</h3>
-              <div class="quiz-meta-chips">
-                ${(qz.meta || []).map(m => `<span class="tac-chip">${esc(m)}</span>`).join('')}
-              </div>
-              <p class="quiz-scenario">${esc(qz.scenario)}</p>
-              <div class="quiz-cue">${esc(qz.cue)}</div>
-              <div class="quiz-options">${optsHtml}</div>
-              ${revealed ? `
-                <div class="quiz-footer">
-                  <div class="quiz-takeaway"><strong>实战结论：</strong>${esc(qz.takeaway)}</div>
-                  <div class="quiz-foot-actions">
-                    ${renderUtilPills(qz.utilities)}
-                    <button type="button" class="quiz-reset-btn" data-quiz-reset="${esc(qz.id)}">重选 / 收起解析</button>
-                  </div>
-                </div>
-              ` : ''}
-            </article>
-          `;
-        }).join('');
-
+      const activeQuizzes = isCross ? crossQuizzes : quizzes.map(qz => ({ qz, map: null }));
+      if (state.playView !== 'guide' && activeQuizzes.length) {
+        const answeredCnt = activeQuizzes.filter(e => Boolean(quizAnswers[e.qz.id])).length;
+        const quizCards = activeQuizzes.map(e => renderQuizCardHtml(e.qz, e.map ? e.map.zh : null)).join('');
         quizSectionHtml = `
           <section>
             <div class="section-bar">
-              <h2>🧠 局势思考题 (${quizzes.length})</h2>
-              <span>先选出你的第一反应，再展开对比多种选择的收益与单双排风险 · 已练 ${answeredCnt}/${quizzes.length}</span>
+              <h2>🧠 局势思考题 (${activeQuizzes.length})</h2>
+              <span>先选出你的第一反应，再展开对比多种选择的收益与单双排风险 · 已练 ${answeredCnt}/${activeQuizzes.length}</span>
             </div>
             <div class="quiz-grid">${quizCards}</div>
           </section>
         `;
       }
 
-      ws.innerHTML = `<div class="play-stack">${guideSectionHtml}${quizSectionHtml}</div>`;
+      let otherPlayFoldHtml = '';
+      const otherTotal = otherGuides.length + otherQuizzes.length;
+      if (!isCross && otherTotal) {
+        const open = Boolean(expandedExtra.searchPlay);
+        const perMap = MAPS.map(m => ({
+          m,
+          n: otherGuides.filter(e => e.map === m).length + otherQuizzes.filter(e => e.map === m).length
+        })).filter(x => x.n).map(x => `${x.m.zh} ${x.n}`).join(' · ');
+        otherPlayFoldHtml = `
+          <section>
+            <button type="button" class="extra-fold-bar ${open ? 'is-open' : ''} accent-smoke" id="toggleOtherPlaysBtn" aria-expanded="${open}">
+              <span class="extra-fold-main">
+                ${open ? '' : '<span class="extra-fold-chev">▾</span>'}
+                <span class="extra-fold-label">${open ? '' : '展开'}其他地图打法与思考题 (${otherTotal})</span>
+              </span>
+              ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
+            </button>
+            ${open && otherGuides.length ? `<div class="play-grid" style="margin-top:14px;">${otherGuides.map(e => renderPlayCardHtml(e.p, e.map.zh)).join('')}</div>` : ''}
+            ${open && otherQuizzes.length ? `<div class="quiz-grid" style="margin-top:14px;">${otherQuizzes.map(e => renderQuizCardHtml(e.qz, e.map.zh)).join('')}</div>` : ''}
+          </section>
+        `;
+      }
+
+      ws.innerHTML = `<div class="play-stack">${guideSectionHtml}${quizSectionHtml}${otherPlayFoldHtml}</div>`;
+
+      const otherPlaysBtn = document.getElementById('toggleOtherPlaysBtn');
+      if (otherPlaysBtn) {
+        otherPlaysBtn.addEventListener('click', () => {
+          expandedExtra.searchPlay = !expandedExtra.searchPlay;
+          renderPlaystylesWorkspace();
+        });
+      }
 
       ws.querySelectorAll('[data-pzone]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3581,13 +3755,16 @@
       root.innerHTML = `
         <header class="detail-header">
           <div class="detail-header-inner">
-            <a class="detail-back" id="detailBackLink" href="${esc(baseUrl)}">← 返回 CS2 天梯手册</a>
+            <a class="detail-back" id="detailBackLink" href="${esc(baseUrl)}#map=${encodeURIComponent(pb.slug)}&tab=tactic">← 返回 ${esc(pb.zh)}战术</a>
             <div class="detail-title-wrap">
               <span class="side-tag ${tactic.side}">${tactic.side.toUpperCase()}</span>
               <span class="style-tag ${tactic.style}">${tactic.style === 'standard' ? '常规战术' : '非常规战术'}</span>
               <h1 class="detail-title">${esc(tactic.title)}</h1>
             </div>
-            <span class="pilot-tag" style="margin-left:auto;">${esc(pb.zh)} ${esc(pb.en)}</span>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <a class="detail-back" href="${esc(baseUrl)}#board=${encodeURIComponent(pb.slug)}-${tactic.side}" title="在看板中查看 ${esc(pb.zh)} ${tactic.side.toUpperCase()} 放大瞄点">📺 看板 (${tactic.side.toUpperCase()})</a>
+              <span class="pilot-tag">${esc(pb.zh)} ${esc(pb.en)}</span>
+            </div>
           </div>
         </header>
 
@@ -3659,9 +3836,10 @@
       document.getElementById('detailBackLink').addEventListener('click', e => {
         if (window.location.hash.startsWith('#tactic=')) {
           e.preventDefault();
-          history.replaceState(null, '', baseUrl);
           state.activeMap = pb.slug;
           state.tab = 'tactic';
+          saveState();
+          history.replaceState(null, '', `${baseUrl}#map=${encodeURIComponent(pb.slug)}&tab=tactic`);
           syncRoute();
         }
       });
@@ -4219,12 +4397,15 @@
       renderSubbar();
       renderSidebar();
       renderWorkspace();
-      document.getElementById('boardLink').href = `#board=${state.activeMap}-${state.side === 'all' ? board.side : state.side}`;
+      const bSide = state.side === 'all' ? board.side : state.side;
+      const curMap = getCurrentMap();
+      const wantInsta = state.tab === 'insta' && curMap.utilities.some(u => u.side === bSide && u.type === 'insta-smoke');
+      document.getElementById('boardLink').href = `#board=${state.activeMap}-${bSide}${wantInsta ? '-insta' : ''}`;
       replaceHash(listHash());
     }
 
     function clearSearch() {
-      state.query = ''; expandedExtra.search = false;
+      state.query = ''; expandedExtra.search = false; expandedExtra.searchTactic = false; expandedExtra.searchPlay = false;
       document.getElementById('searchInput').value = '';
       render();
     }
@@ -4281,7 +4462,7 @@
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', () => {
       state.query = searchInput.value;
-      if (!state.query.trim()) expandedExtra.search = false;
+      if (!state.query.trim()) { expandedExtra.search = false; expandedExtra.searchTactic = false; expandedExtra.searchPlay = false; }
       render();
     });
 
@@ -4290,7 +4471,12 @@
     });
 
     document.addEventListener('keydown', e => {
-      if (document.body.classList.contains('detail-mode')) return;
+      if (document.body.classList.contains('detail-mode')) {
+        if (e.key === 'Escape' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          document.getElementById('detailBackLink')?.click();
+        }
+        return;
+      }
       if (document.body.classList.contains('board-mode')) {
         if (!e.ctrlKey && !e.metaKey && !e.altKey) handleBoardKey(e);
         return;
