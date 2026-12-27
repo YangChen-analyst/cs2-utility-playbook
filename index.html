@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#090d14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -73,7 +73,7 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
-    button, a.board-tile, a.board-panel, a.board-info, .board-link, .map-item, .card { touch-action: manipulation; }
+    button, .board-tile, .board-pic, .board-cap-link, a.board-panel, a.board-info, .board-link, .mini-board-btn, .util-pill, .map-item, .card { touch-action: manipulation; }
 
     /* ================= STICKY HEADER ================= */
     .topbar {
@@ -1450,6 +1450,24 @@
       gap: 6px;
     }
 
+    .mini-board-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #93c5fd;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .mini-board-btn:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.55); color: #e0f2fe; }
+    .play-head-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
     .play-badges {
       display: flex;
       flex-wrap: wrap;
@@ -1772,7 +1790,7 @@
       align-items: center;
       gap: 4px;
       min-height: 46px;
-      padding: 5px 10px;
+      padding: 5px max(10px, env(safe-area-inset-right, 0px)) 5px max(10px, env(safe-area-inset-left, 0px));
       border-bottom: 1px solid var(--border);
       background: var(--bg);
     }
@@ -2200,7 +2218,7 @@
     let state = loadState();
     let cardSourceOverride = {};
     let expandedExtra = {};
-    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, page: 0, pick: 0 };
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, playId: null, page: 0, pick: 0 };
     const quizAnswers = {};
 
     function saveState() {
@@ -2403,21 +2421,21 @@
     // A query is split into map / side / type / area / place words, so「mirage 跳台」「A大 闪」「T 红屋 烟」all work.
     // To teach the search a new name, add it to SEARCH_PLACES. `q` is what you type, `hit` is what it should match (default: same words).
     const SEARCH_MAPS = {
-      ancient: ['远古遗迹', '遗迹', '远古', 'ancient'],
-      dust2: ['炙热沙城2', '炙热沙城ii', '炙热沙城', '沙漠2', '沙漠ii', '沙漠二', '沙城2', '沙城', '沙二', '沙2', 'dust 2', 'dust ii', 'dust', 'd2'],
-      anubis: ['阿努比斯', 'anubis'],
-      mirage: ['荒漠迷城', '荒漠迷彩', '迷城', '米垃圾', 'mirage'],
-      inferno: ['炼狱小镇', '小镇', '炼狱', 'inferno'],
-      nuke: ['核子危机', '核电站', '核子', 'nuke'],
-      cache: ['死城之谜', '死亡迷城', '死城', '缓存', '叉车图', 'cache'],
-      overpass: ['死亡游乐园', '游乐园', 'overpass']
+      ancient: ['远古遗迹', '遗迹', '远古', 'de ancient', 'ancient', 'anc'],
+      dust2: ['炙热沙城2', '炙热沙城ii', '炙热沙城', '沙漠2', '沙漠ii', '沙漠二', '沙城2', '沙城', '沙二', '沙2', 'de dust 2', 'de dust2', 'dust 2', 'dust ii', 'dust', 'd2'],
+      anubis: ['阿努比斯', 'de anubis', 'anubis', 'anu'],
+      mirage: ['荒漠迷城', '荒漠迷彩', '迷城', '米垃圾', 'de mirage', 'mirage', 'mir'],
+      inferno: ['炼狱小镇', '小镇', '炼狱', 'de inferno', 'inferno', 'inf'],
+      nuke: ['核子危机', '核电站', '核子', 'de nuke', 'nuke', 'nuk'],
+      cache: ['死城之谜', '死亡迷城', '死城', '缓存', '叉车图', 'de cache', 'cache', 'cac'],
+      overpass: ['死亡游乐园', '游乐园', 'de overpass', 'overpass', 'ovp']
     };
     const SEARCH_TYPES = [
       ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'insta']],
-      ['flash', ['自助闪', '闪光弹', '闪光', '闪', 'flash']],
-      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '火', 'molly', 'molotov']],
-      ['he', ['消耗雷', '手雷', '雷', 'he']],
-      ['any-smoke', ['烟雾弹', '烟', 'smoke']]
+      ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flash', 'fl']],
+      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', 'incendiary', 'molotov', 'molly', 'molo', 'inc']],
+      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', 'frag', 'nade', 'he']],
+      ['any-smoke', ['烟雾弹', '烟弹', '烟', 'smoke', 'smk']]
     ];
     // Covers the site's own names, the game's official Chinese names and common nicknames.
     const SEARCH_PLACES = [
@@ -2443,7 +2461,7 @@
       { q: ['vip', '中远', '远点', '局长位', '中路窗', '窗口', '窗户', '窗', 'nest', 'window'], hit: ['vip', '窗', 'window'] },
       { q: ['b窗'], hit: ['超市窗', 'market window'] },
       { q: ['a小'], hit: ['a小', '猫道', '叉车', 'short', 'catwalk'] },
-      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', '飞廊', '平台下', 'short', 'catwalk'], hit: ['a小', 'b小', '栈道', '叉车', 'short', 'catwalk'] },
+      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', '飞廊', '平台下', 'short', 'catwalk', 'cat'], hit: ['a小', 'b小', '栈道', '叉车', 'short', 'catwalk', 'cat'] },
       { q: ['长道', '长路', '长廊', 'a长', 'b长', 'long'], hit: ['a大', 'a长', 'b长', '长廊', 'long'] },
       { q: ['大道'], hit: ['a大', 'a长', 'b长', 'long', 'main'] },
       { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
@@ -2472,7 +2490,7 @@
       { q: ['大门', '双门', 'door', 'doors'], hit: ['大门', '双门', 'b门', 'door'] },
       { q: ['大门外', 'outside long'], hit: ['a门外', 'outside long'] },
       { q: ['lower tunnels', 'lower tunnel'], hit: ['下层', 'lower'] },
-      { q: ['b通', '深b洞', 'b洞', 'b1', 'b2', '隧道', '地道', 'upper tunnels', 'upper tunnel', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'b主门', 'b外', 'b main', '怪物洞', '短管', 'tunnel'] },
+      { q: ['b通', '深b洞', 'b洞', 'b1', 'b2', '隧道', '地道', 'upper tunnels', 'upper tunnel', 'b tuns', 'tuns', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'b主门', 'b外', 'b main', '怪物洞', '短管', 'tunnel'] },
       { q: ['暗道', '自杀道', 'suicide'], hit: ['暗道', 'suicide', '小黑屋', '黑屋', 'dark'] },
       { q: ['xbox'] },
       { q: ['狗洞'], hit: ['狗洞', 'xbox', 'vent'] },
@@ -2583,6 +2601,10 @@
 
       const mapWord = MAP_WORDS.find(e => take(e) >= 0);
       if (mapWord) out.map = mapWord.slug;
+
+      rest = rest.replace(/(^|\s)打([ab])(?=\s|$)/g, (_, sp, area) => { out.side = out.side || 't'; out.area = area.toUpperCase(); return sp; });
+      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$)/g, (_, sp, area) => { out.side = out.side || 'ct'; out.area = area.toUpperCase(); return sp; });
+      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$)/g, (_, sp) => { out.side = out.side || 'ct'; return sp + '中路 '; });
 
       for (const e of PLACE_WORDS) if (take(e) >= 0) out.places.push(e);
 
@@ -2847,6 +2869,14 @@
       return null;
     }
 
+    function findPlaystyleEntry(pid) {
+      for (const pb of Object.values(PLAYBOOK_MAPS)) {
+        const play = pb.playstyles.find(p => p.id === pid);
+        if (play) return { pb, play };
+      }
+      return null;
+    }
+
     function getUtilInfo(uid) {
       const u = ALL_UTIL_MAP.get(uid);
       if (!u) return null;
@@ -2998,9 +3028,12 @@
       let map = null;
       const mapWord = MAP_WORDS.find(e => take(e) >= 0);
       if (mapWord) map = mapWord.slug;
+      let side = null;
+      rest = rest.replace(/(^|\s)打([ab])(?=\s|$)/g, (_, sp, a) => { side = side || 't'; return sp + a + ' '; });
+      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$)/g, (_, sp, a) => { side = side || 'ct'; return sp + a + ' '; });
+      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$)/g, (_, sp) => { side = side || 'ct'; return sp + '中路 '; });
       const places = [];
       for (const e of PLACE_WORDS) if (take(e) >= 0) places.push(e);
-      let side = null;
       rest = rest.replace(/(?<![a-z0-9])(ct|t)方?(?![a-z0-9])/, (_, s) => { side = s; return ' '; });
       const terms = rest.trim().split(/\s+/).filter(Boolean);
       return { plain, tight: squeeze(plain), map, side, places, terms };
@@ -3150,6 +3183,11 @@
         if (t === 'tactic') btn.textContent = '🧭 战术';
         if (t === 'play') btn.textContent = '🎯 打法';
       });
+      const tabsNav = document.querySelector('.mode-tabs');
+      const activeTabBtn = tabsNav?.querySelector(`.mode-tab[data-tab="${state.tab}"]`);
+      if (tabsNav && activeTabBtn && tabsNav.scrollWidth > tabsNav.clientWidth) {
+        tabsNav.scrollLeft = Math.max(0, activeTabBtn.offsetLeft - (tabsNav.clientWidth - activeTabBtn.offsetWidth) / 2);
+      }
       const input = document.getElementById('searchInput');
       const pb = getPlaybook();
       if (state.tab === 'tactic') {
@@ -3424,7 +3462,10 @@
                 <span class="style-tag ${t.style}">${t.style === 'standard' ? '常规' : '非常规'}</span>
                 <span class="tac-title" title="${esc(t.title)}">${esc(t.title)}</span>
               </a>
-              <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(t.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+              <div class="play-head-actions">
+                ${utilCnt ? `<a class="mini-board-btn" href="#board=${encodeURIComponent(cardPb.slug)}-${t.side}&tactic=${encodeURIComponent(t.id)}" title="在看板中一屏查看本战术配套的 ${utilCnt} 颗放大瞄点">📺 看板</a>` : ''}
+                <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(t.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+              </div>
             </div>
             <a href="${href}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:8px;flex:1 1 auto;">
               <div class="tac-meta-row">
@@ -3552,8 +3593,9 @@
       });
     }
 
-    function renderPlayCardHtml(p, mapBadge) {
+    function renderPlayCardHtml(p, mapBadge, mapSlug = state.activeMap) {
       const fav = isFav(p.id);
+      const utilCnt = (p.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length;
       const uncHtml = p.unconventional ? `
         <div class="play-unc-panel">
           <div class="play-unc-line l-trig"><strong>触发：</strong>${esc(p.unconventional.trigger)}</div>
@@ -3573,7 +3615,10 @@
               ${p.myCore ? '<span class="core-role-tag">★ 常打位</span>' : ''}
               <span class="style-tag ${p.style}">${p.style === 'standard' ? '常规' : '非常规'}</span>
             </div>
-            <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(p.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+            <div class="play-head-actions">
+              ${utilCnt ? `<a class="mini-board-btn" href="#board=${encodeURIComponent(mapSlug)}-${p.side}&play=${encodeURIComponent(p.id)}" title="在看板中一屏查看本打法配套的 ${utilCnt} 颗放大瞄点">📺 看板</a>` : ''}
+              <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(p.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
+            </div>
           </div>
           <h3 class="play-title">${esc(p.title)}</h3>
           <div class="play-points">
@@ -3737,7 +3782,7 @@
           </div>
         ` : '';
 
-        const guideCards = activeGuides.map(e => renderPlayCardHtml(e.p, e.map ? e.map.zh : null)).join('');
+        const guideCards = activeGuides.map(e => renderPlayCardHtml(e.p, e.map ? e.map.zh : null, e.map ? e.map.slug : map.slug)).join('');
         guideSectionHtml = `
           <section>
             <div class="section-bar">
@@ -3783,7 +3828,7 @@
               </span>
               ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
             </button>
-            ${open && otherGuides.length ? `<div class="play-grid" style="margin-top:14px;">${otherGuides.map(e => renderPlayCardHtml(e.p, e.map.zh)).join('')}</div>` : ''}
+            ${open && otherGuides.length ? `<div class="play-grid" style="margin-top:14px;">${otherGuides.map(e => renderPlayCardHtml(e.p, e.map.zh, e.map.slug)).join('')}</div>` : ''}
             ${open && otherQuizzes.length ? `<div class="quiz-grid" style="margin-top:14px;">${otherQuizzes.map(e => renderQuizCardHtml(e.qz, e.map.zh)).join('')}</div>` : ''}
           </section>
         `;
@@ -4377,6 +4422,8 @@
       let h = `#board=${state.activeMap}-${board.side}${board.view === 'fixed' ? '' : '-' + board.view}`;
       if (board.tacticId) {
         h += `&tactic=${encodeURIComponent(board.tacticId)}`;
+      } else if (board.playId) {
+        h += `&play=${encodeURIComponent(board.playId)}`;
       } else {
         if (board.view === 'fixed' && board.area !== 'all') h += `&area=${board.area}`;
         if (board.view === 'fixed' && board.favOnly) h += '&fav=1';
@@ -4389,49 +4436,57 @@
       const map = getCurrentMap();
       let items = getBoardItems(map, board.side);
       const tacHit = board.tacticId ? findTacticEntry(board.tacticId) : null;
-      let activeTactic = (tacHit && tacHit.pb.slug === map.slug && tacHit.tactic.side === board.side) ? tacHit.tactic : null;
-      if (activeTactic) {
-        const order = new Map((activeTactic.utilities || []).map((id, i) => [id, i]));
-        const pickTac = arr => arr.filter(u => order.has(u.id)).sort((a, b) => order.get(a.id) - order.get(b.id));
-        const scoped = { fixed: pickTac(items.fixed), multi: pickTac(items.multi), insta: pickTac(items.insta) };
-        if (scoped.fixed.length + scoped.multi.length + scoped.insta.length > 0) items = scoped;
-        else activeTactic = null;
+      const playHit = !tacHit && board.playId ? findPlaystyleEntry(board.playId) : null;
+      let activeScope = null;
+      if (tacHit && tacHit.pb.slug === map.slug && tacHit.tactic.side === board.side) {
+        activeScope = { kind: 'tactic', item: tacHit.tactic };
+      } else if (playHit && playHit.pb.slug === map.slug && playHit.play.side === board.side) {
+        activeScope = { kind: 'play', item: playHit.play };
       }
+      if (activeScope) {
+        const order = new Map((activeScope.item.utilities || []).map((id, i) => [id, i]));
+        const pickScope = arr => arr.filter(u => order.has(u.id)).sort((a, b) => order.get(a.id) - order.get(b.id));
+        const scoped = { fixed: pickScope(items.fixed), multi: pickScope(items.multi), insta: pickScope(items.insta) };
+        if (scoped.fixed.length + scoped.multi.length + scoped.insta.length > 0) items = scoped;
+        else activeScope = null;
+      }
+      const activeTactic = activeScope?.kind === 'tactic' ? activeScope.item : null;
+      const activePlay = activeScope?.kind === 'play' ? activeScope.item : null;
       const view = items[board.view].length ? board.view : Object.keys(BOARD_VIEWS).find(v => items[v].length) || 'fixed';
       const fixedFavs = items.fixed.filter(u => isFav(u.id));
-      const activeFav = !activeTactic && view === 'fixed' && board.favOnly && fixedFavs.length > 0;
+      const activeFav = !activeScope && view === 'fixed' && board.favOnly && fixedFavs.length > 0;
       const fixedPool = activeFav ? fixedFavs : items.fixed;
       const hasArea = (u, a) => (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(a));
       const availAreas = ['all', ...['A', 'Mid', 'B'].filter(a => fixedPool.some(u => hasArea(u, a)))];
-      const activeArea = (!activeTactic && view === 'fixed' && availAreas.includes(board.area)) ? board.area : 'all';
+      const activeArea = (!activeScope && view === 'fixed' && availAreas.includes(board.area)) ? board.area : 'all';
       const fixedShown = activeArea === 'all' ? fixedPool : fixedPool.filter(u => hasArea(u, activeArea));
       const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth >= 900);
       const size = getBoardPageSize();
       const pages = view !== 'fixed' ? items[view].length : paged ? Math.max(1, Math.ceil(fixedShown.length / size)) : 1;
-      return { map, items, activeTactic, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages };
+      return { map, items, activeScope, activeTactic, activePlay, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages };
     }
 
     function renderBoard() {
-      const { map, items, activeTactic, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages } = getBoardView();
+      const { map, items, activeScope, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages } = getBoardView();
       const cur = view === 'fixed' ? 'page' : 'pick';
       // Window changed: stay on the page that holds the first tile seen before
       if (board.size && board.size !== size) board.page = Math.floor(board.page * board.size / size);
       board.size = size;
       board[cur] = Math.min(board[cur], pages - 1);
       document.body.classList.toggle('board-paged', paged);
-      document.title = activeTactic
-        ? `配套看板 · ${activeTactic.title} · CS2 天梯手册`
+      document.title = activeScope
+        ? `配套看板 · ${activeScope.item.title} · CS2 天梯手册`
         : `看板 · ${map.zh} ${board.side.toUpperCase()} · CS2 天梯手册`;
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
       const viewBtn = v => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${items[v].length ? '' : 'disabled'}>${BOARD_VIEWS[v]} ${items[v].length}</button>`;
-      const tacticBtn = activeTactic
-        ? `<button class="board-btn on-tac" data-btactic title="当前仅看战术「${esc(activeTactic.title)}」配套道具，点击显示本图全部">🧭 本战术 ×</button>`
+      const scopeBtn = activeScope
+        ? `<button class="board-btn on-tac" data-btactic title="当前仅看${activeScope.kind === 'tactic' ? '战术' : '打法'}「${esc(activeScope.item.title)}」配套道具，点击显示本图全部">${activeScope.kind === 'tactic' ? '🧭 本战术' : '🎯 本打法'} ×</button>`
         : '';
-      const areaBtn = (!activeTactic && view === 'fixed' && availAreas.length > 2)
+      const areaBtn = (!activeScope && view === 'fixed' && availAreas.length > 2)
         ? `<button class="board-btn ${activeArea !== 'all' ? 'on' : ''}" data-barea title="按 E 切换区域（全区 / A区 / 中路 / B区）"><span class="key" aria-hidden="true">E</span>${BOARD_AREA_LABELS[activeArea]}</button>`
         : '';
-      const favBtn = (!activeTactic && view === 'fixed')
+      const favBtn = (!activeScope && view === 'fixed')
         ? `<button class="board-btn ${activeFav ? 'on-star' : ''}" data-bfavonly aria-pressed="${activeFav}" ${fixedFavs.length ? '' : 'disabled'} title="按 F 只看本图本阵营已收藏的点位"><span class="key" aria-hidden="true">F</span>★${fixedFavs.length ? ' ' + fixedFavs.length : ''}</button>`
         : '';
       const bar = `
@@ -4444,10 +4499,10 @@
             <span class="key" aria-hidden="true">Q</span>${sideBtn('t', 'T')}${sideBtn('ct', 'CT')}
             <span class="board-sep"></span>
             <span class="key" aria-hidden="true">W</span>${Object.keys(BOARD_VIEWS).map(viewBtn).join('')}
-            ${tacticBtn}${areaBtn}${favBtn}
+            ${scopeBtn}${areaBtn}${favBtn}
             <span class="board-sep board-sep-tail"></span>
             ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'fixed' ? '下一页' : '下一张'} ${board[cur] + 1}/${pages}</button>` : ''}
-            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>${activeTactic ? '回战术' : '退出'}</button>
+            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>${activeScope ? (activeScope.kind === 'tactic' ? '回战术' : '回打法') : '退出'}</button>
           </div>
         </div>
       `;
@@ -4487,7 +4542,7 @@
       root.querySelector('[data-barea]')?.addEventListener('click', cycleBoardArea);
       root.querySelector('[data-bfavonly]')?.addEventListener('click', toggleBoardFav);
       root.querySelector('[data-btactic]')?.addEventListener('click', () => {
-        board.tacticId = null; board.page = 0; board.pick = 0;
+        board.tacticId = null; board.playId = null; board.page = 0; board.pick = 0;
         replaceHash(boardHash()); renderBoard();
       });
       root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
@@ -4561,8 +4616,8 @@
     }
 
     function updateBoard({ map, side, view }) {
-      if (map) { state.activeMap = map; board.tacticId = null; }
-      if (side) { board.side = side; board.tacticId = null; }
+      if (map) { state.activeMap = map; board.tacticId = null; board.playId = null; }
+      if (side) { board.side = side; board.tacticId = null; board.playId = null; }
       if (view) board.view = view;
       board.area = 'all';
       board.favOnly = false;
@@ -4593,7 +4648,9 @@
     }
 
     function exitBoard() {
-      window.location.hash = board.tacticId ? `#tactic=${encodeURIComponent(board.tacticId)}` : listHash();
+      if (board.tacticId) window.location.hash = `#tactic=${encodeURIComponent(board.tacticId)}`;
+      else if (board.playId) window.location.hash = `#map=${state.activeMap}&tab=play&side=${state.side === 'all' ? 'all' : board.side}`;
+      else window.location.hash = listHash();
     }
 
     function handleBoardKey(e) {
@@ -4640,7 +4697,11 @@
         const tid = bp.get('tactic');
         const hit = tid ? findTacticEntry(tid) : null;
         const tacticId = (hit && hit.pb.slug === b[1] && hit.tactic.side === b[2]) ? hit.tactic.id : null;
-        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: tacticId ? 'all' : area, favOnly: tacticId ? false : bp.get('fav') === '1', tacticId };
+        const pid = !tacticId ? bp.get('play') : null;
+        const pHit = pid ? findPlaystyleEntry(pid) : null;
+        const playId = (pHit && pHit.pb.slug === b[1] && pHit.play.side === b[2]) ? pHit.play.id : null;
+        const scoped = Boolean(tacticId || playId);
+        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId };
       }
       const p = new URLSearchParams(h);
       return {
@@ -4690,7 +4751,7 @@
       if (req.map) state.activeMap = req.map;
       document.body.classList.toggle('board-mode', Boolean(req.board));
       if (req.board) {
-        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, page: 0, pick: 0 });
+        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, page: 0, pick: 0 });
         saveState();
         renderBoard();
         return;

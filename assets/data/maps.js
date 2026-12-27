@@ -1214,6 +1214,33 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/ancient__t-flash-mid-tspawn.jpg",
         "nadesPage": "https://csnades.gg/ancient/flashbangs/mid-from-t-spawn"
+      },
+      {
+        "id": "ancient-ct-smoke-bramp-ctspawn",
+        "type": "smoke",
+        "subType": "防守烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "B坡",
+          "B区"
+        ],
+        "fromZone": "CT警家墙角",
+        "zh": "CT 警家固定点封 B 坡烟（原地跳投）",
+        "shortLabel": "警家固定B坡烟",
+        "en": "CT B Ramp Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家石墙内拐角站定，瞄上方石墙砖缝斜交三角缺口处原地跳投，不挑出生位稳封 B 坡阶梯口，适合开局补烟或回防拖延打 B。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.79,
+          "y": 0.56
+        },
+        "nadesImg": "assets/nades/ancient__ct-smoke-bramp-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/ancient/smokes/b-ramp-from-ct-spawn"
       }
 ]
   },
@@ -2340,6 +2367,32 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/dust2__ct-flash-short-short.jpg",
     "nadesPage": "https://csnades.gg/dust2/flashbangs/short-from-short"
+  },
+  {
+    "id": "dust2-ct-molly-platbox-bdoors",
+    "type": "molotov",
+    "subType": "回防火",
+    "side": "ct",
+    "personalCore": true,
+    "tier": "S",
+    "phase": "retake",
+    "zones": [
+      "B区"
+    ],
+    "fromZone": "B门外白墙角",
+    "zh": "CT B 门外烧 B 包大箱回防火（左右键跳投）",
+    "shortLabel": "B门烧大箱火",
+    "en": "CT B Plat Box Retake Molotov (B Doors)",
+    "proCount": null,
+    "statsSource": "csnades.gg",
+    "note": "B 门外警家侧白墙拐角站定，瞄左门板圆环正上方两道深色木纹间左右键跳投，零暴露烧满 B 包大箱周围与默认下包位，强力辅助回防 B 点。教程点位，无职业使用统计。",
+    "tech": "左右键跳投",
+    "land": {
+      "x": 0.22,
+      "y": 0.21
+    },
+    "nadesImg": "assets/nades/dust2__ct-molly-platbox-bdoors.jpg",
+    "nadesPage": "https://csnades.gg/dust2/molotovs/plat-box-from-b-doors"
   }
 ]
   },
@@ -7589,9 +7642,9 @@ const MAPS = [
 ];
 
 const CORE_SMOKE_IDS = new Set([
-  // Ancient (6: T4 + CT2)
+  // Ancient (8: T4 + CT4)
   'ancient-redroom-tspawn-t', 'ancient-jaguar-smokes-t', 'ancient-b-short-smoke-t', 'ancient-a-ct-smoke-t',
-  'ancient-elbow-redroom-smoke-ct', 'ancient-b-doors-bsite-ct', 'ancient-ct-smoke-amain-bigbox',
+  'ancient-elbow-redroom-smoke-ct', 'ancient-b-doors-bsite-ct', 'ancient-ct-smoke-amain-bigbox', 'ancient-ct-smoke-bramp-ctspawn',
   // Dust II (6: T5 incl. B 2-exec + CT1)
   'dust2-b-outside-2exec-t', 'dust2-mid-doors-suicide-t', 'dust2-xbox-smokes-t', 'dust2-ct-mid-smokes-t',
   'dust2-a-short-boost-cross-t', 'dust2-ct-long-doors-elevator', 'dust2-ct-smoke-tunnels-bplat', 'dust2-ct-smoke-botmid-ctmid',
@@ -7893,7 +7946,11 @@ const CARD_COPY = {
   'anubis-t-molly-plat-amain':      { title: 'A 大烧 A 平台火',   meta: 'A 大红砖墙角 · 原地左键',  desc: '纯左键零暴露烧满 A 包高台与阶梯口，配小船闪打 A' },
   'anubis-t-molly-asite-water':     { title: '水下烧 A 包点火',   meta: '水下木桶顶 · 原地跳投',    desc: '水下安全位远程烤清 A 包主掩体，配水下双烟成套打 A' },
   'overpass-ct-he-condoor':         { title: '涂鸦柱炸连接门雷',  meta: 'B 桥涂鸦柱角 · 原地左键',  desc: '纯左键越墙破开水下连接木门并重创下水摸门 T' },
-  'overpass-ct-he-water':           { title: '短管外炸水下雷',    meta: 'B 包短管外角 · 原地左键',  desc: '安全位纯左键消耗抢水下与工地口的进攻 T' }
+  'overpass-ct-he-water':           { title: '短管外炸水下雷',    meta: 'B 包短管外角 · 原地左键',  desc: '安全位纯左键消耗抢水下与工地口的进攻 T' },
+
+  // V6.6 Pure-Static S-Tier Ancient CT & Dust II CT Expansion (2 spots)
+  'ancient-ct-smoke-bramp-ctspawn': { title: '警家固定 B 坡烟',   meta: 'CT 警家墙角 · 原地跳投',   desc: '不挑身位稳封 B 坡阶梯口，开局支援或中期补烟拖延' },
+  'dust2-ct-molly-platbox-bdoors':  { title: 'B 门烧大箱回防火',  meta: 'B 门外白墙角 · 左右键跳投', desc: '零暴露烧清 B 包大箱与默认下包位，强力辅助回防 B' }
 };
 
 const ZONE_AREA_MAP = {

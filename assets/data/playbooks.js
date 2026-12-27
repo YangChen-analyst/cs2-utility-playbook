@@ -1929,6 +1929,7 @@ const ANCIENT_TACTICS = [
 "fallback": "若 T 直接扔灭火快烟强冲 B 坡：立刻放弃蓝布近点，边退边交 B 坡反清闪往柱子/B 长撤，千万不要在蓝布与 3 把枪硬拼白给。",
 "utilities": [
   "ancient-b-doors",
+  "ancient-ct-smoke-bramp-ctspawn",
   "ancient-heaven-molotovs-ct",
   "ancient-heaven-hes-ct",
   "ancient-b-doors-bsite-ct",
@@ -5122,7 +5123,8 @@ const DUST2_TACTICS = [
   "dust2-mid-flashes-ct",
   "dust2-ct-molly-asite-ctspawn",
   "dust2-flash-aretake-ctspawn-ct",
-  "dust2-ct-smoke-botmid-ctmid"
+  "dust2-ct-smoke-botmid-ctmid",
+  "dust2-ct-molly-platbox-bdoors"
 ],
 "radar": {
   "routes": [
@@ -8719,7 +8721,8 @@ const MIRAGE_TACTICS = [
   "mirage-flash-ramp-lamp-t",
   "mirage-molly-sandwich-troof-t",
   "mirage-molly-stairs-ramp-t",
-  "mirage-a-ct-smoke-t"
+  "mirage-a-ct-smoke-t",
+  "mirage-a-stairs-smoke-t"
 ],
 "radar": {
   "routes": [
