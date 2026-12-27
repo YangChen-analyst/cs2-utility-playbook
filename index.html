@@ -1935,7 +1935,7 @@
     .board-pick:hover { border-color: var(--border-hover); color: var(--text); }
     .board-pick.on { background: var(--insta-bg); border-color: var(--insta-border); color: var(--text); }
     .board-pick small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12px; font-weight: 500; }
-    .board-swap { flex-shrink: 0; padding: 7px 11px; border: 1px dashed var(--border-hover); border-radius: 8px; background: none; color: var(--insta); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+    .board-swap { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border: 1px dashed var(--border-hover); border-radius: 8px; background: none; color: var(--insta); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
     .board-swap:hover { background: var(--bg-surface); }
     .board-sheet-fav { border-style: solid; border-color: var(--border); color: var(--text-secondary); }
     .board-sheet-fav.starred { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.1); color: var(--star); }
@@ -2218,7 +2218,7 @@
     let state = loadState();
     let cardSourceOverride = {};
     let expandedExtra = {};
-    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, playId: null, page: 0, pick: 0 };
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, playId: null, quizId: null, page: 0, pick: 0 };
     const quizAnswers = {};
 
     function saveState() {
@@ -2452,7 +2452,7 @@
       { q: ['票亭', '售票处', '售票亭', 'ticket'], hit: ['票亭'] },
       { q: ['三明治', 'sandwich'] },
       { q: ['a2楼', 'a二楼'], hit: ['a2楼', 'palace'] },
-      { q: ['b2楼', 'b二楼'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
+      { q: ['b2楼', 'b二楼', 'b2'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
       { q: ['宫殿', '皇宫', 'palace'], hit: ['a2楼', 'palace', 'a大', 'a main', 'a天堂'] },
       { q: ['a1', 'a斜坡', 'a斜', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp', 'a大', 'a main'] },
       { q: ['b斜坡', 'b斜', 'b坡', '飞机场', 'b ramp'], hit: ['b坡', 'b ramp', 'b长', 'b小'] },
@@ -2464,7 +2464,7 @@
       { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', '飞廊', '平台下', 'short', 'catwalk', 'cat'], hit: ['a小', 'b小', '栈道', '叉车', 'short', 'catwalk', 'cat'] },
       { q: ['长道', '长路', '长廊', 'a长', 'b长', 'long'], hit: ['a大', 'a长', 'b长', '长廊', 'long'] },
       { q: ['大道'], hit: ['a大', 'a长', 'b长', 'long', 'main'] },
-      { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
+      { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apts', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
       { q: ['巷道', '巷子', '小巷', 'alley'], hit: ['后巷', '小巷', 'b长', 'alley'] },
       { q: ['侧道', '第二中路', 'second mid', 'alt mid'], hit: ['侧道', 'alt mid'] },
       { q: ['默认', '下包点', '下包位', 'default'], hit: ['默认', '下包', 'default'] },
@@ -2490,7 +2490,7 @@
       { q: ['大门', '双门', 'door', 'doors'], hit: ['大门', '双门', 'b门', 'door'] },
       { q: ['大门外', 'outside long'], hit: ['a门外', 'outside long'] },
       { q: ['lower tunnels', 'lower tunnel'], hit: ['下层', 'lower'] },
-      { q: ['b通', '深b洞', 'b洞', 'b1', 'b2', '隧道', '地道', 'upper tunnels', 'upper tunnel', 'b tuns', 'tuns', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'b主门', 'b外', 'b main', '怪物洞', '短管', 'tunnel'] },
+      { q: ['b通', '深b洞', 'b洞', 'b1', '隧道', '地道', 'upper tunnels', 'upper tunnel', 'b tuns', 'tuns', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'b主门', 'b外', 'b main', '怪物洞', '短管', 'tunnel'] },
       { q: ['暗道', '自杀道', 'suicide'], hit: ['暗道', 'suicide', '小黑屋', '黑屋', 'dark'] },
       { q: ['xbox'] },
       { q: ['狗洞'], hit: ['狗洞', 'xbox', 'vent'] },
@@ -2501,7 +2501,7 @@
       { q: ['红箱', '红区', '集装箱', '红色集装箱', 't red'], hit: ['红箱', 't red'] },
       { q: ['黄房', '黄屋', '小屋', '铁皮屋', 'hut'], hit: ['黄房', 'hut', '铁门', 'squeaky'] },
       { q: ['秘道', 'k1通道', 'k1', '秘密通道', '秘密地点', '秘密', 'secret'], hit: ['秘道', 'secret'] },
-      { q: ['奖杯室', '陈列室', '纪念品陈列室', '控制室', '玻璃房', 'trophy', 'control'], hit: ['奖杯室', '铁板', '黑屋', 'trophy', 'dark', 'control'] },
+      { q: ['奖杯室', '陈列室', '纪念品陈列室', '控制室', '玻璃房', 'trophy', 'control'], hit: ['奖杯室', '铁板', '黑屋', '控制室', '控图', '控', '抢', 'trophy', 'dark', 'control'] },
       { q: ['管道', '管房', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', '剧毒', '双架', 'vent', '短管', 'pipe'] },
       { q: ['香蕉道', '香蕉', 'banana'], hit: ['香蕉', 'banana'] },
       { q: ['棺材', '木桶', 'coffins'], hit: ['棺材', 'coffins'] },
@@ -2522,7 +2522,7 @@
       { q: ['卡车', '货车', '手拉车', '车头', '绿车', 'truck', 'cart'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
       { q: ['双架位', '双架', 'boost'], hit: ['双架', 'boost'] },
       { q: ['树位', '树屋', '树房', '树', 'tree'], hit: ['树', 'tree'] },
-      { q: ['爆头位', '爆头', 'headshot'], hit: ['爆头', 'headshot'] },
+      { q: ['爆头位', '爆头', 'headshot', 'hs'], hit: ['爆头', 'headshot'] },
       { q: ['太阳房', '阳光房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
       { q: ['剧毒', '毒气室', 'b下层', 'b后路', '棋盘', 'toxic', 'checkers'], hit: ['剧毒', 'checkers', 'toxic'] },
       { q: ['a门', 'a大门', 'long doors'], hit: ['a大门', 'a门', 'long doors'] },
@@ -2540,17 +2540,17 @@
       { q: ['高台', '平台', 'plateau', 'plat'], hit: ['平台', '高台', 'plat'] },
       { q: ['白箱', 'white box', 'highway'], hit: ['白箱', 'highway'] },
       { q: ['a大坑', 'a坑', '大坑', '小坑', '墓地', '毒坑', 'mini pit', 'pit', 'graveyard'], hit: ['大坑', '小坑', '毒坑', 'a大', 'pit'] },
-      { q: ['阳台', 'balcony'], hit: ['阳台', 'balcony'] },
+      { q: ['阳台下', '阳台', 'under balcony', 'under balc', 'balcony'], hit: ['阳台', 'balcony'] },
       { q: ['沙袋', 'sandbags', 'sand bags'], hit: ['沙袋', 'sandbags'] },
       { q: ['锅炉房', 'boiler'], hit: ['锅炉房', 'boiler'] },
       { q: ['横梁', '二楼横梁', '钢架', '蜂巢', 'rafters'], hit: ['横梁', '三楼', 'rafters', 'heaven'] },
-      { q: ['叉车', 'forklift'], hit: ['叉车', 'forklift'] },
+      { q: ['叉车', 'forklift', 'fork'], hit: ['叉车', 'forklift'] },
       { q: ['喷泉', '喷泉坡', '法泉', '游乐场', '公园', '滑梯', '阶梯', 'fountain', 'playground', 'park', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
       { q: ['z字', 'z侧', 'z字口'], hit: ['z字', 'z侧', 'connector', '连接'] },
       { q: ['回防', 'retake'] },
       { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
       { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] },
-      { q: ['蓝房', 'mini'], hit: ['蓝房', 'a门', 'a main', 'mini'] },
+      { q: ['蓝房', 'a正门', '正门', 'mini'], hit: ['蓝房', '正门', 'a门', 'a main', 'mini'] },
       { q: ['木板', 'wood'], hit: ['木板', 'wood'] },
       // Tactical intents & bilingual calls (shared by utility & playbook search)
       { q: ['炸烟雷', '炸烟', '破烟', '吹烟', 'break smoke'], hit: ['炸散', '炸红屋', '炸拐角烟', '炸a烟', '炸中门', 'break'] },
@@ -2565,6 +2565,7 @@
       { q: ['夹击', 'split'], hit: ['夹', '双线', 'split'] },
       { q: ['提速', '快提', '快打', '快攻', 'rush', 'fast'], hit: ['提速', '快提', '快打', '快压', '快攻', '强冲', '速破', '平推', 'rush', 'fast'] },
       { q: ['前压', '前顶', '激进', 'aggro', 'push'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
+      { q: ['防守', '主守', '架点', 'hold', 'anchor', 'defend'], hit: ['守', '防', '架', '拖延', 'hold', 'anchor'] },
       { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] }
     ];
 
@@ -2576,6 +2577,18 @@
     const longestFirst = list => list.sort((a, b) => b.word.length - a.word.length)
       .map(e => ({ ...e, re: isLatin(e.word) ? latinRe(e.word, true) : null }));
     const MAP_WORDS = longestFirst(Object.entries(SEARCH_MAPS).flatMap(([slug, ws]) => ws.map(word => ({ word, slug }))));
+    // Unambiguous Latin map prefixes allowed directly glued to a callout (e.g. "d2xbox", "d2b门火", "miragea1烟")
+    const GLUED_MAP_PREFIXES = [
+      ['overpass', 'overpass'], ['ancient', 'ancient'], ['inferno', 'inferno'],
+      ['anubis', 'anubis'], ['mirage', 'mirage'], ['dust2', 'dust2'],
+      ['cache', 'cache'], ['nuke', 'nuke'], ['d2', 'dust2']
+    ].map(([w, slug]) => ({ re: new RegExp('^ ' + w + '(?=[a-z0-9\\u4e00-\\u9fff])'), slug }));
+    function takeMapPrefix(rest) {
+      for (const p of GLUED_MAP_PREFIXES) {
+        if (p.re.test(rest)) return { slug: p.slug, rest: rest.replace(p.re, ' ') };
+      }
+      return null;
+    }
     const PLACE_WORDS = longestFirst(SEARCH_PLACES.flatMap(p => {
       const tests = (p.hit || p.q).map(wordTest);
       const test = h => tests.some(t => t(h));
@@ -2601,10 +2614,14 @@
 
       const mapWord = MAP_WORDS.find(e => take(e) >= 0);
       if (mapWord) out.map = mapWord.slug;
+      else {
+        const glued = takeMapPrefix(rest);
+        if (glued) { out.map = glued.slug; rest = glued.rest; }
+      }
 
-      rest = rest.replace(/(^|\s)打([ab])(?=\s|$)/g, (_, sp, area) => { out.side = out.side || 't'; out.area = area.toUpperCase(); return sp; });
-      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$)/g, (_, sp, area) => { out.side = out.side || 'ct'; out.area = area.toUpperCase(); return sp; });
-      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$)/g, (_, sp) => { out.side = out.side || 'ct'; return sp + '中路 '; });
+      rest = rest.replace(/(^|\s)打([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, area) => { out.side = out.side || 't'; out.area = area.toUpperCase(); return sp + ' '; });
+      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, area) => { out.side = out.side || 'ct'; out.area = area.toUpperCase(); return sp + ' '; });
+      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$|[^a-z0-9])/g, (_, sp) => { out.side = out.side || 'ct'; return sp + '中路 '; });
 
       for (const e of PLACE_WORDS) if (take(e) >= 0) out.places.push(e);
 
@@ -2877,6 +2894,14 @@
       return null;
     }
 
+    function findQuizEntry(qid) {
+      for (const pb of Object.values(PLAYBOOK_MAPS)) {
+        const quiz = pb.quizzes.find(q => q.id === qid);
+        if (quiz) return { pb, quiz };
+      }
+      return null;
+    }
+
     function getUtilInfo(uid) {
       const u = ALL_UTIL_MAP.get(uid);
       if (!u) return null;
@@ -3028,10 +3053,14 @@
       let map = null;
       const mapWord = MAP_WORDS.find(e => take(e) >= 0);
       if (mapWord) map = mapWord.slug;
+      else {
+        const glued = takeMapPrefix(rest);
+        if (glued) { map = glued.slug; rest = glued.rest; }
+      }
       let side = null;
-      rest = rest.replace(/(^|\s)打([ab])(?=\s|$)/g, (_, sp, a) => { side = side || 't'; return sp + a + ' '; });
-      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$)/g, (_, sp, a) => { side = side || 'ct'; return sp + a + ' '; });
-      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$)/g, (_, sp) => { side = side || 'ct'; return sp + '中路 '; });
+      rest = rest.replace(/(^|\s)打([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, a) => { side = side || 't'; return sp + a + ' '; });
+      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, a) => { side = side || 'ct'; return sp + a + ' '; });
+      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$|[^a-z0-9])/g, (_, sp) => { side = side || 'ct'; return sp + '中路 '; });
       const places = [];
       for (const e of PLACE_WORDS) if (take(e) >= 0) places.push(e);
       rest = rest.replace(/(?<![a-z0-9])(ct|t)方?(?![a-z0-9])/, (_, s) => { side = s; return ' '; });
@@ -3637,10 +3666,11 @@
       `;
     }
 
-    function renderQuizCardHtml(qz, mapBadge) {
+    function renderQuizCardHtml(qz, mapBadge, mapSlug = state.activeMap) {
       const pickedKey = quizAnswers[qz.id] || null;
       const revealed = Boolean(pickedKey);
       const fav = isFav(qz.id);
+      const utilCnt = (qz.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length;
 
       const optsHtml = qz.options.map(opt => {
         const isPicked = pickedKey === opt.key;
@@ -3691,7 +3721,10 @@
               <div class="quiz-takeaway"><strong>实战结论：</strong>${esc(qz.takeaway)}</div>
               <div class="quiz-foot-actions">
                 ${renderUtilPills(qz.utilities)}
-                <button type="button" class="quiz-reset-btn" data-quiz-reset="${esc(qz.id)}">重选 / 收起解析</button>
+                <div class="play-head-actions">
+                  ${utilCnt ? `<a class="mini-board-btn" href="#board=${encodeURIComponent(mapSlug)}-${qz.side}&quiz=${encodeURIComponent(qz.id)}" title="在看板中一屏查看本题涉及的 ${utilCnt} 颗放大瞄点">📺 配套看板</a>` : ''}
+                  <button type="button" class="quiz-reset-btn" data-quiz-reset="${esc(qz.id)}">重选 / 收起解析</button>
+                </div>
               </div>
             </div>
           ` : ''}
@@ -3799,7 +3832,7 @@
       const activeQuizzes = isCross ? crossQuizzes : quizzes.map(qz => ({ qz, map: null }));
       if (state.playView !== 'guide' && activeQuizzes.length) {
         const answeredCnt = activeQuizzes.filter(e => Boolean(quizAnswers[e.qz.id])).length;
-        const quizCards = activeQuizzes.map(e => renderQuizCardHtml(e.qz, e.map ? e.map.zh : null)).join('');
+        const quizCards = activeQuizzes.map(e => renderQuizCardHtml(e.qz, e.map ? e.map.zh : null, e.map ? e.map.slug : map.slug)).join('');
         quizSectionHtml = `
           <section>
             <div class="section-bar">
@@ -3829,7 +3862,7 @@
               ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
             </button>
             ${open && otherGuides.length ? `<div class="play-grid" style="margin-top:14px;">${otherGuides.map(e => renderPlayCardHtml(e.p, e.map.zh, e.map.slug)).join('')}</div>` : ''}
-            ${open && otherQuizzes.length ? `<div class="quiz-grid" style="margin-top:14px;">${otherQuizzes.map(e => renderQuizCardHtml(e.qz, e.map.zh)).join('')}</div>` : ''}
+            ${open && otherQuizzes.length ? `<div class="quiz-grid" style="margin-top:14px;">${otherQuizzes.map(e => renderQuizCardHtml(e.qz, e.map.zh, e.map.slug)).join('')}</div>` : ''}
           </section>
         `;
       }
@@ -4424,10 +4457,14 @@
         h += `&tactic=${encodeURIComponent(board.tacticId)}`;
       } else if (board.playId) {
         h += `&play=${encodeURIComponent(board.playId)}`;
+      } else if (board.quizId) {
+        h += `&quiz=${encodeURIComponent(board.quizId)}`;
       } else {
         if (board.view === 'fixed' && board.area !== 'all') h += `&area=${board.area}`;
         if (board.view === 'fixed' && board.favOnly) h += '&fav=1';
       }
+      if (board.view === 'fixed' && board.page > 0) h += `&p=${board.page + 1}`;
+      if (board.view !== 'fixed' && board.pick > 0) h += `&pick=${board.pick + 1}`;
       return h;
     }
 
@@ -4437,11 +4474,14 @@
       let items = getBoardItems(map, board.side);
       const tacHit = board.tacticId ? findTacticEntry(board.tacticId) : null;
       const playHit = !tacHit && board.playId ? findPlaystyleEntry(board.playId) : null;
+      const quizHit = !tacHit && !playHit && board.quizId ? findQuizEntry(board.quizId) : null;
       let activeScope = null;
       if (tacHit && tacHit.pb.slug === map.slug && tacHit.tactic.side === board.side) {
         activeScope = { kind: 'tactic', item: tacHit.tactic };
       } else if (playHit && playHit.pb.slug === map.slug && playHit.play.side === board.side) {
         activeScope = { kind: 'play', item: playHit.play };
+      } else if (quizHit && quizHit.pb.slug === map.slug && quizHit.quiz.side === board.side) {
+        activeScope = { kind: 'quiz', item: quizHit.quiz };
       }
       if (activeScope) {
         const order = new Map((activeScope.item.utilities || []).map((id, i) => [id, i]));
@@ -4452,6 +4492,7 @@
       }
       const activeTactic = activeScope?.kind === 'tactic' ? activeScope.item : null;
       const activePlay = activeScope?.kind === 'play' ? activeScope.item : null;
+      const activeQuiz = activeScope?.kind === 'quiz' ? activeScope.item : null;
       const view = items[board.view].length ? board.view : Object.keys(BOARD_VIEWS).find(v => items[v].length) || 'fixed';
       const fixedFavs = items.fixed.filter(u => isFav(u.id));
       const activeFav = !activeScope && view === 'fixed' && board.favOnly && fixedFavs.length > 0;
@@ -4463,7 +4504,7 @@
       const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth >= 900);
       const size = getBoardPageSize();
       const pages = view !== 'fixed' ? items[view].length : paged ? Math.max(1, Math.ceil(fixedShown.length / size)) : 1;
-      return { map, items, activeScope, activeTactic, activePlay, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages };
+      return { map, items, activeScope, activeTactic, activePlay, activeQuiz, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages };
     }
 
     function renderBoard() {
@@ -4480,8 +4521,9 @@
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
       const viewBtn = v => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${items[v].length ? '' : 'disabled'}>${BOARD_VIEWS[v]} ${items[v].length}</button>`;
+      const scopeMeta = { tactic: ['战术', '🧭 本战术', '回战术'], play: ['打法', '🎯 本打法', '回打法'], quiz: ['思考题', '🧠 本题配套', '回思考题'] };
       const scopeBtn = activeScope
-        ? `<button class="board-btn on-tac" data-btactic title="当前仅看${activeScope.kind === 'tactic' ? '战术' : '打法'}「${esc(activeScope.item.title)}」配套道具，点击显示本图全部">${activeScope.kind === 'tactic' ? '🧭 本战术' : '🎯 本打法'} ×</button>`
+        ? `<button class="board-btn on-tac" data-btactic title="当前仅看${scopeMeta[activeScope.kind][0]}「${esc(activeScope.item.title)}」配套道具，点击显示本图全部">${scopeMeta[activeScope.kind][1]} ×</button>`
         : '';
       const areaBtn = (!activeScope && view === 'fixed' && availAreas.length > 2)
         ? `<button class="board-btn ${activeArea !== 'all' ? 'on' : ''}" data-barea title="按 E 切换区域（全区 / A区 / 中路 / B区）"><span class="key" aria-hidden="true">E</span>${BOARD_AREA_LABELS[activeArea]}</button>`
@@ -4502,7 +4544,7 @@
             ${scopeBtn}${areaBtn}${favBtn}
             <span class="board-sep board-sep-tail"></span>
             ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'fixed' ? '下一页' : '下一张'} ${board[cur] + 1}/${pages}</button>` : ''}
-            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>${activeScope ? (activeScope.kind === 'tactic' ? '回战术' : '回打法') : '退出'}</button>
+            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>${activeScope ? scopeMeta[activeScope.kind][2] : '退出'}</button>
           </div>
         </div>
       `;
@@ -4518,7 +4560,7 @@
         body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
       } else {
         const other = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
-        const swap = canSwapSource(sheetItem) ? `<button class="board-swap" data-bswap="${other}">没有你的出生点？换 ${other} 图（${getSpawns(sheetItem, other).length} 个）</button>` : '';
+        const swap = canSwapSource(sheetItem) ? `<button class="board-swap" data-bswap="${other}" title="按 S 切换 ${other} 图源"><span class="key" aria-hidden="true">S</span>换 ${other} 图（${getSpawns(sheetItem, other).length} 个）</button>` : '';
         const sFav = isFav(sheetItem.id);
         const sheetFavBtn = `<button class="board-swap board-sheet-fav ${sFav ? 'starred' : ''}" data-bsheetfav="${esc(sheetItem.id)}" aria-pressed="${sFav}">${sFav ? '★ 已收藏（下次排前）' : '☆ 收藏此图'}</button>`;
         body = `
@@ -4542,10 +4584,10 @@
       root.querySelector('[data-barea]')?.addEventListener('click', cycleBoardArea);
       root.querySelector('[data-bfavonly]')?.addEventListener('click', toggleBoardFav);
       root.querySelector('[data-btactic]')?.addEventListener('click', () => {
-        board.tacticId = null; board.playId = null; board.page = 0; board.pick = 0;
+        board.tacticId = null; board.playId = null; board.quizId = null; board.page = 0; board.pick = 0;
         replaceHash(boardHash()); renderBoard();
       });
-      root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
+      root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); replaceHash(boardHash()); renderBoard(); }));
       root.querySelector('[data-bswap]')?.addEventListener('click', e => { cardSourceOverride[sheetItem.id] = e.currentTarget.dataset.bswap; renderBoard(); });
       root.querySelector('[data-bsheetfav]')?.addEventListener('click', e => {
         const b = e.currentTarget, id = b.dataset.bsheetfav;
@@ -4616,8 +4658,8 @@
     }
 
     function updateBoard({ map, side, view }) {
-      if (map) { state.activeMap = map; board.tacticId = null; board.playId = null; }
-      if (side) { board.side = side; board.tacticId = null; board.playId = null; }
+      if (map) { state.activeMap = map; board.tacticId = null; board.playId = null; board.quizId = null; }
+      if (side) { board.side = side; board.tacticId = null; board.playId = null; board.quizId = null; }
       if (view) board.view = view;
       board.area = 'all';
       board.favOnly = false;
@@ -4632,6 +4674,7 @@
       const { view, pages } = getBoardView();
       const cur = view === 'fixed' ? 'page' : 'pick';
       board[cur] = (board[cur] + dir + pages) % pages;
+      replaceHash(boardHash());
       renderBoard();
       window.scrollTo({ top: 0 });
     }
@@ -4649,7 +4692,7 @@
 
     function exitBoard() {
       if (board.tacticId) window.location.hash = `#tactic=${encodeURIComponent(board.tacticId)}`;
-      else if (board.playId) window.location.hash = `#map=${state.activeMap}&tab=play&side=${state.side === 'all' ? 'all' : board.side}`;
+      else if (board.playId || board.quizId) window.location.hash = `#map=${state.activeMap}&tab=play&side=${state.side === 'all' ? 'all' : board.side}`;
       else window.location.hash = listHash();
     }
 
@@ -4666,6 +4709,13 @@
         cycleBoardArea();
       } else if (e.code === 'KeyF') {
         toggleBoardFav();
+      } else if (e.code === 'KeyS') {
+        const { view, items } = getBoardView();
+        const curItem = view !== 'fixed' ? items[view][board.pick] : null;
+        if (curItem && canSwapSource(curItem)) {
+          cardSourceOverride[curItem.id] = getActiveSource(curItem) === 'nades' ? 'setpos' : 'nades';
+          renderBoard();
+        }
       } else if (e.key === 'Escape') {
         exitBoard();
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') {
@@ -4700,8 +4750,13 @@
         const pid = !tacticId ? bp.get('play') : null;
         const pHit = pid ? findPlaystyleEntry(pid) : null;
         const playId = (pHit && pHit.pb.slug === b[1] && pHit.play.side === b[2]) ? pHit.play.id : null;
-        const scoped = Boolean(tacticId || playId);
-        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId };
+        const qid = (!tacticId && !playId) ? bp.get('quiz') : null;
+        const qHit = qid ? findQuizEntry(qid) : null;
+        const quizId = (qHit && qHit.pb.slug === b[1] && qHit.quiz.side === b[2]) ? qHit.quiz.id : null;
+        const scoped = Boolean(tacticId || playId || quizId);
+        const page = Math.max(0, (parseInt(bp.get('p'), 10) || 1) - 1);
+        const pick = Math.max(0, (parseInt(bp.get('pick'), 10) || 1) - 1);
+        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId, quizId, page, pick };
       }
       const p = new URLSearchParams(h);
       return {
@@ -4751,7 +4806,7 @@
       if (req.map) state.activeMap = req.map;
       document.body.classList.toggle('board-mode', Boolean(req.board));
       if (req.board) {
-        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, page: 0, pick: 0 });
+        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, quizId: req.quizId || null, page: req.page || 0, pick: req.pick || 0 });
         saveState();
         renderBoard();
         return;
@@ -4834,6 +4889,22 @@
         }
       }
     });
+
+    let swipeStart = null;
+    document.getElementById('boardRoot').addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest('.board-bar, .board-list')) { swipeStart = null; return; }
+      swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    }, { passive: true });
+    document.getElementById('boardRoot').addEventListener('touchend', e => {
+      if (!swipeStart || !document.body.classList.contains('board-mode') || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - swipeStart.x;
+      const dy = e.changedTouches[0].clientY - swipeStart.y;
+      const dt = Date.now() - swipeStart.t;
+      swipeStart = null;
+      if (dt < 600 && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.8 && getBoardView().pages > 1) {
+        stepBoard(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
 
     let boardResize = 0;
     window.addEventListener('resize', () => {

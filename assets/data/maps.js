@@ -4387,6 +4387,60 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/mirage__t-molly-market-bdefault.jpg",
         "nadesPage": "https://csnades.gg/mirage/molotovs/market-from-default-b"
+      },
+      {
+        "id": "mirage-ct-flash-midwin-jungle",
+        "type": "flash",
+        "subType": "辅助/反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "拱门",
+          "VIP",
+          "中路"
+        ],
+        "fromZone": "拱门Jungle墙角",
+        "zh": "CT 拱门 Jungle 纯左键反清 / 辅助 VIP 中路闪（原地左键）",
+        "shortLabel": "拱门辅助VIP闪",
+        "en": "CT Mid Window Support Pop-Flash (Jungle)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "Jungle 通道木架后方墙角站定，瞄石梁内侧深色木椽边缘纯左键直扔，飞出 VIP 窗外瞬间全白中路与猫道而不白 VIP 狙击队友，贴合拱门+VIP 双核常打位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.435,
+          "y": 0.485
+        },
+        "nadesImg": "assets/nades/mirage__ct-flash-midwin-jungle.jpg",
+        "nadesPage": "https://csnades.gg/mirage/flashbangs/mid-window-from-jungle"
+      },
+      {
+        "id": "mirage-ct-flash-tetris-underbalc",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "mid",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A包阳台下木梯角",
+        "zh": "CT 阳台下反清 A1 / 俄罗斯方块高爆闪（原地跳投）",
+        "shortLabel": "阳台下反清A1闪",
+        "en": "CT Tetris / A Ramp Pop-Flash (Under Balcony)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 包阳台下紧贴木梯内角站定，瞄木板下方立柱右侧边缘原地跳投，A 主守无暴露凌空高爆全白 A1 坡与俄罗斯方块出点 T。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.61,
+          "y": 0.755
+        },
+        "nadesImg": "assets/nades/mirage__ct-flash-tetris-underbalc.jpg",
+        "nadesPage": "https://csnades.gg/mirage/flashbangs/tetris-from-under-balcony"
       }
 ]
   },
@@ -6023,6 +6077,59 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__t-flash-hut-lobby.jpg",
         "nadesPage": "https://csnades.gg/nuke/flashbangs/hut-from-lobby"
+      },
+      {
+        "id": "nuke-t-smoke-amain-troof",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "T房顶风管角",
+        "zh": "T 房顶打 A 封正门 / 蓝房烟（左右键跳投）",
+        "shortLabel": "房顶封A正门烟",
+        "en": "T A Main / Mini Smoke (T Roof)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "先打碎天窗玻璃，站 T 房顶蓝白铁皮墙与大风管夹角，瞄黄门框红点上方门顶齐平处左右键跳投，精准封严 A 正门/蓝房入口，补齐房顶打 A 爆弹套件。教程点位，无职业使用统计。",
+        "tech": "左右键跳投",
+        "land": {
+          "x": 0.61,
+          "y": 0.605
+        },
+        "nadesImg": "assets/nades/nuke__t-smoke-amain-troof.jpg",
+        "nadesPage": "https://csnades.gg/nuke/smokes/a-main-from-t-roof"
+      },
+      {
+        "id": "nuke-t-smoke-heaven-silo",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区",
+          "外场"
+        ],
+        "fromZone": "外场大罐顶支架",
+        "zh": "T 大罐纯左键封三楼天堂烟（原地左键）",
+        "shortLabel": "大罐封三楼天堂烟",
+        "en": "T Heaven Smoke (Silo)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "先打碎天窗玻璃，站外场大罐顶部中央金属支架正上方，瞄蓝带塔身右侧银色风管转角尖端纯左键直扔，免跳投零失误封死三楼天堂架枪视野。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.635,
+          "y": 0.505
+        },
+        "nadesImg": "assets/nades/nuke__t-smoke-heaven-silo.jpg",
+        "nadesPage": "https://csnades.gg/nuke/smokes/heaven-from-silo"
       }
 ]
   },
@@ -6858,6 +6965,32 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/cache__ct-smoke-amain-ct.jpg",
         "nadesPage": "https://tactician.it/nades/cache/a-main-retake-smoke-from-ct-dc96a86f"
+      },
+      {
+        "id": "cache-t-molly-backsite-sunroom",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "太阳房窗角",
+        "zh": "T 太阳房纯左键烧 B 包后点清点火（原地左键）",
+        "shortLabel": "太阳房烧B后点火",
+        "en": "T B Backsite Molotov (Sun Room)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "太阳房右侧窗框墙角站定，沿路灯左侧窗框竖棱直下对准屋檐顶沿纯左键直扔，零暴露烧清 B 包后点木箱老六位，配合二楼烟与树位烟稳进 B 包。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.295,
+          "y": 0.835
+        },
+        "nadesImg": "assets/nades/cache__t-molly-backsite-sunroom.jpg",
+        "nadesPage": "https://csnades.gg/cache/molotovs/backsite-from-sun-room"
       }
 ]
   },
@@ -7658,8 +7791,8 @@ const CORE_SMOKE_IDS = new Set([
   // Inferno (6: T4 + CT2)
   'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
   'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid', 'inferno-ct-smoke-bentrance-moto',
-  // Nuke (4: T2 + CT2)
-  'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-t-smoke-garage-outside',
+  // Nuke (9: T5 + CT4)
+  'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-t-smoke-garage-outside', 'nuke-t-smoke-amain-troof', 'nuke-t-smoke-heaven-silo',
   'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default', 'nuke-ct-smoke-trophy-ramp', 'nuke-ct-smoke-silo-ctspawn',
   // Cache (7: T4 incl. A 2-exec + CT3)
   'cache-a-04-multi-exec-t', 'cache-t-smoke-forklift-squeaky', 'cache-b-heaven-smoke-t', 'cache-b-tree-smoke-t', 'cache-highway-smoke-t',
@@ -7950,7 +8083,14 @@ const CARD_COPY = {
 
   // V6.6 Pure-Static S-Tier Ancient CT & Dust II CT Expansion (2 spots)
   'ancient-ct-smoke-bramp-ctspawn': { title: '警家固定 B 坡烟',   meta: 'CT 警家墙角 · 原地跳投',   desc: '不挑身位稳封 B 坡阶梯口，开局支援或中期补烟拖延' },
-  'dust2-ct-molly-platbox-bdoors':  { title: 'B 门烧大箱回防火',  meta: 'B 门外白墙角 · 左右键跳投', desc: '零暴露烧清 B 包大箱与默认下包位，强力辅助回防 B' }
+  'dust2-ct-molly-platbox-bdoors':  { title: 'B 门烧大箱回防火',  meta: 'B 门外白墙角 · 左右键跳投', desc: '零暴露烧清 B 包大箱与默认下包位，强力辅助回防 B' },
+
+  // V6.7 Pure-Static Nuke T / Mirage CT / Cache T Expansion (5 spots)
+  'nuke-t-smoke-amain-troof':       { title: '房顶封 A 正门烟',   meta: 'T 房顶风管角 · 左右键跳投', desc: '先破天窗玻璃封死 A 正门/蓝房口，打 A 爆弹必会' },
+  'nuke-t-smoke-heaven-silo':       { title: '大罐封三楼天堂烟',  meta: '外场大罐支架 · 原地左键',  desc: '先破天窗纯左键免跳投封三楼天堂，配合外场夹 A' },
+  'mirage-ct-flash-midwin-jungle':  { title: '拱门辅助 VIP 中路闪', meta: 'Jungle 木架角 · 原地左键', desc: '纯左键弹出 VIP 窗全白中路与猫道，不白 VIP 狙击' },
+  'mirage-ct-flash-tetris-underbalc': { title: '阳台下反清 A1 闪', meta: '阳台下木梯角 · 原地跳投', desc: 'A 主守无暴露凌空高爆全白 A1 与俄罗斯方块出点' },
+  'cache-t-molly-backsite-sunroom': { title: '太阳房烧 B 后点火', meta: '太阳房窗角 · 原地左键',    desc: '纯左键清逼 B 包后点老六位，配树位烟与二楼烟进 B' }
 };
 
 const ZONE_AREA_MAP = {

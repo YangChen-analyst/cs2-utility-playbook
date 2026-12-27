@@ -9499,6 +9499,7 @@ const MIRAGE_TACTICS = [
 "fallback": "若中路 VIP 阵亡且拱门被下水雷逼退：1 号位立刻退回跳台/警家，喊 B 小退回 B 包点保命，主动放中路转为 3A-2B 缩点交叉。",
 "utilities": [
   "mirage-flash-mid-window-ct",
+  "mirage-ct-flash-midwin-jungle",
   "mirage-ct-molly-underpass",
   "mirage-ct-flash-mid-bshort",
   "mirage-ct-he-adefault-con",
@@ -9683,6 +9684,7 @@ const MIRAGE_TACTICS = [
   "mirage-ct-molly-bapts",
   "mirage-ct-smoke-bapts",
   "mirage-flash-ramp-jungle-ct",
+  "mirage-ct-flash-tetris-underbalc",
   "mirage-ct-he-tetris-jungle",
   "mirage-ct-smoke-catwalk-bshort",
   "mirage-ct-molly-tetris-triple"
@@ -13179,6 +13181,7 @@ const NUKE_TACTICS = [
 ],
 "fallback": "若铁门被 CT 三楼炸单摸烟雷 + 铁门烟连环锁死：不要硬挤铁门，改从黄房+正门夹 A，或全员直接转大厅抢铁板下 B。",
 "utilities": [
+  "nuke-t-smoke-amain-troof",
   "nuke-t-molly-rafters-troof",
   "nuke-molly-asite-troof-t",
   "nuke-flash-asite-troof-t",
@@ -13349,6 +13352,7 @@ const NUKE_TACTICS = [
 "fallback": "若车库烟刚落 CT 立刻从三楼/正门双人前压外场：正门队员立刻退红箱架枪收过路费，大厅 3 人直接顺势快提空虚的铁板打 B。",
 "utilities": [
   "nuke-t-smoke-garage-outside",
+  "nuke-t-smoke-heaven-silo",
   "nuke-t-he-tred-silo",
   "nuke-outside-tred-smoke-t",
   "nuke-flash-asite-troof-t",
@@ -15503,6 +15507,7 @@ const CACHE_TACTICS = [
   "cache-b-heaven-smoke-t",
   "cache-b-tree-smoke-t",
   "cache-molly-headshot-sunroom-t",
+  "cache-t-molly-backsite-sunroom",
   "cache-t-he-backsite-sunroom",
   "cache-flash-bsite-sunroom-t"
 ],
