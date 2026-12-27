@@ -2574,7 +2574,20 @@
       { q: ['提速', '快提', '快打', '快攻', 'rush', 'fast'], hit: ['提速', '快提', '快打', '快压', '快攻', '强冲', '速破', '平推', 'rush', 'fast'] },
       { q: ['前压', '前顶', '激进', 'aggro', 'push', 'qianya'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
       { q: ['防守', '主守', '架点', 'hold', 'anchor', 'defend'], hit: ['守', '防', '架', '拖延', 'hold', 'anchor'] },
-      { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] }
+      { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] },
+      // Throw methods (utility search) & playbook weapon / role / round-type synonyms
+      { q: ['免跳投', '不用跳投', '纯左键', '原地左键', '左键', '站投', '站扔', 'left click', 'leftclick', 'standing', 'no jump', 'nojump'], hit: ['原地左键', '纯左键', '蹲下左键', '站立直投', '左键直扔'] },
+      { q: ['左右键跳投', '左右键', '双键', 'both click', 'middle click'], hit: ['左右键'] },
+      { q: ['右键跳投', '右键', 'right click', 'rightclick'], hit: ['右键'] },
+      { q: ['蹲下跳投', '蹲跳投', '蹲投', '蹲下', 'crouch'], hit: ['蹲下', '蹲投', '蹲跳'] },
+      { q: ['原地跳投', '跳投', 'jumpthrow', 'jump throw', 'jt'], hit: ['跳投'] },
+      { q: ['大狙', '狙击手', '狙击', '起狙', '狙', 'awp', 'awper'], hit: ['狙', 'awp'] },
+      { q: ['手枪局', '手枪', 'pistol'], hit: ['手枪', '经济', '半起', '强起', 'pistol'] },
+      { q: ['单排', '单人', 'solo'], hit: ['单排', '单人', '个人', 'solo'] },
+      { q: ['双排', '双人', '开黑', 'duo'], hit: ['双排', '双人', '配合', 'duo'] },
+      { q: ['思考题', '情景题', '局势题', 'quiz', 'quizzes'], hit: ['思考题'] },
+      { q: ['非常规', '变招', '套路', 'unconventional', 'cheese'], hit: ['非常规'] },
+      { q: ['常规', 'standard'], hit: ['常规'] }
     ];
 
     // Latin words must match from a word start ("con" must not hit "second"); Chinese matches anywhere.
@@ -2604,18 +2617,58 @@
     }));
     const TYPE_WORDS = longestFirst(SEARCH_TYPES.flatMap(([type, ws]) => ws.map(word => ({ word, type }))));
 
-    // Exact-decomposition compound splitter for zero-space Latin/Pinyin inputs (e.g. "hongwuyan", "mcvipyan", "bdoorsmolly", "redroomsmoke")
+    // Exact-decomposition compound splitter + 1-edit Damerau-Levenshtein typo recovery for freeze-time Latin/Pinyin inputs
     const COMPOUND_MAP = new Map();
-    for (const w of [
-      ...Object.values(SEARCH_MAPS).flat(),
-      ...SEARCH_PLACES.flatMap(p => p.q),
-      ...SEARCH_TYPES.flatMap(([, ws]) => ws)
+    const TYPE_FLAT_SET = new Set();
+    const FUZZY_ENTRIES = [];
+    for (const [prio, words] of [
+      [0, Object.values(SEARCH_MAPS).flat()],
+      [1, SEARCH_TYPES.flatMap(([, ws]) => ws)],
+      [2, SEARCH_PLACES.flatMap(p => p.q)]
     ]) {
-      if (!isLatin(w)) continue;
-      const flat = w.replace(/ /g, '');
-      if (flat.length >= 2 && !COMPOUND_MAP.has(flat)) COMPOUND_MAP.set(flat, w);
+      for (const w of words) {
+        if (!isLatin(w)) continue;
+        const flat = w.replace(/ /g, '');
+        if (prio === 1 && flat.length >= 2) TYPE_FLAT_SET.add(flat);
+        if (flat.length >= 2 && !COMPOUND_MAP.has(flat)) {
+          COMPOUND_MAP.set(flat, w);
+          if (flat.length >= 5) FUZZY_ENTRIES.push({ flat, word: w, prio });
+        }
+      }
     }
     const COMPOUND_KEYS = [...COMPOUND_MAP.keys()].sort((a, b) => b.length - a.length);
+    // Returns 1 = adjacent transposition, 2 = single insertion/deletion, 3 = single substitution, 0 = distance > 1
+    function damerau1Kind(a, b) {
+      const la = a.length, lb = b.length;
+      if (Math.abs(la - lb) > 1) return 0;
+      if (la === lb) {
+        let i = 0;
+        while (i < la && a[i] === b[i]) i++;
+        if (i === la) return 1;
+        if (i + 1 < la && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)) return 1;
+        return a.slice(i + 1) === b.slice(i + 1) ? 3 : 0;
+      }
+      const [sh, lo] = la < lb ? [a, b] : [b, a];
+      let i = 0;
+      while (i < sh.length && sh[i] === lo[i]) i++;
+      return sh.slice(i) === lo.slice(i + 1) ? 2 : 0;
+    }
+    function fuzzyFixToken(tok) {
+      if (tok.length < 4 || /^\d+$/.test(tok)) return tok;
+      let best = null;
+      for (const e of FUZZY_ENTRIES) {
+        if (Math.abs(e.flat.length - tok.length) > 1) continue;
+        // Guard against unrelated short-word hijacks: require early-prefix overlap (first/second char or initial swap)
+        if (tok[0] !== e.flat[0] && tok[1] !== e.flat[1] && !(tok[0] === e.flat[1] && tok[1] === e.flat[0])) continue;
+        const kind = damerau1Kind(tok, e.flat);
+        if (!kind) continue;
+        const score = e.prio * 10 + kind;
+        if (!best || score < best.score || (score === best.score && e.flat.length > best.len)) {
+          best = { word: e.word, score, len: e.flat.length };
+        }
+      }
+      return best ? best.word : tok;
+    }
     function expandCompounds(rest) {
       return rest.replace(/(?<![a-z0-9])([a-z0-9]{4,})(?![a-z0-9])/g, tok => {
         if (COMPOUND_MAP.has(tok)) return COMPOUND_MAP.get(tok);
@@ -2625,13 +2678,14 @@
         for (let i = 0; i < n; i++) {
           if (!dp[i]) continue;
           for (const k of COMPOUND_KEYS) {
-            if (i + k.length <= n && tok.startsWith(k, i)) {
-              const cand = [...dp[i], COMPOUND_MAP.get(k)];
-              if (!dp[i + k.length] || cand.length < dp[i + k.length].length) dp[i + k.length] = cand;
-            }
+            if (i + k.length > n || !tok.startsWith(k, i)) continue;
+            // Never split a grenade type before a trailing place word (prevents e.g. "hevan" -> "he van")
+            if (TYPE_FLAT_SET.has(k) && i + k.length < n) continue;
+            const cand = [...dp[i], COMPOUND_MAP.get(k)];
+            if (!dp[i + k.length] || cand.length < dp[i + k.length].length) dp[i + k.length] = cand;
           }
         }
-        return dp[n] ? dp[n].join(' ') : tok;
+        return dp[n] ? dp[n].join(' ') : fuzzyFixToken(tok);
       });
     }
 
@@ -2715,7 +2769,7 @@
 
     // A place the search knows, but no result: try again with less. The heading says what was dropped.
     function relaxQuery(pq) {
-      if (!pq.places.length) return pq;
+      if (!pq.places.length && !(pq.map && pq.type)) return pq;
       const here = pq.map ? MAPS.filter(m => m.slug === pq.map) : [getCurrentMap()];
       const finds = (q, maps) => maps.some(m => m.utilities.some(u => searchScore(q, m, u)));
       const without = (words, change) => ({ ...pq, ...change, dropped: [...pq.dropped, ...words] });
@@ -3285,14 +3339,14 @@
 
       if (state.tab === 'insta') {
         rightExtra = `
-          <div class="seg" role="group" aria-label="快烟图源">
+          <div class="seg" role="group" aria-label="快烟图源" title="按 S 切换快烟图源">
             <button data-src="nades" class="${state.srcMode === 'nades' ? 'active-nades' : ''}">nades 优先</button>
             <button data-src="setpos" class="${state.srcMode === 'setpos' ? 'active-setpos' : ''}">切 setpos</button>
           </div>
         `;
       } else if (state.tab === 'smoke') {
         midHtml = `
-          <div class="seg" role="group" aria-label="区域">
+          <div class="seg" role="group" aria-label="区域" title="按 E 切换区域">
             <button data-area="all" class="${state.area === 'all' ? 'active' : ''}">全区</button>
             <button data-area="A" class="${state.area === 'A' ? 'active' : ''}">A 区</button>
             <button data-area="Mid" class="${state.area === 'Mid' ? 'active' : ''}">中路</button>
@@ -3301,13 +3355,13 @@
         `;
       } else if (state.tab === 'other') {
         midHtml = `
-          <div class="seg" role="group" aria-label="区域">
+          <div class="seg" role="group" aria-label="区域" title="按 E 切换区域">
             <button data-area="all" class="${state.area === 'all' ? 'active' : ''}">全区</button>
             <button data-area="A" class="${state.area === 'A' ? 'active' : ''}">A 区</button>
             <button data-area="Mid" class="${state.area === 'Mid' ? 'active' : ''}">中路</button>
             <button data-area="B" class="${state.area === 'B' ? 'active' : ''}">B 区</button>
           </div>
-          <div class="seg" role="group" aria-label="道具类型">
+          <div class="seg" role="group" aria-label="道具类型" title="按 S 切换闪 / 火 / 雷">
             <button data-otype="all" class="${state.otherType === 'all' ? 'active' : ''}">全部</button>
             <button data-otype="flash" class="${state.otherType === 'flash' ? 'active' : ''}">闪光</button>
             <button data-otype="molotov" class="${state.otherType === 'molotov' ? 'active' : ''}">火</button>
@@ -3318,7 +3372,7 @@
         const stdCnt = filterTactics({ style: 'standard' }).length;
         const uncCnt = filterTactics({ style: 'unconventional' }).length;
         midHtml = `
-          <div class="seg" role="group" aria-label="常规与非常规">
+          <div class="seg" role="group" aria-label="常规与非常规" title="按 E 切换常规 / 非常规">
             <button data-style="standard" class="${state.styleFilter === 'standard' ? 'active-std' : ''}">常规 (${stdCnt})</button>
             <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
           </div>
@@ -3329,11 +3383,11 @@
         const guideCnt = filterPlaystyles().length;
         const quizCnt = filterQuizzes().length;
         midHtml = `
-          <div class="seg" role="group" aria-label="常规与非常规">
+          <div class="seg" role="group" aria-label="常规与非常规" title="按 E 切换常规 / 非常规">
             <button data-style="standard" class="${state.styleFilter === 'standard' ? 'active-std' : ''}">常规 (${stdCnt})</button>
             <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
           </div>
-          <div class="seg" role="group" aria-label="内容分区">
+          <div class="seg" role="group" aria-label="内容分区" title="按 S 切换全部 / 打法 / 思考题">
             <button data-pview="all" class="${state.playView === 'all' ? 'active' : ''}">全部</button>
             <button data-pview="guide" class="${state.playView === 'guide' ? 'active' : ''}">个人打法 (${guideCnt})</button>
             <button data-pview="quiz" class="${state.playView === 'quiz' ? 'active' : ''}">局势思考题 (${quizCnt})</button>
@@ -3346,7 +3400,7 @@
         ${midHtml}
         <div class="subbar-right">
           ${rightExtra}
-          <button id="favOnlyBtn" class="pill-btn ${state.favOnly ? 'active-star' : ''}">★ 仅收藏</button>
+          <button id="favOnlyBtn" class="pill-btn ${state.favOnly ? 'active-star' : ''}" title="按 F 切换仅收藏">★ 仅收藏</button>
         </div>
       `;
 
@@ -4809,7 +4863,12 @@
     // URL STATE: #map=mirage&tab=smoke&side=t  |  #board=mirage-t[-multi|-insta]  |  #tactic=<id>
     // =========================================================================
     function listHash() {
-      return `#map=${state.activeMap}&tab=${state.tab}&side=${state.side}`;
+      let h = `#map=${state.activeMap}&tab=${state.tab}&side=${state.side}`;
+      if ((state.tab === 'smoke' || state.tab === 'other') && state.area !== 'all') h += `&area=${state.area}`;
+      if (state.tab === 'other' && state.otherType !== 'all') h += `&type=${state.otherType}`;
+      if (state.favOnly) h += '&fav=1';
+      if (state.query.trim()) h += `&q=${encodeURIComponent(state.query.trim())}`;
+      return h;
     }
 
     function replaceHash(hash) {
@@ -4839,10 +4898,16 @@
         return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId, quizId, query: bq, page, pick };
       }
       const p = new URLSearchParams(h);
+      const hasList = p.has('map') || p.has('tab') || p.has('side') || p.has('q');
       return {
+        hasList,
         map: MAPS.some(m => m.slug === p.get('map')) ? p.get('map') : null,
         tab: ['insta', 'smoke', 'other', 'tactic', 'play'].includes(p.get('tab')) ? p.get('tab') : null,
-        side: ['all', 't', 'ct'].includes(p.get('side')) ? p.get('side') : null
+        side: ['all', 't', 'ct'].includes(p.get('side')) ? p.get('side') : null,
+        area: ['all', 'A', 'Mid', 'B'].includes(p.get('area')) ? p.get('area') : (hasList ? 'all' : null),
+        otherType: ['all', 'flash', 'molotov', 'he'].includes(p.get('type')) ? p.get('type') : (hasList ? 'all' : null),
+        favOnly: p.has('fav') ? p.get('fav') === '1' : (hasList ? false : null),
+        query: p.has('q') ? (p.get('q') || '').trim() : (hasList ? '' : null)
       };
     }
 
@@ -4910,6 +4975,14 @@
       }
       if (req.tab) state.tab = req.tab;
       if (req.side) state.side = req.side;
+      if (req.area !== null) state.area = req.area;
+      if (req.otherType !== null) state.otherType = req.otherType;
+      if (req.favOnly !== null) state.favOnly = req.favOnly;
+      if (req.query !== null) {
+        state.query = req.query;
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.value = req.query;
+      }
       document.title = 'CS2 天梯手册';
       document.getElementById('boardRoot').innerHTML = '';
       render();
@@ -4981,6 +5054,46 @@
         const order = ['all', 't', 'ct'];
         state.side = order[(order.indexOf(state.side) + 1) % order.length];
         saveState(); render();
+        return;
+      }
+      if (e.code === 'KeyW') {
+        const tabs = ['insta', 'smoke', 'other', 'tactic', 'play'];
+        state.tab = tabs[(tabs.indexOf(state.tab) + 1) % tabs.length];
+        if ((state.tab === 'tactic' || state.tab === 'play') && !hasPlaybook(state.activeMap)) state.activeMap = lastPlaybookMap;
+        state.area = 'all'; state.otherType = 'all'; state.playZone = 'all';
+        saveState(); render();
+        return;
+      }
+      if (e.code === 'KeyE') {
+        if (state.tab === 'smoke' || state.tab === 'other') {
+          const areas = ['all', 'A', 'Mid', 'B'];
+          state.area = areas[(areas.indexOf(state.area) + 1) % areas.length];
+          render();
+        } else if (state.tab === 'tactic' || state.tab === 'play') {
+          state.styleFilter = state.styleFilter === 'standard' ? 'unconventional' : 'standard';
+          saveState(); render();
+        }
+        return;
+      }
+      if (e.code === 'KeyF') {
+        state.favOnly = !state.favOnly;
+        render();
+        return;
+      }
+      if (e.code === 'KeyS') {
+        if (state.tab === 'insta') {
+          state.srcMode = state.srcMode === 'nades' ? 'setpos' : 'nades';
+          cardSourceOverride = {};
+          saveState(); render();
+        } else if (state.tab === 'other') {
+          const types = ['all', 'flash', 'molotov', 'he'];
+          state.otherType = types[(types.indexOf(state.otherType) + 1) % types.length];
+          render();
+        } else if (state.tab === 'play') {
+          const views = ['all', 'guide', 'quiz'];
+          state.playView = views[(views.indexOf(state.playView) + 1) % views.length];
+          saveState(); render();
+        }
         return;
       }
       if (/^[1-8]$/.test(e.key)) {

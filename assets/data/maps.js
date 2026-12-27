@@ -1267,6 +1267,33 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/ancient__t-smoke-temple-outa.jpg",
         "nadesPage": "https://csnades.gg/ancient/smokes/temple-from-outside-a"
+      },
+      {
+        "id": "ancient-t-molly-longalley-cat",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B坡",
+          "B区"
+        ],
+        "fromZone": "B坡木板石门角",
+        "zh": "T B 坡拐角烧 B 长小巷清点火（原地跳投）",
+        "shortLabel": "B长小巷火",
+        "en": "T B Long Alley Molotov (Catwalk)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 坡木板后侧石墙门洞边缘角站定，瞄左侧下层石阶边角阴影交界点原地跳投，进 B 零暴露烧满 B 长通道口与凹槽架枪位。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.855,
+          "y": 0.345
+        },
+        "nadesImg": "assets/nades/ancient__t-molly-longalley-cat.jpg",
+        "nadesPage": "https://csnades.gg/ancient/molotovs/long-alley-from-catwalk"
       }
 ]
   },
@@ -4573,6 +4600,32 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/mirage__t-flash-con-topmid.jpg",
         "nadesPage": "https://csnades.gg/mirage/flashbangs/connector-from-top-mid-boxes"
+      },
+      {
+        "id": "mirage-ct-smoke-bapts-trash",
+        "type": "smoke",
+        "subType": "防守烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "白车绿垃圾桶角",
+        "zh": "CT 白车垃圾桶纯左键补 B 二楼烟（原地左键）",
+        "shortLabel": "白车B二楼烟",
+        "en": "CT B Apts Smoke (Trash / Van)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "白车后方绿色垃圾桶墙角卡死站定，瞄白车旁石屋顶亮绿色篷布最高尖端纯左键直扔，B 主守无需撤回超市即可快速补封 B 二楼出口拖延进攻。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.275,
+          "y": 0.175
+        },
+        "nadesImg": "assets/nades/mirage__ct-smoke-bapts-trash.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/b-apts-from-trash"
       }
 ]
   },
@@ -5495,6 +5548,34 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/inferno__ct-molly-minipit-short.jpg",
         "nadesPage": "https://csnades.gg/inferno/molotovs/mini-pit-from-short"
+      },
+      {
+        "id": "inferno-t-smoke-boiler-altmid",
+        "type": "smoke",
+        "subType": "控图烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "mid",
+        "zones": [
+          "侧道",
+          "中路",
+          "A区"
+        ],
+        "fromZone": "侧道红墙铁窗",
+        "zh": "T 侧道纯左键封锅炉房 / A1 口烟（原地左键）",
+        "shortLabel": "锅炉房烟",
+        "en": "T Boiler / A1 Smoke (Alt Mid)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "侧道红墙铁栅栏窗正中央贴墙站定，瞄拱桥下方两扇小黑窗正中央纯左键直扔，零暴露严密封死锅炉房口与 A1 通道，掩护上二楼或安全控中。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.650,
+          "y": 0.695
+        },
+        "nadesImg": "assets/nades/inferno__t-smoke-boiler-altmid.jpg",
+        "nadesPage": "https://csnades.gg/inferno/smokes/boiler-from-alt-mid"
       }
 ]
   },
@@ -6398,6 +6479,59 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__ct-flash-asite-ctspawn.jpg",
         "nadesPage": "https://csnades.gg/nuke/flashbangs/a-site-from-ct-spawn"
+      },
+      {
+        "id": "nuke-t-molly-tred-undersilo",
+        "type": "molotov",
+        "subType": "外场火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "外场铁网夹缝",
+        "zh": "T 外场大罐下烧红箱后清点火（原地跳投）",
+        "shortLabel": "红箱后火",
+        "en": "T Behind T Red Molotov (Under Silo)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "T 外场两段铁丝网立柱夹缝正中站定，瞄蓝铁箱左下底角接地面处原地跳投，外场零暴露烧出贴红箱近点蹲守的 CT，配合一线烟安全下秘道。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.535,
+          "y": 0.735
+        },
+        "nadesImg": "assets/nades/nuke__t-molly-tred-undersilo.jpg",
+        "nadesPage": "https://csnades.gg/nuke/molotovs/behind-t-red-from-under-silo"
+      },
+      {
+        "id": "nuke-t-molly-hutroof-silo",
+        "type": "molotov",
+        "subType": "进点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "外场",
+          "A区"
+        ],
+        "fromZone": "外场大罐顶",
+        "zh": "T 大罐顶纯左键烧黄房顶清点火（原地左键）",
+        "shortLabel": "黄房顶火",
+        "en": "T Hut Roof Molotov (Silo)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "外场大罐顶部铁箍支架正中站定，瞄白色外墙立缝顶端紧贴屋檐处纯左键直扔，免跳投覆盖黄房顶部全平台逼退架枪 CT，辅助外场夹击 A 包。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.545,
+          "y": 0.475
+        },
+        "nadesImg": "assets/nades/nuke__t-molly-hutroof-silo.jpg",
+        "nadesPage": "https://csnades.gg/nuke/molotovs/hut-roof-from-silo"
       }
 ]
   },
@@ -8091,6 +8225,33 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__t-flash-water-alley.jpg",
         "nadesPage": "https://csnades.gg/overpass/flashbangs/water-from-alley"
+      },
+      {
+        "id": "overpass-t-smoke-barrels-water",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "水下B铁牌墙角",
+        "zh": "T 水下纯左键封 B 包油桶烟（原地左键）",
+        "shortLabel": "油桶烟",
+        "en": "T Barrels Smoke (Water)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "水下橙色 B 标识牌右侧墙角卡死站定，瞄高架桥混凝土护栏立柱右上角纯左键直扔，免跳投严密封死油桶与 B 包右侧交叉火力，安全进 B 下包。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.720,
+          "y": 0.275
+        },
+        "nadesImg": "assets/nades/overpass__t-smoke-barrels-water.jpg",
+        "nadesPage": "https://csnades.gg/overpass/smokes/barrels-from-water"
       }
 ]
   }
@@ -8428,7 +8589,15 @@ const CARD_COPY = {
   'dust2-t-flash-pit-longdoors':    { title: 'A 门内闪大坑',     meta: 'A 门内白墙角 · 原地左键',  desc: '门内零暴露纯左键直出 A 门全白大坑与蓝箱，助队友拉出' },
   'mirage-t-flash-con-topmid':      { title: '货车闪拱门',       meta: '中路货车角 · 原地左键',    desc: '货车掩体后零暴露纯左键直飞拱门，压制拱门 CT 控中夹 A' },
   'inferno-ct-flash-bentrance-ct':  { title: '警家反清 B 口闪',  meta: '警家小窗墙角 · 原地左键',  desc: '警家零暴露越墙高爆全白香蕉道进 B 包口，保 B 拖延极稳' },
-  'inferno-ct-molly-minipit-short': { title: 'A 小烧小坑火',     meta: 'A 小墙角花盆 · 原地跳投',  desc: '烧满小坑掩体与阳台下方死角，阻断 A1 推进或辅助回防' }
+  'inferno-ct-molly-minipit-short': { title: 'A 小烧小坑火',     meta: 'A 小墙角花盆 · 原地跳投',  desc: '烧满小坑掩体与阳台下方死角，阻断 A1 推进或辅助回防' },
+
+  // V7.0 Pure-Static Ancient / Overpass / Inferno / Nuke / Mirage Expansion (6 spots — 310 sheets!)
+  'ancient-t-molly-longalley-cat':  { title: 'B 坡烧 B 长小巷火', meta: 'B 坡石门角 · 原地跳投',    desc: '进 B 零暴露逼出藏在 B 长小巷的 CT，配柱子火清死点' },
+  'overpass-t-smoke-barrels-water': { title: '水下封 B 油桶烟',  meta: '水下 B 牌墙角 · 原地左键', desc: '免跳投纯左键封死油桶与 B 包右侧交叉火力，安全进 B 下包' },
+  'inferno-t-smoke-boiler-altmid':  { title: '侧道封锅炉房烟',   meta: '侧道红墙铁窗 · 原地左键',  desc: '侧道零暴露纯左键隔断锅炉房与 A1 视野，掩护上二楼或控中' },
+  'nuke-t-molly-tred-undersilo':    { title: '外场烧红箱后火',   meta: '外场铁网夹缝 · 原地跳投',  desc: '外场零暴露烧出贴红箱蹲守的 CT，安全铺烟下秘道' },
+  'nuke-t-molly-hutroof-silo':      { title: '大罐烧黄房顶火',   meta: '外场大罐顶 · 原地左键',    desc: '免跳投纯左键清掉架黄房顶的 CT 步枪/大狙，辅助夹击 A 包' },
+  'mirage-ct-smoke-bapts-trash':    { title: '白车补 B 二楼烟',  meta: '白车垃圾桶角 · 原地左键',  desc: 'B 主守原地纯左键快速补封 B 二楼，无需撤回超市拖延节奏' }
 };
 
 const ZONE_AREA_MAP = {

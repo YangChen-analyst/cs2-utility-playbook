@@ -631,6 +631,7 @@ const ANCIENT_TACTICS = [
   "ancient-b-long-smoke-t",
   "ancient-pillar-molotovs-t",
   "ancient-t-molly-wood-bdoor",
+  "ancient-t-molly-longalley-cat",
   "ancient-block-molly-heaven",
   "ancient-t-flash-bsite-ruins"
 ],
@@ -9689,6 +9690,7 @@ const MIRAGE_TACTICS = [
   "mirage-ct-a-palace-smoke",
   "mirage-ct-molly-bapts",
   "mirage-ct-smoke-bapts",
+  "mirage-ct-smoke-bapts-trash",
   "mirage-flash-ramp-jungle-ct",
   "mirage-ct-flash-tetris-underbalc",
   "mirage-ct-he-tetris-jungle",
@@ -11135,6 +11137,7 @@ const INFERNO_TACTICS = [
   "inferno-t-molly-pit-apts",
   "inferno-t-flash-balcony-apts",
   "inferno-t-smoke-pit-altmid",
+  "inferno-t-smoke-boiler-altmid",
   "inferno-a-long-smoke-t",
   "inferno-a-moto-smoke-t",
   "inferno-t-smoke-library-altmid",
@@ -13036,6 +13039,7 @@ const NUKE_TACTICS = [
   "nuke-outside-secret-smoke-t",
   "nuke-outside-main",
   "nuke-t-he-tred-silo",
+  "nuke-t-molly-tred-undersilo",
   "nuke-outside"
 ],
 "radar": {
@@ -13363,6 +13367,7 @@ const NUKE_TACTICS = [
   "nuke-t-smoke-garage-outside",
   "nuke-t-smoke-heaven-silo",
   "nuke-t-he-tred-silo",
+  "nuke-t-molly-hutroof-silo",
   "nuke-outside-tred-smoke-t",
   "nuke-flash-asite-troof-t",
   "nuke-t-molly-rafters-troof"
@@ -17719,6 +17724,7 @@ const OVERPASS_TACTICS = [
 "utilities": [
   "overpass-heaven",
   "overpass-t-smoke-bridge-water",
+  "overpass-t-smoke-barrels-water",
   "overpass-t-molly-barrels-water",
   "overpass-t-flash-pillar-water",
   "overpass-t-flash-water-alley",
