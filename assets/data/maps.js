@@ -1161,6 +1161,59 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/ancient__t-flash-bsite-ruins.jpg",
         "nadesPage": "https://csnades.gg/ancient/flashbangs/b-site-from-ruins-box"
+      },
+      {
+        "id": "ancient-t-molly-wood-bdoor",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "B坡",
+          "B区"
+        ],
+        "fromZone": "B门外墙角",
+        "zh": "T B 门纯左键烧 B 包木板死角火（原地左键）",
+        "shortLabel": "B门烧木板火",
+        "en": "T B Wood / First-Box Molotov (B Door)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 门外左侧石墙角站定，瞄前方两栋神庙石顶轮廓交汇凹角纯左键直扔，零暴露烧满 B 标志牌前木板与柱前近点死角。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.77,
+          "y": 0.365
+        },
+        "nadesImg": "assets/nades/ancient__t-molly-wood-bdoor.jpg",
+        "nadesPage": "https://csnades.gg/ancient/molotovs/wood-from-b-door"
+      },
+      {
+        "id": "ancient-t-flash-mid-tspawn",
+        "type": "flash",
+        "subType": "控图闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "匪家石墙边",
+        "zh": "T 匪家开局抢中路高爆支援闪（原地跳投）",
+        "shortLabel": "匪家抢中闪",
+        "en": "T Mid Opening Support Flash (T Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "匪家左侧石砖墙边缘站定，瞄石墙水平线与树干右侧交点原地跳投，开局第一时间在中路半空瞬爆全白红屋与拐角 CT，不白己方抢中队友。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.48,
+          "y": 0.54
+        },
+        "nadesImg": "assets/nades/ancient__t-flash-mid-tspawn.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/mid-from-t-spawn"
       }
 ]
   },
@@ -5039,6 +5092,34 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/inferno__ct-smoke-bentrance-moto.jpg",
         "nadesPage": "https://csnades.gg/inferno/smokes/b-entrance-from-moto"
+      },
+      {
+        "id": "inferno-t-smoke-library-altmid",
+        "type": "smoke",
+        "subType": "爆弹烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "侧道",
+          "A大",
+          "二楼"
+        ],
+        "fromZone": "侧道蓝牌角",
+        "zh": "T 侧道墙角封 A 书房 / 图书馆烟（原地跳投）",
+        "shortLabel": "侧道书房烟",
+        "en": "T Library Smoke (Alt Mid)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "侧道蓝牌下方墙角站定，瞄阳台门框右上角红花盆旁原地跳投，完整封死 A 点书房 / 图书馆门洞，打 A 配合马棚/链接烟切断大狙与回防。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.905,
+          "y": 0.605
+        },
+        "nadesImg": "assets/nades/inferno__t-smoke-library-altmid.jpg",
+        "nadesPage": "https://csnades.gg/inferno/smokes/library-from-alt-mid"
       }
 ]
   },
@@ -5809,6 +5890,32 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__ct-molly-squeaky-heaven.jpg",
         "nadesPage": "https://csnades.gg/nuke/molotovs/squeaky-from-heaven"
+      },
+      {
+        "id": "nuke-t-flash-hut-lobby",
+        "type": "flash",
+        "subType": "进点闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "大厅黄柱角",
+        "zh": "T 大厅纯左键出黄房高爆进 A 闪（原地左键）",
+        "shortLabel": "大厅出黄房闪",
+        "en": "T Hut Pop-Flash into A Site (Lobby)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "大厅右侧黄柱墙角站定，瞄黄房门内白配电箱左上方墙面纯左键直扔，贴门弹入 A 包瞬间高爆，全白包点与横梁架黄房 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.535,
+          "y": 0.535
+        },
+        "nadesImg": "assets/nades/nuke__t-flash-hut-lobby.jpg",
+        "nadesPage": "https://csnades.gg/nuke/flashbangs/hut-from-lobby"
       }
 ]
   },
@@ -6592,6 +6699,58 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/cache__ct-molly-bheaven-ct.jpg",
         "nadesPage": "https://tactician.it/nades/cache/heaven-molly-from-ct-0351f559"
+      },
+      {
+        "id": "cache-ct-flash-amain-quad",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "A包Quad墙角",
+        "zh": "CT A 包 Quad 反清 A 厅高爆闪（原地跳投）",
+        "shortLabel": "Quad反清A厅闪",
+        "en": "CT A Main Pop-Flash (Quad)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 包 Quad 绿窗铁框内墙角站定，瞄黄箱侧面网罩 RATED WEIGHT 右侧原地跳投，越墙弹进 A 厅全白进攻与架枪 T，零暴露反清 A 厅。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.495,
+          "y": 0.23
+        },
+        "nadesImg": "assets/nades/cache__ct-flash-amain-quad.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/a-main-flash-from-quad-67694c77"
+      },
+      {
+        "id": "cache-ct-smoke-amain-ct",
+        "type": "smoke",
+        "subType": "回防烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "CT警家铁门",
+        "zh": "CT 警家铁门回防封 A 厅烟（原地跳投）",
+        "shortLabel": "警家回防A厅烟",
+        "en": "CT A Main Retake Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "CT 警家铁门后右侧墙角站定，瞄上方灰梁边缘弧形阴影正中原地跳投，回防时远程补封 A 厅出口，隔绝断后与架包枪线。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.46,
+          "y": 0.295
+        },
+        "nadesImg": "assets/nades/cache__ct-smoke-amain-ct.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/a-main-retake-smoke-from-ct-dc96a86f"
       }
 ]
   },
@@ -7612,7 +7771,15 @@ const CARD_COPY = {
   // V6.3 Pure-Static Overpass T Expansion (3 spots)
   'overpass-t-flash-along-playground': { title: '游乐场抢 A 大闪', meta: '游乐场涂鸦板 · 原地跳投',  desc: '掩体后过墙高爆全白 A 大大狙与架枪，抢 A 大必会' },
   'overpass-t-molly-pit-water':     { title: '水下烧 B 毒坑火',   meta: '水下拱门墙角 · 原地左键',  desc: '纯左键零暴露烧出 B 包毒坑与柱后死角，配油桶火打 B' },
-  'overpass-t-molly-adefault-divider': { title: '厕所烧 A 默认火', meta: '厕所台阶墙角 · 原地跳投',  desc: '掩体后原地跳投清掉 A 包默认与掩体后 CT，稳破 A' }
+  'overpass-t-molly-adefault-divider': { title: '厕所烧 A 默认火', meta: '厕所台阶墙角 · 原地跳投',  desc: '掩体后原地跳投清掉 A 包默认与掩体后 CT，稳破 A' },
+
+  // V6.4 Pure-Static Cache CT / Ancient T / Inferno T / Nuke T Expansion (6 spots)
+  'cache-ct-flash-amain-quad':      { title: 'Quad 反清 A 厅闪',  meta: 'A 包绿窗墙角 · 原地跳投',  desc: '掩体后高爆弹进 A 厅全白进攻 T，补强死城 CT 闪光' },
+  'cache-ct-smoke-amain-ct':        { title: '警家回防 A 厅烟',   meta: '警家铁门墙角 · 原地跳投',  desc: '回防安全位远程封严 A 厅出口，隔绝断后与架包枪线' },
+  'ancient-t-molly-wood-bdoor':     { title: 'B 门烧木板死角火',  meta: 'B 门外石墙角 · 原地左键',  desc: '纯左键零暴露逼出 B 包标志牌前木板与柱前近点 CT' },
+  'ancient-t-flash-mid-tspawn':     { title: '匪家抢中支援闪',    meta: '匪家石墙边缘 · 原地跳投',  desc: '开局第一时间中路高爆全白红屋与拐角，不白抢中队友' },
+  'inferno-t-smoke-library-altmid': { title: '侧道封 A 书房烟',   meta: '侧道蓝牌墙角 · 原地跳投',  desc: '打 A 配合马棚/链接烟封死书房大狙与回防门洞' },
+  'nuke-t-flash-hut-lobby':         { title: '大厅出黄房进 A 闪', meta: '大厅黄柱墙角 · 原地左键',  desc: '纯左键反弹飞出黄房门全白包点与横梁，单排进 A 极稳' }
 };
 
 const ZONE_AREA_MAP = {

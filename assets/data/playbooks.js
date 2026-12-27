@@ -52,6 +52,7 @@ const ANCIENT_TACTICS = [
   "ancient-redroom-tspawn-t",
   "ancient-he-topmid-elbow-t",
   "ancient-mid-flashes-t",
+  "ancient-t-flash-mid-tspawn",
   "ancient-donut-smokes-t"
 ],
 "radar": {
@@ -629,6 +630,7 @@ const ANCIENT_TACTICS = [
   "ancient-b-short-smoke-t",
   "ancient-b-long-smoke-t",
   "ancient-pillar-molotovs-t",
+  "ancient-t-molly-wood-bdoor",
   "ancient-block-molly-heaven",
   "ancient-t-flash-bsite-ruins"
 ],
@@ -11121,6 +11123,7 @@ const INFERNO_TACTICS = [
   "inferno-t-flash-balcony-apts",
   "inferno-a-long-smoke-t",
   "inferno-a-moto-smoke-t",
+  "inferno-t-smoke-library-altmid",
   "inferno-t-flash-topmid-underpass"
 ],
 "radar": {
@@ -13174,6 +13177,7 @@ const NUKE_TACTICS = [
   "nuke-t-molly-rafters-troof",
   "nuke-molly-asite-troof-t",
   "nuke-flash-asite-troof-t",
+  "nuke-t-flash-hut-lobby",
   "nuke-squeaky",
   "nuke-t-smoke-garage-outside"
 ],
@@ -16289,6 +16293,7 @@ const CACHE_TACTICS = [
 "utilities": [
   "cache-ct-a-main-truck",
   "cache-ct-a-main-quad",
+  "cache-ct-smoke-amain-ct",
   "cache-ct-he-adefault-truck",
   "cache-ct-b-halls-connector",
   "cache-ct-he-checkers-bsite",
@@ -16428,6 +16433,7 @@ const CACHE_TACTICS = [
 },
 "utilities": [
   "cache-ct-flash-amain-asite",
+  "cache-ct-flash-amain-quad",
   "cache-ct-he-adefault-truck",
   "cache-ct-a-main-quad"
 ],
