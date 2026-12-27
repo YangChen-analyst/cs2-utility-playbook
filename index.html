@@ -1849,13 +1849,37 @@
       flex-shrink: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
+      gap: 6px;
+      padding: 6px 8px 6px 10px;
       font-size: 16px;
       font-weight: 700;
       white-space: nowrap;
     }
-    .board-cap b { overflow: hidden; text-overflow: ellipsis; }
+    .board-cap-link {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: inherit;
+    }
+    .board-cap-link b { overflow: hidden; text-overflow: ellipsis; }
+    .board-fav-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .board-fav-btn:hover { background: var(--bg-surface); color: var(--star); border-color: var(--border); }
+    .board-fav-btn.starred { color: var(--star); }
     .board-from { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); font-size: 13px; font-weight: 500; }
     .board-kind { flex-shrink: 0; padding: 2px 6px; border-radius: 5px; background: #34d399; color: #080c12; font-size: 12px; font-weight: 800; }
     .board-kind.flash { background: #fde047; }
@@ -1944,7 +1968,7 @@
       .board-how { padding-block: 3px; font-size: 15px; }
     }
     /* Narrow windows: maps on one row, side and view on the next, so nothing hides off screen */
-    @media (max-width: 1239px) {
+    @media (max-width: 1349px) {
       .board-bar { flex-wrap: wrap; }
       .board-right { flex: 1 0 100%; margin-left: 0; }
       .board-right [data-bexit] { margin-left: auto; }
@@ -1959,7 +1983,11 @@
       .board-bar .key, .board-btn[data-bnext] { display: none; }
       .board-sep { margin: 0 2px; }
     }
+    @media (max-width: 420px) {
+      .board-btn:disabled { display: none; }
+    }
     @media (max-width: 345px) {
+      .board-right { flex-wrap: wrap; }
       .board-btn { padding-inline: 5px; font-size: 12px; }
       .board-btn[data-bmap] { padding-inline: 2px; }
       .board-btn img { width: 18px; height: 18px; }
@@ -2158,7 +2186,7 @@
     let state = loadState();
     let cardSourceOverride = {};
     let expandedExtra = {};
-    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', page: 0, pick: 0 };
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', page: 0, pick: 0 };
     const quizAnswers = {};
 
     function saveState() {
@@ -2367,7 +2395,7 @@
       mirage: ['荒漠迷城', '荒漠迷彩', '迷城', 'mirage'],
       inferno: ['炼狱小镇', '小镇', '炼狱', 'inferno'],
       nuke: ['核子危机', '核子', 'nuke'],
-      cache: ['死城之谜', '死城', '缓存', '叉车图', 'cache'],
+      cache: ['死城之谜', '死亡迷城', '死城', '缓存', '叉车图', 'cache'],
       overpass: ['死亡游乐园', '游乐园', 'overpass']
     };
     const SEARCH_TYPES = [
@@ -2379,26 +2407,29 @@
     ];
     // Covers the site's own names, the game's official Chinese names and common nicknames.
     const SEARCH_PLACES = [
-      { q: ['中路', '中庭', '控图', '控中', '抢中', 'mid', 'middle'], hit: ['中路', '控中', '抢中', 'mid'] },
+      { q: ['中路', '中庭', '中厅', '主干道', '控图', '控中', '抢中', 'mid', 'middle'], hit: ['中路', '控中', '抢中', 'mid'] },
       { q: ['上中路', '上路中路', '上中区', '中路上方', '中路近点', 'top mid'], hit: ['中路近点', 'top mid'] },
       { q: ['中门外', '下中路', '底中', 'bottom mid'], hit: ['中门外', '下中路', 'bottom mid', '中门', 'xbox'] },
       { q: ['中门', 'mid doors'] },
-      { q: ['拱门', '丛林', 'jungle', 'arch'], hit: ['拱门', '丛林', 'jungle', '链接', 'a长', 'arch'] },
+      { q: ['拱门', '丛林', '消防栓', 'jungle', 'arch'], hit: ['拱门', '丛林', 'jungle', '链接', 'a长', 'arch'] },
       { q: ['b连接'], hit: ['b小', 'b short', 'catwalk'] },
-      { q: ['a连接', '连接', '连接器', '连接通道', 'b狗', 'connector', 'con'], hit: ['连接', '小黑屋', '拱门', 'connector', 'con'] },
-      { q: ['跳台'], hit: ['跳台', '楼梯', 'stairs', '落差', 'drop'] },
+      { q: ['a连接', '连接', '连接器', '连接通道', 'b狗洞', 'b狗', 'connector', 'con'], hit: ['连接', '小黑屋', '拱门', '天堂', 'connector', 'con'] },
+      { q: ['跳台'], hit: ['跳台', '楼梯', 'stairs', '落差', 'drop', '双架', 'boost'] },
       { q: ['楼梯', '阶梯', 'stairs'], hit: ['跳台', '楼梯', 'stairs'] },
       { q: ['落差', '下降点', 'drop'], hit: ['落差', 'drop'] },
       { q: ['票亭', '售票处', '售票亭', 'ticket'], hit: ['票亭'] },
       { q: ['三明治', 'sandwich'] },
       { q: ['a2楼', 'a二楼'], hit: ['a2楼', 'palace'] },
+      { q: ['b2楼', 'b二楼'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
       { q: ['宫殿', '皇宫', 'palace'], hit: ['a2楼', 'palace', 'a大', 'a main', 'a天堂'] },
-      { q: ['a1', 'a斜坡', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp'] },
+      { q: ['a1', 'a斜坡', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp', 'a大', 'a main'] },
+      { q: ['b斜坡', 'b坡', '飞机场', 'b ramp'], hit: ['b坡', 'b ramp', 'b长', 'b小'] },
       { q: ['斜坡', '坡道', '铁板', 'ramp'], hit: ['斜坡', '铁板', 'ramp'] },
       { q: ['超市', '市场', '厨房', 'market', 'kitchen'], hit: ['超市', 'market'] },
-      { q: ['vip', '窗口', '窗户', '窗', 'window'], hit: ['vip', '窗', 'window'] },
+      { q: ['vip', '中远', '局长位', '中路窗', '窗口', '窗户', '窗', 'window'], hit: ['vip', '窗', 'window'] },
       { q: ['b窗'], hit: ['超市窗', 'market window'] },
-      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', 'short', 'catwalk'], hit: ['a小', 'b小', '栈道', 'short', 'catwalk'] },
+      { q: ['a小'], hit: ['a小', '猫道', '叉车', 'short', 'catwalk'] },
+      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', '飞廊', '平台下', 'short', 'catwalk'], hit: ['a小', 'b小', '栈道', '叉车', 'short', 'catwalk'] },
       { q: ['长道', '长路', '长廊', 'a长', 'b长', 'long'], hit: ['a大', 'a长', 'b长', '长廊', 'long'] },
       { q: ['大道'], hit: ['a大', 'a长', 'b长', 'long', 'main'] },
       { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
@@ -2406,18 +2437,19 @@
       { q: ['侧道', '第二中路', 'alt mid'], hit: ['侧道', 'alt mid'] },
       { q: ['默认', '下包点', 'default'], hit: ['默认', '下包', 'default'] },
       { q: ['匪家', '匪口', '土匪家', 't家', 't spawn'], hit: ['匪家', 't出生点', 't spawn'] },
-      { q: ['警家', '警察家', 'ct家', 'ct spawn'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
+      { q: ['警家', '警察家', '警局', 'ct家', 'ct spawn'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
+      { q: ['复活点', '出生点', '重生点'], hit: ['匪家', '警家', 'spawn'] },
       { q: ['房顶', '屋顶', '天台', '屋檐', 't roof', 'roof'], hit: ['房顶', '屋顶', 'roof'] },
-      { q: ['天堂', 'heaven'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
+      { q: ['天堂', '观景台', 'heaven'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
       { q: ['红屋', '红房', '小房间', 'red room'], hit: ['红屋', 'red room'] },
       { q: ['拐角', 'elbow'] },
-      { q: ['黑屋', '小黑屋', 'b黑屋', '阴影位', '黑暗通道', '洞穴', '山洞', 'cave', 'jaguar', 'dark'], hit: ['黑屋', '小黑屋', 'cave', 'jaguar', 'dark'] },
+      { q: ['黑屋', '小黑屋', 'b黑屋', '阴影位', '黑暗通道', '黑暗', '藏经阁', '洞穴', '山洞', 'cave', 'jaguar', 'dark'], hit: ['黑屋', '小黑屋', 'cave', 'jaguar', 'dark', '棺材', '连接'] },
       { q: ['甜甜圈', 'donut'] },
       { q: ['凹槽', 'cubby'] },
       { q: ['蓝布', '工地', '建设工地', '建筑物', 'construction'], hit: ['蓝布', '工地', 'construction'] },
       { q: ['大殿', '神庙', '神殿', '寺庙', 'temple'], hit: ['大殿', '神庙', 'temple'] },
       { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
-      { q: ['废墟', 'ruins'] },
+      { q: ['废墟', '底线', 'ruins'], hit: ['废墟', '遗迹箱', 'b门', 'ruins'] },
       { q: ['小船', '船', 'boat'], hit: ['船', 'boat'] },
       { q: ['中桥', 'b桥', '桥下', '桥', 'bridge'], hit: ['中桥', 'b桥', '桥', 'bridge', '水下'] },
       { q: ['水下', '水路', 'b水', '水道', '水渠', '运河', 'water', 'canal'], hit: ['水下', 'water', 'canal'] },
@@ -2425,7 +2457,7 @@
       { q: ['主门', '主路', '主道', '主通道', '主屋', '大厅', 'main'], hit: ['主门', 'b门', 'a1', 'a大', '大殿', 'main'] },
       { q: ['大门', '双门', 'door', 'doors'], hit: ['大门', '双门', 'b门', 'door'] },
       { q: ['大门外', 'outside long'], hit: ['a门外', 'outside long'] },
-      { q: ['b通', '深b洞', 'b洞', '隧道', '地道', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'tunnel'] },
+      { q: ['b通', '深b洞', 'b洞', '隧道', '地道', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'b主门', 'b外', 'b main', '怪物洞', '短管', 'tunnel'] },
       { q: ['暗道', '自杀道', 'suicide'], hit: ['暗道', 'suicide'] },
       { q: ['xbox'] },
       { q: ['狗洞'], hit: ['狗洞', 'xbox', 'vent'] },
@@ -2434,51 +2466,53 @@
       { q: ['b外', 'b厅外'], hit: ['b外', 'b洞外', 'outside b'] },
       { q: ['铁门', 'squeaky'] },
       { q: ['红箱', '红区', '集装箱', '红色集装箱', 't red'], hit: ['红箱', 't red'] },
-      { q: ['黄房', '黄屋', '小屋', 'hut'], hit: ['黄房', 'hut'] },
-      { q: ['秘道', 'k1', '秘密通道', '秘密地点', 'secret'], hit: ['秘道', 'secret'] },
-      { q: ['奖杯室', '陈列室', '纪念品陈列室', 'trophy'], hit: ['奖杯室', 'trophy'] },
-      { q: ['管道', '管房', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', 'vent', '短管', 'pipe'] },
+      { q: ['黄房', '黄屋', '小屋', '铁皮屋', 'hut'], hit: ['黄房', 'hut', '铁门', 'squeaky'] },
+      { q: ['秘道', 'k1通道', 'k1', '秘密通道', '秘密地点', '秘密', 'secret'], hit: ['秘道', 'secret'] },
+      { q: ['奖杯室', '陈列室', '纪念品陈列室', '控制室', 'trophy', 'control'], hit: ['奖杯室', '铁板', '黑屋', 'trophy', 'dark'] },
+      { q: ['管道', '管房', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', '剧毒', '双架', 'vent', '短管', 'pipe'] },
       { q: ['香蕉道', '香蕉', 'banana'], hit: ['香蕉', 'banana'] },
-      { q: ['棺材', 'coffins'] },
-      { q: ['马棚', '马厩', 'moto'], hit: ['马棚', 'moto'] },
+      { q: ['棺材', '木桶', 'coffins'], hit: ['棺材', 'coffins'] },
+      { q: ['马棚', '马厩', '书房', 'moto', 'library'], hit: ['马棚', 'moto'] },
       { q: ['半墙', '石板', '围墙', 'half wall'], hit: ['半墙', 'half wall'] },
       { q: ['三箱', '新箱', '新盒子', 'new box', 'triple'], hit: ['三箱', 'new box', 'triple'] },
       { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一箱', '一二箱', 'orange'] },
       { q: ['大箱', '大盒子', 'big box'], hit: ['大箱', 'big box'] },
       { q: ['车位', '蓝车', '黄车', '汽车', 'car'], hit: ['车位', '蓝车', 'car'] },
+      { q: ['白车', 'van'], hit: ['白车', '后巷', 'b二楼', '卡车', 'truck', 'van'] },
       { q: ['油桶', '桶子', 'barrels'], hit: ['油桶', 'barrels'] },
-      { q: ['怪物洞', '怪物', 'monster'], hit: ['怪物洞', 'monster'] },
+      { q: ['怪物洞', '怪物房', '怪兽房', '怪物', 'monster'], hit: ['怪物洞', 'monster'] },
       { q: ['厕所', '卫生间', '浴室', 'toilets'], hit: ['厕所', 'toilets'] },
       { q: ['银行', 'bank'] },
       { q: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage'] },
-      { q: ['短管', '水管', '水下短管', 'pipe', 'water tunnel'], hit: ['短管', 'pipe', 'water tunnel'] },
+      { q: ['短管', '水管', '水下短管', '阴沟', 'pipe', 'water tunnel'], hit: ['短管', '水下', 'pipe', 'water tunnel'] },
       { q: ['车库', 'garage'] },
-      { q: ['卡车', '货车', '手拉车', '车头', 'truck', 'cart'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
+      { q: ['卡车', '货车', '手拉车', '车头', '绿车', 'truck', 'cart'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
       { q: ['双架位', '双架', 'boost'], hit: ['双架', 'boost'] },
       { q: ['树位', '树屋', '树房', '树', 'tree'], hit: ['树', 'tree'] },
       { q: ['爆头位', '爆头', 'headshot'], hit: ['爆头', 'headshot'] },
       { q: ['太阳房', '阳光房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
-      { q: ['剧毒', '毒气室', 'b下层', '棋盘', 'toxic', 'checkers'], hit: ['剧毒', 'checkers', 'toxic'] },
+      { q: ['剧毒', '毒气室', 'b下层', 'b后路', '棋盘', 'toxic', 'checkers'], hit: ['剧毒', 'checkers', 'toxic'] },
       { q: ['a门', 'a大门', 'long doors'], hit: ['a大门', 'a门', 'long doors'] },
       { q: ['a平台', 'a包点', 'a site'], hit: ['a包', 'a默认', 'a点', 'a site'] },
       { q: ['b平台', '后平台', 'back plat', 'b plat'], hit: ['b平台', '后平台', 'back plat', 'b plat', 'b包'] },
-      { q: ['a厅', 'a大', 'a main'], hit: ['a厅', 'a大', 'a main', 'a long'] },
+      { q: ['a厅', 'a通', 'a大', 'a main'], hit: ['a厅', 'a大', 'a main', 'a long'] },
       { q: ['b厅', 'b main'], hit: ['b厅', 'b main'] },
       { q: ['鹅位', '大鹅', '鹅', 'goose'], hit: ['鹅', 'goose'] },
-      { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', 'sniper'] },
+      { q: ['死点', '死角'], hit: ['死角', '后平台', '鹅位', 'back plat', 'goose'] },
+      { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', '鹅位', 'sniper'] },
       { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec'], hit: ['一点多爆', 'exec'] },
       { q: ['俄罗斯方块', '方块', 'tetris'], hit: ['俄罗斯方块', 'tetris'] },
       { q: ['后点', '包后', 'backsite'], hit: ['后点', 'backsite'] },
       { q: ['silo', '大罐', '铁管', '黄线'], hit: ['silo', '黄线'] },
       { q: ['高台', '平台', 'plateau', 'plat'], hit: ['平台', '高台', 'plat'] },
       { q: ['白箱', 'white box', 'highway'], hit: ['白箱', 'highway'] },
-      { q: ['大坑', '小坑', 'mini pit', 'pit'], hit: ['大坑', '小坑', 'pit'] },
+      { q: ['大坑', '小坑', '墓地', '毒坑', 'mini pit', 'pit', 'graveyard'], hit: ['大坑', '小坑', '毒坑', 'pit'] },
       { q: ['阳台', 'balcony'], hit: ['阳台', 'balcony'] },
       { q: ['沙袋', 'sandbags', 'sand bags'], hit: ['沙袋', 'sandbags'] },
       { q: ['锅炉房', 'boiler'], hit: ['锅炉房', 'boiler'] },
-      { q: ['横梁', '二楼横梁', 'rafters'], hit: ['横梁', 'rafters'] },
+      { q: ['横梁', '二楼横梁', '钢架', '蜂巢', 'rafters'], hit: ['横梁', '三楼', 'rafters', 'heaven'] },
       { q: ['叉车', 'forklift'], hit: ['叉车', 'forklift'] },
-      { q: ['喷泉', '喷泉坡', '游乐场', '公园', '阶梯', 'fountain', 'playground', 'park', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
+      { q: ['喷泉', '喷泉坡', '法泉', '游乐场', '公园', '滑梯', '阶梯', 'fountain', 'playground', 'park', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
       { q: ['z字', 'z侧', 'z字口'], hit: ['z字', 'z侧', 'connector', '连接'] },
       { q: ['回防', 'retake'] },
       { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
@@ -4158,7 +4192,7 @@
     // Columns and rows that show n tiles with the biggest aim picture in this window
     function fitBoard(n, maxCols = 4) {
       const w = window.innerWidth, h = window.innerHeight, low = h <= 760;
-      const gap = low ? 6 : 10, cap = low ? 30 : 37, bar = (low ? 38 : 46) * (w < 1240 ? 2 : 1);   // same width as the two-row bar in the CSS
+      const gap = low ? 6 : 10, cap = low ? 30 : 37, bar = (low ? 38 : 46) * (w < 1350 ? 2 : 1);   // same width as the two-row bar in the CSS
       let best = null;
       for (let cols = maxCols; cols >= 1; cols--) {
         const rows = Math.ceil(n / cols);
@@ -4203,6 +4237,7 @@
     }
 
     const BOARD_VIEWS = { fixed: '固定点', multi: '合集', insta: '快烟' };
+    const BOARD_AREA_LABELS = { all: '全区', A: 'A区', Mid: '中路', B: 'B区' };
     // Pictures inside a standard single-spot sheet (aim at 22,190 1137x869, stand at 1177,190 723x409), 3px in to hide the frame
     const SPOT_AIM = [25, 193, 1131, 863], SPOT_STAND = [1180, 193, 717, 403];
 
@@ -4213,22 +4248,26 @@
     function renderBoardTile(u) {
       const copy = getCardText(u);
       const img = getImg(u);
+      const fav = isFav(u.id);
       const [from, ...rest] = copy.meta.split(' · ');
       const how = rest.join(' · ').trim();
       const label = `${copy.title}，站位 ${from}${how ? '，' + how : ''}`;
       return `
-        <a class="board-tile" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
-          <div class="board-pic">
+        <div class="board-tile">
+          <a class="board-pic" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
             ${renderCrop(img, SPOT_AIM, 'crop-aim')}
             <div class="board-side">${renderCrop(img, SPOT_STAND)}<p class="board-desc">${esc(copy.desc)}</p></div>
             <div class="board-how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>
-          </div>
+          </a>
           <div class="board-cap">
-            <span class="board-kind ${u.type}">${TYPE_PIN[u.type] || '烟'}</span>
-            <b>${isFav(u.id) ? '<span class="board-star">★</span> ' : ''}${esc(copy.title)}</b>
-            <span class="board-from">站：${esc(from)}</span>
+            <a class="board-cap-link" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
+              <span class="board-kind ${u.type}">${TYPE_PIN[u.type] || '烟'}</span>
+              <b>${esc(copy.title)}</b>
+              <span class="board-from">站：${esc(from)}</span>
+            </a>
+            <button type="button" class="board-fav-btn ${fav ? 'starred' : ''}" data-bfav="${esc(u.id)}" aria-pressed="${fav}" title="${fav ? '取消收藏' : '收藏（下次进入排前）'}">${fav ? '★' : '☆'}</button>
           </div>
-        </a>
+        </div>
       `;
     }
 
@@ -4296,14 +4335,18 @@
       const map = getCurrentMap();
       const items = getBoardItems(map, board.side);
       const view = items[board.view].length ? board.view : Object.keys(BOARD_VIEWS).find(v => items[v].length) || 'fixed';
+      const hasArea = (u, a) => (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(a));
+      const availAreas = ['all', ...['A', 'Mid', 'B'].filter(a => items.fixed.some(u => hasArea(u, a)))];
+      const activeArea = (view === 'fixed' && availAreas.includes(board.area)) ? board.area : 'all';
+      const fixedShown = activeArea === 'all' ? items.fixed : items.fixed.filter(u => hasArea(u, activeArea));
       const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth >= 900);
       const size = getBoardPageSize();
-      const pages = view !== 'fixed' ? items[view].length : paged ? Math.max(1, Math.ceil(items.fixed.length / size)) : 1;
-      return { map, items, view, paged, size, pages };
+      const pages = view !== 'fixed' ? items[view].length : paged ? Math.max(1, Math.ceil(fixedShown.length / size)) : 1;
+      return { map, items, view, availAreas, activeArea, fixedShown, paged, size, pages };
     }
 
     function renderBoard() {
-      const { map, items, view, paged, size, pages } = getBoardView();
+      const { map, items, view, availAreas, activeArea, fixedShown, paged, size, pages } = getBoardView();
       const cur = view === 'fixed' ? 'page' : 'pick';
       // Window changed: stay on the page that holds the first tile seen before
       if (board.size && board.size !== size) board.page = Math.floor(board.page * board.size / size);
@@ -4314,6 +4357,9 @@
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
       const viewBtn = v => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${items[v].length ? '' : 'disabled'}>${BOARD_VIEWS[v]} ${items[v].length}</button>`;
+      const areaBtn = (view === 'fixed' && availAreas.length > 2)
+        ? `<button class="board-btn ${activeArea !== 'all' ? 'on' : ''}" data-barea title="按 E 切换区域（全区 / A区 / 中路 / B区）"><span class="key" aria-hidden="true">E</span>${BOARD_AREA_LABELS[activeArea]}</button>`
+        : '';
       const bar = `
         <div class="board-bar">
           ${MAPS.map((m, i) => `
@@ -4324,6 +4370,7 @@
             <span class="key" aria-hidden="true">Q</span>${sideBtn('t', 'T')}${sideBtn('ct', 'CT')}
             <span class="board-sep"></span>
             <span class="key" aria-hidden="true">W</span>${Object.keys(BOARD_VIEWS).map(viewBtn).join('')}
+            ${areaBtn}
             <span class="board-sep"></span>
             ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'fixed' ? '下一页' : '下一张'} ${board[cur] + 1}/${pages}</button>` : ''}
             <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>退出</button>
@@ -4334,7 +4381,7 @@
       const sheetItem = items[view][board.pick];   // for 合集 and 快烟
       let body = '';
       if (view === 'fixed') {
-        const list = paged ? items.fixed.slice(board.page * size, (board.page + 1) * size) : items.fixed;
+        const list = paged ? fixedShown.slice(board.page * size, (board.page + 1) * size) : fixedShown;
         // Four or fewer with room to spare: stand picture beside the aim picture
         const wide = fitBoard(4, 2);
         const few = paged && list.length <= 4 && wide.cols === 2 && wide.spare >= 240 && wide.aim >= BOARD_MIN_AIM;
@@ -4361,10 +4408,31 @@
       root.querySelectorAll('[data-bmap]').forEach(b => b.addEventListener('click', () => updateBoard({ map: b.dataset.bmap })));
       root.querySelectorAll('[data-bside]').forEach(b => b.addEventListener('click', () => updateBoard({ side: b.dataset.bside })));
       root.querySelectorAll('[data-bview]').forEach(b => b.addEventListener('click', () => updateBoard({ view: b.dataset.bview })));
+      root.querySelector('[data-barea]')?.addEventListener('click', cycleBoardArea);
       root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
       root.querySelector('[data-bswap]')?.addEventListener('click', e => { cardSourceOverride[sheetItem.id] = e.currentTarget.dataset.bswap; renderBoard(); });
+      root.querySelectorAll('[data-bfav]').forEach(b => b.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        const id = b.dataset.bfav;
+        const on = !isFav(id);
+        state.favs = on ? [...state.favs, id] : state.favs.filter(x => x !== id);
+        saveState();
+        b.classList.toggle('starred', on);
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '★' : '☆';
+        b.title = on ? '取消收藏' : '收藏（下次进入排前）';
+      }));
       root.querySelector('[data-bnext]')?.addEventListener('click', () => stepBoard(1));
       root.querySelector('[data-bexit]').addEventListener('click', exitBoard);
+    }
+
+    function cycleBoardArea() {
+      const { view, availAreas, activeArea } = getBoardView();
+      if (view !== 'fixed' || availAreas.length <= 2) return;
+      board.area = availAreas[(availAreas.indexOf(activeArea) + 1) % availAreas.length];
+      board.page = 0;
+      renderBoard();
+      window.scrollTo({ top: 0 });
     }
 
     // A phone on the desk would go dark mid-round; browsers without this feature just skip it
@@ -4382,6 +4450,7 @@
       if (map) state.activeMap = map;
       if (side) board.side = side;
       if (view) board.view = view;
+      board.area = 'all';
       board.page = 0; board.pick = 0;
       saveState();
       replaceHash(boardHash());
@@ -4421,6 +4490,8 @@
         const { view, items } = getBoardView();
         const views = Object.keys(BOARD_VIEWS).filter(v => items[v].length);
         if (views.length > 1) updateBoard({ view: views[(views.indexOf(view) + 1) % views.length] });
+      } else if (e.code === 'KeyE') {
+        cycleBoardArea();
       } else if (e.key === 'Escape') {
         exitBoard();
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ') {
@@ -4490,7 +4561,7 @@
       if (req.map) state.activeMap = req.map;
       document.body.classList.toggle('board-mode', Boolean(req.board));
       if (req.board) {
-        Object.assign(board, { side: req.side, view: req.view, page: 0, pick: 0 });
+        Object.assign(board, { side: req.side, view: req.view, area: 'all', page: 0, pick: 0 });
         saveState();
         renderBoard();
         return;

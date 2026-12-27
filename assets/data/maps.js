@@ -7235,6 +7235,87 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__ct-flash-botcon-construction.jpg",
         "nadesPage": "https://csnades.gg/overpass/flashbangs/bottom-connector-from-construction"
+      },
+      {
+        "id": "overpass-t-flash-along-playground",
+        "type": "flash",
+        "subType": "控图闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "A区",
+          "厕所"
+        ],
+        "fromZone": "游乐场木板",
+        "zh": "T 游乐场抢 A 大高爆闪（原地跳投）",
+        "shortLabel": "游乐场抢A大闪",
+        "en": "T A Long Flash (Playground)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "游乐场涂鸦木板后方正中贴板站定，瞄涂鸦墙左侧石柱中段左缘原地跳投，飞越石墙高爆全白 A 大大狙与架枪 CT。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.255,
+          "y": 0.51
+        },
+        "nadesImg": "assets/nades/overpass__t-flash-along-playground.jpg",
+        "nadesPage": "https://csnades.gg/overpass/flashbangs/a-long-from-playground"
+      },
+      {
+        "id": "overpass-t-molly-pit-water",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "水下拱墙",
+        "zh": "T 水下纯左键烧 B 毒坑清点火（原地左键）",
+        "shortLabel": "水下烧B毒坑火",
+        "en": "T B Pit Molotov (Water)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "水下短管拱门左侧水泥墙角站定，瞄前方小白楼屋檐最右端顶角纯左键直扔，零暴露烧出 B 包毒坑与柱后死角，配油桶火连清 B。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.725,
+          "y": 0.365
+        },
+        "nadesImg": "assets/nades/overpass__t-molly-pit-water.jpg",
+        "nadesPage": "https://csnades.gg/overpass/molotovs/pit-from-water"
+      },
+      {
+        "id": "overpass-t-molly-adefault-divider",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "A区",
+          "厕所"
+        ],
+        "fromZone": "厕所分岔口",
+        "zh": "T 厕所分岔口烧 A 默认包点火（原地跳投）",
+        "shortLabel": "厕所烧A默认火",
+        "en": "T A Default Molotov (Divider)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "厕所入口台阶右侧水泥墙角站定，瞄右侧水泥立柱阴影边缘中段原地跳投，完整烧满 A 包点默认掩体区。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.505,
+          "y": 0.225
+        },
+        "nadesImg": "assets/nades/overpass__t-molly-adefault-divider.jpg",
+        "nadesPage": "https://csnades.gg/overpass/molotovs/a-default-from-divider"
       }
 ]
   }
@@ -7526,7 +7607,12 @@ const CARD_COPY = {
   'mirage-t-molly-market-bdefault': { title: 'B 包烧超市门火',    meta: 'B 包默认箱角 · 左右键跳投', desc: '下包后零暴露烧满超市门内通道，阻断 CT 超市回防' },
   'inferno-t-molly-coffins-halfwall': { title: '半墙烧 B 棺材火', meta: '香蕉道半墙角 · 原地跳投',  desc: '打 B 核心清点火，烧满棺材平台与后角逼出大狙' },
   'inferno-ct-molly-car-oranges':   { title: '一二箱烧车位火',    meta: 'B 包喷泉长椅 · 原地左键',  desc: '纯左键零暴露烧满香蕉道车位死角，克制 T 抢车位' },
-  'inferno-ct-smoke-bentrance-moto':{ title: '马棚跨图封 B 口烟', meta: 'A 点马棚门柱 · 原地跳投',  desc: 'A 点队友远程跨图帮 B 包续烟，单排保 B 拖延神技' }
+  'inferno-ct-smoke-bentrance-moto':{ title: '马棚跨图封 B 口烟', meta: 'A 点马棚门柱 · 原地跳投',  desc: 'A 点队友远程跨图帮 B 包续烟，单排保 B 拖延神技' },
+
+  // V6.3 Pure-Static Overpass T Expansion (3 spots)
+  'overpass-t-flash-along-playground': { title: '游乐场抢 A 大闪', meta: '游乐场涂鸦板 · 原地跳投',  desc: '掩体后过墙高爆全白 A 大大狙与架枪，抢 A 大必会' },
+  'overpass-t-molly-pit-water':     { title: '水下烧 B 毒坑火',   meta: '水下拱门墙角 · 原地左键',  desc: '纯左键零暴露烧出 B 包毒坑与柱后死角，配油桶火打 B' },
+  'overpass-t-molly-adefault-divider': { title: '厕所烧 A 默认火', meta: '厕所台阶墙角 · 原地跳投',  desc: '掩体后原地跳投清掉 A 包默认与掩体后 CT，稳破 A' }
 };
 
 const ZONE_AREA_MAP = {
