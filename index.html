@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M16 9Q10 5 5 8v15q5-2 11 1 6-3 11-1V8q-5-3-11 1v15' fill='none' stroke='%2338bdf8' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <title>CS2 天梯手册</title>
   <style>
     :root {
@@ -2058,7 +2062,7 @@
         <button class="mode-tab" data-tab="play">🎯 打法</button>
       </nav>
 
-      <a class="board-link" id="boardLink" href="#board=ancient-t" title="一屏看多个放大的瞄点，单屏、副屏、手机都能用">📺 看板</a>
+      <a class="board-link" id="boardLink" href="#board=ancient-t" title="按 B 快速进入看板 · 一屏看多个放大的瞄点，单屏、副屏、手机都能用">📺 看板</a>
 
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -3082,7 +3086,7 @@
       const el = document.getElementById('subbarInner');
 
       const sideHtml = `
-        <div class="seg" role="group" aria-label="阵营">
+        <div class="seg" role="group" aria-label="阵营" title="按 Q 切换阵营">
           <button data-side="all" class="${state.side === 'all' ? 'active' : ''}">全阵营</button>
           <button data-side="t" class="${state.side === 't' ? 'active-t' : ''}">T 进攻</button>
           <button data-side="ct" class="${state.side === 'ct' ? 'active-ct' : ''}">CT 防守</button>
@@ -3291,6 +3295,34 @@
       }));
     }
 
+    // Cross-tab fallback hints when a search finds 0 matches in the active category
+    function renderCrossTabJumpHtml(currentKind) {
+      const btns = [];
+      if (currentKind !== 'util') {
+        const uCnt = MAPS.reduce((s, m) => s + filterItemsForMap(m).length, 0);
+        if (uCnt) btns.push(`<button class="empty-btn" data-jump-tab="smoke">去「💨 实用烟」看 ${uCnt} 颗道具</button>`);
+      }
+      if (currentKind !== 'tactic') {
+        const tCnt = MAPS.reduce((s, m) => s + filterTactics({ map: m.slug }).length, 0);
+        if (tCnt) btns.push(`<button class="empty-btn" data-jump-tab="tactic">去「🧭 战术」看 ${tCnt} 条</button>`);
+      }
+      if (currentKind !== 'play') {
+        const pCnt = MAPS.reduce((s, m) => s + filterPlaystyles({ map: m.slug, ignoreZone: true }).length + filterQuizzes({ map: m.slug }).length, 0);
+        if (pCnt) btns.push(`<button class="empty-btn" data-jump-tab="play">去「🎯 打法」看 ${pCnt} 条</button>`);
+      }
+      return btns.join('');
+    }
+
+    function bindCrossTabJump(container) {
+      container.querySelectorAll('[data-jump-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.jumpTab;
+          saveState();
+          render();
+        });
+      });
+    }
+
     function renderTacticCardHtml(t, cardPb, showMapBadge) {
       const fav = isFav(t.id);
       const href = `#tactic=${encodeURIComponent(t.id)}`;
@@ -3377,12 +3409,17 @@
       ws.classList.add('no-radar');
 
       if (!items.length && !crossEntries) {
+        const jumpHtml = q ? renderCrossTabJumpHtml('tactic') : '';
         ws.innerHTML = `
           <div class="empty-box">
-            <p>${q ? `8 张地图的战术里都没有找到「${esc(q)}」，换个关键词试试` : '当前筛选条件下暂无战术条目'}</p>
-            <button class="empty-btn" id="resetTacticBtn">${q ? '清空搜索' : '重置筛选'}</button>
+            <p>${q ? `8 张地图的战术里都没有找到「${esc(q)}」${jumpHtml ? '，但其他分区有匹配结果' : '，换个关键词试试'}` : '当前筛选条件下暂无战术条目'}</p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+              ${jumpHtml}
+              <button class="empty-btn" id="resetTacticBtn">${q ? '清空搜索' : '重置筛选'}</button>
+            </div>
           </div>
         `;
+        bindCrossTabJump(ws);
         document.getElementById('resetTacticBtn').addEventListener('click', () => {
           if (q) { clearSearch(); return; }
           state.side = 'all'; state.styleFilter = 'standard'; state.favOnly = false;
@@ -3586,12 +3623,17 @@
       }
 
       if (!guides.length && !quizzes.length && !isCross) {
+        const jumpHtml = q ? renderCrossTabJumpHtml('play') : '';
         ws.innerHTML = `
           <div class="empty-box">
-            <p>${q ? `8 张地图的打法与思考题里都没有找到「${esc(q)}」，换个关键词试试` : '当前筛选条件下暂无打法或思考题'}</p>
-            <button class="empty-btn" id="resetPlayBtn">${q ? '清空搜索' : '重置筛选'}</button>
+            <p>${q ? `8 张地图的打法与思考题里都没有找到「${esc(q)}」${jumpHtml ? '，但其他分区有匹配结果' : '，换个关键词试试'}` : '当前筛选条件下暂无打法或思考题'}</p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+              ${jumpHtml}
+              <button class="empty-btn" id="resetPlayBtn">${q ? '清空搜索' : '重置筛选'}</button>
+            </div>
           </div>
         `;
+        bindCrossTabJump(ws);
         document.getElementById('resetPlayBtn').addEventListener('click', () => {
           if (q) { clearSearch(); return; }
           state.side = 'all'; state.styleFilter = 'standard'; state.playView = 'all';
@@ -4011,11 +4053,15 @@
         }
         colInnerHtml = `<div class="cards-grid">${primaryHtml}</div>${foldHtml}`;
       } else if (q) {
+        const jumpHtml = renderCrossTabJumpHtml('util');
         colInnerHtml = `
           <div class="cards-grid">
             <div class="empty-box">
-              <p>8 张地图里都没有找到「${esc(q)}」，换个叫法或少写几个字试试</p>
-              <button class="empty-btn" id="clearQueryBtn">清空搜索</button>
+              <p>8 张地图的道具里都没有找到「${esc(q)}」${jumpHtml ? '，但其他分区有匹配结果' : '，换个叫法或少写几个字试试'}</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+                ${jumpHtml}
+                <button class="empty-btn" id="clearQueryBtn">清空搜索</button>
+              </div>
             </div>
           </div>
         `;
@@ -4065,6 +4111,7 @@
       }
       const clearQueryBtn = document.getElementById('clearQueryBtn');
       if (clearQueryBtn) clearQueryBtn.addEventListener('click', clearSearch);
+      bindCrossTabJump(ws);
 
       ws.querySelectorAll('[data-swap]').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -4505,6 +4552,17 @@
         clearSearch(); searchInput.blur(); return;
       }
       if (tag === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === 'KeyB') {
+        const href = document.getElementById('boardLink')?.getAttribute('href');
+        if (href) window.location.hash = href;
+        return;
+      }
+      if (e.code === 'KeyQ') {
+        const order = ['all', 't', 'ct'];
+        state.side = order[(order.indexOf(state.side) + 1) % order.length];
+        saveState(); render();
+        return;
+      }
       if (/^[1-8]$/.test(e.key)) {
         const idx = Number(e.key) - 1;
         if (MAPS[idx]) {

@@ -8899,7 +8899,8 @@ const MIRAGE_TACTICS = [
 "utilities": [
   "mirage-b-backalley-3exec-t",
   "mirage-flash-bsite-apps-t",
-  "mirage-b-market-window-t"
+  "mirage-b-market-window-t",
+  "mirage-t-molly-market-bdefault"
 ],
 "radar": {
   "routes": [
@@ -9675,7 +9676,9 @@ const MIRAGE_TACTICS = [
   "mirage-ct-molly-bapts",
   "mirage-ct-smoke-bapts",
   "mirage-flash-ramp-jungle-ct",
-  "mirage-ct-he-tetris-jungle"
+  "mirage-ct-he-tetris-jungle",
+  "mirage-ct-smoke-catwalk-bshort",
+  "mirage-ct-molly-tetris-triple"
 ],
 "radar": {
   "routes": [
@@ -10142,7 +10145,8 @@ const MIRAGE_PLAYSTYLES = [
 "utilities": [
   "mirage-b-backalley-3exec-t",
   "mirage-flash-bsite-apps-t",
-  "mirage-b-market-window-t"
+  "mirage-b-market-window-t",
+  "mirage-t-molly-market-bdefault"
 ],
 "sourceNote": "迷城单排打 B 最高胜率纯静态爆弹套装。",
 "sources": [
@@ -10278,7 +10282,8 @@ const MIRAGE_PLAYSTYLES = [
 "utilities": [
   "mirage-ct-a-ramp-smoke",
   "mirage-flash-ramp-jungle-ct",
-  "mirage-ct-a-palace-smoke"
+  "mirage-ct-a-palace-smoke",
+  "mirage-ct-molly-tetris-triple"
 ],
 "sourceNote": "迷城 A 主守稳健守法，全部纯左键/原地跳投。",
 "sources": [
@@ -10303,7 +10308,8 @@ const MIRAGE_PLAYSTYLES = [
 "utilities": [
   "mirage-ct-molly-bapts",
   "mirage-ct-smoke-bapts",
-  "mirage-ct-flash-mid-bshort"
+  "mirage-ct-flash-mid-bshort",
+  "mirage-ct-smoke-catwalk-bshort"
 ],
 "sourceNote": "整合两颗纯左键 B 二楼防 Rush 火与超市窗补烟。",
 "sources": [
@@ -10944,7 +10950,8 @@ const INFERNO_TACTICS = [
   "inferno-b-coffins-smoke-t",
   "inferno-molly-newbox-car-t",
   "inferno-molly-oranges-car-t",
-  "inferno-t-he-firstorange-car"
+  "inferno-t-he-firstorange-car",
+  "inferno-t-molly-coffins-halfwall"
 ],
 "radar": {
   "routes": [
@@ -11701,7 +11708,9 @@ const INFERNO_TACTICS = [
   "inferno-flash-car-ct",
   "inferno-ct-flash-topmid-long",
   "inferno-ct-molly-boiler-minipit",
-  "inferno-ct-flash-short-pit"
+  "inferno-ct-flash-short-pit",
+  "inferno-ct-molly-car-oranges",
+  "inferno-ct-smoke-bentrance-moto"
 ],
 "radar": {
   "routes": [
@@ -12340,7 +12349,8 @@ const INFERNO_PLAYSTYLES = [
   "inferno-molly-car-banana-t",
   "inferno-b-ct-boost-smoke-t",
   "inferno-molly-newbox-car-t",
-  "inferno-t-he-firstorange-car"
+  "inferno-t-he-firstorange-car",
+  "inferno-t-molly-coffins-halfwall"
 ],
 "sourceNote": "小镇香蕉道全纯左键抢控与清点标准流程。",
 "sources": [
@@ -12448,7 +12458,8 @@ const INFERNO_PLAYSTYLES = [
 "utilities": [
   "inferno-mid",
   "inferno-ct-smoke-topmid",
-  "inferno-ct-flash-topmid-long"
+  "inferno-ct-flash-topmid-long",
+  "inferno-ct-smoke-bentrance-moto"
 ],
 "sourceNote": "贴合你的小镇 CT 步枪常打位「A大」，整合纯静态中路烟与反清闪。",
 "sources": [
@@ -12525,7 +12536,8 @@ const INFERNO_PLAYSTYLES = [
   "inferno-molly-halfwall-ct",
   "inferno-flash-car-ct",
   "inferno-ct-deep-banana-smoke",
-  "inferno-ct-half-wall-smoke"
+  "inferno-ct-half-wall-smoke",
+  "inferno-ct-molly-car-oranges"
 ],
 "sourceNote": "小镇 B 区全纯左键/跳投防守工具箱。",
 "sources": [
@@ -16114,7 +16126,8 @@ const CACHE_TACTICS = [
   "cache-ct-molly-boost-connector",
   "cache-ct-a-main-truck",
   "cache-ct-a-main-quad",
-  "cache-ct-b-halls-connector"
+  "cache-ct-b-halls-connector",
+  "cache-ct-smoke-garage-highway"
 ],
 "radar": {
   "routes": [
@@ -16278,7 +16291,9 @@ const CACHE_TACTICS = [
   "cache-ct-a-main-quad",
   "cache-ct-he-adefault-truck",
   "cache-ct-b-halls-connector",
-  "cache-ct-he-checkers-bsite"
+  "cache-ct-he-checkers-bsite",
+  "cache-ct-molly-adefault-truck",
+  "cache-ct-molly-bheaven-ct"
 ],
 "radar": {
   "routes": [
@@ -16772,7 +16787,8 @@ const CACHE_PLAYSTYLES = [
 "utilities": [
   "cache-garage",
   "cache-ct-molly-boost-connector",
-  "cache-ct-b-halls-connector"
+  "cache-ct-b-halls-connector",
+  "cache-ct-smoke-garage-highway"
 ],
 "sourceNote": "贴合你的死城 CT 步枪常打位「中路」，连接一人即可兼顾中路与 B 厅烟。",
 "sources": [
@@ -16797,7 +16813,8 @@ const CACHE_PLAYSTYLES = [
 "utilities": [
   "cache-garage",
   "cache-ct-molly-boost-connector",
-  "cache-ct-a-main-truck"
+  "cache-ct-a-main-truck",
+  "cache-ct-smoke-garage-highway"
 ],
 "sourceNote": "贴合你的死城 CT 狙击常打位「中路」，强调一枪即换位与快速转防 A/B。",
 "sources": [
@@ -16823,7 +16840,8 @@ const CACHE_PLAYSTYLES = [
   "cache-ct-a-main-truck",
   "cache-ct-he-adefault-truck",
   "cache-ct-a-main-quad",
-  "cache-ct-flash-amain-asite"
+  "cache-ct-flash-amain-asite",
+  "cache-ct-molly-adefault-truck"
 ],
 "sourceNote": "贴合你的死城 CT 狙击常打位「A 点」，全套纯左键零跳投极稳。",
 "sources": [
@@ -16847,7 +16865,8 @@ const CACHE_PLAYSTYLES = [
 "retreat": "看到二楼烟+树位烟+爆头火全套砸下时，果断退树位或二楼保命等队友合围回防。",
 "utilities": [
   "cache-ct-he-checkers-bsite",
-  "cache-ct-b-halls-connector"
+  "cache-ct-b-halls-connector",
+  "cache-ct-molly-bheaven-ct"
 ],
 "sourceNote": "B 主守牢记不贪枪、善用三箱炸剧毒雷与连接支援烟拖时间。",
 "sources": [

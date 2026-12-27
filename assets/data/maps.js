@@ -4148,7 +4148,86 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/mirage__ct-molly-underpass-jungle.jpg",
     "nadesPage": "https://csnades.gg/mirage/molotovs/underpass-from-jungle"
-  }
+  },
+      {
+        "id": "mirage-ct-smoke-catwalk-bshort",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "中路",
+          "B小"
+        ],
+        "fromZone": "B小木门",
+        "zh": "CT B 小纯左键封中路猫道烟（原地左键）",
+        "shortLabel": "B小封猫道烟",
+        "en": "CT Catwalk Smoke (B Short)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 小通道后侧木门正中贴墙站定，瞄右侧贴墙纸箱顶层右上边缘纯左键直扔，零暴露封断猫道上 B 小路线，单守 B 小防夹 B 极稳。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.485,
+          "y": 0.39
+        },
+        "nadesImg": "assets/nades/mirage__ct-smoke-catwalk-bshort.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/catwalk-from-b-short"
+      },
+      {
+        "id": "mirage-ct-molly-tetris-triple",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A包三箱后",
+        "zh": "CT A 三箱后纯左键烧俄罗斯方块火（原地左键）",
+        "shortLabel": "三箱烧方块火",
+        "en": "CT Tetris Molotov (Behind Triple)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 包三箱后方靠砖墙掩体角站定，瞄远景尖塔顶右侧空白墙角尖纯左键直扔，零暴露烧满俄罗斯方块打断 A1 推进。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.64,
+          "y": 0.73
+        },
+        "nadesImg": "assets/nades/mirage__ct-molly-tetris-triple.jpg",
+        "nadesPage": "https://csnades.gg/mirage/molotovs/tetris-from-behind-triple"
+      },
+      {
+        "id": "mirage-t-molly-market-bdefault",
+        "type": "molotov",
+        "subType": "守包火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "postplant",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "B包默认位",
+        "zh": "T B 包默认烧超市门 / 内部火（左右键跳投）",
+        "shortLabel": "B包烧超市门火",
+        "en": "T Market Interior Molotov (B Default)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 包默认位木箱左侧夹角站定，瞄导弹箱右侧铁架竖边中点左右键跳投，零暴露烧满超市门内通道拖延 CT 回防，补齐 B 区清点火。教程点位，无职业使用统计。",
+        "tech": "左右键跳投",
+        "land": {
+          "x": 0.28,
+          "y": 0.425
+        },
+        "nadesImg": "assets/nades/mirage__t-molly-market-bdefault.jpg",
+        "nadesPage": "https://csnades.gg/mirage/molotovs/market-from-default-b"
+      }
 ]
   },
   {
@@ -4879,7 +4958,88 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/inferno__ct-flash-topmid-long.jpg",
     "nadesPage": "https://tactician.it/nades/inferno/top-mid-flash-from-long-eeeaf6e0"
-  }
+  },
+      {
+        "id": "inferno-t-molly-coffins-halfwall",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "香蕉道半墙",
+        "zh": "T 半墙烧 B 棺材清点火（原地跳投）",
+        "shortLabel": "半墙烧棺材火",
+        "en": "T B Coffins Molotov (Half Wall)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "香蕉道石板/半墙左侧墙角站定，瞄靠墙木板右边缘中上部原地跳投，完整烧满棺材平台与后角逼出棺材大狙，打 B 第一清点火。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.58,
+          "y": 0.145
+        },
+        "nadesImg": "assets/nades/inferno__t-molly-coffins-halfwall.jpg",
+        "nadesPage": "https://csnades.gg/inferno/molotovs/coffins-from-half-wall-b"
+      },
+      {
+        "id": "inferno-ct-molly-car-oranges",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "B包喷泉/一二箱",
+        "zh": "CT 一二箱纯左键烧香蕉道车位火（原地左键）",
+        "shortLabel": "一二箱烧车位火",
+        "en": "CT Banana Car Molotov (Oranges)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 包点喷泉边木长椅拐角站定，瞄粉色墙面窗户左下绿植交界处纯左键直扔，零暴露烧满香蕉道车位与石墙死角。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.49,
+          "y": 0.415
+        },
+        "nadesImg": "assets/nades/inferno__ct-molly-car-oranges.jpg",
+        "nadesPage": "https://csnades.gg/inferno/molotovs/car-from-oranges"
+      },
+      {
+        "id": "inferno-ct-smoke-bentrance-moto",
+        "type": "smoke",
+        "subType": "支援烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "A大",
+          "B区"
+        ],
+        "fromZone": "A点马棚",
+        "zh": "CT A 马棚远程支援封 B 包口烟（原地跳投）",
+        "shortLabel": "马棚跨图B口烟",
+        "en": "CT B Entrance Cross-Map Smoke (Moto)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 点马棚灰卷帘门右侧门柱角站定，瞄右侧木屋檐最左端木梁底角原地跳投，A 点队友远程跨图帮 B 包续烟拖延进攻。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.47,
+          "y": 0.315
+        },
+        "nadesImg": "assets/nades/inferno__ct-smoke-bentrance-moto.jpg",
+        "nadesPage": "https://csnades.gg/inferno/smokes/b-entrance-from-moto"
+      }
 ]
   },
   {
@@ -6354,7 +6514,85 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/cache__t-smoke-leftmid-garage.jpg",
     "nadesPage": "https://csnades.gg/cache/smokes/left-mid-from-garage"
-  }
+  },
+      {
+        "id": "cache-ct-smoke-garage-highway",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "白箱绿墙",
+        "zh": "CT 白箱纯左键封中路车库烟（原地左键）",
+        "shortLabel": "白箱封车库烟",
+        "en": "CT Mid Garage Smoke (Highway)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "白箱通道绿 A 牌右侧绿砖墙边站定，瞄前方电箱顶沿偏右锈斑拐角纯左键直扔，不挑身位严密封死车库出口稳控中路。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.54,
+          "y": 0.55
+        },
+        "nadesImg": "assets/nades/cache__ct-smoke-garage-highway.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/garage-smoke-from-highway-39882ebe"
+      },
+      {
+        "id": "cache-ct-molly-adefault-truck",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "CT卡车",
+        "zh": "CT 卡车纯左键烧 A 默认下包火（原地左键）",
+        "shortLabel": "卡车烧A默认火",
+        "en": "CT A Default Molotov (Truck)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "躲在 CT 卡车绿色车头左翼子板旁站定，瞄左侧高楼窗户网格上横杠处纯左键直扔，零暴露拖延 A 包默认下包，配卡车雷连用极稳。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.31,
+          "y": 0.27
+        },
+        "nadesImg": "assets/nades/cache__ct-molly-adefault-truck.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/a-default-flame-from-truck-d247d613"
+      },
+      {
+        "id": "cache-ct-molly-bheaven-ct",
+        "type": "molotov",
+        "subType": "回防火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "CT警家07",
+        "zh": "CT 警家 07 牌烧 B 二楼回防火（原地跳投）",
+        "shortLabel": "警家烧B二楼火",
+        "en": "CT B Heaven Retake Molotov (CT)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "CT 警家 07 标识牌正下方墙角站定，瞄斜上方铁皮屋檐竖筋交界处原地跳投，穿窗烧满 B 二楼高位架枪位，助回防稳拿高位。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.275,
+          "y": 0.775
+        },
+        "nadesImg": "assets/nades/cache__ct-molly-bheaven-ct.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/heaven-molly-from-ct-0351f559"
+      }
 ]
   },
   {
@@ -7015,16 +7253,16 @@ const CORE_SMOKE_IDS = new Set([
   'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct', 'anubis-ct-smoke-amain-asite', 'anubis-ct-smoke-bridge-mid',
   // Mirage (6: T4 incl. A 3-exec & B 3-exec + CT2)
   'mirage-a-ramp-3exec-t', 'mirage-b-backalley-3exec-t', 'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t',
-  'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke', 'mirage-ct-smoke-bapts',
+  'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke', 'mirage-ct-smoke-bapts', 'mirage-ct-smoke-catwalk-bshort',
   // Inferno (6: T4 + CT2)
   'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
-  'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid',
+  'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid', 'inferno-ct-smoke-bentrance-moto',
   // Nuke (4: T2 + CT2)
   'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-t-smoke-garage-outside',
   'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default', 'nuke-ct-smoke-trophy-ramp', 'nuke-ct-smoke-silo-ctspawn',
   // Cache (7: T4 incl. A 2-exec + CT3)
   'cache-a-04-multi-exec-t', 'cache-t-smoke-forklift-squeaky', 'cache-b-heaven-smoke-t', 'cache-b-tree-smoke-t', 'cache-highway-smoke-t',
-  'cache-ct-a-main-truck', 'cache-ct-a-main-quad', 'cache-ct-b-halls-connector',
+  'cache-ct-a-main-truck', 'cache-ct-a-main-quad', 'cache-ct-b-halls-connector', 'cache-ct-smoke-garage-highway',
   // Overpass (6: T4 + CT2)
   'overpass-toilets', 'overpass-heaven', 'overpass-t-smoke-bridge-water', 'overpass-bins', 'overpass-bank',
   'overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels', 'overpass-ct-smoke-tramp-amain', 'overpass-ct-smoke-watertunnel-ctspawn'
@@ -7277,7 +7515,18 @@ const CARD_COPY = {
   'nuke-ct-molly-squeaky-heaven':   { title: '三楼烧铁门口火',    meta: '三楼天堂墙角 · 原地左键',  desc: '纯左键烧满铁门出口逼退强冲与快下管，稳守 A 点' },
   'overpass-ct-smoke-watertunnel-ctspawn': { title: '警家封短管口烟', meta: '警家 A 垃圾箱 · 原地跳投', desc: '警家开局零风险跳投封死水下短管入口，防控水夹 B' },
   'overpass-ct-molly-water-bentry': { title: '工地烧水下火',      meta: 'B 工地入口角 · 原地左键',  desc: '掩体后纯左键烧满水下与短管口，阻断 T 提速抢水' },
-  'overpass-ct-flash-botcon-construction': { title: '工地反清连接闪', meta: '工地黄牌门柱 · 原地左键', desc: '零暴露纯左键瞬爆白满连接底部，掩护强反连接' }
+  'overpass-ct-flash-botcon-construction': { title: '工地反清连接闪', meta: '工地黄牌门柱 · 原地左键', desc: '零暴露纯左键瞬爆白满连接底部，掩护强反连接' },
+
+  // V6.2 Pure-Static Cache / Mirage / Inferno Expansion (9 spots)
+  'cache-ct-smoke-garage-highway':  { title: '白箱封车库烟',      meta: '白箱绿砖墙边 · 原地左键',  desc: '不挑身位纯左键补封中路车库口，稳控中路视野' },
+  'cache-ct-molly-adefault-truck':  { title: '卡车烧 A 默认火',   meta: 'CT 卡车车头旁 · 原地左键', desc: '零暴露纯左键拖延 A 包默认下包，配卡车雷连用' },
+  'cache-ct-molly-bheaven-ct':      { title: '警家烧 B 二楼火',   meta: 'CT 警家 07 墙角 · 原地跳投', desc: '回防 B 点前穿窗烧满 B 二楼高位，稳拿回防视野' },
+  'mirage-ct-smoke-catwalk-bshort': { title: 'B 小封猫道烟',      meta: 'B 小后木门框 · 原地左键',  desc: '纯左键零暴露封断猫道上 B 小路线，单守 B 小极稳' },
+  'mirage-ct-molly-tetris-triple':  { title: '三箱烧方块火',      meta: 'A 包三箱后角 · 原地左键',  desc: '三箱掩体后纯左键烧退俄罗斯方块架枪，打断 A1 推进' },
+  'mirage-t-molly-market-bdefault': { title: 'B 包烧超市门火',    meta: 'B 包默认箱角 · 左右键跳投', desc: '下包后零暴露烧满超市门内通道，阻断 CT 超市回防' },
+  'inferno-t-molly-coffins-halfwall': { title: '半墙烧 B 棺材火', meta: '香蕉道半墙角 · 原地跳投',  desc: '打 B 核心清点火，烧满棺材平台与后角逼出大狙' },
+  'inferno-ct-molly-car-oranges':   { title: '一二箱烧车位火',    meta: 'B 包喷泉长椅 · 原地左键',  desc: '纯左键零暴露烧满香蕉道车位死角，克制 T 抢车位' },
+  'inferno-ct-smoke-bentrance-moto':{ title: '马棚跨图封 B 口烟', meta: 'A 点马棚门柱 · 原地跳投',  desc: 'A 点队友远程跨图帮 B 包续烟，单排保 B 拖延神技' }
 };
 
 const ZONE_AREA_MAP = {
