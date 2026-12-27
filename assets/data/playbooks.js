@@ -13934,7 +13934,9 @@ const NUKE_TACTICS = [
   "nuke-ct-smoke-trophy-ramp",
   "nuke-ct-molly-silo-ctred",
   "nuke-molly-hut-heaven-ct",
-  "nuke-ct-flash-asite-heaven"
+  "nuke-ct-flash-asite-heaven",
+  "nuke-ct-smoke-silo-ctspawn",
+  "nuke-ct-molly-squeaky-heaven"
 ],
 "radar": {
   "routes": [
@@ -14089,7 +14091,8 @@ const NUKE_TACTICS = [
   "nuke-molly-hut-heaven-ct",
   "nuke-he-lurkbreak-heaven-ct",
   "nuke-ct-flash-asite-heaven",
-  "nuke-ct-squeaky-default"
+  "nuke-ct-squeaky-default",
+  "nuke-ct-molly-squeaky-heaven"
 ],
 "radar": {
   "routes": [
@@ -14222,7 +14225,9 @@ const NUKE_TACTICS = [
 },
 "utilities": [
   "nuke-ct-molly-silo-ctred",
-  "nuke-ct-squeaky-heaven"
+  "nuke-ct-squeaky-heaven",
+  "nuke-ct-smoke-silo-ctspawn",
+  "nuke-ct-he-silo-amain"
 ],
 "radar": {
   "routes": [
@@ -14588,7 +14593,8 @@ const NUKE_PLAYSTYLES = [
   "nuke-ct-squeaky-heaven",
   "nuke-molly-hut-heaven-ct",
   "nuke-he-lurkbreak-heaven-ct",
-  "nuke-ct-flash-asite-heaven"
+  "nuke-ct-flash-asite-heaven",
+  "nuke-ct-molly-squeaky-heaven"
 ],
 "sourceNote": "贴合你的核子 CT 步枪常打位「三楼」，四颗核心道具全为纯左键。",
 "sources": [
@@ -14612,7 +14618,9 @@ const NUKE_PLAYSTYLES = [
 "retreat": "吃到大箱火或奖杯室闪瞬间立刻后撤下 B 斜坡，保住满血大狙在 B 双门/暗室打第二条防线。",
 "utilities": [
   "nuke-ct-smoke-trophy-ramp",
-  "nuke-ct-flash-ramp-control"
+  "nuke-ct-flash-ramp-control",
+  "nuke-ct-molly-dark-bramp",
+  "nuke-ct-he-dark-bramp"
 ],
 "sourceNote": "贴合你的核子 CT 狙击常打位「铁板」，烟闪齐备退守 B 斜坡极稳。",
 "sources": [
@@ -14636,7 +14644,9 @@ const NUKE_PLAYSTYLES = [
 "retreat": "一旦车库烟或一线双烟彻底隔绝外场视野，果断切刀退警家/三楼或下秘道后方，换一条干净狙线。",
 "utilities": [
   "nuke-ct-molly-silo-ctred",
-  "nuke-ct-squeaky-default"
+  "nuke-ct-squeaky-default",
+  "nuke-ct-smoke-silo-ctspawn",
+  "nuke-ct-he-silo-amain"
 ],
 "sourceNote": "贴合你的核子 CT 狙击常打位「外场」，绝不跟一线烟盲赌。",
 "sources": [
@@ -14690,7 +14700,9 @@ const NUKE_PLAYSTYLES = [
 },
 "utilities": [
   "nuke-ct-squeaky-heaven",
-  "nuke-ct-flash-ramp-control"
+  "nuke-ct-flash-ramp-control",
+  "nuke-ct-molly-dark-bramp",
+  "nuke-ct-he-dark-bramp"
 ],
 "sourceNote": "贴合你的核子 CT 三楼常打位，善用核子上下层极速转点优势。",
 "sources": [
@@ -18307,7 +18319,9 @@ const OVERPASS_TACTICS = [
   "overpass-monster",
   "overpass-ct-flash-monster-bsite",
   "overpass-he-pipe-ct",
-  "overpass-molly-short-ct"
+  "overpass-molly-short-ct",
+  "overpass-ct-smoke-watertunnel-ctspawn",
+  "overpass-ct-molly-water-bentry"
 ],
 "radar": {
   "routes": [
@@ -18698,7 +18712,8 @@ const OVERPASS_TACTICS = [
   "overpass-ct-flash-monster-bsite",
   "overpass-he-pipe-ct",
   "overpass-ct-flash-pipe-bsite",
-  "overpass-ct-monster-barrels"
+  "overpass-ct-monster-barrels",
+  "overpass-ct-flash-botcon-construction"
 ],
 "radar": {
   "routes": [
@@ -19017,7 +19032,10 @@ const OVERPASS_PLAYSTYLES = [
 "utilities": [
   "overpass-molly-short-ct",
   "overpass-he-pipe-ct",
-  "overpass-ct-flash-pipe-bsite"
+  "overpass-ct-flash-pipe-bsite",
+  "overpass-ct-smoke-watertunnel-ctspawn",
+  "overpass-ct-molly-water-bentry",
+  "overpass-ct-flash-botcon-construction"
 ],
 "sourceNote": "B 短管三件套全纯静态，直接废掉 T 开局水下提速。",
 "sources": [

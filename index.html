@@ -2004,8 +2004,16 @@
       .role-list { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 760px), (max-height: 500px) {
+      .topbar, .detail-header { position: static; }
+    }
+
     @media (max-width: 680px) {
       .topbar-main { height: auto; padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+      .subbar-inner { padding: 7px 14px; gap: 6px; }
+      .subbar-right { margin-left: 0; }
+      .detail-header-inner { padding: 10px 14px; gap: 8px; }
+      .detail-title { font-size: 16px; }
       .mode-tabs {
         order: 3;
         width: 100%;
@@ -2014,6 +2022,8 @@
         padding: 2px;
         overflow-x: auto;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
       }
       .mode-tabs::-webkit-scrollbar { display: none; }
       .mode-sep { display: none; }
@@ -2397,10 +2407,10 @@
       { q: ['天堂', 'heaven'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
       { q: ['红屋', '红房', '小房间', 'red room'], hit: ['红屋', 'red room'] },
       { q: ['拐角', 'elbow'] },
-      { q: ['黑屋', '小黑屋', 'b黑屋', '阴影位', '黑暗通道', '洞穴', '山洞', 'cave', 'jaguar'], hit: ['黑屋', '小黑屋', 'cave', 'jaguar'] },
+      { q: ['黑屋', '小黑屋', 'b黑屋', '阴影位', '黑暗通道', '洞穴', '山洞', 'cave', 'jaguar', 'dark'], hit: ['黑屋', '小黑屋', 'cave', 'jaguar', 'dark'] },
       { q: ['甜甜圈', 'donut'] },
       { q: ['凹槽', 'cubby'] },
-      { q: ['蓝布', '工地', '建设工地', '建筑物', 'construction'], hit: ['蓝布', 'construction'] },
+      { q: ['蓝布', '工地', '建设工地', '建筑物', 'construction'], hit: ['蓝布', '工地', 'construction'] },
       { q: ['大殿', '神庙', '神殿', '寺庙', 'temple'], hit: ['大殿', '神庙', 'temple'] },
       { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
       { q: ['废墟', 'ruins'] },
@@ -2437,7 +2447,7 @@
       { q: ['厕所', '卫生间', '浴室', 'toilets'], hit: ['厕所', 'toilets'] },
       { q: ['银行', 'bank'] },
       { q: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage'] },
-      { q: ['短管', '水管', 'pipe'], hit: ['短管', 'pipe'] },
+      { q: ['短管', '水管', '水下短管', 'pipe', 'water tunnel'], hit: ['短管', 'pipe', 'water tunnel'] },
       { q: ['车库', 'garage'] },
       { q: ['卡车', '货车', '手拉车', '车头', 'truck', 'cart'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
       { q: ['双架位', '双架', 'boost'], hit: ['双架', 'boost'] },
@@ -2468,7 +2478,8 @@
       { q: ['z字', 'z侧', 'z字口'], hit: ['z字', 'z侧', 'connector', '连接'] },
       { q: ['回防', 'retake'] },
       { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
-      { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] }
+      { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] },
+      { q: ['蓝房', 'mini'], hit: ['蓝房', 'a门', 'a main', 'mini'] }
     ];
 
     // Latin words must match from a word start ("con" must not hit "second"); Chinese matches anywhere.
@@ -3210,6 +3221,11 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
+
+      const activeBtn = list.querySelector('.map-item.active');
+      if (activeBtn && list.scrollWidth > list.clientWidth) {
+        list.scrollLeft = Math.max(0, activeBtn.offsetLeft - (list.clientWidth - activeBtn.offsetWidth) / 2);
+      }
     }
 
     function renderCard(u, idx, mapPrefix) {

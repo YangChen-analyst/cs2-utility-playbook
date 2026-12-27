@@ -5515,7 +5515,141 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/nuke__t-molly-rafters-troof.jpg",
     "nadesPage": "https://csnades.gg/nuke/molotovs/rafters-from-t-roof"
-  }
+  },
+      {
+        "id": "nuke-ct-smoke-silo-ctspawn",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "CT警家",
+        "zh": "CT 警家封外场大罐顶防狙烟（原地跳投）",
+        "shortLabel": "警家封大罐烟",
+        "en": "CT Top Silo Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家靠红箱黄线墙角站定，瞄蓝白墙面最左端细横条拐角原地跳投，烟雾直落大罐顶部遮断外场大狙与上顶视野。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.48,
+          "y": 0.64
+        },
+        "nadesImg": "assets/nades/nuke__ct-smoke-silo-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/nuke/smokes/top-silo-from-ct-spawn"
+      },
+      {
+        "id": "nuke-ct-he-silo-amain",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "蓝房A门外",
+        "zh": "CT 蓝房 A 门外纯左键炸大罐雷（原地左键）",
+        "shortLabel": "蓝房炸大罐雷",
+        "en": "CT Silo HE (A Main)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "蓝房外红底白字 ←A 牌右侧墙角站定，瞄水泥墙顶沿与红 A 白墙右交角纯左键直扔，凌空直炸大罐顶架枪 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.505,
+          "y": 0.675
+        },
+        "nadesImg": "assets/nades/nuke__ct-he-silo-amain.jpg",
+        "nadesPage": "https://csnades.gg/nuke/hegrenades/silo-from-a-main"
+      },
+      {
+        "id": "nuke-ct-molly-dark-bramp",
+        "type": "molotov",
+        "subType": "回防火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "B区",
+          "铁板"
+        ],
+        "fromZone": "B坡底",
+        "zh": "CT B 坡底纯左键烧 B 包黑屋 / 红箱火（原地左键）",
+        "shortLabel": "B坡烧黑屋火",
+        "en": "CT B Dark Molotov (B Ramp)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 坡底蓝双开门右侧墙角站定，瞄 B 包左侧护栏前端立柱顶角纯左键直扔，与炸黑屋雷完全同点同瞄，零暴露清掉 B 包红箱与黑屋藏身位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.615,
+          "y": 0.425
+        },
+        "nadesImg": "assets/nades/nuke__ct-molly-dark-bramp.jpg",
+        "nadesPage": "https://csnades.gg/nuke/molotovs/dark-from-b-ramp"
+      },
+      {
+        "id": "nuke-ct-he-dark-bramp",
+        "type": "he",
+        "subType": "回防雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "B区",
+          "铁板"
+        ],
+        "fromZone": "B坡底",
+        "zh": "CT B 坡底纯左键炸 B 包黑屋 / 红箱雷（同点同瞄）",
+        "shortLabel": "B坡炸黑屋雷",
+        "en": "CT B Dark HE (B Ramp)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "与烧黑屋火完全同站位同瞄点！B 坡底蓝双开门右侧墙角瞄护栏立柱顶角纯左键，火雷连扔稳收 B 包红箱与黑屋残血 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.635,
+          "y": 0.45
+        },
+        "nadesImg": "assets/nades/nuke__ct-he-dark-bramp.jpg",
+        "nadesPage": "https://csnades.gg/nuke/hegrenades/dark-from-b-ramp"
+      },
+      {
+        "id": "nuke-ct-molly-squeaky-heaven",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "A区",
+          "三楼",
+          "铁门"
+        ],
+        "fromZone": "三楼天堂",
+        "zh": "CT 三楼天堂纯左键烧铁门口防 Rush 火（原地左键）",
+        "shortLabel": "三楼烧铁门火",
+        "en": "CT Squeaky Molotov (Heaven)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "三楼天堂窗边左侧墙柱角站定，瞄黄吊车上方高窗竖框底角纯左键直扔，烧满铁门口逼退强冲与快下管 T，与黄房火联动锁死 A 点。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.515,
+          "y": 0.495
+        },
+        "nadesImg": "assets/nades/nuke__ct-molly-squeaky-heaven.jpg",
+        "nadesPage": "https://csnades.gg/nuke/molotovs/squeaky-from-heaven"
+      }
 ]
   },
   {
@@ -6782,7 +6916,88 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/overpass__ct-flash-tstairs-divider.jpg",
     "nadesPage": "https://csnades.gg/overpass/flashbangs/t-stairs-from-divider"
-  }
+  },
+      {
+        "id": "overpass-ct-smoke-watertunnel-ctspawn",
+        "type": "smoke",
+        "subType": "常规烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "CT警家",
+        "zh": "CT 警家封水下短管口烟（原地跳投）",
+        "shortLabel": "警家封短管烟",
+        "en": "CT Water Tunnel Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家橙色 A 字墙旁绿垃圾箱角站定，瞄卡车平板木箱底部橙色横梁边原地跳投，开局零风险严密封死水下短管入口。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.66,
+          "y": 0.475
+        },
+        "nadesImg": "assets/nades/overpass__ct-smoke-watertunnel-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/overpass/smokes/water-tunnel-from-ct-spawn"
+      },
+      {
+        "id": "overpass-ct-molly-water-bentry",
+        "type": "molotov",
+        "subType": "防守火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "B工地入口",
+        "zh": "CT 工地入口纯左键烧水下防抢水火（原地左键）",
+        "shortLabel": "工地烧水下火",
+        "en": "CT Water Molotov (B Entry)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "B 工地通道红砖墙入口拐角站定，瞄高楼最左侧窗口右上格位置纯左键直扔，零暴露烧满水下与短管前区域防 T 控水夹 B。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.635,
+          "y": 0.525
+        },
+        "nadesImg": "assets/nades/overpass__ct-molly-water-bentry.jpg",
+        "nadesPage": "https://csnades.gg/overpass/molotovs/water-from-b-entry"
+      },
+      {
+        "id": "overpass-ct-flash-botcon-construction",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": false,
+        "tier": "A",
+        "phase": "midround",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "工地通道",
+        "zh": "CT 工地纯左键反清连接底闪（原地左键）",
+        "shortLabel": "工地反连接闪",
+        "en": "CT Bottom Connector Flash (Construction)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "工地黄色警示牌右侧门柱边站定，瞄铁丝网右侧灰墙边绿树丛处纯左键直扔，在连接底层通道内瞬爆全白架枪与下水 T，掩护队友强反连接。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.56,
+          "y": 0.53
+        },
+        "nadesImg": "assets/nades/overpass__ct-flash-botcon-construction.jpg",
+        "nadesPage": "https://csnades.gg/overpass/flashbangs/bottom-connector-from-construction"
+      }
 ]
   }
 ];
@@ -6806,13 +7021,13 @@ const CORE_SMOKE_IDS = new Set([
   'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid',
   // Nuke (4: T2 + CT2)
   'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-t-smoke-garage-outside',
-  'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default', 'nuke-ct-smoke-trophy-ramp',
+  'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default', 'nuke-ct-smoke-trophy-ramp', 'nuke-ct-smoke-silo-ctspawn',
   // Cache (7: T4 incl. A 2-exec + CT3)
   'cache-a-04-multi-exec-t', 'cache-t-smoke-forklift-squeaky', 'cache-b-heaven-smoke-t', 'cache-b-tree-smoke-t', 'cache-highway-smoke-t',
   'cache-ct-a-main-truck', 'cache-ct-a-main-quad', 'cache-ct-b-halls-connector',
   // Overpass (6: T4 + CT2)
   'overpass-toilets', 'overpass-heaven', 'overpass-t-smoke-bridge-water', 'overpass-bins', 'overpass-bank',
-  'overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels', 'overpass-ct-smoke-tramp-amain'
+  'overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels', 'overpass-ct-smoke-tramp-amain', 'overpass-ct-smoke-watertunnel-ctspawn'
 ]);
 
 const TIER_ORDER = { S: 0, A: 1, B: 2, C: 3, D: 4 };
@@ -7052,7 +7267,17 @@ const CARD_COPY = {
   'anubis-ct-molly-amain-camera':   { title: '摄像头烧 A 大火',   meta: '摄像头石墙角 · 左右键跳投', desc: '零暴露烧满 A 大门口与小船石阶，阻断 A 大提速' },
   'anubis-ct-flash-asite-heaven':   { title: '天堂窗回防 A 包闪', meta: 'A 天堂彩绘柱 · 原地跳投',  desc: '穿窗高爆全白 A 包与爆头位，不白天堂队友' },
   'anubis-ct-smoke-bridge-mid':     { title: '中门木箱封中桥烟',  meta: '中门旁木箱角 · 原地左键',  desc: '纯左键秒封中桥截断抢中，中路步枪与狙击必会' },
-  'anubis-ct-flash-blong-ct':       { title: '警家反清 B 外闪',   meta: '警家走廊墙边 · 原地跳投',  desc: '警家安全过墙高爆全白 B 外废墟与 B 长推进 T' }
+  'anubis-ct-flash-blong-ct':       { title: '警家反清 B 外闪',   meta: '警家走廊墙边 · 原地跳投',  desc: '警家安全过墙高爆全白 B 外废墟与 B 长推进 T' },
+
+  // V6.1 Pure-Static Nuke CT & Overpass CT Expansion (8 spots)
+  'nuke-ct-smoke-silo-ctspawn':     { title: '警家封大罐顶烟',    meta: 'CT 警家黄线角 · 原地跳投', desc: '开局安全站定封死外场大罐顶，克制大狙与上顶 T' },
+  'nuke-ct-he-silo-amain':          { title: '蓝房炸大罐雷',      meta: '蓝房 A 门外角 · 原地左键', desc: '纯左键零难度直炸外场大罐顶，配烧大罐火重创 T' },
+  'nuke-ct-molly-dark-bramp':       { title: 'B 坡烧黑屋火',      meta: 'B 坡底蓝门角 · 原地左键',  desc: '与炸黑屋雷同点同瞄，零暴露清 B 包红箱/黑屋死角' },
+  'nuke-ct-he-dark-bramp':          { title: 'B 坡炸黑屋雷',      meta: 'B 坡底蓝门角 · 原地左键',  desc: '与烧黑屋火完全同点同瞄，火雷连扔收割 B 包残血' },
+  'nuke-ct-molly-squeaky-heaven':   { title: '三楼烧铁门口火',    meta: '三楼天堂墙角 · 原地左键',  desc: '纯左键烧满铁门出口逼退强冲与快下管，稳守 A 点' },
+  'overpass-ct-smoke-watertunnel-ctspawn': { title: '警家封短管口烟', meta: '警家 A 垃圾箱 · 原地跳投', desc: '警家开局零风险跳投封死水下短管入口，防控水夹 B' },
+  'overpass-ct-molly-water-bentry': { title: '工地烧水下火',      meta: 'B 工地入口角 · 原地左键',  desc: '掩体后纯左键烧满水下与短管口，阻断 T 提速抢水' },
+  'overpass-ct-flash-botcon-construction': { title: '工地反清连接闪', meta: '工地黄牌门柱 · 原地左键', desc: '零暴露纯左键瞬爆白满连接底部，掩护强反连接' }
 };
 
 const ZONE_AREA_MAP = {
