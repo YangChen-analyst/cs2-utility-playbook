@@ -2218,8 +2218,8 @@
     let state = loadState();
     let cardSourceOverride = {};
     let expandedExtra = {};
-    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, playId: null, quizId: null, page: 0, pick: 0 };
-    const quizAnswers = {};
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, playId: null, quizId: null, query: '', page: 0, pick: 0 };
+    const quizAnswers = (storedRaw.v6QuizAnswers && typeof storedRaw.v6QuizAnswers === 'object') ? { ...storedRaw.v6QuizAnswers } : {};
 
     function saveState() {
       const next = {
@@ -2231,6 +2231,7 @@
         v5Style: state.styleFilter,
         v5PlayView: state.playView,
         v6BoardSide: board.side,
+        v6QuizAnswers: quizAnswers,
         favs: state.favs
       };
       storedRaw = next;
@@ -2421,43 +2422,43 @@
     // A query is split into map / side / type / area / place words, so「mirage 跳台」「A大 闪」「T 红屋 烟」all work.
     // To teach the search a new name, add it to SEARCH_PLACES. `q` is what you type, `hit` is what it should match (default: same words).
     const SEARCH_MAPS = {
-      ancient: ['远古遗迹', '遗迹', '远古', 'de ancient', 'ancient', 'anc'],
-      dust2: ['炙热沙城2', '炙热沙城ii', '炙热沙城', '沙漠2', '沙漠ii', '沙漠二', '沙城2', '沙城', '沙二', '沙2', 'de dust 2', 'de dust2', 'dust 2', 'dust ii', 'dust', 'd2'],
-      anubis: ['阿努比斯', 'de anubis', 'anubis', 'anu'],
-      mirage: ['荒漠迷城', '荒漠迷彩', '迷城', '米垃圾', 'de mirage', 'mirage', 'mir'],
-      inferno: ['炼狱小镇', '小镇', '炼狱', 'de inferno', 'inferno', 'inf'],
-      nuke: ['核子危机', '核电站', '核子', 'de nuke', 'nuke', 'nuk'],
-      cache: ['死城之谜', '死亡迷城', '死城', '缓存', '叉车图', 'de cache', 'cache', 'cac'],
-      overpass: ['死亡游乐园', '游乐园', 'de overpass', 'overpass', 'ovp']
+      ancient: ['远古遗迹', '遗迹', '远古', 'de ancient', 'ancient', 'anc', 'yuanguyiji', 'yuangu', 'yiji', 'yj'],
+      dust2: ['炙热沙城2', '炙热沙城ii', '炙热沙城', '沙漠2', '沙漠ii', '沙漠二', '沙城2', '沙城', '沙二', '沙2', 'de dust 2', 'de dust2', 'dust 2', 'dust ii', 'dust', 'd2', 'shacheng2', 'shaer', 'sha2', 's2'],
+      anubis: ['阿努比斯', 'de anubis', 'anubis', 'anu', 'anubisi', 'anbs'],
+      mirage: ['荒漠迷城', '荒漠迷彩', '迷城', '米垃圾', 'de mirage', 'mirage', 'mir', 'huangmomicheng', 'micheng', 'mc'],
+      inferno: ['炼狱小镇', '小镇', '炼狱', 'de inferno', 'inferno', 'inf', 'lianyuxiaozhen', 'xiaozhen', 'xz'],
+      nuke: ['核子危机', '核电站', '核子', 'de nuke', 'nuke', 'nuk', 'heziweiji', 'hezi', 'hz'],
+      cache: ['死城之谜', '死亡迷城', '死城', '缓存', '叉车图', 'de cache', 'cache', 'cac', 'sichengzhimi', 'sicheng', 'sc'],
+      overpass: ['死亡游乐园', '游乐园', 'de overpass', 'overpass', 'ovp', 'siwangyouleyuan', 'youleyuan', 'yly']
     };
     const SEARCH_TYPES = [
-      ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'insta']],
-      ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flash', 'fl']],
-      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', 'incendiary', 'molotov', 'molly', 'molo', 'inc']],
-      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', 'frag', 'nade', 'he']],
-      ['any-smoke', ['烟雾弹', '烟弹', '烟', 'smoke', 'smk']]
+      ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'insta', 'kuaiyan', 'ky']],
+      ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flash', 'fl', 'shanguang', 'shan']],
+      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', 'incendiary', 'molotov', 'molly', 'molo', 'inc', 'ranshao', 'huo']],
+      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', 'frag', 'nade', 'he', 'shoulei', 'lei']],
+      ['any-smoke', ['烟雾弹', '烟弹', '烟', 'smoke', 'smk', 'yanwu', 'yan']]
     ];
-    // Covers the site's own names, the game's official Chinese names and common nicknames.
+    // Covers the site's own names, the game's official Chinese names, common nicknames, pinyin, initials and IME typos.
     const SEARCH_PLACES = [
-      { q: ['中路', '中庭', '中厅', '主干道', '控图', '控中', '抢中', 'courtyard', 'mid', 'middle'], hit: ['中路', '控中', '抢中', 'mid'] },
+      { q: ['中路', '中庭', '中厅', '主干道', '控图', '控中', '抢中', 'courtyard', 'mid', 'middle', 'zhonglu', 'zl'], hit: ['中路', '控中', '抢中', 'mid'] },
       { q: ['上中路', '上路中路', '上中区', '中路上方', '中路近点', 'top mid'], hit: ['中路近点', 'top mid'] },
       { q: ['中门外', '下中路', '底中', 'bottom mid'], hit: ['中门外', '下中路', 'bottom mid', '中门', 'xbox'] },
-      { q: ['中门', 'mid doors'] },
-      { q: ['拱门', '拱形门', '丛林', '消防栓', 'jungle', 'arch'], hit: ['拱门', '丛林', 'jungle', '链接', 'a长', 'arch'] },
+      { q: ['中门', 'mid doors', 'zhongmen', 'zm'], hit: ['中门', 'mid doors'] },
+      { q: ['拱门', '拱们', '拱形门', '丛林', '消防栓', 'jungle', 'arch', 'gongmen', 'gm'], hit: ['拱门', '丛林', 'jungle', '链接', 'a长', 'arch'] },
       { q: ['b连接'], hit: ['b小', 'b short', 'catwalk'] },
-      { q: ['a连接', '连接', '连集', '链接', '联络点', '连接器', '连接通道', 'b狗洞', 'b狗', 'connector', 'con'], hit: ['连接', '链接', '小黑屋', '拱门', '天堂', 'connector', 'con'] },
-      { q: ['跳台'], hit: ['跳台', '楼梯', 'stairs', '落差', 'drop', '双架', 'boost'] },
+      { q: ['a连接', '连接', '连集', '链接', '联络点', '连接器', '连接通道', 'b狗洞', 'b狗', 'connector', 'con', 'lianjie', 'lj'], hit: ['连接', '链接', '小黑屋', '拱门', '天堂', 'connector', 'con'] },
+      { q: ['跳台', '跳太', '跳泰', 'tiaotai', 'tt'], hit: ['跳台', '楼梯', 'stairs', '落差', 'drop', '双架', 'boost'] },
       { q: ['楼梯', '阶梯', 'stairs'], hit: ['跳台', '楼梯', 'stairs'] },
       { q: ['落差', '下降点', 'drop'], hit: ['落差', 'drop'] },
       { q: ['票亭', '售票处', '售票亭', 'ticket'], hit: ['票亭'] },
-      { q: ['三明治', 'sandwich'] },
+      { q: ['三明治', '三明志', '三明智', 'sandwich', 'sanmingzhi', 'smz'], hit: ['三明治', 'sandwich'] },
       { q: ['a2楼', 'a二楼'], hit: ['a2楼', 'palace'] },
-      { q: ['b2楼', 'b二楼', 'b2'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
+      { q: ['b2楼', 'b二楼', 'b2', 'berlou', 'erlou'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
       { q: ['宫殿', '皇宫', 'palace'], hit: ['a2楼', 'palace', 'a大', 'a main', 'a天堂'] },
       { q: ['a1', 'a斜坡', 'a斜', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp', 'a大', 'a main'] },
       { q: ['b斜坡', 'b斜', 'b坡', '飞机场', 'b ramp'], hit: ['b坡', 'b ramp', 'b长', 'b小'] },
-      { q: ['斜坡', '坡道', '铁板', 'ramp'], hit: ['斜坡', '铁板', 'ramp'] },
-      { q: ['超市', '市场', '厨房', 'market', 'kitchen'], hit: ['超市', 'market'] },
+      { q: ['斜坡', '坡道', '铁板', '铁版', 'ramp', 'tieban', 'tb'], hit: ['斜坡', '铁板', 'ramp'] },
+      { q: ['超市', '市场', '厨房', 'market', 'kitchen', 'chaoshi'], hit: ['超市', 'market'] },
       { q: ['vip', '中远', '远点', '局长位', '中路窗', '窗口', '窗户', '窗', 'nest', 'window'], hit: ['vip', '窗', 'window'] },
       { q: ['b窗'], hit: ['超市窗', 'market window'] },
       { q: ['a小'], hit: ['a小', '猫道', '叉车', 'short', 'catwalk'] },
@@ -2468,86 +2469,86 @@
       { q: ['巷道', '巷子', '小巷', 'alley'], hit: ['后巷', '小巷', 'b长', 'alley'] },
       { q: ['侧道', '第二中路', 'second mid', 'alt mid'], hit: ['侧道', 'alt mid'] },
       { q: ['默认', '下包点', '下包位', 'default'], hit: ['默认', '下包', 'default'] },
-      { q: ['匪家', '匪口', '土匪家', 't家', 't spawn'], hit: ['匪家', 't出生点', 't spawn'] },
-      { q: ['警家', '警察家', '警察局', '警局', 'ct家', 'ct spawn'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
+      { q: ['匪家', '匪口', '土匪家', 't家', 't spawn', 'feijia', 'fj'], hit: ['匪家', 't出生点', 't spawn'] },
+      { q: ['警家', '警察家', '警察局', '警局', 'ct家', 'ct spawn', 'jingjia', 'jj'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
       { q: ['复活点', '出生点', '重生点'], hit: ['匪家', '警家', 'spawn'] },
       { q: ['房顶', '屋顶', '天台', '屋檐', 't roof', 'roof'], hit: ['房顶', '屋顶', 'roof'] },
-      { q: ['天堂', '观景台', '顶层', 'heaven'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
-      { q: ['红屋', '红房', '小房间', 'house', 'red room'], hit: ['红屋', 'red room'] },
-      { q: ['拐角', 'elbow'] },
-      { q: ['黑屋', '小黑屋', 'b黑屋', '阴影位', '黑暗通道', '黑暗', '藏经阁', '洞穴', '洞口', '山洞', 'cave', 'jaguar', 'dark'], hit: ['黑屋', '小黑屋', 'cave', 'jaguar', 'dark', '棺材', '连接'] },
-      { q: ['甜甜圈', 'donut'] },
+      { q: ['天堂', '天糖', '天唐', '观景台', '顶层', 'heaven', 'tiantang'], hit: ['天堂', '二楼', '三楼', 'heaven'] },
+      { q: ['红屋', '红吴', '红五', '红雾', '红房', '小房间', 'house', 'red room', 'hongwu', 'hw'], hit: ['红屋', 'red room'] },
+      { q: ['拐角', 'elbow', 'guaijiao', 'gj'], hit: ['拐角', 'elbow'] },
+      { q: ['黑屋', '黑吴', '黑五', '小黑屋', 'b黑屋', '阴影位', '黑暗通道', '黑暗', '藏经阁', '洞穴', '洞口', '山洞', 'cave', 'jaguar', 'dark', 'heiwu', 'xiaoheiwu'], hit: ['黑屋', '小黑屋', 'cave', 'jaguar', 'dark', '棺材', '连接'] },
+      { q: ['甜甜圈', '甜甜全', '天甜圈', 'donut', 'tiantianquan', 'ttq'], hit: ['甜甜圈', 'donut'] },
       { q: ['凹槽', 'cubby'] },
       { q: ['蓝布', '工地', '建设工地', '施工现场', '建筑物', 'construction'], hit: ['蓝布', '工地', 'construction'] },
-      { q: ['大殿', '神庙', '神殿', '寺庙', 'temple'], hit: ['大殿', '神庙', 'temple'] },
+      { q: ['大殿', '神庙', '神殿', '寺庙', 'temple', 'shenmiao', 'dadian'], hit: ['大殿', '神庙', 'temple'] },
       { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
       { q: ['废墟', '底线', 'ruins'], hit: ['废墟', '遗迹箱', 'b门', 'ruins'] },
       { q: ['小船', '船', 'boat'], hit: ['船', 'boat'] },
       { q: ['中桥', 'b桥', '天桥下', '天桥', '桥下', '桥', 'bridge'], hit: ['中桥', 'b桥', '桥', 'bridge', 'b二楼', 'heaven', '水下'] },
-      { q: ['水下', '水路', 'b水', '水道', '水渠', '运河', '河流', 'water', 'canal'], hit: ['水下', 'water', 'canal'] },
-      { q: ['下水道', '下水', '地下道', 'underpass'], hit: ['下水', '侧道', 'underpass', '怪物洞', 'monster', '短管', '水下'] },
+      { q: ['水下', '水吓', '水路', 'b水', '水道', '水渠', '运河', '河流', 'water', 'canal', 'shuixia', 'sx'], hit: ['水下', 'water', 'canal'] },
+      { q: ['下水道', '下水到', '下水', '地下道', 'underpass', 'xiashuidao', 'xsd'], hit: ['下水', '侧道', 'underpass', '怪物洞', 'monster', '短管', '水下'] },
       { q: ['主门', '主路', '主道', '主通道', '主屋', '厂房', '大厅', 'main'], hit: ['主门', 'b门', 'a1', 'a大', '大殿', '铁门', '正门', '大厅', 'main'] },
       { q: ['大门', '双门', 'door', 'doors'], hit: ['大门', '双门', 'b门', 'door'] },
       { q: ['大门外', 'outside long'], hit: ['a门外', 'outside long'] },
       { q: ['lower tunnels', 'lower tunnel'], hit: ['下层', 'lower'] },
       { q: ['b通', '深b洞', 'b洞', 'b1', '隧道', '地道', 'upper tunnels', 'upper tunnel', 'b tuns', 'tuns', 'tunnel', 'tunnels'], hit: ['b洞', 'b1', 'b厅', 'b主门', 'b外', 'b main', '怪物洞', '短管', 'tunnel'] },
-      { q: ['暗道', '自杀道', 'suicide'], hit: ['暗道', 'suicide', '小黑屋', '黑屋', 'dark'] },
+      { q: ['暗道', '暗到', '自杀道', 'suicide', 'andao', 'ad'], hit: ['暗道', 'suicide', '小黑屋', '黑屋', 'dark'] },
       { q: ['xbox'] },
       { q: ['狗洞'], hit: ['狗洞', 'xbox', 'vent'] },
-      { q: ['外场', '室外', '院子', 'yard', 'outside'], hit: ['外场', 'outside'] },
+      { q: ['外场', '外厂', '室外', '院子', 'yard', 'outside', 'waichang', 'wc'], hit: ['外场', 'outside'] },
       { q: ['a外', 'a厅外'], hit: ['a外', 'outside a'] },
       { q: ['b外', 'b厅外'], hit: ['b外', 'b洞外', 'outside b'] },
-      { q: ['铁门', 'squeaky'] },
+      { q: ['铁门', 'squeaky', 'tiemen', 'tm'], hit: ['铁门', 'squeaky'] },
       { q: ['红箱', '红区', '集装箱', '红色集装箱', 't red'], hit: ['红箱', 't red'] },
-      { q: ['黄房', '黄屋', '小屋', '铁皮屋', 'hut'], hit: ['黄房', 'hut', '铁门', 'squeaky'] },
-      { q: ['秘道', 'k1通道', 'k1', '秘密通道', '秘密地点', '秘密', 'secret'], hit: ['秘道', 'secret'] },
+      { q: ['黄房', '黄屋', '小屋', '铁皮屋', 'hut', 'huangfang', 'hf'], hit: ['黄房', 'hut', '铁门', 'squeaky'] },
+      { q: ['秘道', 'k1通道', 'k1', '秘密通道', '秘密地点', '秘密', 'secret', 'midao', 'md'], hit: ['秘道', 'secret'] },
       { q: ['奖杯室', '陈列室', '纪念品陈列室', '控制室', '玻璃房', 'trophy', 'control'], hit: ['奖杯室', '铁板', '黑屋', '控制室', '控图', '控', '抢', 'trophy', 'dark', 'control'] },
       { q: ['管道', '管房', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', '剧毒', '双架', 'vent', '短管', 'pipe'] },
-      { q: ['香蕉道', '香蕉', 'banana'], hit: ['香蕉', 'banana'] },
-      { q: ['棺材', '木桶', 'coffins'], hit: ['棺材', 'coffins'] },
-      { q: ['马棚', '马厩', '书房', '图书馆', 'moto', 'library'], hit: ['马棚', '书房', '图书馆', 'moto', 'library'] },
-      { q: ['半墙', '石板', '围墙', 'half wall'], hit: ['半墙', 'half wall'] },
+      { q: ['香蕉道', '香蕉到', '香蕉倒', '香蕉', 'banana', 'xiangjiaodao', 'xiangjiao', 'xjd'], hit: ['香蕉', 'banana'] },
+      { q: ['棺材', '棺才', '棺菜', '木桶', 'coffins', 'guancai', 'gc'], hit: ['棺材', 'coffins'] },
+      { q: ['马棚', '马厩', '书房', '图书馆', 'moto', 'library', 'shufang', 'tushuguan'], hit: ['马棚', '书房', '图书馆', 'moto', 'library'] },
+      { q: ['半墙', '石板', '围墙', 'half wall', 'banqiang', 'bq'], hit: ['半墙', 'half wall'] },
       { q: ['三箱', '新箱', '新盒子', 'new box', 'triple'], hit: ['三箱', 'new box', 'triple'] },
       { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一箱', '一二箱', 'orange'] },
       { q: ['大箱', '大盒子', 'big box'], hit: ['大箱', 'big box'] },
       { q: ['车位', '蓝车', '黄车', '汽车', 'car'], hit: ['车位', '蓝车', 'car'] },
       { q: ['白车', 'van'], hit: ['白车', '后巷', 'b二楼', '卡车', 'truck', 'van'] },
-      { q: ['油桶', '桶子', 'barrels'], hit: ['油桶', 'barrels'] },
-      { q: ['怪物洞', '怪物房', '怪兽房', '怪物', 'monster'], hit: ['怪物洞', 'monster'] },
-      { q: ['厕所', '卫生间', '浴室', 'publics', 'toilets'], hit: ['厕所', 'toilets'] },
-      { q: ['银行', 'bank'] },
-      { q: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage'] },
-      { q: ['短管', '水管', '水下短管', '阴沟', 'pipe', 'water tunnel'], hit: ['短管', '水下', 'pipe', 'water tunnel'] },
-      { q: ['车库', 'garage'] },
-      { q: ['卡车', '货车', '手拉车', '车头', '绿车', 'truck', 'cart'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
+      { q: ['油桶', '桶子', 'barrels', 'youtong', 'yt'], hit: ['油桶', 'barrels'] },
+      { q: ['怪物洞', '怪物房', '怪兽房', '怪兽洞', '怪兽东', '怪物东', '怪物', 'monster', 'guaiwudong', 'gwd'], hit: ['怪物洞', 'monster'] },
+      { q: ['厕所', '卫生间', '浴室', 'publics', 'toilets', 'cesuo'], hit: ['厕所', 'toilets'] },
+      { q: ['银行', 'bank', 'yinhang', 'yh'], hit: ['银行', 'bank'] },
+      { q: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage', 'lajixiang', 'ljx'], hit: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage'] },
+      { q: ['短管', '水管', '水下短管', '阴沟', 'pipe', 'water tunnel', 'duanguan', 'dg'], hit: ['短管', '水下', 'pipe', 'water tunnel'] },
+      { q: ['车库', '车苦', 'garage', 'cheku', 'ck'], hit: ['车库', 'garage'] },
+      { q: ['卡车', '卡撤', '货车', '手拉车', '车头', '绿车', 'truck', 'cart', 'kache'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
       { q: ['双架位', '双架', 'boost'], hit: ['双架', 'boost'] },
-      { q: ['树位', '树屋', '树房', '树', 'tree'], hit: ['树', 'tree'] },
+      { q: ['树位', '树屋', '树房', '树', 'tree', 'shuwei'], hit: ['树', 'tree'] },
       { q: ['爆头位', '爆头', 'headshot', 'hs'], hit: ['爆头', 'headshot'] },
-      { q: ['太阳房', '阳光房', 'sunroom', 'sun room'], hit: ['太阳房', 'sun room'] },
+      { q: ['太阳房', '太阳防', '阳光房', 'sunroom', 'sun room', 'taiyangfang', 'tyf'], hit: ['太阳房', 'sun room'] },
       { q: ['剧毒', '毒气室', 'b下层', 'b后路', '棋盘', 'toxic', 'checkers'], hit: ['剧毒', 'checkers', 'toxic'] },
       { q: ['a门', 'a大门', 'long doors'], hit: ['a大门', 'a门', 'long doors'] },
       { q: ['a平台', 'a包点', 'quad', 'a site'], hit: ['quad', 'a包', 'a默认', 'a点', 'a site'] },
       { q: ['b平台', '后平台', 'back plat', 'b plat'], hit: ['b平台', '后平台', 'back plat', 'b plat', 'b包'] },
       { q: ['a厅', 'a通', 'a大', 'a main'], hit: ['a厅', 'a大', 'a main', 'a long'] },
       { q: ['b厅', 'b main'], hit: ['b厅', 'b main'] },
-      { q: ['鹅位', '大鹅', '鹅', 'goose'], hit: ['鹅', 'goose'] },
+      { q: ['鹅位', '大鹅', '鹅', 'goose', 'ewei', 'dae'], hit: ['鹅', 'goose'] },
       { q: ['死点', '死角'], hit: ['死角', '死点', '后平台', '鹅位', '木板', 'back plat', 'goose'] },
       { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', '鹅位', 'sniper'] },
-      { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec'], hit: ['一点多爆', '爆弹', 'exec'] },
+      { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec', 'baodan', 'bd'], hit: ['一点多爆', '爆弹', 'exec'] },
       { q: ['俄罗斯方块', '方块', 'tetris'], hit: ['俄罗斯方块', 'tetris'] },
       { q: ['后点', '包后', 'backsite'], hit: ['后点', 'backsite'] },
-      { q: ['silo', '大罐', '铁管', '黄线'], hit: ['silo', '大罐', '黄线'] },
+      { q: ['silo', '大罐', '铁管', '黄线', 'daguan'], hit: ['silo', '大罐', '黄线'] },
       { q: ['高台', '平台', 'plateau', 'plat'], hit: ['平台', '高台', 'plat'] },
-      { q: ['白箱', 'white box', 'highway'], hit: ['白箱', 'highway'] },
-      { q: ['a大坑', 'a坑', '大坑', '小坑', '墓地', '毒坑', 'mini pit', 'pit', 'graveyard'], hit: ['大坑', '小坑', '毒坑', 'a大', 'pit'] },
+      { q: ['白箱', 'white box', 'highway', 'baixiang', 'bx'], hit: ['白箱', 'highway'] },
+      { q: ['a大坑', 'a坑', '大坑', '小坑', '墓地', '毒坑', 'mini pit', 'pit', 'graveyard', 'dakeng', 'dk'], hit: ['大坑', '小坑', '毒坑', 'a大', 'pit'] },
       { q: ['阳台下', '阳台', 'under balcony', 'under balc', 'balcony'], hit: ['阳台', 'balcony'] },
-      { q: ['沙袋', 'sandbags', 'sand bags'], hit: ['沙袋', 'sandbags'] },
+      { q: ['沙袋', 'sandbags', 'sand bags', 'shadai', 'sd'], hit: ['沙袋', 'sandbags'] },
       { q: ['锅炉房', 'boiler'], hit: ['锅炉房', 'boiler'] },
       { q: ['横梁', '二楼横梁', '钢架', '蜂巢', 'rafters'], hit: ['横梁', '三楼', 'rafters', 'heaven'] },
-      { q: ['叉车', 'forklift', 'fork'], hit: ['叉车', 'forklift'] },
+      { q: ['叉车', '叉撤', '叉扯', 'forklift', 'fork', 'chache'], hit: ['叉车', 'forklift'] },
       { q: ['喷泉', '喷泉坡', '法泉', '游乐场', '公园', '滑梯', '阶梯', 'fountain', 'playground', 'park', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
       { q: ['z字', 'z侧', 'z字口'], hit: ['z字', 'z侧', 'connector', '连接'] },
-      { q: ['回防', 'retake'] },
+      { q: ['回防', 'retake', 'huifang'], hit: ['回防', 'retake'] },
       { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
       { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] },
       { q: ['蓝房', 'a正门', '正门', 'mini'], hit: ['蓝房', '正门', 'a门', 'a main', 'mini'] },
@@ -2557,14 +2558,14 @@
       { q: ['防rush', '防快提', '防提速', '防推', '防快打', '拖延', 'anti rush', 'antirush', 'delay'], hit: ['rush', '防推', '拖延', '阻断', '阻挡', '防快', '逼退', 'delay'] },
       { q: ['防下包', '断包', '下包', 'plant'], hit: ['默认', '下包', 'default'] },
       { q: ['守包', '残局', 'postplant', 'post plant', 'afterplant'], hit: ['守包', '默认', '下包', '后点', '回防', 'default'] },
-      { q: ['单摸', '静音', '绕后', 'lurk'], hit: ['单摸', '绕后', '静音', '渗', 'lurk'] },
-      { q: ['反清', '反闪', '反抢', '瞬爆', 'pop flash', 'popflash'], hit: ['反清', '反闪', '反抢', '瞬爆', '高爆', 'pop'] },
+      { q: ['单摸', '静音', '绕后', 'lurk', 'danmo'], hit: ['单摸', '绕后', '静音', '渗', 'lurk'] },
+      { q: ['反清', '反闪', '反抢', '瞬爆', 'pop flash', 'popflash', 'fanqing'], hit: ['反清', '反闪', '反抢', '瞬爆', '高爆', 'pop'] },
       { q: ['过点', 'cross'], hit: ['过点', 'cross'] },
       { q: ['破门', '炸门'], hit: ['连接门', '木门', '铁门', '破门', 'door'] },
-      { q: ['假打', '佯攻', 'fake'], hit: ['假打', '佯攻', '假b', '假a', '假中', '假下', 'fake'] },
+      { q: ['假打', '佯攻', 'fake', 'jiada'], hit: ['假打', '佯攻', '假b', '假a', '假中', '假下', 'fake'] },
       { q: ['夹击', 'split'], hit: ['夹', '双线', 'split'] },
       { q: ['提速', '快提', '快打', '快攻', 'rush', 'fast'], hit: ['提速', '快提', '快打', '快压', '快攻', '强冲', '速破', '平推', 'rush', 'fast'] },
-      { q: ['前压', '前顶', '激进', 'aggro', 'push'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
+      { q: ['前压', '前顶', '激进', 'aggro', 'push', 'qianya'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
       { q: ['防守', '主守', '架点', 'hold', 'anchor', 'defend'], hit: ['守', '防', '架', '拖延', 'hold', 'anchor'] },
       { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] }
     ];
@@ -3887,6 +3888,7 @@
       ws.querySelectorAll('[data-quiz]').forEach(btn => {
         btn.addEventListener('click', () => {
           quizAnswers[btn.dataset.quiz] = btn.dataset.opt;
+          saveState();
           renderPlaystylesWorkspace();
         });
       });
@@ -3894,6 +3896,7 @@
       ws.querySelectorAll('[data-quiz-reset]').forEach(btn => {
         btn.addEventListener('click', () => {
           delete quizAnswers[btn.dataset.quizReset];
+          saveState();
           renderPlaystylesWorkspace();
         });
       });
@@ -4459,6 +4462,8 @@
         h += `&play=${encodeURIComponent(board.playId)}`;
       } else if (board.quizId) {
         h += `&quiz=${encodeURIComponent(board.quizId)}`;
+      } else if (board.query) {
+        h += `&q=${encodeURIComponent(board.query)}`;
       } else {
         if (board.view === 'fixed' && board.area !== 'all') h += `&area=${board.area}`;
         if (board.view === 'fixed' && board.favOnly) h += '&fav=1';
@@ -4482,6 +4487,13 @@
         activeScope = { kind: 'play', item: playHit.play };
       } else if (quizHit && quizHit.pb.slug === map.slug && quizHit.quiz.side === board.side) {
         activeScope = { kind: 'quiz', item: quizHit.quiz };
+      } else if (board.query) {
+        const prevQ = state.query;
+        state.query = board.query;
+        const hits = filterItemsForMap(map);
+        state.query = prevQ;
+        const ids = hits.map(u => u.id);
+        if (ids.length) activeScope = { kind: 'search', item: { title: board.query, utilities: ids } };
       }
       if (activeScope) {
         const order = new Map((activeScope.item.utilities || []).map((id, i) => [id, i]));
@@ -4521,7 +4533,8 @@
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
       const viewBtn = v => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${items[v].length ? '' : 'disabled'}>${BOARD_VIEWS[v]} ${items[v].length}</button>`;
-      const scopeMeta = { tactic: ['战术', '🧭 本战术', '回战术'], play: ['打法', '🎯 本打法', '回打法'], quiz: ['思考题', '🧠 本题配套', '回思考题'] };
+      const qShort = activeScope?.kind === 'search' ? (activeScope.item.title.length > 8 ? activeScope.item.title.slice(0, 8) + '…' : activeScope.item.title) : '';
+      const scopeMeta = { tactic: ['战术', '🧭 本战术', '回战术'], play: ['打法', '🎯 本打法', '回打法'], quiz: ['思考题', '🧠 本题配套', '回思考题'], search: ['搜索', `🔍 ${esc(qShort)}`, '回搜索'] };
       const scopeBtn = activeScope
         ? `<button class="board-btn on-tac" data-btactic title="当前仅看${scopeMeta[activeScope.kind][0]}「${esc(activeScope.item.title)}」配套道具，点击显示本图全部">${scopeMeta[activeScope.kind][1]} ×</button>`
         : '';
@@ -4584,7 +4597,7 @@
       root.querySelector('[data-barea]')?.addEventListener('click', cycleBoardArea);
       root.querySelector('[data-bfavonly]')?.addEventListener('click', toggleBoardFav);
       root.querySelector('[data-btactic]')?.addEventListener('click', () => {
-        board.tacticId = null; board.playId = null; board.quizId = null; board.page = 0; board.pick = 0;
+        board.tacticId = null; board.playId = null; board.quizId = null; board.query = ''; board.page = 0; board.pick = 0;
         replaceHash(boardHash()); renderBoard();
       });
       root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); replaceHash(boardHash()); renderBoard(); }));
@@ -4658,8 +4671,16 @@
     }
 
     function updateBoard({ map, side, view }) {
-      if (map) { state.activeMap = map; board.tacticId = null; board.playId = null; board.quizId = null; }
-      if (side) { board.side = side; board.tacticId = null; board.playId = null; board.quizId = null; }
+      if (map) { state.activeMap = map; board.tacticId = null; board.playId = null; board.quizId = null; board.query = ''; }
+      if (side) {
+        board.side = side; board.tacticId = null; board.playId = null; board.quizId = null;
+        if (board.query) {
+          const prevQ = state.query; state.query = board.query;
+          const keep = filterItemsForMap(getCurrentMap()).some(u => u.side === side);
+          state.query = prevQ;
+          if (!keep) board.query = '';
+        }
+      }
       if (view) board.view = view;
       board.area = 'all';
       board.favOnly = false;
@@ -4693,7 +4714,12 @@
     function exitBoard() {
       if (board.tacticId) window.location.hash = `#tactic=${encodeURIComponent(board.tacticId)}`;
       else if (board.playId || board.quizId) window.location.hash = `#map=${state.activeMap}&tab=play&side=${state.side === 'all' ? 'all' : board.side}`;
-      else window.location.hash = listHash();
+      else if (board.query) {
+        state.query = board.query;
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.value = board.query;
+        window.location.hash = listHash();
+      } else window.location.hash = listHash();
     }
 
     function handleBoardKey(e) {
@@ -4753,10 +4779,11 @@
         const qid = (!tacticId && !playId) ? bp.get('quiz') : null;
         const qHit = qid ? findQuizEntry(qid) : null;
         const quizId = (qHit && qHit.pb.slug === b[1] && qHit.quiz.side === b[2]) ? qHit.quiz.id : null;
-        const scoped = Boolean(tacticId || playId || quizId);
+        const bq = (!tacticId && !playId && !quizId) ? (bp.get('q') || '').trim() : '';
+        const scoped = Boolean(tacticId || playId || quizId || bq);
         const page = Math.max(0, (parseInt(bp.get('p'), 10) || 1) - 1);
         const pick = Math.max(0, (parseInt(bp.get('pick'), 10) || 1) - 1);
-        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId, quizId, page, pick };
+        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId, quizId, query: bq, page, pick };
       }
       const p = new URLSearchParams(h);
       return {
@@ -4771,13 +4798,30 @@
       renderSubbar();
       renderSidebar();
       renderWorkspace();
-      const bSide = state.side === 'all' ? board.side : state.side;
       const curMap = getCurrentMap();
-      const wantInsta = state.tab === 'insta' && curMap.utilities.some(u => u.side === bSide && u.type === 'insta-smoke');
-      let bHref = `#board=${state.activeMap}-${bSide}${wantInsta ? '-insta' : ''}`;
-      if (!wantInsta) {
-        if ((state.tab === 'smoke' || state.tab === 'other') && state.area !== 'all') bHref += `&area=${state.area}`;
-        if (state.favOnly) bHref += '&fav=1';
+      const qRaw = state.query.trim();
+      let bHref = '';
+      if (qRaw && ['insta', 'smoke', 'other'].includes(state.tab)) {
+        let qMap = curMap, qHits = filterItemsForMap(curMap);
+        if (!qHits.length) {
+          for (const mp of MAPS) {
+            const h = filterItemsForMap(mp);
+            if (h.length) { qMap = mp; qHits = h; break; }
+          }
+        }
+        if (qHits.length) {
+          const qSide = state.side !== 'all' && qHits.some(u => u.side === state.side) ? state.side : qHits[0].side;
+          bHref = `#board=${qMap.slug}-${qSide}&q=${encodeURIComponent(qRaw)}`;
+        }
+      }
+      if (!bHref) {
+        const bSide = state.side === 'all' ? board.side : state.side;
+        const wantInsta = state.tab === 'insta' && curMap.utilities.some(u => u.side === bSide && u.type === 'insta-smoke');
+        bHref = `#board=${state.activeMap}-${bSide}${wantInsta ? '-insta' : ''}`;
+        if (!wantInsta) {
+          if ((state.tab === 'smoke' || state.tab === 'other') && state.area !== 'all') bHref += `&area=${state.area}`;
+          if (state.favOnly) bHref += '&fav=1';
+        }
       }
       document.getElementById('boardLink').href = bHref;
       replaceHash(listHash());
@@ -4806,7 +4850,7 @@
       if (req.map) state.activeMap = req.map;
       document.body.classList.toggle('board-mode', Boolean(req.board));
       if (req.board) {
-        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, quizId: req.quizId || null, page: req.page || 0, pick: req.pick || 0 });
+        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, quizId: req.quizId || null, query: req.query || '', page: req.page || 0, pick: req.pick || 0 });
         saveState();
         renderBoard();
         return;

@@ -3419,6 +3419,32 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/anubis__t-molly-asite-water.jpg",
         "nadesPage": "https://csnades.gg/anubis/molotovs/a-site-from-water"
+      },
+      {
+        "id": "anubis-ct-smoke-bmain-ctspawn",
+        "type": "smoke",
+        "subType": "防守烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "CT警家石墙角",
+        "zh": "CT 警家固定点封 B 主门烟（原地跳投）",
+        "shortLabel": "警家封B主门烟",
+        "en": "CT B Main Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家靠海石墙内拐角站定，瞄石墙顶部砖块右上角缝隙交汇处原地跳投，开局或轮换零暴露远程封死 B 主门入口，防快提打 B。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.305,
+          "y": 0.575
+        },
+        "nadesImg": "assets/nades/anubis__ct-smoke-bmain-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/b-main-from-ct-spawn"
       }
 ]
   },
@@ -5281,6 +5307,34 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/inferno__t-smoke-library-altmid.jpg",
         "nadesPage": "https://csnades.gg/inferno/smokes/library-from-alt-mid"
+      },
+      {
+        "id": "inferno-t-smoke-pit-altmid",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "侧道",
+          "A大",
+          "A区"
+        ],
+        "fromZone": "侧道扫帚花盆角",
+        "zh": "T 侧道墙角封 A 大坑烟（原地跳投）",
+        "shortLabel": "侧道封A大坑烟",
+        "en": "T A Pit Smoke (Alt Mid)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "侧道入口右侧花盆与扫帚墙角站定，瞄墙面 CASA 字样右侧 A 字母右上方原地跳投，精准落于 A 大坑口切断小镇最难清的大坑守位视野。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.805,
+          "y": 0.78
+        },
+        "nadesImg": "assets/nades/inferno__t-smoke-pit-altmid.jpg",
+        "nadesPage": "https://csnades.gg/inferno/smokes/pit-from-alt-mid"
       }
 ]
   },
@@ -6130,6 +6184,60 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__t-smoke-heaven-silo.jpg",
         "nadesPage": "https://csnades.gg/nuke/smokes/heaven-from-silo"
+      },
+      {
+        "id": "nuke-ct-molly-asite-heaven",
+        "type": "molotov",
+        "subType": "防下包火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "mid",
+        "zones": [
+          "A区",
+          "三楼"
+        ],
+        "fromZone": "三楼灭火器角",
+        "zh": "CT 三楼天堂纯左键烧 A 默认下包火（原地左键）",
+        "shortLabel": "三楼烧A默认火",
+        "en": "CT A Site Default Plant Deny Molotov (Heaven)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "三楼天堂右侧灭火器旁墙角站定，瞄黄柱左边缘与内窗墙角水平齐平处纯左键直扔，零暴露烧满双大罐间 A 包默认下包位，贴合三楼步枪常打位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.568,
+          "y": 0.555
+        },
+        "nadesImg": "assets/nades/nuke__ct-molly-asite-heaven.jpg",
+        "nadesPage": "https://csnades.gg/nuke/molotovs/a-site-from-heaven"
+      },
+      {
+        "id": "nuke-ct-flash-asite-ctspawn",
+        "type": "flash",
+        "subType": "回防闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "A区",
+          "三楼"
+        ],
+        "fromZone": "CT警家警示牌",
+        "zh": "CT 警家纯左键穿三楼门回防 A 包闪（原地左键）",
+        "shortLabel": "警家回防A包闪",
+        "en": "CT A Site Retake Flash (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "警家外墙黄色警示牌左侧边缘站定，瞄三楼黄门正上方壁灯中心纯左键直扔（三楼门打开时生效），穿三楼窗口凌空全白 A 包点与铁门方向，强力辅助回防。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.615,
+          "y": 0.545
+        },
+        "nadesImg": "assets/nades/nuke__ct-flash-asite-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/nuke/flashbangs/a-site-from-ct-spawn"
       }
 ]
   },
@@ -7769,6 +7877,60 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__ct-he-water.jpg",
         "nadesPage": "https://tactician.it/nades/overpass/water-he-fe09988f"
+      },
+      {
+        "id": "overpass-t-smoke-truck-divider",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区",
+          "厕所"
+        ],
+        "fromZone": "厕所分岔长椅角",
+        "zh": "T 厕所分岔长椅纯左键封 A 车头烟（原地左键）",
+        "shortLabel": "厕所封A车头烟",
+        "en": "T A Truck Smoke (Divider Bench)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "厕所分岔口长椅旁墙角站定，瞄蓝色 WC 卫生间标志上方小灯下缘纯左键直扔，免跳投零失误封满 A 包卡车车头，切断垃圾箱与银行协防。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.555,
+          "y": 0.255
+        },
+        "nadesImg": "assets/nades/overpass__t-smoke-truck-divider.jpg",
+        "nadesPage": "https://csnades.gg/overpass/smokes/truck-from-divider-bench"
+      },
+      {
+        "id": "overpass-t-flash-water-alley",
+        "type": "flash",
+        "subType": "抢水闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "暗巷黄警示牌",
+        "zh": "T 暗巷纯左键高爆抢水下闪（原地左键）",
+        "shortLabel": "暗巷抢水下闪",
+        "en": "T Water Control Pop-Flash (Alley)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "暗巷砖墙黄色警示牌右侧感叹号正中站定，瞄两座红绿灯柱之间水平横杆正中纯左键直扔，越墙凌空高爆全白水下与短管口架枪 CT，安全掩护队友抢水。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.625,
+          "y": 0.555
+        },
+        "nadesImg": "assets/nades/overpass__t-flash-water-alley.jpg",
+        "nadesPage": "https://csnades.gg/overpass/flashbangs/water-from-alley"
       }
 ]
   }
@@ -7781,15 +7943,15 @@ const CORE_SMOKE_IDS = new Set([
   // Dust II (6: T5 incl. B 2-exec + CT1)
   'dust2-b-outside-2exec-t', 'dust2-mid-doors-suicide-t', 'dust2-xbox-smokes-t', 'dust2-ct-mid-smokes-t',
   'dust2-a-short-boost-cross-t', 'dust2-ct-long-doors-elevator', 'dust2-ct-smoke-tunnels-bplat', 'dust2-ct-smoke-botmid-ctmid',
-  // Anubis (7: T5 incl. 3 multi-execs + CT2)
+  // Anubis (10: T5 incl. 3 multi-execs + CT5)
   'anubis-b-tspawn-3exec-t', 'anubis-b-ruins-4exec-t', 'anubis-a-water-2exec-t',
   'anubis-con-smokes-t', 'anubis-window-smokes-t',
-  'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct', 'anubis-ct-smoke-amain-asite', 'anubis-ct-smoke-bridge-mid',
+  'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct', 'anubis-ct-smoke-bmain-ctspawn', 'anubis-ct-smoke-amain-asite', 'anubis-ct-smoke-bridge-mid',
   // Mirage (6: T4 incl. A 3-exec & B 3-exec + CT2)
   'mirage-a-ramp-3exec-t', 'mirage-b-backalley-3exec-t', 'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t',
   'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke', 'mirage-ct-smoke-bapts', 'mirage-ct-smoke-catwalk-bshort',
-  // Inferno (6: T4 + CT2)
-  'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t',
+  // Inferno (9: T5 + CT4)
+  'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t', 'inferno-t-smoke-pit-altmid',
   'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid', 'inferno-ct-smoke-bentrance-moto',
   // Nuke (9: T5 + CT4)
   'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-t-smoke-garage-outside', 'nuke-t-smoke-amain-troof', 'nuke-t-smoke-heaven-silo',
@@ -7797,8 +7959,8 @@ const CORE_SMOKE_IDS = new Set([
   // Cache (7: T4 incl. A 2-exec + CT3)
   'cache-a-04-multi-exec-t', 'cache-t-smoke-forklift-squeaky', 'cache-b-heaven-smoke-t', 'cache-b-tree-smoke-t', 'cache-highway-smoke-t',
   'cache-ct-a-main-truck', 'cache-ct-a-main-quad', 'cache-ct-b-halls-connector', 'cache-ct-smoke-garage-highway',
-  // Overpass (6: T4 + CT2)
-  'overpass-toilets', 'overpass-heaven', 'overpass-t-smoke-bridge-water', 'overpass-bins', 'overpass-bank',
+  // Overpass (10: T6 + CT4)
+  'overpass-toilets', 'overpass-heaven', 'overpass-t-smoke-bridge-water', 'overpass-bins', 'overpass-bank', 'overpass-t-smoke-truck-divider',
   'overpass-ct-monster-ctspawn', 'overpass-ct-monster-barrels', 'overpass-ct-smoke-tramp-amain', 'overpass-ct-smoke-watertunnel-ctspawn'
 ]);
 
@@ -8090,7 +8252,15 @@ const CARD_COPY = {
   'nuke-t-smoke-heaven-silo':       { title: '大罐封三楼天堂烟',  meta: '外场大罐支架 · 原地左键',  desc: '先破天窗纯左键免跳投封三楼天堂，配合外场夹 A' },
   'mirage-ct-flash-midwin-jungle':  { title: '拱门辅助 VIP 中路闪', meta: 'Jungle 木架角 · 原地左键', desc: '纯左键弹出 VIP 窗全白中路与猫道，不白 VIP 狙击' },
   'mirage-ct-flash-tetris-underbalc': { title: '阳台下反清 A1 闪', meta: '阳台下木梯角 · 原地跳投', desc: 'A 主守无暴露凌空高爆全白 A1 与俄罗斯方块出点' },
-  'cache-t-molly-backsite-sunroom': { title: '太阳房烧 B 后点火', meta: '太阳房窗角 · 原地左键',    desc: '纯左键清逼 B 包后点老六位，配树位烟与二楼烟进 B' }
+  'cache-t-molly-backsite-sunroom': { title: '太阳房烧 B 后点火', meta: '太阳房窗角 · 原地左键',    desc: '纯左键清逼 B 包后点老六位，配树位烟与二楼烟进 B' },
+
+  // V6.8 Pure-Static Nuke CT / Overpass T / Inferno T / Anubis CT Expansion (6 spots)
+  'nuke-ct-molly-asite-heaven':     { title: '三楼烧 A 默认火',   meta: '三楼灭火器角 · 原地左键',  desc: '三楼零暴露纯左键烧满双大罐间默认下包位，稳断下包' },
+  'nuke-ct-flash-asite-ctspawn':    { title: '警家回防 A 包闪',   meta: '警家警示牌 · 原地左键',    desc: '三楼门打开时纯左键穿窗高爆全白 A 包点，强力辅助回防' },
+  'overpass-t-smoke-truck-divider': { title: '厕所封 A 车头烟',   meta: '分岔长椅角 · 原地左键',    desc: '免跳投纯左键封满 A 包卡车车头，切断银行与垃圾箱协防' },
+  'overpass-t-flash-water-alley':   { title: '暗巷高爆抢水闪',    meta: '暗巷黄警示牌 · 原地左键',  desc: '纯左键越墙高爆全白水下与短管架枪 CT，掩护安全抢水' },
+  'inferno-t-smoke-pit-altmid':     { title: '侧道封 A 大坑烟',   meta: '侧道扫帚花盆角 · 原地跳投', desc: '封死小镇最难清的 A 大坑守位，配二楼阳台闪轻松破 A' },
+  'anubis-ct-smoke-bmain-ctspawn':  { title: '警家封 B 主门烟',   meta: 'CT 警家石墙角 · 原地跳投', desc: '警家零暴露开局或轮换远程封严 B 主门入口，防快提打 B' }
 };
 
 const ZONE_AREA_MAP = {

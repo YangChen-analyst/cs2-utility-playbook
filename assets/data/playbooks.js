@@ -7410,6 +7410,7 @@ const ANUBIS_TACTICS = [
   "anubis-ct-molly-con-pillar",
   "anubis-ct-he-con-pillar",
   "anubis-b-main-ctcave-ct",
+  "anubis-ct-smoke-bmain-ctspawn",
   "anubis-ct-molly-bdefault-sniper",
   "anubis-ct-flash-blong-ct"
 ],
@@ -8027,6 +8028,7 @@ const ANUBIS_PLAYSTYLES = [
   "anubis-ct-molly-con-pillar",
   "anubis-ct-he-con-pillar",
   "anubis-b-main-ctcave-ct",
+  "anubis-ct-smoke-bmain-ctspawn",
   "anubis-ct-molly-bdefault-sniper",
   "anubis-ct-flash-blong-ct"
 ],
@@ -11128,6 +11130,7 @@ const INFERNO_TACTICS = [
 "utilities": [
   "inferno-t-molly-pit-apts",
   "inferno-t-flash-balcony-apts",
+  "inferno-t-smoke-pit-altmid",
   "inferno-a-long-smoke-t",
   "inferno-a-moto-smoke-t",
   "inferno-t-smoke-library-altmid",
@@ -14114,8 +14117,10 @@ const NUKE_TACTICS = [
 "utilities": [
   "nuke-ct-squeaky-heaven",
   "nuke-molly-hut-heaven-ct",
+  "nuke-ct-molly-asite-heaven",
   "nuke-he-lurkbreak-heaven-ct",
   "nuke-ct-flash-asite-heaven",
+  "nuke-ct-flash-asite-ctspawn",
   "nuke-ct-squeaky-default",
   "nuke-ct-molly-squeaky-heaven"
 ],
@@ -17535,6 +17540,7 @@ const OVERPASS_TACTICS = [
 "utilities": [
   "overpass-bins",
   "overpass-bank",
+  "overpass-t-smoke-truck-divider",
   "overpass-molly-truck-banana-t",
   "overpass-flash-asite-banana-t",
   "overpass-toilets",
@@ -17709,6 +17715,7 @@ const OVERPASS_TACTICS = [
   "overpass-t-smoke-bridge-water",
   "overpass-t-molly-barrels-water",
   "overpass-t-flash-pillar-water",
+  "overpass-t-flash-water-alley",
   "overpass-t-flash-monster-out",
   "overpass-t-molly-pit-water"
 ],
