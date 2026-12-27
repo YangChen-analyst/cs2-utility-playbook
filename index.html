@@ -1794,6 +1794,7 @@
     .board-btn img { width: 18px; height: 18px; object-fit: contain; }
     .board-btn.on { background: var(--bg-card-hover); border-color: var(--border-hover); color: var(--text); }
     .board-btn.on-star { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.48); color: var(--star); }
+    .board-btn.on-tac { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
     .board-btn.on-t { background: var(--t); color: #111; }
     .board-btn.on-ct { background: var(--ct); color: #08131c; }
     .board-btn:disabled { opacity: 0.45; cursor: default; }
@@ -2199,7 +2200,7 @@
     let state = loadState();
     let cardSourceOverride = {};
     let expandedExtra = {};
-    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, page: 0, pick: 0 };
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', favOnly: false, tacticId: null, page: 0, pick: 0 };
     const quizAnswers = {};
 
     function saveState() {
@@ -2532,7 +2533,21 @@
       { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
       { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] },
       { q: ['蓝房', 'mini'], hit: ['蓝房', 'a门', 'a main', 'mini'] },
-      { q: ['木板', 'wood'], hit: ['木板', 'wood'] }
+      { q: ['木板', 'wood'], hit: ['木板', 'wood'] },
+      // Tactical intents & bilingual calls (shared by utility & playbook search)
+      { q: ['炸烟雷', '炸烟', '破烟', '吹烟', 'break smoke'], hit: ['炸散', '炸红屋', '炸拐角烟', '炸a烟', '炸中门', 'break'] },
+      { q: ['防rush', '防快提', '防提速', '防推', '防快打', '拖延', 'anti rush', 'antirush', 'delay'], hit: ['rush', '防推', '拖延', '阻断', '阻挡', '防快', '逼退', 'delay'] },
+      { q: ['防下包', '断包', '下包', 'plant'], hit: ['默认', '下包', 'default'] },
+      { q: ['守包', '残局', 'postplant', 'post plant', 'afterplant'], hit: ['守包', '默认', '下包', '后点', '回防', 'default'] },
+      { q: ['单摸', '静音', '绕后', 'lurk'], hit: ['单摸', '绕后', '静音', '渗', 'lurk'] },
+      { q: ['反清', '反闪', '反抢', '瞬爆', 'pop flash', 'popflash'], hit: ['反清', '反闪', '反抢', '瞬爆', '高爆', 'pop'] },
+      { q: ['过点', 'cross'], hit: ['过点', 'cross'] },
+      { q: ['破门', '炸门'], hit: ['连接门', '木门', '铁门', '破门', 'door'] },
+      { q: ['假打', '佯攻', 'fake'], hit: ['假打', '佯攻', '假b', '假a', '假中', '假下', 'fake'] },
+      { q: ['夹击', 'split'], hit: ['夹', '双线', 'split'] },
+      { q: ['提速', '快提', '快打', '快攻', 'rush', 'fast'], hit: ['提速', '快提', '快打', '快压', '快攻', '强冲', '速破', '平推', 'rush', 'fast'] },
+      { q: ['前压', '前顶', '激进', 'aggro', 'push'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
+      { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] }
     ];
 
     // Latin words must match from a word start ("con" must not hit "second"); Chinese matches anywhere.
@@ -3886,7 +3901,7 @@
               <h1 class="detail-title">${esc(tactic.title)}</h1>
             </div>
             <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <a class="detail-back" href="${esc(baseUrl)}#board=${encodeURIComponent(pb.slug)}-${tactic.side}" title="在看板中查看 ${esc(pb.zh)} ${tactic.side.toUpperCase()} 放大瞄点">📺 看板 (${tactic.side.toUpperCase()})</a>
+              <a class="detail-back" href="${esc(baseUrl)}#board=${encodeURIComponent(pb.slug)}-${tactic.side}&tactic=${encodeURIComponent(tactic.id)}" title="在看板中一屏查看本战术配套的放大瞄点">📺 配套看板 (${(tactic.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length})</a>
               <span class="pilot-tag">${esc(pb.zh)} ${esc(pb.en)}</span>
             </div>
           </div>
@@ -4360,45 +4375,63 @@
 
     function boardHash() {
       let h = `#board=${state.activeMap}-${board.side}${board.view === 'fixed' ? '' : '-' + board.view}`;
-      if (board.view === 'fixed' && board.area !== 'all') h += `&area=${board.area}`;
-      if (board.view === 'fixed' && board.favOnly) h += '&fav=1';
+      if (board.tacticId) {
+        h += `&tactic=${encodeURIComponent(board.tacticId)}`;
+      } else {
+        if (board.view === 'fixed' && board.area !== 'all') h += `&area=${board.area}`;
+        if (board.view === 'fixed' && board.favOnly) h += '&fav=1';
+      }
       return h;
     }
 
     // What is on screen right now; a side without the chosen kind falls back to one that has something
     function getBoardView() {
       const map = getCurrentMap();
-      const items = getBoardItems(map, board.side);
+      let items = getBoardItems(map, board.side);
+      const tacHit = board.tacticId ? findTacticEntry(board.tacticId) : null;
+      let activeTactic = (tacHit && tacHit.pb.slug === map.slug && tacHit.tactic.side === board.side) ? tacHit.tactic : null;
+      if (activeTactic) {
+        const order = new Map((activeTactic.utilities || []).map((id, i) => [id, i]));
+        const pickTac = arr => arr.filter(u => order.has(u.id)).sort((a, b) => order.get(a.id) - order.get(b.id));
+        const scoped = { fixed: pickTac(items.fixed), multi: pickTac(items.multi), insta: pickTac(items.insta) };
+        if (scoped.fixed.length + scoped.multi.length + scoped.insta.length > 0) items = scoped;
+        else activeTactic = null;
+      }
       const view = items[board.view].length ? board.view : Object.keys(BOARD_VIEWS).find(v => items[v].length) || 'fixed';
       const fixedFavs = items.fixed.filter(u => isFav(u.id));
-      const activeFav = view === 'fixed' && board.favOnly && fixedFavs.length > 0;
+      const activeFav = !activeTactic && view === 'fixed' && board.favOnly && fixedFavs.length > 0;
       const fixedPool = activeFav ? fixedFavs : items.fixed;
       const hasArea = (u, a) => (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(a));
       const availAreas = ['all', ...['A', 'Mid', 'B'].filter(a => fixedPool.some(u => hasArea(u, a)))];
-      const activeArea = (view === 'fixed' && availAreas.includes(board.area)) ? board.area : 'all';
+      const activeArea = (!activeTactic && view === 'fixed' && availAreas.includes(board.area)) ? board.area : 'all';
       const fixedShown = activeArea === 'all' ? fixedPool : fixedPool.filter(u => hasArea(u, activeArea));
       const paged = !boardPhone.matches && (view === 'fixed' || window.innerWidth >= 900);
       const size = getBoardPageSize();
       const pages = view !== 'fixed' ? items[view].length : paged ? Math.max(1, Math.ceil(fixedShown.length / size)) : 1;
-      return { map, items, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages };
+      return { map, items, activeTactic, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages };
     }
 
     function renderBoard() {
-      const { map, items, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages } = getBoardView();
+      const { map, items, activeTactic, view, fixedFavs, activeFav, availAreas, activeArea, fixedShown, paged, size, pages } = getBoardView();
       const cur = view === 'fixed' ? 'page' : 'pick';
       // Window changed: stay on the page that holds the first tile seen before
       if (board.size && board.size !== size) board.page = Math.floor(board.page * board.size / size);
       board.size = size;
       board[cur] = Math.min(board[cur], pages - 1);
       document.body.classList.toggle('board-paged', paged);
-      document.title = `看板 · ${map.zh} ${board.side.toUpperCase()} · CS2 天梯手册`;
+      document.title = activeTactic
+        ? `配套看板 · ${activeTactic.title} · CS2 天梯手册`
+        : `看板 · ${map.zh} ${board.side.toUpperCase()} · CS2 天梯手册`;
 
       const sideBtn = (s, name) => `<button class="board-btn ${board.side === s ? 'on-' + s : ''}" data-bside="${s}" aria-pressed="${board.side === s}">${name}</button>`;
       const viewBtn = v => `<button class="board-btn ${view === v ? 'on' : ''}" data-bview="${v}" aria-pressed="${view === v}" ${items[v].length ? '' : 'disabled'}>${BOARD_VIEWS[v]} ${items[v].length}</button>`;
-      const areaBtn = (view === 'fixed' && availAreas.length > 2)
+      const tacticBtn = activeTactic
+        ? `<button class="board-btn on-tac" data-btactic title="当前仅看战术「${esc(activeTactic.title)}」配套道具，点击显示本图全部">🧭 本战术 ×</button>`
+        : '';
+      const areaBtn = (!activeTactic && view === 'fixed' && availAreas.length > 2)
         ? `<button class="board-btn ${activeArea !== 'all' ? 'on' : ''}" data-barea title="按 E 切换区域（全区 / A区 / 中路 / B区）"><span class="key" aria-hidden="true">E</span>${BOARD_AREA_LABELS[activeArea]}</button>`
         : '';
-      const favBtn = view === 'fixed'
+      const favBtn = (!activeTactic && view === 'fixed')
         ? `<button class="board-btn ${activeFav ? 'on-star' : ''}" data-bfavonly aria-pressed="${activeFav}" ${fixedFavs.length ? '' : 'disabled'} title="按 F 只看本图本阵营已收藏的点位"><span class="key" aria-hidden="true">F</span>★${fixedFavs.length ? ' ' + fixedFavs.length : ''}</button>`
         : '';
       const bar = `
@@ -4411,10 +4444,10 @@
             <span class="key" aria-hidden="true">Q</span>${sideBtn('t', 'T')}${sideBtn('ct', 'CT')}
             <span class="board-sep"></span>
             <span class="key" aria-hidden="true">W</span>${Object.keys(BOARD_VIEWS).map(viewBtn).join('')}
-            ${areaBtn}${favBtn}
+            ${tacticBtn}${areaBtn}${favBtn}
             <span class="board-sep board-sep-tail"></span>
             ${pages > 1 ? `<button class="board-btn" data-bnext><span class="key" aria-hidden="true">空格</span>${view === 'fixed' ? '下一页' : '下一张'} ${board[cur] + 1}/${pages}</button>` : ''}
-            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>退出</button>
+            <button class="board-btn" data-bexit><span class="key" aria-hidden="true">Esc</span>${activeTactic ? '回战术' : '退出'}</button>
           </div>
         </div>
       `;
@@ -4453,6 +4486,10 @@
       root.querySelectorAll('[data-bview]').forEach(b => b.addEventListener('click', () => updateBoard({ view: b.dataset.bview })));
       root.querySelector('[data-barea]')?.addEventListener('click', cycleBoardArea);
       root.querySelector('[data-bfavonly]')?.addEventListener('click', toggleBoardFav);
+      root.querySelector('[data-btactic]')?.addEventListener('click', () => {
+        board.tacticId = null; board.page = 0; board.pick = 0;
+        replaceHash(boardHash()); renderBoard();
+      });
       root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); renderBoard(); }));
       root.querySelector('[data-bswap]')?.addEventListener('click', e => { cardSourceOverride[sheetItem.id] = e.currentTarget.dataset.bswap; renderBoard(); });
       root.querySelector('[data-bsheetfav]')?.addEventListener('click', e => {
@@ -4524,8 +4561,8 @@
     }
 
     function updateBoard({ map, side, view }) {
-      if (map) state.activeMap = map;
-      if (side) board.side = side;
+      if (map) { state.activeMap = map; board.tacticId = null; }
+      if (side) { board.side = side; board.tacticId = null; }
       if (view) board.view = view;
       board.area = 'all';
       board.favOnly = false;
@@ -4556,7 +4593,7 @@
     }
 
     function exitBoard() {
-      window.location.hash = listHash();
+      window.location.hash = board.tacticId ? `#tactic=${encodeURIComponent(board.tacticId)}` : listHash();
     }
 
     function handleBoardKey(e) {
@@ -4600,7 +4637,10 @@
       if (b && MAPS.some(m => m.slug === b[1])) {
         const bp = new URLSearchParams(b[4] || '');
         const area = ['A', 'Mid', 'B'].includes(bp.get('area')) ? bp.get('area') : 'all';
-        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area, favOnly: bp.get('fav') === '1' };
+        const tid = bp.get('tactic');
+        const hit = tid ? findTacticEntry(tid) : null;
+        const tacticId = (hit && hit.pb.slug === b[1] && hit.tactic.side === b[2]) ? hit.tactic.id : null;
+        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: tacticId ? 'all' : area, favOnly: tacticId ? false : bp.get('fav') === '1', tacticId };
       }
       const p = new URLSearchParams(h);
       return {
@@ -4650,7 +4690,7 @@
       if (req.map) state.activeMap = req.map;
       document.body.classList.toggle('board-mode', Boolean(req.board));
       if (req.board) {
-        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), page: 0, pick: 0 });
+        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, page: 0, pick: 0 });
         saveState();
         renderBoard();
         return;

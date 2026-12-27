@@ -6666,6 +6666,8 @@ const ANUBIS_TACTICS = [
   "anubis-a-water-2exec-t",
   "anubis-flash-asite-boat-t",
   "anubis-molly-abacksite-water-t",
+  "anubis-t-molly-plat-amain",
+  "anubis-t-molly-asite-water",
   "anubis-a-heaven-smoke-t",
   "anubis-a-camera-smoke-t"
 ],
@@ -18353,6 +18355,7 @@ const OVERPASS_TACTICS = [
   "overpass-monster",
   "overpass-ct-flash-monster-bsite",
   "overpass-he-pipe-ct",
+  "overpass-ct-he-water",
   "overpass-molly-short-ct",
   "overpass-ct-smoke-watertunnel-ctspawn",
   "overpass-ct-molly-water-bentry"
@@ -18745,6 +18748,7 @@ const OVERPASS_TACTICS = [
 "utilities": [
   "overpass-ct-flash-monster-bsite",
   "overpass-he-pipe-ct",
+  "overpass-ct-he-condoor",
   "overpass-ct-flash-pipe-bsite",
   "overpass-ct-monster-barrels",
   "overpass-ct-flash-botcon-construction"

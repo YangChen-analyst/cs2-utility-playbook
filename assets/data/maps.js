@@ -3312,6 +3312,60 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/anubis__ct-flash-blong-ct.jpg",
         "nadesPage": "https://csnades.gg/anubis/flashbangs/b-long-from-ct"
+      },
+      {
+        "id": "anubis-t-molly-plat-amain",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A大",
+          "A区"
+        ],
+        "fromZone": "A大红砖角",
+        "zh": "T A 大纯左键烧 A 平台清点火（原地左键）",
+        "shortLabel": "A大烧A平台火",
+        "en": "T A Plat Molotov (A Main)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 大门外左侧红砖墙角站定，瞄前方石柱顶与浅蓝屋檐交界处纯左键直扔，零暴露烧满 A 包高台与阶梯口架枪位。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.77,
+          "y": 0.56
+        },
+        "nadesImg": "assets/nades/anubis__t-molly-plat-amain.jpg",
+        "nadesPage": "https://csnades.gg/anubis/molotovs/plat-from-a-main"
+      },
+      {
+        "id": "anubis-t-molly-asite-water",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "水下",
+          "A区"
+        ],
+        "fromZone": "水下木桶顶",
+        "zh": "T 水下木桶烧 A 包点清点火（原地跳投）",
+        "shortLabel": "水下烧A包火",
+        "en": "T A Site Molotov (Water)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "站上水下墙角木桶顶面，瞄受光石墙砖缝十字交点原地跳投，水下安全位远程烧清 A 包主掩体与柱前站位，配水下 A 双烟成套打 A。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.79,
+          "y": 0.45
+        },
+        "nadesImg": "assets/nades/anubis__t-molly-asite-water.jpg",
+        "nadesPage": "https://csnades.gg/anubis/molotovs/a-site-from-water"
       }
 ]
   },
@@ -7475,6 +7529,60 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__t-molly-adefault-divider.jpg",
         "nadesPage": "https://csnades.gg/overpass/molotovs/a-default-from-divider"
+      },
+      {
+        "id": "overpass-ct-he-condoor",
+        "type": "he",
+        "subType": "破门雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "B桥涂鸦柱",
+        "zh": "CT 涂鸦柱纯左键炸连接门雷（原地左键）",
+        "shortLabel": "涂鸦柱炸连接门雷",
+        "en": "CT Connector Door Break HE (Graffiti)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 桥下涂鸦水泥柱外角站定，瞄棕铁板顶边与水泥柱右交角纯左键直扔，越墙直接炸开水下连接木门并重创摸门 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.535,
+          "y": 0.46
+        },
+        "nadesImg": "assets/nades/overpass__ct-he-condoor.jpg",
+        "nadesPage": "https://tactician.it/nades/overpass/connector-door-he-7a5ccffe"
+      },
+      {
+        "id": "overpass-ct-he-water",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "B包短管外角",
+        "zh": "CT B 短管外纯左键炸水下消耗雷（原地左键）",
+        "shortLabel": "短管外炸水下雷",
+        "en": "CT Water HE (Short Entry)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 包短管入口外侧墙角站定，瞄水泥横梁钢板螺栓左下角边缘纯左键直扔，安全位精准落入工地前水下通道重创抢水 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.59,
+          "y": 0.43
+        },
+        "nadesImg": "assets/nades/overpass__ct-he-water.jpg",
+        "nadesPage": "https://tactician.it/nades/overpass/water-he-fe09988f"
       }
 ]
   }
@@ -7779,7 +7887,13 @@ const CARD_COPY = {
   'ancient-t-molly-wood-bdoor':     { title: 'B 门烧木板死角火',  meta: 'B 门外石墙角 · 原地左键',  desc: '纯左键零暴露逼出 B 包标志牌前木板与柱前近点 CT' },
   'ancient-t-flash-mid-tspawn':     { title: '匪家抢中支援闪',    meta: '匪家石墙边缘 · 原地跳投',  desc: '开局第一时间中路高爆全白红屋与拐角，不白抢中队友' },
   'inferno-t-smoke-library-altmid': { title: '侧道封 A 书房烟',   meta: '侧道蓝牌墙角 · 原地跳投',  desc: '打 A 配合马棚/链接烟封死书房大狙与回防门洞' },
-  'nuke-t-flash-hut-lobby':         { title: '大厅出黄房进 A 闪', meta: '大厅黄柱墙角 · 原地左键',  desc: '纯左键反弹飞出黄房门全白包点与横梁，单排进 A 极稳' }
+  'nuke-t-flash-hut-lobby':         { title: '大厅出黄房进 A 闪', meta: '大厅黄柱墙角 · 原地左键',  desc: '纯左键反弹飞出黄房门全白包点与横梁，单排进 A 极稳' },
+
+  // V6.5 Pure-Static Anubis T A-Site & Overpass CT Water/Con HE Expansion (4 spots)
+  'anubis-t-molly-plat-amain':      { title: 'A 大烧 A 平台火',   meta: 'A 大红砖墙角 · 原地左键',  desc: '纯左键零暴露烧满 A 包高台与阶梯口，配小船闪打 A' },
+  'anubis-t-molly-asite-water':     { title: '水下烧 A 包点火',   meta: '水下木桶顶 · 原地跳投',    desc: '水下安全位远程烤清 A 包主掩体，配水下双烟成套打 A' },
+  'overpass-ct-he-condoor':         { title: '涂鸦柱炸连接门雷',  meta: 'B 桥涂鸦柱角 · 原地左键',  desc: '纯左键越墙破开水下连接木门并重创下水摸门 T' },
+  'overpass-ct-he-water':           { title: '短管外炸水下雷',    meta: 'B 包短管外角 · 原地左键',  desc: '安全位纯左键消耗抢水下与工地口的进攻 T' }
 };
 
 const ZONE_AREA_MAP = {
