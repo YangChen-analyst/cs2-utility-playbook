@@ -9,7 +9,7 @@ const MAPS = [
 "zh": "远古遗迹",
 "en": "Ancient",
 "priority": "S",
-"roleSummary": "CT步枪：中路/B坡｜CT狙：B坡/甜甜圈/A轮换｜T控图：中路/黑屋",
+"roleSummary": "全位置覆盖：中路 / 黑屋 / B 坡 / 甜甜圈 / A 区",
 "allZones": [
   "中路",
   "黑屋",
@@ -1302,7 +1302,7 @@ const MAPS = [
 "zh": "炙热沙城 II",
 "en": "Dust II",
 "priority": "S",
-"roleSummary": "CT：待确定（默认全显，可在「我的位置」自选）｜T控图：B洞、中路",
+"roleSummary": "全位置覆盖：B 洞 / 中路 / A 小 / A 大 / B 区",
 "allZones": [
   "B洞",
   "中路",
@@ -2561,7 +2561,7 @@ const MAPS = [
 "zh": "阿努比斯",
 "en": "Anubis",
 "priority": "A",
-"roleSummary": "CT步枪/狙：中路｜T控图：中路、水下",
+"roleSummary": "全位置覆盖：中路 / 水下 / B 区 / A 区",
 "allZones": [
   "中路",
   "水下",
@@ -3693,7 +3693,7 @@ const MAPS = [
 "zh": "荒漠迷城",
 "en": "Mirage",
 "priority": "B",
-"roleSummary": "CT步枪：拱门｜CT狙：VIP｜T控图：下水道（中路）",
+"roleSummary": "全位置覆盖：中路 / 下水道 / 拱门 / VIP / A 区 / B 区",
 "allZones": [
   "中路",
   "VIP",
@@ -4673,7 +4673,7 @@ const MAPS = [
         "en": "CT Mid Window Support Pop-Flash (Jungle)",
         "proCount": null,
         "statsSource": "csnades.gg",
-        "note": "Jungle 通道木架后方墙角站定，瞄石梁内侧深色木椽边缘纯左键直扔，飞出 VIP 窗外瞬间全白中路与猫道而不白 VIP 狙击队友，贴合拱门+VIP 双核常打位。教程点位，无职业使用统计。",
+        "note": "Jungle 通道木架后方墙角站定，瞄石梁内侧深色木椽边缘纯左键直扔，飞出 VIP 窗外瞬间全白中路与猫道而不白 VIP 狙击队友，拱门与 VIP 联动实用反清闪。教程点位，无职业使用统计。",
         "tech": "原地左键",
         "land": {
           "x": 0.435,
@@ -4823,7 +4823,7 @@ const MAPS = [
 "zh": "炼狱小镇",
 "en": "Inferno",
 "priority": "B",
-"roleSummary": "CT步枪：A大｜CT狙：中路、香蕉道｜T控图：侧道、二楼",
+"roleSummary": "全位置覆盖：香蕉道 / 中路 / 侧道 / A 二楼 / A 大",
 "allZones": [
   "中路",
   "香蕉道",
@@ -5828,7 +5828,7 @@ const MAPS = [
 "zh": "核子危机",
 "en": "Nuke",
 "priority": "B",
-"roleSummary": "CT步枪：三楼｜CT狙：铁板、外场｜T控图：外场",
+"roleSummary": "全位置覆盖：外场 / 三楼 / 铁板 / A 区 / B 区",
 "allZones": [
   "外场",
   "三楼",
@@ -6688,7 +6688,7 @@ const MAPS = [
         "en": "CT A Site Default Plant Deny Molotov (Heaven)",
         "proCount": null,
         "statsSource": "csnades.gg",
-        "note": "三楼天堂右侧灭火器旁墙角站定，瞄黄柱左边缘与内窗墙角水平齐平处纯左键直扔，零暴露烧满双大罐间 A 包默认下包位，贴合三楼步枪常打位。教程点位，无职业使用统计。",
+        "note": "三楼天堂右侧灭火器旁墙角站定，瞄黄柱左边缘与内窗墙角水平齐平处纯左键直扔，零暴露烧满双大罐间 A 包默认下包位，三楼防守断包实用火。教程点位，无职业使用统计。",
         "tech": "原地左键",
         "land": {
           "x": 0.568,
@@ -6891,7 +6891,7 @@ const MAPS = [
 "zh": "死城之谜",
 "en": "Cache",
 "priority": "B",
-"roleSummary": "CT步枪：中路｜CT狙：中路、A点｜T控图：中路",
+"roleSummary": "全位置覆盖：中路 / A 点 / B 区 / 太阳房",
 "allZones": [
   "中路",
   "A点",
@@ -7938,7 +7938,7 @@ const MAPS = [
 "zh": "死亡游乐园",
 "en": "Overpass",
 "priority": "B",
-"roleSummary": "常用控图参考：怪物洞 / 厕所 / B二楼 / A区（可在「我的位置」自选）",
+"roleSummary": "全位置覆盖：怪物洞 / 水下 / 厕所 / A 区 / B 区",
 "allZones": [
   "怪物洞",
   "厕所",

@@ -52,6 +52,10 @@
       --unc-bg: rgba(244, 63, 94, 0.15);
       --unc-border: rgba(251, 113, 133, 0.42);
 
+      --pistol: #fbbf24;
+      --pistol-bg: rgba(245, 158, 11, 0.16);
+      --pistol-border: rgba(251, 191, 36, 0.44);
+
       --star: #fbbf24;
       --radius: 12px;
       --radius-sm: 8px;
@@ -286,6 +290,7 @@
     .seg button.active-setpos { background: var(--insta-bg); color: var(--insta); }
     .seg button.active-std { background: var(--tactic-bg); color: var(--tactic); }
     .seg button.active-unc { background: var(--unc-bg); color: var(--unc); }
+    .seg button.active-pistol { background: var(--pistol-bg); color: var(--pistol); }
 
     .pill-btn {
       height: 28px;
@@ -825,17 +830,78 @@
     }
     .style-tag.standard { background: var(--tactic-bg); color: var(--tactic); border: 1px solid var(--tactic-border); }
     .style-tag.unconventional { background: var(--unc-bg); color: var(--unc); border: 1px solid var(--unc-border); }
+    .style-tag.pistol { background: var(--pistol-bg); color: var(--pistol); border: 1px solid var(--pistol-border); }
 
-    .core-role-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.36);
-      color: var(--star);
-      flex-shrink: 0;
+    /* In-page visual sectioning (3-lane tactics, Flash/Molly/HE, Smoke A/Mid/B) */
+    .group-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
+
+    .group-band {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(32, 45, 66, 0.9);
+    }
+
+    .group-bar h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .group-bar-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .group-cnt {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 99px;
+      padding: 0 7px;
+      line-height: 1.5;
+    }
+
+    .group-tag {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .group-tag.area-a { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+    .group-tag.area-mid { background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.45); color: #d8b4fe; }
+    .group-tag.area-b { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .group-tag.lane-pistol { background: var(--pistol-bg); border: 1px solid var(--pistol-border); color: var(--pistol); }
+    .group-tag.lane-force { background: var(--unc-bg); border: 1px solid var(--unc-border); color: var(--unc); }
+    .group-tag.lane-full { background: var(--tactic-bg); border: 1px solid var(--tactic-border); color: var(--tactic); }
+    .group-tag.kind-flash { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.42); color: #fde047; }
+    .group-tag.kind-molotov { background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.45); color: #fdba74; }
+    .group-tag.kind-he { background: rgba(248, 113, 113, 0.18); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
 
     /* Tactic cards grid */
     .tactic-grid {
@@ -969,6 +1035,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 11.5px;
       color: var(--text-muted);
     }
@@ -976,6 +1043,8 @@
     .tac-foot-open {
       color: #93c5fd;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Standalone Tactic Detail View (New Tab via #tactic=...) */
@@ -1404,7 +1473,6 @@
     }
     .zone-chip:hover { border-color: var(--border-hover); color: var(--text); }
     .zone-chip.active { background: var(--play-bg); border-color: var(--play-border); color: var(--play); }
-    .zone-chip.active-core { background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.45); color: var(--star); }
 
     .section-bar {
       display: flex;
@@ -2139,7 +2207,9 @@
       .mode-tab { flex: 1 0 auto; text-align: center; padding: 6px 5px; font-size: 11.5px; }
       .search-wrap { flex: 1 1 160px; max-width: none; }
       .cards-grid, .tactic-grid, .detail-util-grid { grid-template-columns: 1fr; }
-      .view-head, .section-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .view-head, .section-bar, .group-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .seg { flex-wrap: wrap; max-width: 100%; }
+      .seg button { padding: 4px 8px; }
       .extra-fold-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
       .extra-fold-bar.is-open { flex-direction: row; align-items: center; }
       .extra-fold-preview { width: 100%; }
@@ -2220,9 +2290,10 @@
         side: 'all',          // 'all' | 't' | 'ct'
         area: 'all',          // 'all' | 'A' | 'Mid' | 'B'
         otherType: 'all',     // 'all' | 'flash' | 'molotov' | 'he'
-        styleFilter: 'standard', // 'standard' (default) | 'unconventional'
+        tacticType: 'all',    // 'all' | 'pistol' | 'force' | 'full'
+        styleFilter: 'standard', // 'standard' (default) | 'unconventional' (for playstyles & quizzes)
         playView: 'all',      // 'all' | 'guide' | 'quiz'
-        playZone: 'all',      // 'all' | 'core' | zone name
+        playZone: 'all',      // 'all' | zone name
         srcMode: 'nades',     // 'nades' | 'setpos' (for insta-smokes)
         favOnly: false,
         query: '',
@@ -2237,6 +2308,7 @@
           const validTab = ['insta', 'smoke', 'other', 'tactic', 'play'].includes(storedRaw.v4Tab) ? storedRaw.v4Tab : 'smoke';
           const validSide = ['all', 't', 'ct'].includes(storedRaw.v4Side) ? storedRaw.v4Side : 'all';
           const validSrc = ['nades', 'setpos'].includes(storedRaw.v4Src) ? storedRaw.v4Src : 'nades';
+          const validTacticType = ['all', 'pistol', 'force', 'full'].includes(storedRaw.v75TacticType) ? storedRaw.v75TacticType : 'all';
           const validStyle = ['standard', 'unconventional'].includes(storedRaw.v5Style) ? storedRaw.v5Style : 'standard';
           const validPlayView = ['all', 'guide', 'quiz'].includes(storedRaw.v5PlayView) ? storedRaw.v5PlayView : 'all';
           return {
@@ -2245,6 +2317,7 @@
             tab: validTab,
             side: validSide,
             srcMode: validSrc,
+            tacticType: validTacticType,
             styleFilter: validStyle,
             playView: validPlayView,
             favs: Array.isArray(storedRaw.favs) ? storedRaw.favs : []
@@ -2273,6 +2346,7 @@
         v4Tab: state.tab,
         v4Side: state.side,
         v4Src: state.srcMode,
+        v75TacticType: state.tacticType,
         v5Style: state.styleFilter,
         v5PlayView: state.playView,
         v6BoardSide: board.side,
@@ -2452,6 +2526,21 @@
       return (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(state.area));
     }
 
+    // Single intuitive target area ('A' | 'Mid' | 'B') for visual A/Mid/B sectioning on 实用烟 (0 duplicates)
+    function primaryArea(u) {
+      const full = getCardText(u).title || u.zh || '';
+      const dst = full.replace(/^.*?(封|补|跨图|远程)/, '');
+      if (/(A\s*区|A\s*点|A\s*包|A\s*大|A\s*门|A\s*厅|A\s*小|A\s*长|A1|A2|A\s*坡|A\s*警家|A\s*天堂|A\s*跳台|跳台烟|A\s*拱门|拱门链接|马棚|书房|大坑|大殿|锅炉|叉车|NBK|三楼|铁门|正门|垃圾箱|银行|A\s*车头|摄像头|水下\s*A|A\s*外甜甜圈|A\s*外一位)/i.test(dst) || /^A\s*(警家|跳台|拱门|长|马棚|外甜甜圈|外大殿|外一位|外封|小过点|小瀑布|大过点|垃圾箱|银行|天堂|摄像头)/.test(full)) {
+        if (!/(B\s*口|B\s*厅|B\s*门|怪物洞|短管|A\s*中封喷泉)/i.test(dst)) return 'A';
+      }
+      if (/(B\s*区|B\s*点|B\s*包|B\s*门|B\s*口|B\s*厅|B\s*长|B\s*小|B\s*坡|B\s*洞|B\s*二楼|B\s*桥|B\s*柱|B\s*树位|B\s*警家|B\s*神庙|B\s*棺材|B\s*超市|B\s*后巷|B\s*废墟|B\s*油桶|B\s*主门|深\s*B|棺材|黑屋|树位|油桶|怪物洞|短管|超市|香蕉|半墙|神庙|废墟|铁板|奖杯室|匪家\s*B)/i.test(dst) &&
+          !/(XBOX|中门|中桥|猫道)/i.test(dst)) return 'B';
+      if (/(中路|中门|中桥|XBOX|VIP|红屋|拐角|甜甜圈|拱门|连接|车库|白箱|Z\s*侧|Z\s*字|外场|大罐|红箱|厕所|喷泉|猫道|水下|运河|楼梯)/i.test(dst)) return 'Mid';
+      const zones = u.zones || [];
+      const areas = [...new Set(zones.flatMap(z => ZONE_AREA_MAP[z] || []))];
+      return areas[0] || 'Mid';
+    }
+
     function getCurrentMap() {
       return MAPS.find(m => m.slug === state.activeMap) || MAPS[0];
     }
@@ -2562,7 +2651,7 @@
       { q: ['奖杯室', '陈列室', '纪念品陈列室', '控制室', '玻璃房', 'trophy', 'control'], hit: ['奖杯室', '铁板', '黑屋', '控制室', '控图', '控', '抢', 'trophy', 'dark', 'control'] },
       { q: ['管道', '管房', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', '剧毒', '双架', 'vent', '短管', 'pipe'] },
       { q: ['香蕉道', '香蕉到', '香蕉倒', '香蕉', '蕉道', 'banana', 'xiangjiaodao', 'xiangjiao', 'xjd'], hit: ['香蕉', 'banana'] },
-      { q: ['棺材', '棺才', '棺菜', '木桶', 'coffins', 'guancai', 'gc'], hit: ['棺材', 'coffins'] },
+      { q: ['棺材', '棺才', '棺菜', '木桶', 'coffins', 'guancai', 'gc'], hit: ['棺材', '木桶', 'coffins'] },
       { q: ['马棚', '马厩', '书房', '图书馆', 'moto', 'library', 'shufang', 'tushuguan'], hit: ['马棚', '书房', '图书馆', 'moto', 'library'] },
       { q: ['半墙', '石板', '围墙', 'half wall', 'banqiang', 'bq'], hit: ['半墙', 'half wall'] },
       { q: ['三箱', '新箱', '新盒子', 'new box', 'triple'], hit: ['三箱', 'new box', 'triple'] },
@@ -2614,12 +2703,16 @@
       { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] },
       { q: ['蓝房', 'a正门', '正门', 'mini'], hit: ['蓝房', '正门', 'a门', 'a main', 'mini'] },
       { q: ['木板', 'wood'], hit: ['木板', 'wood'] },
+      { q: ['天窗', 'skylight', 'skylights'], hit: ['天窗', '房顶', 'b1', '上b洞', 'skylight'] },
+      { q: ['电箱', 'ebox', 'e box', 'electric'], hit: ['电箱', 'quad', 'a包', 'a点', 'ebox'] },
       // Tactical intents & bilingual calls (shared by utility & playbook search)
       { q: ['炸烟雷', '炸烟', '破烟', '吹烟', 'break smoke'], hit: ['炸散', '炸红屋', '炸拐角烟', '炸a烟', '炸中门', 'break'] },
       { q: ['防rush', '防快提', '防提速', '防推', '防快打', '拖延', 'anti rush', 'antirush', 'delay'], hit: ['rush', '防推', '拖延', '阻断', '阻挡', '防快', '逼退', 'delay'] },
       { q: ['防下包', '断包', '下包', 'plant'], hit: ['默认', '下包', 'default'] },
       { q: ['守包', '残局', 'postplant', 'post plant', 'afterplant'], hit: ['守包', '默认', '下包', '后点', '回防', 'default'] },
-      { q: ['单摸', '静音', '绕后', 'lurk', 'danmo'], hit: ['单摸', '绕后', '静音', '渗', 'lurk'] },
+      { q: ['单摸', '静音', '绕后', '自由人', '断后', 'lurk', 'lurker', 'danmo'], hit: ['单摸', '绕后', '静音', '渗', '自由人', '断后', 'lurk'] },
+      { q: ['首杀', '破点', '突破', 'entry', 'entry frag'], hit: ['首杀', '破点', '突破', '前排', '冲', 'entry'] },
+      { q: ['补枪', '协同', 'trade', 'refrag', 'refragger'], hit: ['补枪', '协同', '双拉', '跟进', 'trade'] },
       { q: ['反清', '反闪', '反抢', '瞬爆', 'pop flash', 'popflash', 'fanqing'], hit: ['反清', '反闪', '反抢', '瞬爆', '高爆', 'pop'] },
       { q: ['过点', 'cross'], hit: ['过点', 'cross'] },
       { q: ['破门', '炸门'], hit: ['连接门', '木门', '铁门', '破门', 'door'] },
@@ -2628,7 +2721,8 @@
       { q: ['提速', '快提', '快打', '快攻', 'rush', 'fast'], hit: ['提速', '快提', '快打', '快压', '快攻', '强冲', '速破', '平推', 'rush', 'fast'] },
       { q: ['前压', '前顶', '激进', 'aggro', 'push', 'qianya'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
       { q: ['防守', '主守', '架点', 'hold', 'anchor', 'defend', 'defense', 'defence'], hit: ['守', '防', '架', '拖延', 'hold', 'anchor'] },
-      { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] },
+      { q: ['经济局', '半起', '强起战术', '强起', 'eco', 'force', 'forcebuy', 'force buy'], hit: ['经济', '半起', '强起', '非常规', '劣势', 'eco', 'force'] },
+      { q: ['全枪战术', '全枪局', '全枪', '长枪局', '长枪', 'full buy', 'fullbuy'], hit: ['全枪', '长枪', '常规', 'full'] },
       // Throw methods (utility search) & playbook weapon / role / round-type synonyms
       { q: ['免跳投', '不用跳投', '纯左键', '原地左键', '左键', '站投', '站扔', 'left click', 'leftclick', 'standing', 'no jump', 'nojump'], hit: ['原地左键', '纯左键', '蹲下左键', '站立直投', '左键直扔'] },
       { q: ['左右键跳投', '左右键', '双键', 'both click', 'middle click'], hit: ['左右键'] },
@@ -2636,7 +2730,7 @@
       { q: ['蹲下跳投', '蹲跳投', '蹲投', '蹲下', 'crouch'], hit: ['蹲下', '蹲投', '蹲跳'] },
       { q: ['原地跳投', '跳投', 'jumpthrow', 'jump throw', 'jt'], hit: ['跳投'] },
       { q: ['大狙', '狙击手', '狙击', '起狙', '狙', 'awp', 'awper'], hit: ['狙', 'awp'] },
-      { q: ['手枪局', '手枪', 'pistol'], hit: ['手枪', '经济', '半起', '强起', 'pistol'] },
+      { q: ['手枪战术', '手枪局', '手枪', 'pistol', 'pistols'], hit: ['手枪', 'pistol'] },
       { q: ['单排', '单人', 'solo'], hit: ['单排', '单人', '个人', 'solo'] },
       { q: ['双排', '双人', '开黑', 'duo'], hit: ['双排', '双人', '配合', 'duo'] },
       { q: ['思考题', '情景题', '局势题', 'quiz', 'quizzes'], hit: ['思考题'] },
@@ -2686,7 +2780,7 @@
         if (prio === 1 && flat.length >= 2) TYPE_FLAT_SET.add(flat);
         if (flat.length >= 2 && !COMPOUND_MAP.has(flat)) {
           COMPOUND_MAP.set(flat, w);
-          if (flat.length >= 5) FUZZY_ENTRIES.push({ flat, word: w, prio });
+          if (flat.length >= 4) FUZZY_ENTRIES.push({ flat, word: w, prio });
         }
       }
     }
@@ -2716,6 +2810,8 @@
         if (tok[0] !== e.flat[0] && tok[1] !== e.flat[1] && !(tok[0] === e.flat[1] && tok[1] === e.flat[0])) continue;
         const kind = damerau1Kind(tok, e.flat);
         if (!kind) continue;
+        // For 4-letter entries, only allow adjacent transpositions (e.g. nkue->nuke, xobx->xbox) to avoid short-word hijacks
+        if (e.flat.length === 4 && (tok.length !== 4 || kind !== 1)) continue;
         const score = e.prio * 10 + kind;
         if (!best || score < best.score || (score === best.score && e.flat.length > best.len)) {
           best = { word: e.word, score, len: e.flat.length };
@@ -3266,24 +3362,44 @@
       return pq.tight.length > 1 && (h.text.includes(pq.plain) || h.tight.includes(pq.tight));
     }
 
+    // 3-lane tactic classification: pistol ($800) | force (force-buy / unconventional) | full (full-buy)
+    function getTacticLane(t) {
+      if (t.roundType === 'pistol' || t.style === 'pistol') return 'pistol';
+      if (t.roundType === 'force' || t.style === 'unconventional') return 'force';
+      return 'full';
+    }
+
+    const TACTIC_LANE_META = {
+      pistol: { tag: '手枪', long: '手枪战术', cls: 'pistol', badge: '手枪', head: '手枪战术', hint: '$800 经济 · 半甲 + 道具手 / 1 钳子标配' },
+      force:  { tag: '强起 / 非常规', long: '强起 / 非常规', cls: 'unconventional', badge: '非常规', head: '强起 / 非常规', hint: '强起翻盘 · 假打 / 提速 / 奇袭变招' },
+      full:   { tag: '全枪', long: '全枪战术', cls: 'standard', badge: '全枪', head: '全枪战术', hint: '长枪局控图 · 夹击与爆弹配合' }
+    };
+
     function filterTactics(opts = {}) {
       const slug = opts.map || state.activeMap;
       const pb = getPlaybook(slug);
       if (!pb) return [];
-      const ignoreStyle = Boolean(opts.ignoreStyle);
-      const styleTarget = opts.style || state.styleFilter;
+      const ignoreLane = Boolean(opts.ignoreLane || opts.ignoreStyle);
+      const laneTarget = opts.lane || (opts.style === 'standard' ? 'full' : opts.style === 'unconventional' ? 'force' : opts.style === 'pistol' ? 'pistol' : state.tacticType);
       const q = state.query.trim();
 
       if (q) {
         const pq = parsePlaybookQuery(q);
         if (pq.map && pq.map !== slug) return [];
         return pb.tactics.filter(t => {
+          const lane = getTacticLane(t);
+          if (opts.lane && opts.lane !== 'all' && lane !== opts.lane) return false;
           if (opts.style && t.style !== opts.style) return false;
           if (pq.side && t.side !== pq.side) return false;
+          const laneWords = lane === 'pistol'
+            ? '手枪 手枪局 手枪战术 pistol'
+            : lane === 'force'
+              ? '强起 强起战术 半起 非常规 force eco unconventional'
+              : '全枪 全枪战术 长枪 长枪局 常规 full standard';
           return matchesPlaybookTerms([
             pb.zh, pb.en, pb.slug,
             t.title, t.subtitle, t.callout, t.summary, t.players, t.timing, t.fallback,
-            t.style === 'standard' ? '常规' : '非常规',
+            laneWords,
             ...(t.roles || []).map(r => r.name + ' ' + r.task),
             ...(t.steps || []),
             ...playbookUtilWords(t.utilities),
@@ -3294,7 +3410,7 @@
 
       return pb.tactics.filter(t => {
         if (state.side !== 'all' && t.side !== state.side) return false;
-        if (!ignoreStyle && t.style !== styleTarget) return false;
+        if (!ignoreLane && laneTarget !== 'all' && getTacticLane(t) !== laneTarget) return false;
         if (state.favOnly && !isFav(t.id)) return false;
         return true;
       });
@@ -3319,7 +3435,6 @@
             pb.zh, pb.en, pb.slug,
             p.title, p.role, p.zone, p.choice, p.info, p.risk, p.retreat, p.sourceNote,
             p.style === 'standard' ? '常规' : '非常规',
-            p.myCore ? '常打位' : '',
             ...playbookUtilWords(p.utilities),
             p.unconventional ? Object.values(p.unconventional).join(' ') : ''
           ], pq);
@@ -3331,8 +3446,7 @@
         if (!ignoreStyle && p.style !== styleTarget) return false;
         if (state.favOnly && !isFav(p.id)) return false;
         if (applyZone && state.playZone !== 'all') {
-          if (state.playZone === 'core' && !p.myCore) return false;
-          if (state.playZone !== 'core' && !p.zone.includes(state.playZone) && !p.role.includes(state.playZone)) return false;
+          if (!p.zone.includes(state.playZone) && !p.role.includes(state.playZone)) return false;
         }
         return true;
       });
@@ -3403,9 +3517,9 @@
       const input = document.getElementById('searchInput');
       const pb = getPlaybook();
       if (state.tab === 'tactic') {
-        input.placeholder = pb ? `搜${pb.zh}战术、指挥话术、分工、假打...` : '搜战术、指挥话术、分工、假打...';
+        input.placeholder = pb ? `搜${pb.zh}手枪/强起/全枪战术、话术、分工...` : '搜手枪/强起/全枪战术、话术、分工...';
       } else if (state.tab === 'play') {
-        input.placeholder = pb ? `搜${pb.zh}位置打法、常打位、狙、思考题...` : '搜位置打法、思考题...';
+        input.placeholder = pb ? `搜${pb.zh}位置打法、狙、思考题...` : '搜位置打法、思考题...';
       } else {
         input.placeholder = '搜点位或站位：红屋、XBOX、B门、跳台...';
       }
@@ -3459,12 +3573,16 @@
           </div>
         `;
       } else if (state.tab === 'tactic') {
-        const stdCnt = filterTactics({ style: 'standard' }).length;
-        const uncCnt = filterTactics({ style: 'unconventional' }).length;
+        const pistolCnt = filterTactics({ lane: 'pistol' }).length;
+        const forceCnt = filterTactics({ lane: 'force' }).length;
+        const fullCnt = filterTactics({ lane: 'full' }).length;
+        const allCnt = pistolCnt + forceCnt + fullCnt;
         midHtml = `
-          <div class="seg" role="group" aria-label="常规与非常规" title="按 E 切换常规 / 非常规">
-            <button data-style="standard" class="${state.styleFilter === 'standard' ? 'active-std' : ''}">常规 (${stdCnt})</button>
-            <button data-style="unconventional" class="${state.styleFilter === 'unconventional' ? 'active-unc' : ''}">非常规 (${uncCnt})</button>
+          <div class="seg" role="group" aria-label="战术分流" title="按 E 切换手枪 / 强起非常规 / 全枪战术">
+            <button data-lane="all" class="${state.tacticType === 'all' ? 'active' : ''}">全部 (${allCnt})</button>
+            <button data-lane="pistol" class="${state.tacticType === 'pistol' ? 'active-pistol' : ''}">手枪战术 (${pistolCnt})</button>
+            <button data-lane="force" class="${state.tacticType === 'force' ? 'active-unc' : ''}">强起 / 非常规 (${forceCnt})</button>
+            <button data-lane="full" class="${state.tacticType === 'full' ? 'active-std' : ''}">全枪战术 (${fullCnt})</button>
           </div>
         `;
       } else {
@@ -3505,6 +3623,9 @@
       }));
       el.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
         state.srcMode = b.dataset.src; cardSourceOverride = {}; saveState(); render();
+      }));
+      el.querySelectorAll('[data-lane]').forEach(b => b.addEventListener('click', () => {
+        state.tacticType = b.dataset.lane; saveState(); render();
       }));
       el.querySelectorAll('[data-style]').forEach(b => b.addEventListener('click', () => {
         state.styleFilter = b.dataset.style; saveState(); render();
@@ -3663,6 +3784,7 @@
       const fav = isFav(t.id);
       const href = `#tactic=${encodeURIComponent(t.id)}`;
       const utilCnt = (t.utilities || []).filter(id => ALL_UTIL_MAP.has(id)).length;
+      const lm = TACTIC_LANE_META[getTacticLane(t)];
       return `
         <article class="tactic-card">
           <a class="tac-radar-link" href="${href}" target="_blank" rel="noopener">
@@ -3676,7 +3798,7 @@
               <a class="tac-title-link" href="${href}" target="_blank" rel="noopener">
                 ${showMapBadge ? `<span class="role-pill">${esc(cardPb.zh)}</span>` : ''}
                 <span class="side-tag ${t.side}">${t.side.toUpperCase()}</span>
-                <span class="style-tag ${t.style}">${t.style === 'standard' ? '常规' : '非常规'}</span>
+                <span class="style-tag ${lm.cls}">${lm.tag}</span>
                 <span class="tac-title" title="${esc(t.title)}">${esc(t.title)}</span>
               </a>
               <div class="play-head-actions">
@@ -3707,7 +3829,7 @@
       const titleEl = document.getElementById('viewTitle');
       const subEl = document.getElementById('viewSub');
       const q = state.query.trim();
-      const styleLabel = state.styleFilter === 'standard' ? '常规战术' : '非常规战术';
+      const laneLabel = state.tacticType === 'all' ? '全部战术' : TACTIC_LANE_META[state.tacticType].long;
 
       if (!pb) {
         renderTacticPilotEmpty(map, '战术');
@@ -3734,13 +3856,13 @@
         const targetMapObj = pq.map ? MAPS.find(m => m.slug === pq.map) : null;
         if (crossEntries) {
           titleEl.textContent = targetMapObj ? `${targetMapObj.zh} · 战术搜索「${q}」` : `全图战术搜索「${q}」`;
-          subEl.textContent = `共 ${crossEntries.length} 条 · 搜索时同时检索常规与非常规 · 点击卡片打开完整战术页`;
+          subEl.textContent = `共 ${crossEntries.length} 条 · 同时检索手枪 / 强起非常规 / 全枪战术 · 点击卡片打开完整战术页`;
         } else {
           titleEl.textContent = `${map.zh} · 战术搜索「${q}」`;
-          subEl.textContent = `当前地图 ${items.length} 条${otherEntries.length ? `（其他地图另有 ${otherEntries.length} 条）` : ''} · 搜索时同时检索常规与非常规`;
+          subEl.textContent = `当前地图 ${items.length} 条${otherEntries.length ? `（其他地图另有 ${otherEntries.length} 条）` : ''} · 同时检索手枪 / 强起非常规 / 全枪战术`;
         }
       } else {
-        titleEl.textContent = `${map.zh} · ${styleLabel}`;
+        titleEl.textContent = `${map.zh} · ${laneLabel}`;
         subEl.textContent = pb.tacticSub || '全 8 张地图战术已上线';
       }
 
@@ -3761,7 +3883,7 @@
         bindCrossTabJump(ws);
         document.getElementById('resetTacticBtn').addEventListener('click', () => {
           if (q) { clearSearch(); return; }
-          state.side = 'all'; state.styleFilter = 'standard'; state.favOnly = false;
+          state.side = 'all'; state.tacticType = 'all'; state.favOnly = false;
           state.query = ''; document.getElementById('searchInput').value = '';
           saveState(); render();
         });
@@ -3771,6 +3893,23 @@
       let html = '';
       if (crossEntries) {
         html = `<div class="tactic-grid">${crossEntries.map(e => renderTacticCardHtml(e.t, e.pb, true)).join('')}</div>`;
+      } else if (!q && state.tacticType === 'all') {
+        const lanes = ['pistol', 'force', 'full'];
+        const bands = lanes.map(lane => {
+          const list = items.filter(t => getTacticLane(t) === lane);
+          if (!list.length) return '';
+          const lm = TACTIC_LANE_META[lane];
+          return `
+            <section class="group-band" data-group-lane="${lane}">
+              <div class="group-bar">
+                <h2><span class="group-tag lane-${lane}">${lm.badge}</span>${lm.head}<span class="group-cnt">${list.length}</span></h2>
+                <span class="group-bar-hint">${lm.hint}</span>
+              </div>
+              <div class="tactic-grid">${list.map(t => renderTacticCardHtml(t, pb, false)).join('')}</div>
+            </section>
+          `;
+        }).filter(Boolean).join('');
+        html = `<div class="group-stack">${bands}</div>`;
       } else {
         html = `<div class="tactic-grid">${items.map(t => renderTacticCardHtml(t, pb, false)).join('')}</div>`;
         if (otherEntries.length) {
@@ -3829,7 +3968,6 @@
               ${mapBadge ? `<span class="role-pill">${esc(mapBadge)}</span>` : ''}
               <span class="side-tag ${p.side}">${p.side.toUpperCase()}</span>
               <span class="role-pill">${esc(p.role)}</span>
-              ${p.myCore ? '<span class="core-role-tag">★ 常打位</span>' : ''}
               <span class="style-tag ${p.style}">${p.style === 'standard' ? '常规' : '非常规'}</span>
             </div>
             <div class="play-head-actions">
@@ -3998,7 +4136,7 @@
         const zoneStrip = !q ? `
           <div class="zone-strip" role="group" aria-label="位置筛选">
             ${zoneChips.map(z => `
-              <button class="zone-chip ${state.playZone === z.key ? (z.key === 'core' ? 'active-core' : 'active') : ''}" data-pzone="${z.key}">${z.label}</button>
+              <button class="zone-chip ${state.playZone === z.key ? 'active' : ''}" data-pzone="${z.key}">${z.label}</button>
             `).join('')}
           </div>
         ` : '';
@@ -4178,13 +4316,16 @@
         </nav>
       ` : '';
 
+      const lm = TACTIC_LANE_META[getTacticLane(tactic)];
+      const backHash = `#map=${encodeURIComponent(pb.slug)}&tab=tactic&side=${state.side}${state.tacticType !== 'all' ? `&lane=${state.tacticType}` : ''}`;
+
       root.innerHTML = `
         <header class="detail-header">
           <div class="detail-header-inner">
-            <a class="detail-back" id="detailBackLink" href="${esc(baseUrl)}#map=${encodeURIComponent(pb.slug)}&tab=tactic">← 返回 ${esc(pb.zh)}战术</a>
+            <a class="detail-back" id="detailBackLink" href="${esc(baseUrl)}${backHash}">← 返回 ${esc(pb.zh)}战术</a>
             <div class="detail-title-wrap">
               <span class="side-tag ${tactic.side}">${tactic.side.toUpperCase()}</span>
-              <span class="style-tag ${tactic.style}">${tactic.style === 'standard' ? '常规战术' : '非常规战术'}</span>
+              <span class="style-tag ${lm.cls}">${lm.long}</span>
               <h1 class="detail-title">${esc(tactic.title)}</h1>
             </div>
             <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -4275,7 +4416,7 @@
           state.activeMap = pb.slug;
           state.tab = 'tactic';
           saveState();
-          history.replaceState(null, '', `${baseUrl}#map=${encodeURIComponent(pb.slug)}&tab=tactic`);
+          history.replaceState(null, '', `${baseUrl}${backHash}`);
           syncRoute();
         }
       });
@@ -4384,17 +4525,47 @@
         `;
       }
 
+      const idxMap = new Map(visibleItems.map((u, i) => [u.id, i]));
+      const renderGroupedCards = (list, groups) => {
+        const bands = groups.map(g => {
+          const items = list.filter(g.match);
+          if (!items.length) return '';
+          return `
+            <section class="group-band" data-group-key="${g.key}">
+              <div class="group-bar">
+                <h2><span class="group-tag ${g.tagCls}">${g.badge}</span>${g.title}<span class="group-cnt">${items.length}</span></h2>
+                <span class="group-bar-hint">${g.hint}</span>
+              </div>
+              <div class="cards-grid">${items.map(u => renderCard(u, idxMap.get(u.id), null)).join('')}</div>
+            </section>
+          `;
+        }).filter(Boolean).join('');
+        return `<div class="group-stack">${bands}</div>`;
+      };
+      const OTHER_GROUPS = [
+        { key: 'flash',   badge: '闪', tagCls: 'kind-flash',   title: '闪光弹', hint: '自助闪 · 进点高爆闪 · 反清闪', match: u => u.type === 'flash' },
+        { key: 'molotov', badge: '火', tagCls: 'kind-molotov', title: '燃烧弹', hint: '清死角 · 防 Rush · 断下包',   match: u => u.type === 'molotov' },
+        { key: 'he',      badge: '雷', tagCls: 'kind-he',      title: '手雷',   hint: '开局消耗 · 炸烟 · 破门',       match: u => u.type === 'he' }
+      ];
+      const SMOKE_AREA_GROUPS = [
+        { key: 'A',   badge: 'A',  tagCls: 'area-a',   title: 'A 区', hint: 'A 包爆弹与 A 点防守烟',                         match: u => primaryArea(u) === 'A' },
+        { key: 'Mid', badge: '中', tagCls: 'area-mid', title: '中路', hint: map.slug === 'nuke' ? '外场一线烟与车库控图' : '控中 / 夹击枢纽烟', match: u => primaryArea(u) === 'Mid' },
+        { key: 'B',   badge: 'B',  tagCls: 'area-b',   title: 'B 区', hint: 'B 包爆弹与 B 点防守烟',                         match: u => primaryArea(u) === 'B' }
+      ];
+
       let colInnerHtml = '';
       if (isCross) {
         colInnerHtml = `<div class="cards-grid">${crossMapEntries.map((e, idx) => renderCard(e.u, idx, e.map.zh)).join('')}</div>`;
       } else if (part.all.length) {
-        const primaryHtml = part.primary.map((u, idx) => renderCard(u, idx, null)).join('');
-        let foldHtml = '';
-        if (part.extra.length) {
-          if (!isExpanded) {
+        const groupOther = !q && state.tab === 'other' && state.otherType === 'all';
+        const groupSmoke = !q && state.tab === 'smoke' && state.area === 'all';
+        if (groupOther) {
+          colInnerHtml = renderGroupedCards(visibleItems, OTHER_GROUPS);
+        } else if (groupSmoke) {
+          if (part.extra.length && !isExpanded) {
             const previewNames = part.extra.slice(0, 5).map(u => getCardText(u).title).join(' · ') + (part.extra.length > 5 ? ' …' : '');
-            foldHtml = `
-              <button type="button" class="extra-fold-bar accent-${part.accent}" id="toggleExtraBtn" aria-expanded="false">
+            const foldHtml = `
+              <button type="button" class="extra-fold-bar accent-${part.accent}" id="toggleExtraBtn" aria-expanded="false" style="margin-top:16px;">
                 <span class="extra-fold-main">
                   <span class="extra-fold-chev">▾</span>
                   <span class="extra-fold-label">展开${part.label} (+${part.extra.length})</span>
@@ -4402,34 +4573,62 @@
                 <span class="extra-fold-preview">${esc(previewNames)}</span>
               </button>
             `;
+            colInnerHtml = renderGroupedCards(part.primary, SMOKE_AREA_GROUPS) + foldHtml;
           } else {
-            const extraCardsHtml = part.extra.map((u, i) => renderCard(u, part.primary.length + i, null)).join('');
-            foldHtml = `
-              <button type="button" class="extra-fold-bar is-open accent-${part.accent}" id="toggleExtraBtn" aria-expanded="true">
+            const collapseHtml = part.extra.length ? `
+              <button type="button" class="extra-fold-bar is-open accent-${part.accent}" id="toggleExtraBtn" aria-expanded="true" style="margin-top:16px;">
                 <span class="extra-fold-main">
-                  <span class="extra-fold-label">${part.label} (${part.extra.length})</span>
+                  <span class="extra-fold-label">已按 A / 中 / B 合并显示全部 ${visibleItems.length} 颗实用烟</span>
                 </span>
-                <span class="extra-fold-action">收起 ▴</span>
+                <span class="extra-fold-action">收起其余实用烟 ▴</span>
               </button>
-              <div class="cards-grid extra-grid">${extraCardsHtml}</div>
+            ` : '';
+            colInnerHtml = renderGroupedCards(visibleItems, SMOKE_AREA_GROUPS) + collapseHtml;
+          }
+        } else {
+          const primaryHtml = part.primary.map((u, idx) => renderCard(u, idx, null)).join('');
+          let foldHtml = '';
+          if (part.extra.length) {
+            if (!isExpanded) {
+              const previewNames = part.extra.slice(0, 5).map(u => getCardText(u).title).join(' · ') + (part.extra.length > 5 ? ' …' : '');
+              foldHtml = `
+                <button type="button" class="extra-fold-bar accent-${part.accent}" id="toggleExtraBtn" aria-expanded="false">
+                  <span class="extra-fold-main">
+                    <span class="extra-fold-chev">▾</span>
+                    <span class="extra-fold-label">展开${part.label} (+${part.extra.length})</span>
+                  </span>
+                  <span class="extra-fold-preview">${esc(previewNames)}</span>
+                </button>
+              `;
+            } else {
+              const extraCardsHtml = part.extra.map((u, i) => renderCard(u, part.primary.length + i, null)).join('');
+              foldHtml = `
+                <button type="button" class="extra-fold-bar is-open accent-${part.accent}" id="toggleExtraBtn" aria-expanded="true">
+                  <span class="extra-fold-main">
+                    <span class="extra-fold-label">${part.label} (${part.extra.length})</span>
+                  </span>
+                  <span class="extra-fold-action">收起 ▴</span>
+                </button>
+                <div class="cards-grid extra-grid">${extraCardsHtml}</div>
+              `;
+            }
+          }
+          if (otherMapEntries.length) {
+            const open = Boolean(expandedExtra.search);
+            const perMap = MAPS.map(m => ({ m, n: otherMapEntries.filter(e => e.map === m).length })).filter(x => x.n).map(x => `${x.m.zh} ${x.n}`).join(' · ');
+            foldHtml = `
+              <button type="button" class="extra-fold-bar ${open ? 'is-open' : ''} accent-smoke" id="toggleOtherMapsBtn" aria-expanded="${open}">
+                <span class="extra-fold-main">
+                  ${open ? '' : '<span class="extra-fold-chev">▾</span>'}
+                  <span class="extra-fold-label">${open ? '' : '展开'}其他地图 (${otherMapEntries.length})</span>
+                </span>
+                ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
+              </button>
+              ${open ? `<div class="cards-grid extra-grid">${otherMapEntries.map((e, i) => renderCard(e.u, part.all.length + i, e.map.zh)).join('')}</div>` : ''}
             `;
           }
+          colInnerHtml = `<div class="cards-grid">${primaryHtml}</div>${foldHtml}`;
         }
-        if (otherMapEntries.length) {
-          const open = Boolean(expandedExtra.search);
-          const perMap = MAPS.map(m => ({ m, n: otherMapEntries.filter(e => e.map === m).length })).filter(x => x.n).map(x => `${x.m.zh} ${x.n}`).join(' · ');
-          foldHtml = `
-            <button type="button" class="extra-fold-bar ${open ? 'is-open' : ''} accent-smoke" id="toggleOtherMapsBtn" aria-expanded="${open}">
-              <span class="extra-fold-main">
-                ${open ? '' : '<span class="extra-fold-chev">▾</span>'}
-                <span class="extra-fold-label">${open ? '' : '展开'}其他地图 (${otherMapEntries.length})</span>
-              </span>
-              ${open ? '<span class="extra-fold-action">收起 ▴</span>' : `<span class="extra-fold-preview">${esc(perMap)}</span>`}
-            </button>
-            ${open ? `<div class="cards-grid extra-grid">${otherMapEntries.map((e, i) => renderCard(e.u, part.all.length + i, e.map.zh)).join('')}</div>` : ''}
-          `;
-        }
-        colInnerHtml = `<div class="cards-grid">${primaryHtml}</div>${foldHtml}`;
       } else if (q) {
         const jumpHtml = renderCrossTabJumpHtml('util');
         colInnerHtml = `
@@ -4560,15 +4759,12 @@
     }
 
     function getBoardItems(map, side) {
-      const mine = new Set((map.defaultMyZones || {})[side] || []);
-      const near = u => (u.zones || []).some(z => mine.has(z)) ? 1 : 0;
       const by = (f) => (a, b) => f(b) - f(a);
       const rules = [
         by(u => isFav(u.id) ? 1 : 0),
         by(u => u.multiSpot ? 1 : 0),
         by(u => CORE_SMOKE_IDS.has(u.id) ? 1 : 0),
         (a, b) => (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9),
-        by(near),
         by(u => u.proCount ?? -1)
       ];
       const sorted = map.utilities.filter(u => u.side === side)
@@ -5006,6 +5202,7 @@
       let h = `#map=${state.activeMap}&tab=${state.tab}&side=${state.side}`;
       if ((state.tab === 'smoke' || state.tab === 'other') && state.area !== 'all') h += `&area=${state.area}`;
       if (state.tab === 'other' && state.otherType !== 'all') h += `&type=${state.otherType}`;
+      if (state.tab === 'tactic' && state.tacticType !== 'all') h += `&lane=${state.tacticType}`;
       if (state.favOnly) h += '&fav=1';
       if (state.query.trim()) h += `&q=${encodeURIComponent(state.query.trim())}`;
       return h;
@@ -5046,6 +5243,7 @@
         side: ['all', 't', 'ct'].includes(p.get('side')) ? p.get('side') : null,
         area: ['all', 'A', 'Mid', 'B'].includes(p.get('area')) ? p.get('area') : (hasList ? 'all' : null),
         otherType: ['all', 'flash', 'molotov', 'he'].includes(p.get('type')) ? p.get('type') : (hasList ? 'all' : null),
+        tacticType: ['all', 'pistol', 'force', 'full'].includes(p.get('lane')) ? p.get('lane') : (hasList && p.get('tab') === 'tactic' ? 'all' : null),
         favOnly: p.has('fav') ? p.get('fav') === '1' : (hasList ? false : null),
         query: p.has('q') ? (p.get('q') || '').trim() : (hasList ? '' : null)
       };
@@ -5122,6 +5320,7 @@
       if (req.side) state.side = req.side;
       if (req.area !== null) state.area = req.area;
       if (req.otherType !== null) state.otherType = req.otherType;
+      if (req.tacticType !== null) state.tacticType = req.tacticType;
       if (req.favOnly !== null) state.favOnly = req.favOnly;
       if (req.query !== null) {
         state.query = req.query;
@@ -5136,7 +5335,7 @@
     // Static events
     document.getElementById('brandHome').addEventListener('click', () => {
       state.side = 'all'; state.area = 'all'; state.otherType = 'all';
-      state.playZone = 'all'; state.favOnly = false; state.query = '';
+      state.tacticType = 'all'; state.playZone = 'all'; state.favOnly = false; state.query = '';
       expandedExtra = {};
       document.getElementById('searchInput').value = '';
       saveState(); render();
@@ -5248,7 +5447,11 @@
           const areas = ['all', 'A', 'Mid', 'B'];
           state.area = areas[(areas.indexOf(state.area) + 1) % areas.length];
           render();
-        } else if (state.tab === 'tactic' || state.tab === 'play') {
+        } else if (state.tab === 'tactic') {
+          const lanes = ['all', 'pistol', 'force', 'full'];
+          state.tacticType = lanes[(lanes.indexOf(state.tacticType) + 1) % lanes.length];
+          saveState(); render();
+        } else if (state.tab === 'play') {
           state.styleFilter = state.styleFilter === 'standard' ? 'unconventional' : 'standard';
           saveState(); render();
         }
