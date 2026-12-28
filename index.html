@@ -804,7 +804,13 @@
     const STORE_V2 = 'cs2_playbook_v2';
     const OLD_FAVS = 'cs2_local_smokes_favs_v2';
 
-    // Core practical regular smokes per map (4-6 highest-value single-spot throws per map)
+    // A picture that fails to load (network drop, browser still starting up) is fetched once more
+    document.addEventListener('error', e => {
+      const img = e.target;
+      if (img.tagName !== 'IMG' || img.dataset.retried === img.src) return;
+      img.dataset.retried = img.src;
+      setTimeout(() => { img.src = img.src; }, 800);
+    }, true);
 
     const ALL_UTIL_MAP = new Map(MAPS.flatMap(m => m.utilities).map(u => [u.id, u]));
 
