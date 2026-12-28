@@ -2489,7 +2489,7 @@
     };
     const SEARCH_TYPES = [
       ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'instas', 'insta', 'kuaiyan', 'ky']],
-      ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flashes', 'flash', 'fl', 'shanguang', 'shan']],
+      ['flash', ['自助闪', '自闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'self flash', 'selfflash', 'flashes', 'flash', 'fl', 'shanguang', 'shan']],
       ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', '烧', 'incendiaries', 'incendiary', 'molotovs', 'molotov', 'mollies', 'molly', 'molos', 'molo', 'inc', 'ranshao', 'huo']],
       ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '芭乐', '雷', '炸', 'grenades', 'grenade', 'frags', 'frag', 'nades', 'nade', 'hes', 'he', 'shoulei', 'lei']],
       ['any-smoke', ['烟雾弹', '烟弹', '烟', '封', 'smokes', 'smoke', 'smk', 'yanwu', 'yan']]
@@ -2749,10 +2749,20 @@
     for (let i = 0; i < TRAD_PAIRS.length; i += 2) TRAD_MAP.set(TRAD_PAIRS[i], TRAD_PAIRS[i + 1]);
     const toSimp = str => str.replace(/[\u4e00-\u9fff]/g, ch => TRAD_MAP.get(ch) || ch);
 
+    // Full-width IME ASCII -> half-width + Chinese spawn numerals (一号–十五号 / 身位一–身位十五)
+    const CN_SPAWN_NUM = {
+      '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9,
+      '十': 10, '十一': 11, '十二': 12, '十三': 13, '十四': 14, '十五': 15
+    };
+    const toHalf = str => str.replace(/\u3000/g, ' ').replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+    const normCnSpawn = str => str
+      .replace(/身位 ?(十[一二三四五]?|[一二三四五六七八九])(?![\u4e00-\u9fff0-9])/g, (_, n) => `身位${CN_SPAWN_NUM[n]}`)
+      .replace(/(十[一二三四五]?|[一二三四五六七八九])(号位?)/g, (_, n, suf) => `${CN_SPAWN_NUM[n]}${suf}`);
+
     // Strip conversational prepositions & generic filler nouns before compound/typo expansion so they never pollute place matching
     const NL_STOP_EN = /(?<![a-z0-9])(from|to|for|into|onto|on|at|in|of|the|how|throw|throws|lineup|lineups|util|utility|utilities|strat|strats|tactic|tactics|guide|guides|playstyle|playstyles)(?![a-z0-9])/g;
     function cleanNaturalQuery(plain, isPlaybook) {
-      let s = ' ' + toSimp(plain).replace(/[·\-_/（）()+,，。、？?]/g, ' ').replace(/\s+/g, ' ')
+      let s = ' ' + normCnSpawn(toSimp(toHalf(plain).toLowerCase())).replace(/[·\-_/（）()+,，。、？?:;【】\[\]|!]/g, ' ').replace(/\s+/g, ' ')
         .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
         .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
         .replace(/(怎么|如何|怎样|教我|站在|从|在|扔|丢)/g, ' ')
@@ -4255,7 +4265,7 @@
           e.preventDefault();
           const href = e.currentTarget.getAttribute('href') || '';
           const hi = href.indexOf('#');
-          if (hi >= 0) { replaceHash(href.slice(hi)); syncRoute(); }
+          if (hi >= 0) { replaceHash(href.slice(hi)); syncRoute(); window.scrollTo({ top: 0 }); }
         });
       });
 
@@ -5209,8 +5219,9 @@
       if (e.key === '/' && tag !== 'INPUT') {
         e.preventDefault(); searchInput.focus(); searchInput.select(); return;
       }
-      if (e.key === 'Escape' && state.query.trim()) {
-        clearSearch(); searchInput.blur(); return;
+      if (e.key === 'Escape') {
+        if (state.query.trim()) { clearSearch(); searchInput.blur(); return; }
+        if (tag === 'INPUT') { searchInput.blur(); return; }
       }
       if (tag === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.code === 'KeyB') {

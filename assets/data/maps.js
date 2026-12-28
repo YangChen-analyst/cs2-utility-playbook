@@ -6828,6 +6828,61 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__t-smoke-ctred-undersilo.jpg",
         "nadesPage": "https://csnades.gg/nuke/smokes/ct-red-from-under-silo"
+      },
+      {
+        "id": "nuke-ct-smoke-squeaky-ctvent",
+        "type": "smoke",
+        "subType": "守A烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "hold",
+        "zones": [
+          "A区",
+          "铁门",
+          "管道"
+        ],
+        "fromZone": "A 点管道掩体角",
+        "zh": "CT A 点管道旁纯左键封铁门烟（原地左键）",
+        "shortLabel": "管道铁门烟",
+        "en": "CT Squeaky Smoke (CT Vent)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 包管道侧铁箱掩体拐角贴紧站定，瞄地面黄色标线拐角交叉处纯左键直扔，零暴露稳封铁门出口拖延 A 区节奏。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.495,
+          "y": 0.535
+        },
+        "nadesImg": "assets/nades/nuke__ct-smoke-squeaky-ctvent.jpg",
+        "nadesPage": "https://tactician.it/nades/nuke/squeaky-smoke-from-ct-vent-c208f58a"
+      },
+      {
+        "id": "nuke-ct-molly-topmain-ctred",
+        "type": "molotov",
+        "subType": "外场火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "hold",
+        "zones": [
+          "外场",
+          "A区"
+        ],
+        "fromZone": "外场红箱白墙角",
+        "zh": "CT 外场红箱烧 A 正门顶 / 蓝房顶火（原地跳投）",
+        "shortLabel": "蓝房顶火",
+        "en": "CT Top Main Molotov (CT Red)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "外场 CT 红箱右侧白色厂房墙角卡死，瞄铁栏杆竖柱与外场铁皮房边沿交界处原地跳投，烧满蓝房顶直架与打断土匪爆弹配合。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.612,
+          "y": 0.635
+        },
+        "nadesImg": "assets/nades/nuke__ct-molly-topmain-ctred.jpg",
+        "nadesPage": "https://tactician.it/nades/nuke/top-main-molly-from-ct-red-72168af7"
       }
 ]
   },
@@ -8761,6 +8816,88 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__t-smoke-dumpster-divider.jpg",
         "nadesPage": "https://csnades.gg/overpass/smokes/dumpster-from-divider-bench"
+      },
+      {
+        "id": "overpass-ct-flash-connector-graffiti",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "hold",
+        "zones": [
+          "水下",
+          "B区"
+        ],
+        "fromZone": "B 桥涂鸦木门角",
+        "zh": "CT 涂鸦木门纯左键反清连接楼梯闪（原地左键）",
+        "shortLabel": "涂鸦反连接闪",
+        "en": "CT Connector Flash (Graffiti Door)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 包涂鸦通道木门左侧门框角贴墙站定，瞄灰色立管顶端正上方水泥墙缝纯左键直扔，零暴露弹墙飞过连接楼梯全白上楼梯土匪。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.545,
+          "y": 0.492
+        },
+        "nadesImg": "assets/nades/overpass__ct-flash-connector-graffiti.jpg",
+        "nadesPage": "https://tactician.it/nades/overpass/connector-flash-4-ac01c560"
+      },
+      {
+        "id": "overpass-ct-smoke-monster-bank",
+        "type": "smoke",
+        "subType": "远程烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "mid",
+        "zones": [
+          "怪物洞",
+          "B区",
+          "A区"
+        ],
+        "fromZone": "A 点银行后墙角",
+        "zh": "CT A 银行后远程补封怪物洞烟（原地跳投）",
+        "shortLabel": "银行怪物洞烟",
+        "en": "CT Remote Monster Smoke (Bank)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 点银行后垃圾箱旁铁墙拐角卡死，瞄远处高楼左侧第二排小窗左上角原地跳投，A 主守无需转点即可跨图续封 B 怪物洞口。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.790,
+          "y": 0.425
+        },
+        "nadesImg": "assets/nades/overpass__ct-smoke-monster-bank.jpg",
+        "nadesPage": "https://tactician.it/nades/overpass/monster-smoke-9cc7e5bc"
+      },
+      {
+        "id": "overpass-t-flash-uppertoilet-long",
+        "type": "flash",
+        "subType": "控厕所闪",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "厕所",
+          "A区"
+        ],
+        "fromZone": "A 长石阶弯道",
+        "zh": "T A 长纯左键闪上厕所 / 厕所大厅（原地左键）",
+        "shortLabel": "A长上厕所闪",
+        "en": "T Upper Toilets Flash (A Long)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "A 长入口花坛石阶弯道边缘站定，瞄铁艺栏杆顶端与白遮阳伞交界处纯左键高抛，落入上厕所大厅全白架中路与 A 长 CT。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.425,
+          "y": 0.375
+        },
+        "nadesImg": "assets/nades/overpass__t-flash-uppertoilet-long.jpg",
+        "nadesPage": "https://tactician.it/nades/overpass/upper-toilet-flash-from-long-75abff5b"
       }
 ]
   }
@@ -9131,7 +9268,14 @@ const CARD_COPY = {
   'cache-ct-flash-bmain-rafters':   { title: 'B 二楼反清 B 厅闪', meta: 'B 二楼绿门角 · 原地左键',  desc: '二楼安全位纯左键弹地进 B 厅瞬爆，与炸 B 厅雷同点同瞄' },
   'cache-ct-he-bhalls-rafters':     { title: 'B 二楼炸 B 厅雷',   meta: 'B 二楼绿门角 · 原地左键',  desc: '与二楼反清闪同站位同瞄点，听见脚步纯左键高伤炸 B 厅' },
   'inferno-t-smoke-arches-altmid':  { title: '侧道封拱门链接烟',  meta: '侧道红门花盆角 · 原地跳投', desc: '侧道零暴露原地跳投封死 A 链接拱门，配马棚/书房烟稳夹 A' },
-  'inferno-t-molly-dark-sandbags':  { title: '香蕉道烧 B 暗角火', meta: '香蕉道红棚角 · 原地跳投',  desc: '安全位原地跳投烧空 B 包暗角死点，进 B 不吃背身偷人' }
+  'inferno-t-molly-dark-sandbags':  { title: '香蕉道烧 B 暗角火', meta: '香蕉道红棚角 · 原地跳投',  desc: '安全位原地跳投烧空 B 包暗角死点，进 B 不吃背身偷人' },
+
+  // V7.4 Nuke CT (15->17) & Overpass CT/T (15->17 / 17->18) — ALL 8 maps >= 35 & ALL 16/16 sides >= 17! (311 utils / 334 sheets)
+  'nuke-ct-smoke-squeaky-ctvent':       { title: 'A 点管道封铁门烟',  meta: 'A 点管道铁箱 · 原地左键',  desc: 'A 包掩体后零暴露纯左键补封铁门，免跳投稳拖 A 区节奏' },
+  'nuke-ct-molly-topmain-ctred':        { title: '红箱烧蓝房顶火',    meta: '外场红箱墙角 · 原地跳投',  desc: '外场零暴露烧满 A 正门蓝房顶，逼退架枪并打断爆弹配合' },
+  'overpass-ct-flash-connector-graffiti':{ title: '涂鸦反清连接闪',   meta: 'B 桥涂鸦木门 · 原地左键',  desc: '零暴露纯左键弹墙进连接楼梯，全白摸连接与转 A 土匪' },
+  'overpass-ct-smoke-monster-bank':     { title: '银行远程怪物洞烟',  meta: 'A 银行后墙角 · 原地跳投',  desc: 'A 主守无需转点跨图续封 B 怪物洞口，极强保 B 拖延' },
+  'overpass-t-flash-uppertoilet-long':  { title: 'A 长闪上厕所',      meta: 'A 长石阶弯道 · 原地左键',  desc: 'A 长掩体后纯左键高抛飞进上厕所，配合中路抢厕所必会' }
 };
 
 const ZONE_AREA_MAP = {

@@ -14144,6 +14144,7 @@ const NUKE_TACTICS = [
   "nuke-ct-flash-asite-heaven",
   "nuke-ct-flash-asite-ctspawn",
   "nuke-ct-squeaky-default",
+  "nuke-ct-smoke-squeaky-ctvent",
   "nuke-ct-molly-squeaky-heaven"
 ],
 "radar": {
@@ -14277,6 +14278,7 @@ const NUKE_TACTICS = [
 },
 "utilities": [
   "nuke-ct-molly-silo-ctred",
+  "nuke-ct-molly-topmain-ctred",
   "nuke-ct-squeaky-heaven",
   "nuke-ct-smoke-silo-ctspawn",
   "nuke-ct-he-silo-amain"
@@ -17391,6 +17393,7 @@ const OVERPASS_TACTICS = [
   "overpass-bins",
   "overpass-bank",
   "overpass-t-flash-along-playground",
+  "overpass-t-flash-uppertoilet-long",
   "overpass-t-molly-adefault-divider"
 ],
 "radar": {
@@ -18400,6 +18403,7 @@ const OVERPASS_TACTICS = [
   "overpass-ct-monster-barrels",
   "overpass-monster",
   "overpass-ct-flash-monster-bsite",
+  "overpass-ct-flash-connector-graffiti",
   "overpass-he-pipe-ct",
   "overpass-ct-he-water",
   "overpass-molly-short-ct",
@@ -18553,6 +18557,7 @@ const OVERPASS_TACTICS = [
   "overpass-ct-flash-tstairs-divider",
   "overpass-ct-flash-asite-backa",
   "overpass-ct-monster-ctspawn",
+  "overpass-ct-smoke-monster-bank",
   "overpass-he-pipe-ct"
 ],
 "radar": {
