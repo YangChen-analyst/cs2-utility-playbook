@@ -5765,6 +5765,61 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/inferno__t-smoke-boiler-altmid.jpg",
         "nadesPage": "https://csnades.gg/inferno/smokes/boiler-from-alt-mid"
+      },
+      {
+        "id": "inferno-t-smoke-arches-altmid",
+        "type": "smoke",
+        "subType": "控A烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "mid",
+        "zones": [
+          "侧道",
+          "中路",
+          "A区"
+        ],
+        "fromZone": "侧道红门花盆角",
+        "zh": "T 侧道红门角封拱门 / A 链接烟（原地跳投）",
+        "shortLabel": "侧道拱门烟",
+        "en": "T Arches Smoke (Alt Mid)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "侧道红木门右侧墙角紧贴门框站定，瞄粉色墙屋角边缘黑点处原地跳投，零暴露严密封死拱门 A 链接，配合马棚或书房烟稳夹 A。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.718,
+          "y": 0.508
+        },
+        "nadesImg": "assets/nades/inferno__t-smoke-arches-altmid.jpg",
+        "nadesPage": "https://csnades.gg/inferno/smokes/arches-from-alt-mid"
+      },
+      {
+        "id": "inferno-t-molly-dark-sandbags",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "exec",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "香蕉道红棚墙角",
+        "zh": "T 香蕉道墙角烧 B 暗角 / 死角火（原地跳投）",
+        "shortLabel": "B暗角火",
+        "en": "T Dark Molotov (Sandbags)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "香蕉道中段红色店棚下方石台墙角卡死，瞄黄墙壁画字母 MACCHERONI 中 H 左下角原地跳投，零暴露烧空 B 包深处暗角死点，进 B 不吃背身。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.402,
+          "y": 0.125
+        },
+        "nadesImg": "assets/nades/inferno__t-molly-dark-sandbags.jpg",
+        "nadesPage": "https://csnades.gg/inferno/molotovs/dark-from-sandbags"
       }
 ]
   },
@@ -7712,6 +7767,114 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/cache__t-smoke-rightmid-garage.jpg",
         "nadesPage": "https://csnades.gg/cache/smokes/right-mid-from-garage"
+      },
+      {
+        "id": "cache-ct-smoke-bmain-headshot",
+        "type": "smoke",
+        "subType": "守B烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "hold",
+        "zones": [
+          "B区",
+          "B厅"
+        ],
+        "fromZone": "B 爆头位墙角",
+        "zh": "CT B 爆头位纯左键封 B 厅烟（原地左键）",
+        "shortLabel": "爆头B厅烟",
+        "en": "CT B Main Smoke (Headshot)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 包爆头位水泥护栏后墙角卡死，瞄绿铁门左侧门框边线中段纯左键直扔，零暴露稳封 B 厅主口拖延推进。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.452,
+          "y": 0.788
+        },
+        "nadesImg": "assets/nades/cache__ct-smoke-bmain-headshot.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/b-main-smoke-from-headshot-3618c642"
+      },
+      {
+        "id": "cache-ct-molly-bmain-default",
+        "type": "molotov",
+        "subType": "防Rush火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "hold",
+        "zones": [
+          "B区",
+          "B厅"
+        ],
+        "fromZone": "B 包默认木箱后",
+        "zh": "CT B 包默认箱纯左键烧 B 厅防 Rush 火（原地左键）",
+        "shortLabel": "B厅防Rush火",
+        "en": "CT B Main Anti-Rush Molotov (Default)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 包默认位大木箱右侧后方贴箱站定，瞄木箱顶沿与绿色铁板竖缝交界处纯左键弹墙直扔，零暴露烧满 B 厅出口稳断快 Rush。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.468,
+          "y": 0.778
+        },
+        "nadesImg": "assets/nades/cache__ct-molly-bmain-default.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/b-main-molly-from-default-453a392b"
+      },
+      {
+        "id": "cache-ct-flash-bmain-rafters",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "hold",
+        "zones": [
+          "B区",
+          "B厅"
+        ],
+        "fromZone": "B 二楼绿门角",
+        "zh": "CT B 二楼纯左键反清 B 厅瞬爆闪（原地左键）",
+        "shortLabel": "二楼B厅闪",
+        "en": "CT B Main Flash (Rafters)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 二楼绿铁门旁涂鸦墙角贴紧站定，瞄下方黄色门框底座拐角水泥地面纯左键直扔，弹地进 B 厅通道瞬爆全白前压 T，与 B 二楼炸厅雷同点同瞄。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.495,
+          "y": 0.765
+        },
+        "nadesImg": "assets/nades/cache__ct-flash-bmain-rafters.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/b-main-flash-from-rafters-6666613e"
+      },
+      {
+        "id": "cache-ct-he-bhalls-rafters",
+        "type": "he",
+        "subType": "消耗雷",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "hold",
+        "zones": [
+          "B区",
+          "B厅"
+        ],
+        "fromZone": "B 二楼绿门角",
+        "zh": "CT B 二楼纯左键炸 B 厅消耗雷（原地左键）",
+        "shortLabel": "二楼B厅雷",
+        "en": "CT B Halls HE (Rafters)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "与 B 二楼反清闪完全同站位同瞄点（B 二楼绿铁门涂鸦墙角，瞄黄色门框底座拐角地面纯左键直扔），听见脚步精准落入 B 厅中段重创集结土匪。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.515,
+          "y": 0.742
+        },
+        "nadesImg": "assets/nades/cache__ct-he-bhalls-rafters.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/b-halls-he-from-rafters-0b6dfbfc"
       }
 ]
   },
@@ -8960,7 +9123,15 @@ const CARD_COPY = {
   'nuke-t-smoke-garage-undersilo':  { title: '大罐下纯左键车库烟', meta: '外场铁网黄牌 · 原地左键', desc: '免跳投纯左键封死外场车库大狙直架，零暴露控外场' },
   'nuke-t-smoke-ctred-undersilo':   { title: '大罐下红箱过点烟', meta: '外场大罐黄线 · 原地左键',  desc: '免跳投纯左键单烟隔断三楼与正门直架，配红箱火下秘道' },
   'dust2-t-smoke-xbox-lowertun':    { title: '下 B 洞补 XBOX 烟', meta: '下 B 洞 14 号箱 · 原地左键', desc: '下 B 洞零暴露纯左键补封 XBOX，免跳投安全上 A 小' },
-  'dust2-t-smoke-bdoors-uppertun':  { title: '上 B 洞穿天窗 B 门烟', meta: '上 B 洞小铁箱 · 原地左键', desc: 'B 洞内零暴露纯左键穿天窗封死 B 门，配天窗闪提速 B' }
+  'dust2-t-smoke-bdoors-uppertun':  { title: '上 B 洞穿天窗 B 门烟', meta: '上 B 洞小铁箱 · 原地左键', desc: 'B 洞内零暴露纯左键穿天窗封死 B 门，配天窗闪提速 B' },
+
+  // V7.3 Cache CT B-Defense (4 pure-left-click spots -> ALL 16/16 map×side >= 15!) & Inferno T (2 spots) — 306 utilities / 329 sheets
+  'cache-ct-smoke-bmain-headshot':  { title: '爆头位封 B 厅烟',   meta: 'B 爆头位墙角 · 原地左键',  desc: '零暴露纯左键直接补封 B 厅主口，单守 B 包拖延推进必会' },
+  'cache-ct-molly-bmain-default':   { title: 'B 默认烧 B 厅防 Rush 火', meta: 'B 默认木箱后 · 原地左键', desc: '掩体后纯左键弹墙烧满 B 厅出口，零暴露稳断快 Rush' },
+  'cache-ct-flash-bmain-rafters':   { title: 'B 二楼反清 B 厅闪', meta: 'B 二楼绿门角 · 原地左键',  desc: '二楼安全位纯左键弹地进 B 厅瞬爆，与炸 B 厅雷同点同瞄' },
+  'cache-ct-he-bhalls-rafters':     { title: 'B 二楼炸 B 厅雷',   meta: 'B 二楼绿门角 · 原地左键',  desc: '与二楼反清闪同站位同瞄点，听见脚步纯左键高伤炸 B 厅' },
+  'inferno-t-smoke-arches-altmid':  { title: '侧道封拱门链接烟',  meta: '侧道红门花盆角 · 原地跳投', desc: '侧道零暴露原地跳投封死 A 链接拱门，配马棚/书房烟稳夹 A' },
+  'inferno-t-molly-dark-sandbags':  { title: '香蕉道烧 B 暗角火', meta: '香蕉道红棚角 · 原地跳投',  desc: '安全位原地跳投烧空 B 包暗角死点，进 B 不吃背身偷人' }
 };
 
 const ZONE_AREA_MAP = {

@@ -765,6 +765,11 @@
       font-size: 10.5px;
       font-weight: 700;
     }
+    .spawn-chip.hit {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: rgba(245, 158, 11, 0.72);
+      color: #fde68a;
+    }
 
     .card-desc {
       font-size: 12px;
@@ -2289,8 +2294,7 @@
       return u.nadesImg ? 'nades' : 'setpos';
     }
 
-    function getImg(u) {
-      const s = getActiveSource(u);
+    function getImg(u, s = getActiveSource(u)) {
       return s === 'douyin' ? u.douyinImg : s === 'nades' ? u.nadesImg : u.setposImg;
     }
 
@@ -2477,22 +2481,23 @@
       ancient: ['远古遗迹', '遗迹', '远古', 'de ancient', 'ancient', 'anc', 'yuanguyiji', 'yuangu', 'yiji', 'yj'],
       dust2: ['炙热沙城2', '炙热沙城ii', '炙热沙城', '沙漠2', '沙漠ii', '沙漠二', '沙城2', '沙城', '沙二', '沙2', 'de dust 2', 'de dust2', 'dust 2', 'dust ii', 'dust', 'd2', 'shacheng2', 'shaer', 'sha2', 's2'],
       anubis: ['阿努比斯', 'de anubis', 'anubis', 'anu', 'anubisi', 'anbs'],
-      mirage: ['荒漠迷城', '荒漠迷彩', '迷城', '米垃圾', 'de mirage', 'mirage', 'mir', 'huangmomicheng', 'micheng', 'mc'],
+      mirage: ['荒漠迷城', '荒漠迷彩', '沙漠迷城', '迷城', '米拉奇', '米垃圾', 'de mirage', 'mirage', 'mir', 'huangmomicheng', 'micheng', 'mc'],
       inferno: ['炼狱小镇', '小镇', '炼狱', 'de inferno', 'inferno', 'inf', 'lianyuxiaozhen', 'xiaozhen', 'xz'],
-      nuke: ['核子危机', '核电站', '核子', 'de nuke', 'nuke', 'nuk', 'heziweiji', 'hezi', 'hz'],
-      cache: ['死城之谜', '死亡迷城', '死城', '缓存', '叉车图', 'de cache', 'cache', 'cac', 'sichengzhimi', 'sicheng', 'sc'],
-      overpass: ['死亡游乐园', '游乐园', 'de overpass', 'overpass', 'ovp', 'siwangyouleyuan', 'youleyuan', 'yly']
+      nuke: ['核子危机', '核能危机', '核电站', '核电厂', '核子', '核能', 'de nuke', 'nuke', 'nuk', 'heziweiji', 'hezi', 'hz'],
+      cache: ['死城之谜', '死亡迷城', '核子仓库', '藏匿处', '死城', '缓存', '叉车图', 'de cache', 'cache', 'cac', 'sichengzhimi', 'sicheng', 'sc'],
+      overpass: ['死亡游乐园', '游乐园', '立交桥', '天桥', 'de overpass', 'overpass', 'ovp', 'siwangyouleyuan', 'youleyuan', 'yly']
     };
     const SEARCH_TYPES = [
       ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'instas', 'insta', 'kuaiyan', 'ky']],
       ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flashes', 'flash', 'fl', 'shanguang', 'shan']],
       ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', '烧', 'incendiaries', 'incendiary', 'molotovs', 'molotov', 'mollies', 'molly', 'molos', 'molo', 'inc', 'ranshao', 'huo']],
-      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', '炸', 'grenades', 'grenade', 'frags', 'frag', 'nades', 'nade', 'hes', 'he', 'shoulei', 'lei']],
+      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '芭乐', '雷', '炸', 'grenades', 'grenade', 'frags', 'frag', 'nades', 'nade', 'hes', 'he', 'shoulei', 'lei']],
       ['any-smoke', ['烟雾弹', '烟弹', '烟', '封', 'smokes', 'smoke', 'smk', 'yanwu', 'yan']]
     ];
     // Covers the site's own names, the game's official Chinese names, common nicknames, pinyin, initials and IME typos.
     const SEARCH_PLACES = [
-      { q: ['中路', '中庭', '中厅', '主干道', '控图', '控中', '抢中', 'courtyard', 'mid', 'middle', 'zhonglu', 'zl'], hit: ['中路', '控中', '抢中', 'mid'] },
+      { q: ['中路', '中庭', '中厅', '主干道', '控中', '抢中', 'courtyard', 'mid', 'middle', 'zhonglu', 'zl'], hit: ['中路', '控中', '抢中', 'mid'] },
+      { q: ['控图', 'map control'], hit: ['控图', '控中', '控外', '控', '抢', '默认', 'control'] },
       { q: ['上中路', '上路中路', '上中区', '中路上方', '中路近点', 'top mid'], hit: ['中路近点', 'top mid'] },
       { q: ['中门外', '下中路', '底中', 'bottom mid'], hit: ['中门外', '下中路', 'bottom mid', '中门', 'xbox'] },
       { q: ['中门', 'mid doors', 'zhongmen', 'zm'], hit: ['中门', 'mid doors'] },
@@ -2505,7 +2510,7 @@
       { q: ['票亭', '售票处', '售票亭', 'ticket'], hit: ['票亭'] },
       { q: ['三明治', '三明志', '三明智', 'sandwich', 'sanmingzhi', 'smz'], hit: ['三明治', 'sandwich'] },
       { q: ['a2楼', 'a二楼'], hit: ['a2楼', 'palace'] },
-      { q: ['b2楼', 'b二楼', 'b2', 'b apts', 'b apps', 'berlou', 'erlou'], hit: ['b二楼', '二楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
+      { q: ['b2楼', 'b二楼', '二楼', 'b2', 'b apts', 'b apps', 'berlou', 'erlou'], hit: ['b二楼', '二楼', 'a2楼', 'b天窗', 'b洞', 'b外', 'heaven', 'apts', 'apps'] },
       { q: ['宫殿', '皇宫', 'palace'], hit: ['a2楼', 'palace', 'a大', 'a main', 'a天堂'] },
       { q: ['a1', 'a斜坡', 'a斜', 'a坡', 'a ramp'], hit: ['a1', 'a坡', 'a ramp', 'a大', 'a main'] },
       { q: ['b斜坡', 'b斜', 'b坡', '飞机场', 'b ramp'], hit: ['b坡', 'b ramp', 'b长', 'b小'] },
@@ -2520,7 +2525,7 @@
       { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apts', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
       { q: ['巷道', '巷子', '小巷', 'alley'], hit: ['后巷', '小巷', 'b长', 'alley'] },
       { q: ['侧道', '第二中路', 'second mid', 'alt mid'], hit: ['侧道', 'alt mid'] },
-      { q: ['默认', '下包点', '下包位', 'default'], hit: ['默认', '下包', 'default'] },
+      { q: ['默认', '预设', '下包点', '下包位', 'default'], hit: ['默认', '下包', 'default'] },
       { q: ['匪家', '匪口', '土匪家', 't家', 't spawn', 'feijia', 'fj'], hit: ['匪家', 't出生点', 't spawn'] },
       { q: ['警家', '警察家', '警察局', '警局', 'ct家', 'ct spawn', 'jingjia', 'jj'], hit: ['警家', 'ct spawn', 'a ct', 'b ct'] },
       { q: ['复活点', '出生点', '重生点'], hit: ['匪家', '警家', 'spawn'] },
@@ -2556,7 +2561,7 @@
       { q: ['秘道', 'k1通道', 'k1', '秘密通道', '秘密地点', '秘密', 'secret', 'midao', 'md'], hit: ['秘道', 'secret'] },
       { q: ['奖杯室', '陈列室', '纪念品陈列室', '控制室', '玻璃房', 'trophy', 'control'], hit: ['奖杯室', '铁板', '黑屋', '控制室', '控图', '控', '抢', 'trophy', 'dark', 'control'] },
       { q: ['管道', '管房', '通风口', '通风管', 'vent', 'vents'], hit: ['管道', '通风口', '剧毒', '双架', 'vent', '短管', 'pipe'] },
-      { q: ['香蕉道', '香蕉到', '香蕉倒', '香蕉', 'banana', 'xiangjiaodao', 'xiangjiao', 'xjd'], hit: ['香蕉', 'banana'] },
+      { q: ['香蕉道', '香蕉到', '香蕉倒', '香蕉', '蕉道', 'banana', 'xiangjiaodao', 'xiangjiao', 'xjd'], hit: ['香蕉', 'banana'] },
       { q: ['棺材', '棺才', '棺菜', '木桶', 'coffins', 'guancai', 'gc'], hit: ['棺材', 'coffins'] },
       { q: ['马棚', '马厩', '书房', '图书馆', 'moto', 'library', 'shufang', 'tushuguan'], hit: ['马棚', '书房', '图书馆', 'moto', 'library'] },
       { q: ['半墙', '石板', '围墙', 'half wall', 'banqiang', 'bq'], hit: ['半墙', 'half wall'] },
@@ -2585,7 +2590,7 @@
       { q: ['a厅', 'a通', 'a大', 'a main'], hit: ['a厅', 'a大', 'a main', 'a long'] },
       { q: ['b厅', 'b main'], hit: ['b厅', 'b main'] },
       { q: ['鹅位', '大鹅', '鹅', 'goose', 'ewei', 'dae'], hit: ['鹅', 'goose'] },
-      { q: ['死点', '死角', 'nbk', '铁网角'], hit: ['死角', '死点', 'nbk', '后平台', '鹅位', '木板', 'back plat', 'goose'] },
+      { q: ['死点', '死角', '暗角', 'nbk', '铁网角'], hit: ['死角', '死点', '暗角', 'dark', 'nbk', '后平台', '鹅位', '木板', 'back plat', 'goose'] },
       { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', '鹅位', 'sniper'] },
       { q: ['一点多爆', '一点多用', '一位多用', '多爆', '连招', 'multi', '2exec', '3exec', '4exec', '爆弹', 'exec', 'baodan', 'bd'], hit: ['一点多爆', '一位多用', '爆弹', 'exec'] },
       { q: ['灭火烟', '灭火', '灭中路火', 'extinguish', 'block molly', 'anti molly'], hit: ['灭火'] },
@@ -2601,9 +2606,10 @@
       { q: ['锅炉房', 'boiler'], hit: ['锅炉房', 'boiler'] },
       { q: ['横梁', '二楼横梁', '钢架', '蜂巢', 'rafters'], hit: ['横梁', '三楼', 'rafters', 'heaven'] },
       { q: ['叉车', '叉撤', '叉扯', 'forklift', 'fork', 'chache'], hit: ['叉车', 'forklift'] },
-      { q: ['喷泉', '喷泉坡', '法泉', '游乐场', '公园', '滑梯', '阶梯', 'fountain', 'playground', 'park', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
+      { q: ['喷泉', '喷泉坡', '法泉', '游乐场', '公园', '滑梯', '阶梯', '气球', '派对', 'fountain', 'playground', 'park', 'party', 't ramp', 't stairs'], hit: ['喷泉', '游乐场', '阶梯', 'fountain', 't ramp', 't stairs'] },
       { q: ['z字', 'z侧', 'z字口'], hit: ['z字', 'z侧', 'connector', '连接'] },
-      { q: ['回防', 'retake', 'huifang'], hit: ['回防', 'retake'] },
+      { q: ['回防', 'retake', 'huifang'], hit: ['回防', '反清', '防下包', 'retake'] },
+      { q: ['轮换', '联动', '协防', '补防', '支援', 'rotate', 'rotation', 'support'], hit: ['轮换', '联动', '协防', '补防', '支援', '转', '夹', '配合', 'rotate'] },
       { q: ['摄像头', '监控', 'camera', 'cam'], hit: ['摄像头', 'camera'] },
       { q: ['橙布', '橙色布', 'tarp'], hit: ['橙布', 'tarp'] },
       { q: ['蓝房', 'a正门', '正门', 'mini'], hit: ['蓝房', '正门', 'a门', 'a main', 'mini'] },
@@ -2738,7 +2744,7 @@
     }
 
     // Lightweight Traditional -> Simplified Chinese map for CS2 callouts, grenades, tactics & common phrasing
-    const TRAD_PAIRS = '遠远遺遗跡迹紅红煙烟彈弹閃闪燒烧煉炼獄狱鎮镇熱热門门連连廢废橋桥場场鐵铁獎奖盃杯謎谜陽阳車车庫库遊游樂乐園园廁厕銀银開开純纯鍵键號号戰战術术題题夾夹擊击麼么鍋锅爐炉臺台樓楼廳厅點点區区線线牆墙階阶進进雙双單单獨独靜静滅灭轉转換换備备預预補补斷断過过頭头邊边側侧裡里後后對对與与從从這这個个為为無无沒没會会來来時时間间經经濟济槍枪強强勢势優优勝胜敗败輸输贏赢殺杀險险護护幫帮給给讓让衝冲壓压擋挡視视聽听聲声腳脚數数組组隊队網网藍蓝綠绿黃黄條条塊块顆颗張张層层頂顶環环繞绕滲渗鑽钻買买錢钱處处關关閉闭準准標标實实練练習习應应該该須须裝装藥药霧雾氣气風风電电燈灯櫃柜樹树葉叶磚砖鋼钢館馆廠厂廣广彎弯島岛灣湾運运溝沟廟庙宮宫圍围欄栏柵栅陰阴隱隐衛卫敵敌機机體体總总構构節节劃划';
+    const TRAD_PAIRS = '遠远遺遗跡迹蹟迹紅红煙烟彈弹閃闪燒烧煉炼獄狱鎮镇熱热門门連连廢废橋桥場场鐵铁獎奖盃杯謎谜陽阳車车庫库遊游樂乐園园廁厕銀银開开純纯鍵键號号戰战術术題题夾夹擊击麼么鍋锅爐炉臺台樓楼廳厅點点區区線线牆墙階阶進进雙双單单獨独靜静滅灭轉转換换備备預预補补斷断過过頭头邊边側侧裡里後后對对與与從从這这個个為为無无沒没會会來来時时間间經经濟济槍枪強强勢势優优勝胜敗败輸输贏赢殺杀險险護护幫帮給给讓让衝冲壓压擋挡視视聽听聲声腳脚數数組组隊队網网藍蓝綠绿黃黄條条塊块顆颗張张層层頂顶環环繞绕滲渗鑽钻買买錢钱處处關关閉闭準准標标實实練练習习應应該该須须裝装藥药霧雾氣气風风電电燈灯櫃柜樹树葉叶磚砖鋼钢館馆廠厂廣广彎弯島岛灣湾運运溝沟廟庙宮宫圍围欄栏柵栅陰阴隱隐衛卫敵敌機机體体總总構构節节劃划長长淺浅貨货廚厨設设鵝鹅貓猫丟丢搶抢圖图書书輪轮規规殘残聯联動动認认報报訊讯陣阵營营鎖锁騙骗穩稳詳详頁页離离鏈链篩筛錄录記记歷历註注說说細细簡简輕轻鬆松壇坛鐘钟櫥橱簾帘內内協协擴扩縮缩據据撐撑發发觸触確确導导讀读寫写顯显專专屬属類类別别適适選选擇择錯错負负';
     const TRAD_MAP = new Map();
     for (let i = 0; i < TRAD_PAIRS.length; i += 2) TRAD_MAP.set(TRAD_PAIRS[i], TRAD_PAIRS[i + 1]);
     const toSimp = str => str.replace(/[\u4e00-\u9fff]/g, ch => TRAD_MAP.get(ch) || ch);
@@ -3548,17 +3554,22 @@
     }
 
     function renderCard(u, idx, mapPrefix) {
-      const img = getImg(u);
+      const wantSpawn = (u.type === 'insta-smoke' && state.query.trim()) ? getQuery().spawn : null;
+      let activeSrc = getActiveSource(u);
+      if (!cardSourceOverride[u.id] && wantSpawn && !getSpawns(u, activeSrc).includes(wantSpawn) && canSwapSource(u)) {
+        const alt = activeSrc === 'nades' ? 'setpos' : 'nades';
+        if (getSpawns(u, alt).includes(wantSpawn)) activeSrc = alt;
+      }
+      const img = getImg(u, activeSrc);
       const copy = getCardText(u);
       const fav = isFav(u.id);
-      const activeSrc = getActiveSource(u);
       const displayTitle = mapPrefix ? `${mapPrefix} · ${copy.title}` : copy.title;
 
       let metaHtml = '';
       if (u.type === 'insta-smoke') {
-        const spawns = getSpawns(u);
+        const spawns = getSpawns(u, activeSrc);
         const chips = spawns.length
-          ? '<span>身位</span>' + spawns.map(s => `<span class="spawn-chip">${s}</span>`).join('')
+          ? '<span>身位</span>' + spawns.map(s => `<span class="spawn-chip${wantSpawn === s ? ' hit' : ''}">${s}</span>`).join('')
           : '<span>开局出生位</span>';
         metaHtml = chips + (u.tech ? `<span>· ${esc(u.tech)}</span>` : '');
       } else {
@@ -3578,7 +3589,7 @@
                 <span class="card-title">${esc(displayTitle)}</span>
               </a>
               <div class="card-actions-mini">
-                ${canSwapSource(u) ? `<button class="src-swap" data-swap="${esc(u.id)}" title="切换 nades / setpos 图源">${activeSrc === 'nades' ? 'setpos' : 'nades'}</button>` : ''}
+                ${canSwapSource(u) ? `<button class="src-swap" data-swap="${esc(u.id)}" data-nextsrc="${activeSrc === 'nades' ? 'setpos' : 'nades'}" title="切换 nades / setpos 图源">${activeSrc === 'nades' ? 'setpos' : 'nades'}</button>` : ''}
                 <button class="star-btn ${fav ? 'starred' : ''}" data-fav="${esc(u.id)}" title="${fav ? '取消收藏' : '收藏'}">${fav ? '★' : '☆'}</button>
               </div>
             </div>
@@ -4477,7 +4488,7 @@
           const u = MAPS.flatMap(m => m.utilities).find(x => x.id === id);
           if (!u) return;
           const cur = getActiveSource(u);
-          cardSourceOverride[id] = cur === 'nades' ? 'setpos' : 'nades';
+          cardSourceOverride[id] = btn.dataset.nextsrc || (cur === 'nades' ? 'setpos' : 'nades');
           renderWorkspace();
         });
       });
@@ -4778,7 +4789,7 @@
         body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
       } else {
         const wantSpawn = (sheetItem.type === 'insta-smoke' && board.query) ? parseQuery(board.query).spawn : null;
-        if (wantSpawn && canSwapSource(sheetItem) && !getSpawns(sheetItem).includes(wantSpawn)) {
+        if (!cardSourceOverride[sheetItem.id] && wantSpawn && canSwapSource(sheetItem) && !getSpawns(sheetItem).includes(wantSpawn)) {
           const alt = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
           if (getSpawns(sheetItem, alt).includes(wantSpawn)) cardSourceOverride[sheetItem.id] = alt;
         }
@@ -4921,6 +4932,13 @@
       return true;   // otherwise the browser scrolls the page itself
     }
 
+    function jumpToSearch() {
+      window.location.hash = listHash();
+      syncRoute();
+      searchInput.focus();
+      searchInput.select();
+    }
+
     function exitBoard() {
       if (board.tacticId) window.location.hash = `#tactic=${encodeURIComponent(board.tacticId)}`;
       else if (board.playId || board.quizId) window.location.hash = `#map=${state.activeMap}&tab=play&side=${state.side === 'all' ? 'all' : board.side}`;
@@ -4952,6 +4970,9 @@
           cardSourceOverride[curItem.id] = getActiveSource(curItem) === 'nades' ? 'setpos' : 'nades';
           renderBoard();
         }
+      } else if (e.key === '/') {
+        e.preventDefault();
+        jumpToSearch();
       } else if (e.key === 'Escape') {
         exitBoard();
       } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && document.body.classList.contains('board-paged')) {
@@ -5166,7 +5187,8 @@
     document.addEventListener('keydown', e => {
       if (document.body.classList.contains('detail-mode')) {
         if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-          if (e.key === 'Escape') document.getElementById('detailBackLink')?.click();
+          if (e.key === '/') { e.preventDefault(); jumpToSearch(); }
+          else if (e.key === 'Escape') document.getElementById('detailBackLink')?.click();
           else if (e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('detailPrevLink')?.click(); }
           else if (e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('detailNextLink')?.click(); }
           else if (e.code === 'KeyB') {
@@ -5266,6 +5288,22 @@
       swipeStart = null;
       if (dt < 600 && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.8 && getBoardView().pages > 1) {
         stepBoard(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    let detailSwipe = null;
+    document.getElementById('tacticDetailRoot').addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest('button, a, input')) { detailSwipe = null; return; }
+      detailSwipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    }, { passive: true });
+    document.getElementById('tacticDetailRoot').addEventListener('touchend', e => {
+      if (!detailSwipe || !document.body.classList.contains('detail-mode') || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - detailSwipe.x;
+      const dy = e.changedTouches[0].clientY - detailSwipe.y;
+      const dt = Date.now() - detailSwipe.t;
+      detailSwipe = null;
+      if (dt < 650 && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+        document.getElementById(dx < 0 ? 'detailNextLink' : 'detailPrevLink')?.click();
       }
     }, { passive: true });
 

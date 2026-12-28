@@ -10975,7 +10975,8 @@ const INFERNO_TACTICS = [
   "inferno-molly-newbox-car-t",
   "inferno-molly-oranges-car-t",
   "inferno-t-he-firstorange-car",
-  "inferno-t-molly-coffins-halfwall"
+  "inferno-t-molly-coffins-halfwall",
+  "inferno-t-molly-dark-sandbags"
 ],
 "radar": {
   "routes": [
@@ -11146,6 +11147,7 @@ const INFERNO_TACTICS = [
   "inferno-t-smoke-pit-altmid",
   "inferno-t-smoke-boiler-altmid",
   "inferno-a-long-smoke-t",
+  "inferno-t-smoke-arches-altmid",
   "inferno-a-moto-smoke-t",
   "inferno-t-smoke-library-altmid",
   "inferno-t-flash-topmid-underpass"
@@ -16334,6 +16336,10 @@ const CACHE_TACTICS = [
   "cache-ct-smoke-amain-ct",
   "cache-ct-he-adefault-truck",
   "cache-ct-b-halls-connector",
+  "cache-ct-smoke-bmain-headshot",
+  "cache-ct-molly-bmain-default",
+  "cache-ct-flash-bmain-rafters",
+  "cache-ct-he-bhalls-rafters",
   "cache-ct-he-checkers-bsite",
   "cache-ct-molly-adefault-truck",
   "cache-ct-molly-bheaven-ct"
