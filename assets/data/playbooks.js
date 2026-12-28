@@ -22471,12 +22471,12 @@ const OVERPASS_QUIZZES = [
 ];
 
 const ROUTE_COLORS = {
-  "t": "#f59e0b",
-  "t2": "#fb923c",
-  "ct": "#38bdf8",
-  "ct2": "#60a5fa",
-  "alt": "#34d399",
-  "fake": "#f472b6"
+  "t": "#eda93b",
+  "t2": "#f8d79a",
+  "ct": "#6fb4f4",
+  "ct2": "#bcdcfb",
+  "alt": "#d7dcde",
+  "fake": "#d7dcde"
 };
 
 const ANCIENT_ZONE_WATERMARKS = [
