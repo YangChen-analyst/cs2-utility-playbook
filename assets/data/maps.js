@@ -2472,6 +2472,32 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/dust2__t-flash-pit-longdoors.jpg",
     "nadesPage": "https://csnades.gg/dust2/flashbangs/pit-from-long-doors"
+  },
+  {
+    "id": "dust2-ct-flash-longdoors-corner",
+    "type": "flash",
+    "subType": "反清闪",
+    "side": "ct",
+    "personalCore": true,
+    "tier": "A",
+    "phase": "early",
+    "zones": [
+      "A大"
+    ],
+    "fromZone": "A大拐角卷帘门",
+    "zh": "CT A 大拐角纯左键反清 A 门闪（原地左键）",
+    "shortLabel": "拐角反清A门闪",
+    "en": "CT Long Doors Pop-Flash (Long Corner)",
+    "proCount": null,
+    "statsSource": "csnades.gg",
+    "note": "A 大拐角金属卷帘门墙角卡死站定，瞄墙外绿色电话牌电话图标底部纯左键直扔，零暴露越墙瞬爆全白刚出 A 门的 T，强力辅助 A 大队友反刷。教程点位，无职业使用统计。",
+    "tech": "原地左键",
+    "land": {
+      "x": 0.875,
+      "y": 0.495
+    },
+    "nadesImg": "assets/nades/dust2__ct-flash-longdoors-corner.jpg",
+    "nadesPage": "https://csnades.gg/dust2/flashbangs/long-doors-from-long-corner"
   }
 ]
   },
@@ -3551,6 +3577,59 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/anubis__t-flash-bsite-ruins.jpg",
         "nadesPage": "https://csnades.gg/anubis/flashbangs/b-site-from-ruins"
+      },
+      {
+        "id": "anubis-ct-smoke-bridge-ctspawn",
+        "type": "smoke",
+        "subType": "控中烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "early",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "CT警家水岸角",
+        "zh": "CT 警家水岸角封中桥核心烟（原地跳投）",
+        "shortLabel": "警家中桥烟",
+        "en": "CT Mid Bridge Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "CT 警家靠水石拱门墙角卡死站定，瞄石拱门顶右侧突出砂岩檐角尖端原地跳投，开局零暴露远程封死中桥视野，辅助中路步枪/狙击稳控。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.505,
+          "y": 0.525
+        },
+        "nadesImg": "assets/nades/anubis__ct-smoke-bridge-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/bridge-from-ct-spawn"
+      },
+      {
+        "id": "anubis-ct-smoke-canals-ctspawn",
+        "type": "smoke",
+        "subType": "防守烟",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "水下",
+          "中路"
+        ],
+        "fromZone": "CT警家水岸角",
+        "zh": "CT 警家水岸角封水下运河烟（原地跳投）",
+        "shortLabel": "警家运河烟",
+        "en": "CT Water / Canals Smoke (CT Spawn)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "与警家中桥烟同墙角站定，瞄拱门顶雕花石块正下方石檐下缘原地跳投，开局零暴露封断水下运河推进与连接夹击节奏。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.655,
+          "y": 0.615
+        },
+        "nadesImg": "assets/nades/anubis__ct-smoke-canals-ctspawn.jpg",
+        "nadesPage": "https://csnades.gg/anubis/smokes/canals-from-ct-spawn"
       }
 ]
   },
@@ -7393,6 +7472,84 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/cache__t-molly-backsite-sunroom.jpg",
         "nadesPage": "https://csnades.gg/cache/molotovs/backsite-from-sun-room"
+      },
+      {
+        "id": "cache-t-smoke-nbk-outamain",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "A点"
+        ],
+        "fromZone": "A厅外铁桶角",
+        "zh": "T A 外铁桶角封 A 包 NBK / 死角烟（原地跳投）",
+        "shortLabel": "NBK死角烟",
+        "en": "T A NBK Smoke (Outside A Main)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 厅外红色铁桶与砖墙夹角卡死站定，瞄高空照明灯杆顶部金属支架左缘原地跳投，严密封死 A 包左侧 NBK 与铁网角交叉火力，配叉车烟稳进 A。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.305,
+          "y": 0.275
+        },
+        "nadesImg": "assets/nades/cache__t-smoke-nbk-outamain.jpg",
+        "nadesPage": "https://csnades.gg/cache/smokes/nbk-from-outside-a-main"
+      },
+      {
+        "id": "cache-t-molly-newbox-sunroom",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "太阳房窗台角",
+        "zh": "T 太阳房墙角烧 B 三箱清点火（原地跳投）",
+        "shortLabel": "烧B三箱火",
+        "en": "T B Newbox / Triple Molotov (Sun Room)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "太阳房右侧窗台墙角卡死站定，瞄绿门左侧白墙瓷砖缺口 90 度内角原地跳投，零暴露烧满 B 包三箱后方与左侧掩体，配爆头火清全包。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.355,
+          "y": 0.775
+        },
+        "nadesImg": "assets/nades/cache__t-molly-newbox-sunroom.jpg",
+        "nadesPage": "https://csnades.gg/cache/molotovs/newbox-from-sun-room"
+      },
+      {
+        "id": "cache-t-smoke-rightmid-garage",
+        "type": "smoke",
+        "subType": "控中烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "mid",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "车库红砖门框",
+        "zh": "T 车库门框纯左键封中路右侧烟（原地左键）",
+        "shortLabel": "中路右侧烟",
+        "en": "T Right Mid Smoke (Garage)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "车库入口右侧红色砖门框贴边站定，瞄红集装箱左窗正上方屋顶横梁底角纯左键直扔，免跳投封断白箱与右侧中路直架，掩护进 Z 字或控中。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.415,
+          "y": 0.515
+        },
+        "nadesImg": "assets/nades/cache__t-smoke-rightmid-garage.jpg",
+        "nadesPage": "https://csnades.gg/cache/smokes/right-mid-from-garage"
       }
 ]
   },
@@ -8597,7 +8754,15 @@ const CARD_COPY = {
   'inferno-t-smoke-boiler-altmid':  { title: '侧道封锅炉房烟',   meta: '侧道红墙铁窗 · 原地左键',  desc: '侧道零暴露纯左键隔断锅炉房与 A1 视野，掩护上二楼或控中' },
   'nuke-t-molly-tred-undersilo':    { title: '外场烧红箱后火',   meta: '外场铁网夹缝 · 原地跳投',  desc: '外场零暴露烧出贴红箱蹲守的 CT，安全铺烟下秘道' },
   'nuke-t-molly-hutroof-silo':      { title: '大罐烧黄房顶火',   meta: '外场大罐顶 · 原地左键',    desc: '免跳投纯左键清掉架黄房顶的 CT 步枪/大狙，辅助夹击 A 包' },
-  'mirage-ct-smoke-bapts-trash':    { title: '白车补 B 二楼烟',  meta: '白车垃圾桶角 · 原地左键',  desc: 'B 主守原地纯左键快速补封 B 二楼，无需撤回超市拖延节奏' }
+  'mirage-ct-smoke-bapts-trash':    { title: '白车补 B 二楼烟',  meta: '白车垃圾桶角 · 原地左键',  desc: 'B 主守原地纯左键快速补封 B 二楼，无需撤回超市拖延节奏' },
+
+  // V7.1 Pure-Static Anubis CT / Dust II CT / Cache T Expansion (6 spots — 316 sheets!)
+  'anubis-ct-smoke-bridge-ctspawn': { title: '警家封中桥烟',     meta: '警家水岸角 · 原地跳投',    desc: '开局零暴露远程封死中桥视野，辅助中路步枪/狙击稳控' },
+  'anubis-ct-smoke-canals-ctspawn': { title: '警家封运河水下烟', meta: '警家水岸角 · 原地跳投',    desc: '与中桥烟同墙角，开局封断水下运河推进与连接夹击节奏' },
+  'dust2-ct-flash-longdoors-corner':{ title: '拐角反清 A 门闪',  meta: 'A 大拐角 · 原地左键',      desc: '纯左键越墙瞬爆全白刚出 A 门的 T，助 A 大队友反刷' },
+  'cache-t-smoke-nbk-outamain':     { title: 'A 外封 NBK 烟',    meta: 'A 厅外铁桶角 · 原地跳投',  desc: '安全卡桶封死 A 包左侧 NBK 与铁网角火力，配叉车烟稳进 A' },
+  'cache-t-molly-newbox-sunroom':   { title: '太阳房烧 B 三箱火',meta: '太阳房窗台角 · 原地跳投',  desc: '零暴露逼出藏在 B 包三箱后的主守，配爆头火清全包' },
+  'cache-t-smoke-rightmid-garage':  { title: '车库封中路右侧烟', meta: '车库红砖门框 · 原地左键',  desc: '免跳投纯左键封断白箱与右侧中路直架，掩护控中进 Z 字' }
 };
 
 const ZONE_AREA_MAP = {

@@ -1959,7 +1959,41 @@
       overflow-y: auto;
     }
     .board-panel { position: relative; display: block; grid-column: span var(--span, 1); overflow: hidden; border-radius: 10px; background: #0b1018; }
+    .board-panels.has-spawn-match .board-panel:not(.spawn-match) { opacity: 0.52; }
+    .board-panels.has-spawn-match .board-panel:not(.spawn-match):hover { opacity: 0.92; }
+    .board-panel.spawn-match::after { content: ''; position: absolute; inset: 0; border: 4px solid var(--t-accent); border-radius: 10px; box-shadow: inset 0 0 22px rgba(245, 158, 11, 0.38); pointer-events: none; }
     .board-panel:hover, .board-info:hover .crop { opacity: 0.88; }
+    .detail-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+    }
+    .detail-pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 42%;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      touch-action: manipulation;
+    }
+    .detail-pager-btn:hover { border-color: var(--border-hover); background: var(--bg-elevated); }
+    .detail-pager-idx { color: var(--text-muted); font-size: 12px; font-weight: 600; }
     .board-panel.whole { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
     body.board-paged .board-panel.whole { position: absolute; inset: 0; aspect-ratio: auto; }
     .board-panel.whole img { width: 100%; height: 100%; object-fit: contain; }
@@ -2352,7 +2386,7 @@
 
     // The layout of a picture, undefined if it is not listed
     function getSheet(img) {
-      return SHEET_LAYOUTS[img.replace(/^.*\//, '').replace(/\.\w+$/, '')];
+      return img ? SHEET_LAYOUTS[img.replace(/^.*\//, '').replace(/\.\w+$/, '')] : undefined;
     }
 
     // Spawn numbers as printed on the picture of that source
@@ -2440,9 +2474,9 @@
     const SEARCH_TYPES = [
       ['insta-smoke', ['开局快烟', '出生位快烟', '快烟', 'instas', 'insta', 'kuaiyan', 'ky']],
       ['flash', ['自助闪', '闪光弹', '闪光', '高抛闪', '瞬闪', '白闪', '闪', 'flashes', 'flash', 'fl', 'shanguang', 'shan']],
-      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', 'incendiaries', 'incendiary', 'molotovs', 'molotov', 'mollies', 'molly', 'molos', 'molo', 'inc', 'ranshao', 'huo']],
-      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', 'grenades', 'grenade', 'frags', 'frag', 'nades', 'nade', 'hes', 'he', 'shoulei', 'lei']],
-      ['any-smoke', ['烟雾弹', '烟弹', '烟', 'smokes', 'smoke', 'smk', 'yanwu', 'yan']]
+      ['molotov', ['清点火', '燃烧瓶', '燃烧弹', '燃烧', '火', '烧', 'incendiaries', 'incendiary', 'molotovs', 'molotov', 'mollies', 'molly', 'molos', 'molo', 'inc', 'ranshao', 'huo']],
+      ['he', ['消耗雷', '高爆雷', '手榴弹', '手雷', '雷', '炸', 'grenades', 'grenade', 'frags', 'frag', 'nades', 'nade', 'hes', 'he', 'shoulei', 'lei']],
+      ['any-smoke', ['烟雾弹', '烟弹', '烟', '封', 'smokes', 'smoke', 'smk', 'yanwu', 'yan']]
     ];
     // Covers the site's own names, the game's official Chinese names, common nicknames, pinyin, initials and IME typos.
     const SEARCH_PLACES = [
@@ -2535,11 +2569,11 @@
       { q: ['a门', 'a大门', 'long doors'], hit: ['a大门', 'a门', 'long doors'] },
       { q: ['b门', 'b doors', 'b door'], hit: ['b门', 'b doors'] },
       { q: ['a平台', 'a包点', 'quad', 'a site'], hit: ['quad', 'a包', 'a默认', 'a点', 'a site'] },
-      { q: ['b平台', '后平台', 'back plat', 'b plat'], hit: ['b平台', '后平台', 'back plat', 'b plat', 'b包'] },
+      { q: ['b平台', '后平台', 'back plat', 'b plat', 'b site', 'b包点'], hit: ['b平台', '后平台', 'back plat', 'b plat', 'b包', 'b点', 'b site'] },
       { q: ['a厅', 'a通', 'a大', 'a main'], hit: ['a厅', 'a大', 'a main', 'a long'] },
       { q: ['b厅', 'b main'], hit: ['b厅', 'b main'] },
       { q: ['鹅位', '大鹅', '鹅', 'goose', 'ewei', 'dae'], hit: ['鹅', 'goose'] },
-      { q: ['死点', '死角'], hit: ['死角', '死点', '后平台', '鹅位', '木板', 'back plat', 'goose'] },
+      { q: ['死点', '死角', 'nbk', '铁网角'], hit: ['死角', '死点', 'nbk', '后平台', '鹅位', '木板', 'back plat', 'goose'] },
       { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', '鹅位', 'sniper'] },
       { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec', 'baodan', 'bd'], hit: ['一点多爆', '爆弹', 'exec'] },
       { q: ['俄罗斯方块', '方块', 'tetris'], hit: ['俄罗斯方块', 'tetris'] },
@@ -2573,7 +2607,7 @@
       { q: ['夹击', 'split'], hit: ['夹', '双线', 'split'] },
       { q: ['提速', '快提', '快打', '快攻', 'rush', 'fast'], hit: ['提速', '快提', '快打', '快压', '快攻', '强冲', '速破', '平推', 'rush', 'fast'] },
       { q: ['前压', '前顶', '激进', 'aggro', 'push', 'qianya'], hit: ['前压', '前顶', '强反', '反清', '强抢', '强压', '强吃', 'aggro'] },
-      { q: ['防守', '主守', '架点', 'hold', 'anchor', 'defend'], hit: ['守', '防', '架', '拖延', 'hold', 'anchor'] },
+      { q: ['防守', '主守', '架点', 'hold', 'anchor', 'defend', 'defense', 'defence'], hit: ['守', '防', '架', '拖延', 'hold', 'anchor'] },
       { q: ['经济局', '半起', '强起', 'eco', 'force'], hit: ['经济', '半起', '强起', '手枪', '劣势', 'eco', 'force'] },
       // Throw methods (utility search) & playbook weapon / role / round-type synonyms
       { q: ['免跳投', '不用跳投', '纯左键', '原地左键', '左键', '站投', '站扔', 'left click', 'leftclick', 'standing', 'no jump', 'nojump'], hit: ['原地左键', '纯左键', '蹲下左键', '站立直投', '左键直扔'] },
@@ -2689,12 +2723,24 @@
       });
     }
 
-    function parseQuery(raw) {
-      const plain = raw.trim().toLowerCase();
-      let rest = expandCompounds(' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
+    // Strip conversational prepositions & generic filler nouns before compound/typo expansion so they never pollute place matching
+    const NL_STOP_EN = /(?<![a-z0-9])(from|to|for|into|onto|on|at|in|of|the|how|throw|throws|lineup|lineups|util|utility|utilities|strat|strats|tactic|tactics|guide|guides|playstyle|playstyles)(?![a-z0-9])/g;
+    function cleanNaturalQuery(plain, isPlaybook) {
+      let s = ' ' + plain.replace(/[·\-_/（）()+,，。、？?]/g, ' ').replace(/\s+/g, ' ')
         .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
         .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
-        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ');
+        .replace(/(怎么|如何|怎样|教我|站在|从|在|扔|丢)/g, ' ')
+        .replace(NL_STOP_EN, ' ');
+      if (isPlaybook) {
+        s = s.replace(/(战术|打法)/g, ' ');
+      }
+      s = s.replace(/\s+/g, ' ').replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2');
+      return expandCompounds(s + ' ');
+    }
+
+    function parseQuery(raw) {
+      const plain = raw.trim().toLowerCase();
+      let rest = cleanNaturalQuery(plain, false);
       // Removes the word and returns its position, or -1
       const take = e => {
         const at = e.re ? rest.search(e.re) : rest.indexOf(e.word);
@@ -2703,7 +2749,7 @@
         rest = rest.slice(0, at) + ' ' + rest.slice(at + len);
         return at;
       };
-      const out = { plain, tight: squeeze(plain), map: null, type: null, side: null, area: null, places: [], others: [], dropped: [] };
+      const out = { plain, tight: squeeze(plain), map: null, type: null, side: null, area: null, spawn: null, places: [], others: [], dropped: [] };
 
       const mapWord = MAP_WORDS.find(e => take(e) >= 0);
       if (mapWord) out.map = mapWord.slug;
@@ -2712,9 +2758,16 @@
         if (glued) { out.map = glued.slug; rest = glued.rest; }
       }
 
-      rest = rest.replace(/(^|\s)打([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, area) => { out.side = out.side || 't'; out.area = area.toUpperCase(); return sp + ' '; });
-      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, area) => { out.side = out.side || 'ct'; out.area = area.toUpperCase(); return sp + ' '; });
-      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$|[^a-z0-9])/g, (_, sp) => { out.side = out.side || 'ct'; return sp + '中路 '; });
+      // Extract spawn number (e.g. "3号", "2号位", "身位4", "spawn 1")
+      rest = rest.replace(/(?<![a-z0-9])(?:spawn ?#?|身位 ?)(\d{1,2})(?![a-z0-9])|(\d{1,2})号位?/g, (m, a, b) => {
+        const n = Number(a || b);
+        if (n >= 1 && n <= 12 && !out.spawn) { out.spawn = n; return ' '; }
+        return m;
+      });
+
+      rest = rest.replace(/(^|\s)[打进] ?([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, area) => { out.side = out.side || 't'; out.area = area.toUpperCase(); return sp + ' '; });
+      rest = rest.replace(/(^|\s)[守防] ?([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, area) => { out.side = out.side || 'ct'; out.area = area.toUpperCase(); return sp + ' '; });
+      rest = rest.replace(/(^|\s)[守防] ?中(路)?(?=\s|$|[^a-z0-9])/g, (_, sp) => { out.side = out.side || 'ct'; return sp + '中路 '; });
 
       for (const e of PLACE_WORDS) if (take(e) >= 0) out.places.push(e);
 
@@ -2729,9 +2782,9 @@
       rest = rest.replace(/(?<![a-z0-9])(ct|t)方?(?![a-z0-9])/, (_, side) => { out.side = side; return ' '; });
       rest = rest.replace(/(?<![a-z0-9])([ab])(包点|区|点|包)?(?=\s)/, (_, area) => { out.area = area.toUpperCase(); return ' '; });
       rest = rest.replace(/(^|\s)([ab])点(?=[\u4e00-\u9fff])/, (_, sp, area) => { out.area = area.toUpperCase(); return sp; });
-      const filler = /^(点|点位|位|位置|区|处|口|通道|的)$/;
+      const filler = /^(点|点位|位|位置|区|处|口|通道|的|打|进|封|烧|炸)$/;
       for (const w of rest.split(' ').filter(Boolean)) {
-        if (!(filler.test(w) && (out.places.length || out.others.length))) out.others.push({ word: w, test: wordTest(w) });
+        if (!(filler.test(w) && (out.places.length || out.others.length || out.type || out.spawn))) out.others.push({ word: w, test: wordTest(w) });
       }
       return out;
     }
@@ -2759,8 +2812,9 @@
       const typeOk = !pq.type || u.type === pq.type || (pq.type === 'any-smoke' && /smoke/.test(u.type));
       const areaOk = !pq.area || (u.zones || []).some(z => (ZONE_AREA_MAP[z] || []).includes(pq.area))
         || new RegExp('(^|[^A-Za-z])' + pq.area + '(?![A-Za-z])').test(getCardText(u).title);
+      const spawnOk = !pq.spawn || (u.type === 'insta-smoke' && (getSpawns(u, 'nades').includes(pq.spawn) || getSpawns(u, 'setpos').includes(pq.spawn)));
       const words = [...pq.places, ...pq.others];
-      if (typeOk && areaOk && (!pq.side || u.side === pq.side) && words.every(w => w.test(h))) {
+      if (typeOk && areaOk && spawnOk && (!pq.side || u.side === pq.side) && words.every(w => w.test(h))) {
         return words.every(w => w.test(h.head)) ? 3 : 2;
       }
       // Anything the old plain-text search would have found stays findable
@@ -3128,14 +3182,11 @@
       `;
     }
 
-    // Playbook search: supports map nicknames, full SEARCH_PLACES slang synonyms, and standalone T/CT filters
+    // Playbook search: supports map nicknames, natural-language phrasing, full SEARCH_PLACES slang synonyms, and standalone T/CT filters
     function parsePlaybookQuery(raw) {
       const plain = raw.trim().toLowerCase();
       if (!plain) return { plain: '', tight: '', map: null, side: null, places: [], terms: [] };
-      let rest = expandCompounds(' ' + plain.replace(/[·\-_/（）()+,，。、]/g, ' ').replace(/\s+/g, ' ')
-        .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
-        .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
-        .replace(/(^|\s)([ab]) (?=[\u4e00-\u9fff])/g, '$1$2') + ' ');
+      let rest = cleanNaturalQuery(plain, true);
       const take = e => {
         const at = e.re ? rest.search(e.re) : rest.indexOf(e.word);
         if (at < 0) return -1;
@@ -3151,13 +3202,16 @@
         if (glued) { map = glued.slug; rest = glued.rest; }
       }
       let side = null;
-      rest = rest.replace(/(^|\s)打([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, a) => { side = side || 't'; return sp + a + ' '; });
-      rest = rest.replace(/(^|\s)[守防]([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, a) => { side = side || 'ct'; return sp + a + ' '; });
-      rest = rest.replace(/(^|\s)[守防]中(路)?(?=\s|$|[^a-z0-9])/g, (_, sp) => { side = side || 'ct'; return sp + '中路 '; });
+      rest = rest.replace(/(^|\s)[打进] ?([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, a) => { side = side || 't'; return sp + a + ' '; });
+      rest = rest.replace(/(^|\s)[守防] ?([ab])(?=\s|$|[^a-z0-9])/g, (_, sp, a) => { side = side || 'ct'; return sp + a + ' '; });
+      rest = rest.replace(/(^|\s)[守防] ?中(路)?(?=\s|$|[^a-z0-9])/g, (_, sp) => { side = side || 'ct'; return sp + '中路 '; });
+      rest = rest.replace(/(^|\s)防(?= ?[\u4e00-\u9fff])/g, (_, sp) => { side = side || 'ct'; return sp; });
+      if (!side && /(?<![a-z0-9])(hold|defend|defense|defence|anchor)(?![a-z0-9])/.test(rest)) side = 'ct';
       const places = [];
       for (const e of PLACE_WORDS) if (take(e) >= 0) places.push(e);
       rest = rest.replace(/(?<![a-z0-9])(ct|t)方?(?![a-z0-9])/, (_, s) => { side = s; return ' '; });
-      const terms = rest.trim().split(/\s+/).filter(Boolean);
+      const pbFiller = /^(打|进|守|防|的)$/;
+      const terms = rest.trim().split(/\s+/).filter(w => w && !pbFiller.test(w));
       return { plain, tight: squeeze(plain), map, side, places, terms };
     }
 
@@ -4072,6 +4126,16 @@
       const sourcesHtml = (tactic.sources || []).map(s => `
         <a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>
       `).join('');
+      const tacIdx = pb.tactics.findIndex(t => t.id === tactic.id);
+      const prevTac = pb.tactics[(tacIdx - 1 + pb.tactics.length) % pb.tactics.length];
+      const nextTac = pb.tactics[(tacIdx + 1) % pb.tactics.length];
+      const pagerHtml = pb.tactics.length > 1 ? `
+        <nav class="detail-pager" aria-label="切换本图战术">
+          <a class="detail-pager-btn" id="detailPrevLink" href="${esc(baseUrl)}#tactic=${encodeURIComponent(prevTac.id)}" title="按 ← 看上一条战术">‹ ${esc(prevTac.title)}</a>
+          <span class="detail-pager-idx">${tacIdx + 1} / ${pb.tactics.length}</span>
+          <a class="detail-pager-btn" id="detailNextLink" href="${esc(baseUrl)}#tactic=${encodeURIComponent(nextTac.id)}" title="按 → 看下一条战术">${esc(nextTac.title)} ›</a>
+        </nav>
+      ` : '';
 
       root.innerHTML = `
         <header class="detail-header">
@@ -4150,9 +4214,19 @@
               <div class="source-list">${sourcesHtml}</div>
               <p class="adapt-note">${esc(tactic.adaptationNote)}</p>
             </section>
+            ${pagerHtml}
           </div>
         </div>
       `;
+
+      ['detailPrevLink', 'detailNextLink'].forEach(pid => {
+        document.getElementById(pid)?.addEventListener('click', e => {
+          e.preventDefault();
+          const href = e.currentTarget.getAttribute('href') || '';
+          const hi = href.indexOf('#');
+          if (hi >= 0) { replaceHash(href.slice(hi)); syncRoute(); }
+        });
+      });
 
       document.getElementById('detailBackLink').addEventListener('click', e => {
         if (window.location.hash.startsWith('#tactic=')) {
@@ -4516,6 +4590,11 @@
     // Runs after the frame is in the page, because it measures that space.
     function fillBoardSheet(u, paged) {
       const col = document.querySelector('.board-col'), area = document.querySelector('.board-panels');
+      const wantSpawn = (u.type === 'insta-smoke' && board.query) ? parseQuery(board.query).spawn : null;
+      if (wantSpawn && canSwapSource(u) && !getSpawns(u).includes(wantSpawn)) {
+        const alt = getActiveSource(u) === 'nades' ? 'setpos' : 'nades';
+        if (getSpawns(u, alt).includes(wantSpawn)) cardSourceOverride[u.id] = alt;
+      }
       const img = getImg(u), sheet = getSheet(img), title = getCardText(u).title;
       const w = area.clientWidth, h = area.clientHeight, gap = parseFloat(getComputedStyle(area).columnGap) || 0;
       const link = (cls, style, label, inner) =>
@@ -4547,8 +4626,15 @@
         // The map shrinks a little if that keeps it in view below the list
         col.style.setProperty('--tall', Math.max(200, col.getBoundingClientRect().bottom - mapTop - 36) + 'px');
       }
-      area.innerHTML = sheet.aims.map((a, i) => link('board-panel', `--r:${ratios[i]};--span:${Math.min(spans[i], cols)}`, `瞄点 ${sheet.spawns ? sheet.spawns[i] : i + 1}`,
-        renderCrop(img, a) + (sheet.stands ? `<div class="board-side">${renderCrop(img, sheet.stands[i])}</div>` : ''))).join('');
+      area.innerHTML = sheet.aims.map((a, i) => {
+        const spNum = sheet.spawns ? sheet.spawns[i] : null;
+        const hi = wantSpawn && spNum === wantSpawn ? ' spawn-match' : '';
+        return link('board-panel' + hi, `--r:${ratios[i]};--span:${Math.min(spans[i], cols)}`, `瞄点 ${spNum ?? (i + 1)}`,
+          renderCrop(img, a) + (sheet.stands ? `<div class="board-side">${renderCrop(img, sheet.stands[i])}</div>` : ''));
+      }).join('');
+      const matchedPanel = wantSpawn ? area.querySelector('.board-panel.spawn-match') : null;
+      area.classList.toggle('has-spawn-match', Boolean(matchedPanel));
+      matchedPanel?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
       const names = sheet.stands ? ['站位和落点'] : u.type === 'insta-smoke' ? ['你的出生点', '落点'] : ['站位'];
       col.insertAdjacentHTML('beforeend', sheet.info.map((r, i) =>
@@ -5014,6 +5100,29 @@
       if (!state.query.trim()) { expandedExtra.search = false; expandedExtra.searchTactic = false; expandedExtra.searchPlay = false; }
       render();
     });
+    searchInput.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const qRaw = state.query.trim();
+      if (!qRaw) return;
+      if (['insta', 'smoke', 'other'].includes(state.tab)) {
+        const href = document.getElementById('boardLink')?.getAttribute('href') || '';
+        if (href.includes('&q=')) {
+          e.preventDefault();
+          searchInput.blur();
+          window.location.hash = href;
+        }
+      } else if (state.tab === 'tactic') {
+        let hits = filterTactics({ map: getCurrentMap().slug });
+        if (!hits.length) {
+          for (const m of MAPS) { hits = filterTactics({ map: m.slug }); if (hits.length) break; }
+        }
+        if (hits.length) {
+          e.preventDefault();
+          searchInput.blur();
+          window.location.hash = `#tactic=${encodeURIComponent(hits[0].id)}`;
+        }
+      }
+    });
 
     document.getElementById('searchClear').addEventListener('click', () => {
       clearSearch(); searchInput.focus();
@@ -5023,6 +5132,8 @@
       if (document.body.classList.contains('detail-mode')) {
         if (!e.ctrlKey && !e.metaKey && !e.altKey) {
           if (e.key === 'Escape') document.getElementById('detailBackLink')?.click();
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('detailPrevLink')?.click(); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('detailNextLink')?.click(); }
           else if (e.code === 'KeyB') {
             const href = document.getElementById('detailBoardLink')?.getAttribute('href') || '';
             const hi = href.indexOf('#');

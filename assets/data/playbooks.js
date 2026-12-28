@@ -4924,6 +4924,7 @@ const DUST2_TACTICS = [
 "utilities": [
   "dust2-long-doors",
   "dust2-flash-longcorner-cross-ct",
+  "dust2-ct-flash-longdoors-corner",
   "dust2-ct-long-doors-elevator",
   "dust2-ct-molly-short-goose",
   "dust2-mid-doors-hes-ct",
@@ -7258,7 +7259,9 @@ const ANUBIS_TACTICS = [
   "anubis-mid-flashes-ct",
   "anubis-ct-he-amain-plat",
   "anubis-ct-smoke-amain-asite",
-  "anubis-ct-smoke-bridge-mid"
+  "anubis-ct-smoke-bridge-mid",
+  "anubis-ct-smoke-bridge-ctspawn",
+  "anubis-ct-smoke-canals-ctspawn"
 ],
 "radar": {
   "routes": [
@@ -15183,6 +15186,7 @@ const CACHE_TACTICS = [
   "cache-highway-smoke-t",
   "cache-t-molly-sandbags-garage",
   "cache-t-smoke-leftmid-garage",
+  "cache-t-smoke-rightmid-garage",
   "cache-connector",
   "cache-boost"
 ],
@@ -15355,6 +15359,7 @@ const CACHE_TACTICS = [
 "utilities": [
   "cache-a-04-multi-exec-t",
   "cache-t-smoke-forklift-squeaky",
+  "cache-t-smoke-nbk-outamain",
   "cache-flash-asite-along-t",
   "cache-highway-smoke-t"
 ],
@@ -15523,6 +15528,7 @@ const CACHE_TACTICS = [
   "cache-b-heaven-smoke-t",
   "cache-b-tree-smoke-t",
   "cache-molly-headshot-sunroom-t",
+  "cache-t-molly-newbox-sunroom",
   "cache-t-molly-backsite-sunroom",
   "cache-t-he-backsite-sunroom",
   "cache-flash-bsite-sunroom-t"
