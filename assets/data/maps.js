@@ -2498,6 +2498,61 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/dust2__ct-flash-longdoors-corner.jpg",
     "nadesPage": "https://csnades.gg/dust2/flashbangs/long-doors-from-long-corner"
+  },
+  {
+    "id": "dust2-t-smoke-xbox-lowertun",
+    "type": "smoke",
+    "subType": "控中烟",
+    "side": "t",
+    "personalCore": true,
+    "tier": "A",
+    "phase": "mid",
+    "zones": [
+      "B洞",
+      "中路",
+      "A小"
+    ],
+    "fromZone": "下B洞14号箱",
+    "zh": "T 下 B 洞纯左键补 XBOX 烟（原地左键）",
+    "shortLabel": "下B洞XBOX烟",
+    "en": "T XBOX Smoke (Lower Tunnels)",
+    "proCount": null,
+    "statsSource": "csnades.gg",
+    "note": "下 B 洞内 14 号木箱正中央贴箱站定，透过门洞瞄 XBOX 顶沿正中央略上方纯左键直扔，零暴露免跳投补封 XBOX 安全上 A 小或转夹 B。教程点位，无职业使用统计。",
+    "tech": "原地左键",
+    "land": {
+      "x": 0.475,
+      "y": 0.435
+    },
+    "nadesImg": "assets/nades/dust2__t-smoke-xbox-lowertun.jpg",
+    "nadesPage": "https://csnades.gg/dust2/smokes/xbox-from-lower-tunnels"
+  },
+  {
+    "id": "dust2-t-smoke-bdoors-uppertun",
+    "type": "smoke",
+    "subType": "进点烟",
+    "side": "t",
+    "personalCore": true,
+    "tier": "A",
+    "phase": "execute",
+    "zones": [
+      "B洞",
+      "B区"
+    ],
+    "fromZone": "上B洞小铁箱",
+    "zh": "T 上 B 洞纯左键穿天窗封 B 门烟（原地左键）",
+    "shortLabel": "上B洞封B门烟",
+    "en": "T B Doors Smoke (Upper Tunnels)",
+    "proCount": null,
+    "statsSource": "csnades.gg",
+    "note": "上 B 洞内侧小铁箱正中央贴箱站定，瞄天窗左侧横梁与斜石柱下角正上方纯左键直扔，B 洞内零暴露穿天窗严密封死 B 门，配天窗闪直接提速 B。教程点位，无职业使用统计。",
+    "tech": "原地左键",
+    "land": {
+      "x": 0.275,
+      "y": 0.245
+    },
+    "nadesImg": "assets/nades/dust2__t-smoke-bdoors-uppertun.jpg",
+    "nadesPage": "https://csnades.gg/dust2/smokes/b-doors-from-upper-tunnels-a"
   }
 ]
   },
@@ -4705,6 +4760,61 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/mirage__ct-smoke-bapts-trash.jpg",
         "nadesPage": "https://csnades.gg/mirage/smokes/b-apts-from-trash"
+      },
+      {
+        "id": "mirage-ct-molly-firebox-stairs",
+        "type": "molotov",
+        "subType": "回防火",
+        "side": "ct",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "retake",
+        "zones": [
+          "拱门",
+          "A区"
+        ],
+        "fromZone": "跳台拱洞木板",
+        "zh": "CT 跳台纯左键烧二箱 / 火箱防下包火（原地左键）",
+        "shortLabel": "跳台烧火箱火",
+        "en": "CT A Firebox Molotov (Stairs)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "跳台拱洞后浅色木板正中贴墙站定，瞄跳台顶层第一级石阶左边缘纯左键直扔，零暴露免跳投烧满火箱与三箱下包死角，稳断下包或辅助回防。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.505,
+          "y": 0.785
+        },
+        "nadesImg": "assets/nades/mirage__ct-molly-firebox-stairs.jpg",
+        "nadesPage": "https://csnades.gg/mirage/molotovs/firebox-from-stairs"
+      },
+      {
+        "id": "mirage-t-smoke-juncon-underpass",
+        "type": "smoke",
+        "subType": "控中烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "S",
+        "phase": "mid",
+        "zones": [
+          "下水道",
+          "拱门",
+          "中路"
+        ],
+        "fromZone": "下水道石墙角",
+        "zh": "T 下水道墙角纯左键封拱门 / Jungle 烟（原地左键）",
+        "shortLabel": "下水道拱门烟",
+        "en": "T Jungle & Connector Smoke (Underpass)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "下水道中段右侧石墙拐角卡死站定，瞄左侧墙边黑色电缆金属管顶端尖头纯左键直扔，免跳投零暴露严密封死拱门与 Jungle 衔接通道，单摸夹 A 或转 B 极实用。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.445,
+          "y": 0.595
+        },
+        "nadesImg": "assets/nades/mirage__t-smoke-juncon-underpass.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/jungle-and-connector-from-underpass"
       }
 ]
   },
@@ -6611,6 +6721,58 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__t-molly-hutroof-silo.jpg",
         "nadesPage": "https://csnades.gg/nuke/molotovs/hut-roof-from-silo"
+      },
+      {
+        "id": "nuke-t-smoke-garage-undersilo",
+        "type": "smoke",
+        "subType": "外场烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "外场铁网黄牌",
+        "zh": "T 外场大罐下纯左键封车库烟（原地左键）",
+        "shortLabel": "纯左键车库烟",
+        "en": "T Garage Smoke (Under Silo)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "T 外场铁丝网黄色 Caution 牌左侧贴网站定，瞄白色厂房屋檐左缘与上方电线交叉点纯左键直扔，免跳投封死外场车库大狙直架。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.745,
+          "y": 0.675
+        },
+        "nadesImg": "assets/nades/nuke__t-smoke-garage-undersilo.jpg",
+        "nadesPage": "https://csnades.gg/nuke/smokes/garage-from-under-silo"
+      },
+      {
+        "id": "nuke-t-smoke-ctred-undersilo",
+        "type": "smoke",
+        "subType": "外场烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "early",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "外场大罐黄线",
+        "zh": "T 外场大罐下纯左键封红箱侧过点烟（原地左键）",
+        "shortLabel": "大罐红箱侧烟",
+        "en": "T CT Red Cross Smoke (Under Silo)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "大罐下方地面黄线外侧圆点旁站定，瞄大罐右侧垂直管道中段金属卡箍正中纯左键直扔，免跳投隔断三楼与正门直架，配合红箱火安全下秘道。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.595,
+          "y": 0.715
+        },
+        "nadesImg": "assets/nades/nuke__t-smoke-ctred-undersilo.jpg",
+        "nadesPage": "https://csnades.gg/nuke/smokes/ct-red-from-under-silo"
       }
 ]
   },
@@ -8409,6 +8571,33 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__t-smoke-barrels-water.jpg",
         "nadesPage": "https://csnades.gg/overpass/smokes/barrels-from-water"
+      },
+      {
+        "id": "overpass-t-smoke-dumpster-divider",
+        "type": "smoke",
+        "subType": "进点烟",
+        "side": "t",
+        "personalCore": true,
+        "tier": "A",
+        "phase": "execute",
+        "zones": [
+          "厕所",
+          "A区"
+        ],
+        "fromZone": "分岔绿长椅",
+        "zh": "T 厕所长椅纯左键封 A 垃圾箱烟（原地左键）",
+        "shortLabel": "长椅垃圾箱烟",
+        "en": "T A Dumpster Smoke (Divider Bench)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "厕所分岔口绿色长椅正中央站定（与 A 车头烟同长椅），瞄蓝色 WC 牌上方照明灯罩左上沿外侧纯左键直扔，免跳投严密封死 A 包垃圾箱与银行协防。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.415,
+          "y": 0.215
+        },
+        "nadesImg": "assets/nades/overpass__t-smoke-dumpster-divider.jpg",
+        "nadesPage": "https://csnades.gg/overpass/smokes/dumpster-from-divider-bench"
       }
 ]
   }
@@ -8762,7 +8951,16 @@ const CARD_COPY = {
   'dust2-ct-flash-longdoors-corner':{ title: '拐角反清 A 门闪',  meta: 'A 大拐角 · 原地左键',      desc: '纯左键越墙瞬爆全白刚出 A 门的 T，助 A 大队友反刷' },
   'cache-t-smoke-nbk-outamain':     { title: 'A 外封 NBK 烟',    meta: 'A 厅外铁桶角 · 原地跳投',  desc: '安全卡桶封死 A 包左侧 NBK 与铁网角火力，配叉车烟稳进 A' },
   'cache-t-molly-newbox-sunroom':   { title: '太阳房烧 B 三箱火',meta: '太阳房窗台角 · 原地跳投',  desc: '零暴露逼出藏在 B 包三箱后的主守，配爆头火清全包' },
-  'cache-t-smoke-rightmid-garage':  { title: '车库封中路右侧烟', meta: '车库红砖门框 · 原地左键',  desc: '免跳投纯左键封断白箱与右侧中路直架，掩护控中进 Z 字' }
+  'cache-t-smoke-rightmid-garage':  { title: '车库封中路右侧烟', meta: '车库红砖门框 · 原地左键',  desc: '免跳投纯左键封断白箱与右侧中路直架，掩护控中进 Z 字' },
+
+  // V7.2 Pure-Left-Click Milestone Expansion (7 spots — 300 utilities / 323 sheets!)
+  'mirage-ct-molly-firebox-stairs': { title: '跳台烧火箱防下包火', meta: '跳台拱洞木板 · 原地左键', desc: '免跳投零暴露烧满火箱与三箱死角，稳断下包或辅助回防' },
+  'mirage-t-smoke-juncon-underpass':{ title: '下水道封拱门烟',   meta: '下水道石墙角 · 原地左键',  desc: '免跳投零暴露隔断拱门与 Jungle，单摸夹 A 或转 B 极稳' },
+  'overpass-t-smoke-dumpster-divider':{ title: '长椅封 A 垃圾箱烟', meta: '分岔绿长椅 · 原地左键',  desc: '与车头烟同长椅免跳投纯左键封死垃圾箱与银行协防' },
+  'nuke-t-smoke-garage-undersilo':  { title: '大罐下纯左键车库烟', meta: '外场铁网黄牌 · 原地左键', desc: '免跳投纯左键封死外场车库大狙直架，零暴露控外场' },
+  'nuke-t-smoke-ctred-undersilo':   { title: '大罐下红箱过点烟', meta: '外场大罐黄线 · 原地左键',  desc: '免跳投纯左键单烟隔断三楼与正门直架，配红箱火下秘道' },
+  'dust2-t-smoke-xbox-lowertun':    { title: '下 B 洞补 XBOX 烟', meta: '下 B 洞 14 号箱 · 原地左键', desc: '下 B 洞零暴露纯左键补封 XBOX，免跳投安全上 A 小' },
+  'dust2-t-smoke-bdoors-uppertun':  { title: '上 B 洞穿天窗 B 门烟', meta: '上 B 洞小铁箱 · 原地左键', desc: 'B 洞内零暴露纯左键穿天窗封死 B 门，配天窗闪提速 B' }
 };
 
 const ZONE_AREA_MAP = {

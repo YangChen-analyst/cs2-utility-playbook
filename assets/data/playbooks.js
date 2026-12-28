@@ -3810,6 +3810,7 @@ const DUST2_TACTICS = [
 "utilities": [
   "dust2-xbox",
   "dust2-xbox-smokes-t",
+  "dust2-t-smoke-xbox-lowertun",
   "dust2-ct-mid-smokes-t",
   "dust2-top-mid-flashes-t",
   "dust2-close-mid-doors-molotovs-t",
@@ -4402,6 +4403,7 @@ const DUST2_TACTICS = [
 "fallback": "若双烟刚落就听到 B 点 3 人交出重道具反清（如连闪+补洞口烟）：立刻留 1 人架 B1，其余 3 人顺势经下 B 洞转中路打空虚的 A 点。",
 "utilities": [
   "dust2-b-outside-2exec-t",
+  "dust2-t-smoke-bdoors-uppertun",
   "dust2-flash-bsite-tunnels-t",
   "dust2-b-close-flashes-t",
   "dust2-b-doors-smokes-t",
@@ -8532,6 +8534,7 @@ const MIRAGE_TACTICS = [
   "mirage-window",
   "mirage-top-mid-regular-t",
   "mirage-vip-cart-regular-t",
+  "mirage-t-smoke-juncon-underpass",
   "mirage-flash-top-mid-cubby-t",
   "mirage-t-flash-con-topmid",
   "mirage-t-he-jungle-underpass"
@@ -9514,6 +9517,7 @@ const MIRAGE_TACTICS = [
   "mirage-ct-flash-mid-bshort",
   "mirage-ct-he-adefault-con",
   "mirage-molly-adefault-con-ct",
+  "mirage-ct-molly-firebox-stairs",
   "mirage-ct-molly-bapts"
 ],
 "radar": {
@@ -13040,6 +13044,7 @@ const NUKE_TACTICS = [
 "utilities": [
   "nuke-outside-tred-smoke-t",
   "nuke-outside-secret-smoke-t",
+  "nuke-t-smoke-ctred-undersilo",
   "nuke-outside-main",
   "nuke-t-he-tred-silo",
   "nuke-t-molly-tred-undersilo",
@@ -13368,6 +13373,7 @@ const NUKE_TACTICS = [
 "fallback": "若车库烟刚落 CT 立刻从三楼/正门双人前压外场：正门队员立刻退红箱架枪收过路费，大厅 3 人直接顺势快提空虚的铁板打 B。",
 "utilities": [
   "nuke-t-smoke-garage-outside",
+  "nuke-t-smoke-garage-undersilo",
   "nuke-t-smoke-heaven-silo",
   "nuke-t-he-tred-silo",
   "nuke-t-molly-hutroof-silo",
@@ -17556,6 +17562,7 @@ const OVERPASS_TACTICS = [
 "fallback": "若香蕉道冲出时吃到 CT 银行后回防 A 包闪打掉前排：先缩回厕所和车头掩体防银行穿烟，迅速清完补枪位再稳步下包。",
 "utilities": [
   "overpass-bins",
+  "overpass-t-smoke-dumpster-divider",
   "overpass-bank",
   "overpass-t-smoke-truck-divider",
   "overpass-molly-truck-banana-t",

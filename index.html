@@ -2389,6 +2389,18 @@
       return img ? SHEET_LAYOUTS[img.replace(/^.*\//, '').replace(/\.\w+$/, '')] : undefined;
     }
 
+    // Attach visually verified setpos per-panel spawn numbers (all 30/30 setpos sheets match u.spawns 1:1 in panel order)
+    for (const m of MAPS) {
+      for (const u of m.utilities) {
+        if (!u.setposImg || !u.spawns?.length) continue;
+        const key = u.setposImg.replace(/^.*\//, '').replace(/\.\w+$/, '');
+        const sh = SHEET_LAYOUTS[key];
+        if (sh && !sh.spawns && sh.aims.length === u.spawns.length) {
+          SHEET_LAYOUTS[key] = { ...sh, spawns: u.spawns };
+        }
+      }
+    }
+
     // Spawn numbers as printed on the picture of that source
     function getSpawns(u, source = getActiveSource(u)) {
       return (source === 'nades' ? getSheet(u.nadesImg)?.spawns : u.spawns) || [];
@@ -2575,7 +2587,9 @@
       { q: ['鹅位', '大鹅', '鹅', 'goose', 'ewei', 'dae'], hit: ['鹅', 'goose'] },
       { q: ['死点', '死角', 'nbk', '铁网角'], hit: ['死角', '死点', 'nbk', '后平台', '鹅位', '木板', 'back plat', 'goose'] },
       { q: ['狙位', '狙击位', 'sniper'], hit: ['狙位', '鹅位', 'sniper'] },
-      { q: ['一点多爆', '一点多用', '一位多用', '爆弹', 'exec', 'baodan', 'bd'], hit: ['一点多爆', '爆弹', 'exec'] },
+      { q: ['一点多爆', '一点多用', '一位多用', '多爆', '连招', 'multi', '2exec', '3exec', '4exec', '爆弹', 'exec', 'baodan', 'bd'], hit: ['一点多爆', '一位多用', '爆弹', 'exec'] },
+      { q: ['灭火烟', '灭火', '灭中路火', 'extinguish', 'block molly', 'anti molly'], hit: ['灭火'] },
+      { q: ['火箱', 'firebox', 'fire box'], hit: ['火箱', 'firebox'] },
       { q: ['俄罗斯方块', '方块', 'tetris'], hit: ['俄罗斯方块', 'tetris'] },
       { q: ['后点', '包后', 'backsite'], hit: ['后点', 'backsite'] },
       { q: ['silo', '大罐', '铁管', '黄线', 'daguan'], hit: ['silo', '大罐', '黄线'] },
@@ -2723,10 +2737,16 @@
       });
     }
 
+    // Lightweight Traditional -> Simplified Chinese map for CS2 callouts, grenades, tactics & common phrasing
+    const TRAD_PAIRS = '遠远遺遗跡迹紅红煙烟彈弹閃闪燒烧煉炼獄狱鎮镇熱热門门連连廢废橋桥場场鐵铁獎奖盃杯謎谜陽阳車车庫库遊游樂乐園园廁厕銀银開开純纯鍵键號号戰战術术題题夾夹擊击麼么鍋锅爐炉臺台樓楼廳厅點点區区線线牆墙階阶進进雙双單单獨独靜静滅灭轉转換换備备預预補补斷断過过頭头邊边側侧裡里後后對对與与從从這这個个為为無无沒没會会來来時时間间經经濟济槍枪強强勢势優优勝胜敗败輸输贏赢殺杀險险護护幫帮給给讓让衝冲壓压擋挡視视聽听聲声腳脚數数組组隊队網网藍蓝綠绿黃黄條条塊块顆颗張张層层頂顶環环繞绕滲渗鑽钻買买錢钱處处關关閉闭準准標标實实練练習习應应該该須须裝装藥药霧雾氣气風风電电燈灯櫃柜樹树葉叶磚砖鋼钢館馆廠厂廣广彎弯島岛灣湾運运溝沟廟庙宮宫圍围欄栏柵栅陰阴隱隐衛卫敵敌機机體体總总構构節节劃划';
+    const TRAD_MAP = new Map();
+    for (let i = 0; i < TRAD_PAIRS.length; i += 2) TRAD_MAP.set(TRAD_PAIRS[i], TRAD_PAIRS[i + 1]);
+    const toSimp = str => str.replace(/[\u4e00-\u9fff]/g, ch => TRAD_MAP.get(ch) || ch);
+
     // Strip conversational prepositions & generic filler nouns before compound/typo expansion so they never pollute place matching
     const NL_STOP_EN = /(?<![a-z0-9])(from|to|for|into|onto|on|at|in|of|the|how|throw|throws|lineup|lineups|util|utility|utilities|strat|strats|tactic|tactics|guide|guides|playstyle|playstyles)(?![a-z0-9])/g;
     function cleanNaturalQuery(plain, isPlaybook) {
-      let s = ' ' + plain.replace(/[·\-_/（）()+,，。、？?]/g, ' ').replace(/\s+/g, ' ')
+      let s = ' ' + toSimp(plain).replace(/[·\-_/（）()+,，。、？?]/g, ' ').replace(/\s+/g, ' ')
         .replace(/恐怖分子/g, 't').replace(/反恐(精英)?/g, 'ct')
         .replace(/(?<![a-z0-9])(ct|t) ?方? ?(出生|重生|复活|起始)点/g, '$1家')
         .replace(/(怎么|如何|怎样|教我|站在|从|在|扔|丢)/g, ' ')
@@ -2758,10 +2778,10 @@
         if (glued) { out.map = glued.slug; rest = glued.rest; }
       }
 
-      // Extract spawn number (e.g. "3号", "2号位", "身位4", "spawn 1")
+      // Extract spawn number (e.g. "3号", "2号位", "身位4", "spawn 1", Dust II setpos "13号"–"15号")
       rest = rest.replace(/(?<![a-z0-9])(?:spawn ?#?|身位 ?)(\d{1,2})(?![a-z0-9])|(\d{1,2})号位?/g, (m, a, b) => {
         const n = Number(a || b);
-        if (n >= 1 && n <= 12 && !out.spawn) { out.spawn = n; return ' '; }
+        if (n >= 1 && n <= 15 && !out.spawn) { out.spawn = n; return ' '; }
         return m;
       });
 
@@ -4591,18 +4611,16 @@
     function fillBoardSheet(u, paged) {
       const col = document.querySelector('.board-col'), area = document.querySelector('.board-panels');
       const wantSpawn = (u.type === 'insta-smoke' && board.query) ? parseQuery(board.query).spawn : null;
-      if (wantSpawn && canSwapSource(u) && !getSpawns(u).includes(wantSpawn)) {
-        const alt = getActiveSource(u) === 'nades' ? 'setpos' : 'nades';
-        if (getSpawns(u, alt).includes(wantSpawn)) cardSourceOverride[u.id] = alt;
-      }
       const img = getImg(u), sheet = getSheet(img), title = getCardText(u).title;
       const w = area.clientWidth, h = area.clientHeight, gap = parseFloat(getComputedStyle(area).columnGap) || 0;
       const link = (cls, style, label, inner) =>
         `<a class="${cls}" style="${style}" href="${esc(img)}" target="nade" aria-label="${esc(title)}，${label}，打开原图">${inner}</a>`;
 
       // Our own one-spot sheets explain more as a whole, so keep them whole while the aim pictures are big enough
+      // (unless highlighting a searched spawn number, where splitting spotlights that exact panel)
+      const hasMatchedSpawn = Boolean(wantSpawn && sheet?.spawns?.includes(wantSpawn));
       const scale = Math.min(w / 1920, h / 1080);
-      if (!sheet || (paged && sheet.whole && Math.min(...sheet.aims.map(a => a[2])) * scale >= BOARD_MIN_AIM)) {
+      if (!sheet || (!hasMatchedSpawn && paged && sheet.whole && Math.min(...sheet.aims.map(a => a[2])) * scale >= BOARD_MIN_AIM)) {
         area.innerHTML = link('board-panel whole', '', '整张', `<img src="${esc(img)}" alt="" />`);
         return;
       }
@@ -4759,6 +4777,11 @@
         const { cols, rows } = few ? wide : fitBoard(list.length);
         body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
       } else {
+        const wantSpawn = (sheetItem.type === 'insta-smoke' && board.query) ? parseQuery(board.query).spawn : null;
+        if (wantSpawn && canSwapSource(sheetItem) && !getSpawns(sheetItem).includes(wantSpawn)) {
+          const alt = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
+          if (getSpawns(sheetItem, alt).includes(wantSpawn)) cardSourceOverride[sheetItem.id] = alt;
+        }
         const other = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
         const swap = canSwapSource(sheetItem) ? `<button class="board-swap" data-bswap="${other}" title="按 S 切换 ${other} 图源"><span class="key" aria-hidden="true">S</span>换 ${other} 图（${getSpawns(sheetItem, other).length} 个）</button>` : '';
         const sFav = isFav(sheetItem.id);
@@ -5005,6 +5028,7 @@
       const curMap = getCurrentMap();
       const qRaw = state.query.trim();
       let bHref = '';
+      let qHitCount = 0;
       if (qRaw && ['insta', 'smoke', 'other'].includes(state.tab)) {
         let qMap = curMap, qHits = filterItemsForMap(curMap);
         if (!qHits.length) {
@@ -5014,6 +5038,7 @@
           }
         }
         if (qHits.length) {
+          qHitCount = qHits.length;
           const qSide = state.side !== 'all' && qHits.some(u => u.side === state.side) ? state.side : qHits[0].side;
           bHref = `#board=${qMap.slug}-${qSide}&q=${encodeURIComponent(qRaw)}`;
         }
@@ -5027,7 +5052,10 @@
           if (state.favOnly) bHref += '&fav=1';
         }
       }
-      document.getElementById('boardLink').href = bHref;
+      const boardLinkEl = document.getElementById('boardLink');
+      boardLinkEl.href = bHref;
+      boardLinkEl.textContent = qHitCount ? `📺 看板 (${qHitCount})` : '📺 看板';
+      boardLinkEl.title = qHitCount ? `按 Enter 或 B 在看板中放大查看这 ${qHitCount} 颗搜索结果` : '按 B 进入看板（大瞄点模式）';
       replaceHash(listHash());
     }
 
@@ -5120,6 +5148,13 @@
           e.preventDefault();
           searchInput.blur();
           window.location.hash = `#tactic=${encodeURIComponent(hits[0].id)}`;
+        }
+      } else if (state.tab === 'play') {
+        const firstCard = document.querySelector('#workspace .play-card, #workspace .quiz-card');
+        if (firstCard) {
+          e.preventDefault();
+          searchInput.blur();
+          firstCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
     });
