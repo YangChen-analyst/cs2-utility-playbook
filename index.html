@@ -231,6 +231,8 @@
     /* One picture cut out of a 1920x1080 sheet: renderCrop() sets --x --y --w --h, so no extra image files are needed */
     .crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
     .crop img { position: absolute; max-width: none; height: auto; aspect-ratio: 16 / 9; width: calc(1920 / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
+    .ch { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: 28px; height: 28px; transform: translate(-50%, -50%); pointer-events: none; }
+    .board-pic .ch { width: 34px; height: 34px; }
 
     .thumb-stand { position: absolute; top: 0; right: 0; width: 33%; border: solid var(--bg); border-width: 0 0 3px 3px; border-bottom-left-radius: var(--rad); overflow: hidden; }
     .how { position: absolute; left: 0; bottom: 0; padding: 0 9px; border-top-right-radius: var(--rad); background: var(--bg); color: var(--text); font-size: 13px; line-height: 25px; }
@@ -753,6 +755,7 @@
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6.5L4.5 12l6.5 6.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-ch" viewBox="0 0 32 32"><g fill="#0c0e11" opacity="0.92"><rect x="2.5" y="13.5" width="10" height="5" rx="0.8"/><rect x="19.5" y="13.5" width="10" height="5" rx="0.8"/><rect x="13.5" y="2.5" width="5" height="10" rx="0.8"/><rect x="13.5" y="19.5" width="5" height="10" rx="0.8"/></g><g fill="#ffffff"><rect x="4" y="14.9" width="7.2" height="2.2" rx="0.3"/><rect x="20.8" y="14.9" width="7.2" height="2.2" rx="0.3"/><rect x="14.9" y="4" width="2.2" height="7.2" rx="0.3"/><rect x="14.9" y="20.8" width="2.2" height="7.2" rx="0.3"/></g></symbol>
   </svg>
 
   <header class="topbar">
@@ -906,6 +909,10 @@
 
     function getImg(u, s = getActiveSource(u)) {
       return s === 'douyin' ? u.douyinImg : s === 'nades' ? u.nadesImg : u.setposImg;
+    }
+
+    function thumbImg(img) {
+      return img ? img.replace(/^assets\/(nades|setpos)\/(.+)\.\w+$/, 'assets/thumbs/$1/$2.webp') : img;
     }
 
     // 快烟 often exist as a nades.ai and a setpos.gg picture, which cover different spawns
@@ -1590,16 +1597,23 @@
     const radarVars = slug => { const [x, y, w, h] = MAP_BOUNDS[slug]; return `--x:${x};--y:${y};--w:${w};--h:${h}`; };
 
     // ---------- Card pictures: the aim point itself, not a whole sheet shrunk until nothing is readable ----------
+    const SPOT_CH = [590.5, 624.5];          // exact crosshair pixel in every standard 1920x1080 single-spot sheet
     const CARD_AIM = [25, 306, 1131, 636];   // 16:9 around the crosshair of a standard single-spot sheet
+    const CARD_AIM_CUSTOM = {
+      'mirage-vip-cart-regular-t': [25, 360, 1131, 636]   // shift down so the roof corner landmark stays visible above the throw bar
+    };
 
-    function renderThumb(u, img, wantSpawn = null) {
+    function renderThumb(u, img, wantSpawn = null, cardIdx = 99) {
+      const src = thumbImg(img);
+      const lazy = cardIdx >= 4, prio = cardIdx < 2;
       if (isCroppable(u)) {
         const how = getCardText(u).meta.split(' · ').slice(1).join(' · ');
-        return `<div class="thumb">${renderCrop(img, CARD_AIM, '', true)}<div class="thumb-stand">${renderCrop(img, SPOT_STAND, '', true)}</div>${how ? `<div class="how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>` : ''}</div>`;
+        const aimRect = CARD_AIM_CUSTOM[u.id] || CARD_AIM;
+        return `<div class="thumb">${renderCrop(src, aimRect, '', lazy, SPOT_CH, prio)}<div class="thumb-stand">${renderCrop(src, SPOT_STAND, '', lazy)}</div>${how ? `<div class="how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>` : ''}</div>`;
       }
       const sheet = getSheet(img);
       // setpos.gg sheets already fill the whole picture with aims
-      if (!sheet || (sheet.whole && !u.multiSpot)) return `<div class="thumb"><img src="${esc(img)}" alt="" loading="lazy" /></div>`;
+      if (!sheet || (sheet.whole && !u.multiSpot)) return `<div class="thumb"><img src="${esc(src)}" alt="" ${lazy ? 'loading="lazy" ' : ''}${prio ? 'fetchpriority="high" ' : ''}/></div>`;
 
       const n = sheet.aims.length;
       const aims = sheet.aims.map((r, i) => ({ r, num: sheet.spawns?.[i] }));
@@ -1614,12 +1628,12 @@
       }
       const cellHtml = ({ r, num, tall, map, tag }) => {
         const ratio = 16 / 9 * rows / cols * (tall ? 0.5 : 1), [x, y, w, h] = r, own = w / h;
-        if (map) return `<div class="cell fit" style="--fw:${own > ratio ? '100%' : 'auto'};--fh:${own > ratio ? 'auto' : '100%'}">${renderCrop(img, r, '', true).replace('style="', 'style="aspect-ratio:var(--w)/var(--h);')}</div>`;
+        if (map) return `<div class="cell fit" style="--fw:${own > ratio ? '100%' : 'auto'};--fh:${own > ratio ? 'auto' : '100%'}">${renderCrop(src, r, '', lazy).replace('style="', 'style="aspect-ratio:var(--w)/var(--h);')}</div>`;
         // Always centred on the crosshair. A cut that would slice through the throw label at the bottom goes in far enough to leave it out
         let ch = Math.min(h, w / ratio);
         if (!u.multiSpot && ch < h * 0.96) ch = Math.min(ch, h * 0.64);
         const cw = Math.min(w, ch * ratio), cut = [x + (w - cw) / 2, y + (h - ch) / 2, cw, ch];
-        return `<div class="cell"${tall ? ' style="grid-row:span 2"' : ''}>${renderCrop(img, cut, '', true)}${num ? `<span class="cell-num${num === wantSpawn ? ' hit' : ''}">${num}</span>` : tag ? `<span class="how">${tag}</span>` : ''}</div>`;
+        return `<div class="cell"${tall ? ' style="grid-row:span 2"' : ''}>${renderCrop(src, cut, '', lazy, null, prio)}${num ? `<span class="cell-num${num === wantSpawn ? ' hit' : ''}">${num}</span>` : tag ? `<span class="how">${tag}</span>` : ''}</div>`;
       };
       return `<div class="thumb thumb-cells" style="--cols:${cols};--rows:${rows}">${cells.map(cellHtml).join('')}</div>`;
     }
@@ -2184,7 +2198,7 @@
 
       return `
         <article class="card" data-idx="${idx}">
-          <a class="card-thumb" href="${esc(img)}" target="nade" tabindex="-1" aria-hidden="true">${renderThumb(u, img, wantSpawn)}</a>
+          <a class="card-thumb" href="${esc(img)}" target="nade" tabindex="-1" aria-hidden="true">${renderThumb(u, img, wantSpawn, idx)}</a>
           <div class="card-body">
             <div class="card-row1">
               <a class="card-title-link" href="${esc(img)}" target="nade" title="${esc(displayTitle)}">
@@ -2686,9 +2700,9 @@
       ` : '';
 
       const utils = (tactic.utilities || []).map(getUtilInfo).filter(Boolean);
-      const utilsHtml = utils.map(info => `
+      const utilsHtml = utils.map((info, i) => `
         <a class="detail-util-card" href="${esc(info.img)}" target="nade">
-          ${renderThumb(info.u, info.img)}
+          ${renderThumb(info.u, info.img, null, i)}
           <div class="detail-util-info">
             <span class="detail-util-name">${esc(info.copy.title)}</span>
             <span class="detail-util-meta">${esc(info.copy.meta)}</span>
@@ -3091,13 +3105,16 @@
     // Pictures inside a standard single-spot sheet (aim at 22,190 1137x869, stand at 1177,190 723x409), 3px in to hide the frame
     const SPOT_AIM = [25, 193, 1131, 863], SPOT_STAND = [1180, 193, 717, 403];
 
-    function renderCrop(img, [x, y, w, h], cls = '', lazy = false) {
-      return `<div class="crop ${cls}" style="--x:${x};--y:${y};--w:${w};--h:${h}"><img src="${esc(img)}" alt="" ${lazy ? 'loading="lazy" ' : ''}/></div>`;
+    function renderCrop(img, [x, y, w, h], cls = '', lazy = false, ch = null, prio = false) {
+      const chSvg = ch ? `<svg class="ch" style="--cx:${((ch[0] - x) / w * 100).toFixed(2)}%;--cy:${((ch[1] - y) / h * 100).toFixed(2)}%" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-ch"/></svg>` : '';
+      return `<div class="crop ${cls}" style="--x:${x};--y:${y};--w:${w};--h:${h}"><img src="${esc(img)}" alt="" ${lazy ? 'loading="lazy" ' : ''}${prio ? 'fetchpriority="high" ' : ''}/>${chSvg}</div>`;
     }
 
-    function renderBoardTile(u) {
+    function renderBoardTile(u, useThumb = false, idx = 0, paged = true) {
       const copy = getCardText(u);
       const img = getImg(u);
+      const src = useThumb ? thumbImg(img) : img;
+      const lazy = !paged && idx >= 3, prio = idx < 2;
       const fav = isFav(u.id);
       const [from, ...rest] = copy.meta.split(' · ');
       const how = rest.join(' · ').trim();
@@ -3105,8 +3122,8 @@
       return `
         <div class="board-tile">
           <a class="board-pic" href="${esc(img)}" target="nade" aria-label="${esc(label)}">
-            ${renderCrop(img, SPOT_AIM, 'crop-aim')}
-            <div class="board-side">${renderCrop(img, SPOT_STAND)}<p class="board-desc">${esc(copy.desc)}</p></div>
+            ${renderCrop(src, SPOT_AIM, 'crop-aim', lazy, SPOT_CH, prio)}
+            <div class="board-side">${renderCrop(src, SPOT_STAND, '', lazy)}<p class="board-desc">${esc(copy.desc)}</p></div>
             <div class="board-how ${/跳/.test(how) ? 'jump' : ''}">${esc(how)}</div>
           </a>
           <div class="board-cap">
@@ -3302,7 +3319,9 @@
         const wide = fitBoard(4, 2);
         const few = paged && list.length <= 4 && wide.cols === 2 && wide.spare >= 240 && wide.aim >= BOARD_MIN_AIM;
         const { cols, rows } = few ? wide : fitBoard(list.length);
-        body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map(renderBoardTile).join('')}</div>`;
+        const tileW = (window.innerWidth - 40) / cols;
+        const useThumb = !paged || tileW <= 540;
+        body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map((u, i) => renderBoardTile(u, useThumb, i, paged)).join('')}</div>`;
       } else {
         const wantSpawn = (sheetItem.type === 'insta-smoke' && board.query) ? parseQuery(board.query).spawn : null;
         if (!cardSourceOverride[sheetItem.id] && wantSpawn && canSwapSource(sheetItem) && !getSpawns(sheetItem).includes(wantSpawn)) {
