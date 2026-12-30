@@ -235,7 +235,7 @@ const MAPS = [
     ],
     "fromZone": "T拐角",
     "zh": "T 拐角炸红屋前 / 中路开局消耗雷",
-    "shortLabel": "拐角中路雷",
+    "shortLabel": "中路消耗雷",
     "en": "T Top Mid HE (Elbow)",
     "proCount": 4752,
     "statsSource": "nades.ai",
@@ -411,8 +411,8 @@ const MAPS = [
       "followUp": "紧贴墙体进黑屋优先清右角"
     },
     "land": {
-      "x": 0.635,
-      "y": 0.465
+      "x": 0.644,
+      "y": 0.457
     },
     "nadesImg": "assets/nades/ancient__flash-cave-catwalk-t.jpg",
     "nadesPage": "https://csnades.gg/ancient/flashbangs/jaguar-from-catwalk"
@@ -442,7 +442,7 @@ const MAPS = [
       "followUp": "爆闪即拉出架 B 门/近点坡"
     },
     "land": {
-      "x": 0.795,
+      "x": 0.807,
       "y": 0.53
     },
     "nadesImg": "assets/nades/ancient__flash-ramp-cave-ct.jpg",
@@ -555,7 +555,7 @@ const MAPS = [
     ],
     "fromZone": "A CT",
     "zh": "CT A CT 口单人自助反清 A 大闪（Jame 同款）",
-    "shortLabel": "A CT自助闪",
+    "shortLabel": "A大自助闪",
     "en": "A Main Solo Flash (A CT)",
     "proCount": 4,
     "statsSource": "nades.ai",
@@ -567,8 +567,8 @@ const MAPS = [
     },
     "tech": "原地左键",
     "land": {
-      "x": 0.255,
-      "y": 0.35
+      "x": 0.246,
+      "y": 0.334
     },
     "nadesImg": "assets/nades/ancient__a-main-flash-act-ct.jpg",
     "nadesPage": "https://nades.ai/zh/ancient/flash/a-main-from-a-ct"
@@ -851,7 +851,7 @@ const MAPS = [
     "spawns": [],
     "tech": "开局快烟",
     "land": {
-      "x": 0.725,
+      "x": 0.761,
       "y": 0.64
     },
     "nadesImg": "assets/nades/ancient__deep-ramp-insta-smokes-ct.webp",
@@ -909,7 +909,7 @@ const MAPS = [
     "tech": "开局快烟",
     "land": {
       "x": 0.4,
-      "y": 0.605
+      "y": 0.584
     },
     "nadesImg": "assets/nades/ancient__shallow-elbow-insta-smokes-ct.webp",
     "nadesPage": "https://nades.ai/zh/ancient/sheets/shallow-elbow-insta-smokes-ct"
@@ -969,8 +969,8 @@ const MAPS = [
     ],
     "tech": "原地跳投",
     "land": {
-      "x": 0.5644,
-      "y": 0.4722
+      "x": 0.551,
+      "y": 0.473
     },
     "setposImg": "assets/setpos/ancient__mid-cubby.jpg",
     "setposPage": "https://setpos.gg/zh/ancient/cheat-sheet/mid-cubby"
@@ -1131,7 +1131,7 @@ const MAPS = [
         "tech": "原地左键",
         "land": {
           "x": 0.42,
-          "y": 0.42
+          "y": 0.447
         },
         "nadesImg": "assets/nades/ancient__ct-flash-donut-donut.jpg",
         "nadesPage": "https://csnades.gg/ancient/flashbangs/donut-from-donut"
@@ -1289,7 +1289,7 @@ const MAPS = [
         "note": "B 坡木板后侧石墙门洞边缘角站定，瞄左侧下层石阶边角阴影交界点原地跳投，进 B 零暴露烧满 B 长通道口与凹槽架枪位。教程点位，无职业使用统计。",
         "tech": "原地跳投",
         "land": {
-          "x": 0.855,
+          "x": 0.83,
           "y": 0.345
         },
         "nadesImg": "assets/nades/ancient__t-molly-longalley-cat.jpg",
@@ -1565,7 +1565,7 @@ const MAPS = [
     ],
     "fromZone": "CT警家",
     "zh": "CT 警家电梯封 A 大门烟（不挑身位）",
-    "shortLabel": "电梯A大门烟",
+    "shortLabel": "警家A大门烟",
     "en": "CT Long Doors Smoke (Elevator)",
     "proCount": 3442,
     "statsSource": "nades.ai",
@@ -1712,7 +1712,7 @@ const MAPS = [
     ],
     "fromZone": "XBOX",
     "zh": "中路夹 B 警家 / Mid B 烟",
-    "shortLabel": "警家Mid B",
+    "shortLabel": "夹B警家烟",
     "en": "Mid B Smokes (T)",
     "proCount": 3194,
     "statsSource": "nades.ai",
@@ -2282,8 +2282,8 @@ const MAPS = [
     "note": "B 包后平台贴油桶与矮墙内角瞄 B 洞门上方木架竖柱交叉处原地跳投，深封 B 洞通道拖延 Rush B。教程点位，无职业使用统计。",
     "tech": "原地跳投",
     "land": {
-      "x": 0.145,
-      "y": 0.365
+      "x": 0.17,
+      "y": 0.357
     },
     "nadesImg": "assets/nades/dust2__ct-smoke-tunnels-bplat.jpg",
     "nadesPage": "https://csnades.gg/dust2/smokes/deep-tunnels-from-b-plat"
@@ -2415,7 +2415,7 @@ const MAPS = [
     "note": "A 小楼梯上方贴陶罐旁墙角瞄远处 CYBER 白房顶竖立小柱顶端原地左键直扔，瞬爆全白 A 小推进 T。教程点位，无职业使用统计。",
     "tech": "原地左键",
     "land": {
-      "x": 0.6,
+      "x": 0.61,
       "y": 0.365
     },
     "nadesImg": "assets/nades/dust2__ct-flash-short-short.jpg",
@@ -2904,7 +2904,7 @@ const MAPS = [
     ],
     "fromZone": "B外废墟",
     "zh": "T 打 B 核心烟：黑屋 / 神庙 Temple 烟",
-    "shortLabel": "B黑屋烟",
+    "shortLabel": "B神庙烟",
     "en": "B Temple Smoke (Ruins)",
     "proCount": 430,
     "statsSource": "nades.ai",
@@ -3230,7 +3230,7 @@ const MAPS = [
     "tech": "原地左键",
     "land": {
       "x": 0.455,
-      "y": 0.545
+      "y": 0.566
     },
     "nadesImg": "assets/nades/anubis__ct-he-con-pillar.jpg",
     "nadesPage": "https://tactician.it/nades/anubis/connector-he-f74aa077"
@@ -3415,8 +3415,8 @@ const MAPS = [
         "note": "A 包石柱旁橙布左侧拐角零暴露站定，瞄橙布旁绿藤上方铁架缺口处原地左键，严密封死 A 大门入口拖延进攻。教程点位，无职业使用统计。",
         "tech": "原地左键",
         "land": {
-          "x": 0.775,
-          "y": 0.425
+          "x": 0.794,
+          "y": 0.415
         },
         "nadesImg": "assets/nades/anubis__ct-smoke-amain-asite.jpg",
         "nadesPage": "https://tactician.it/nades/anubis/main-smoke-from-a-site-7f20658f"
@@ -3441,7 +3441,7 @@ const MAPS = [
         "note": "躲在 A 摄像头内侧石墙拐角零暴露站定，瞄右侧砖墙横梁竖缝交界处左右键跳投，精准烧满 A 大门口与小船石阶阻断提速。教程点位，无职业使用统计。",
         "tech": "左右键跳投",
         "land": {
-          "x": 0.76,
+          "x": 0.752,
           "y": 0.485
         },
         "nadesImg": "assets/nades/anubis__ct-molly-amain-camera.jpg",
@@ -3842,7 +3842,7 @@ const MAPS = [
     ],
     "fromZone": "T出生点",
     "zh": "T 中路近点 Top Mid 常规烟（不挑身位）",
-    "shortLabel": "中路常规烟",
+    "shortLabel": "匪家中路烟",
     "en": "Regular Top Mid Smoke (T Spawn)",
     "proCount": 4208,
     "statsSource": "nades.ai",
@@ -3932,7 +3932,7 @@ const MAPS = [
     "tech": "原地跳投",
     "land": {
       "x": 0.3,
-      "y": 0.405
+      "y": 0.379
     },
     "nadesImg": "assets/nades/mirage__b-market-window-t.jpg",
     "nadesPage": "https://nades.ai/zh/mirage/smoke/market-window-from-b-apartments-jump-throw"
@@ -4192,7 +4192,7 @@ const MAPS = [
     ],
     "fromZone": "超市外",
     "zh": "CT 超市外远程补 A2 楼烟（轮换补烟）",
-    "shortLabel": "CT远程A2烟",
+    "shortLabel": "超市补A2烟",
     "en": "CT Palace Re-Smoke (Outside Market)",
     "proCount": 825,
     "statsSource": "nades.ai",
@@ -4649,7 +4649,7 @@ const MAPS = [
         "tech": "左右键跳投",
         "land": {
           "x": 0.28,
-          "y": 0.425
+          "y": 0.432
         },
         "nadesImg": "assets/nades/mirage__t-molly-market-bdefault.jpg",
         "nadesPage": "https://csnades.gg/mirage/molotovs/market-from-default-b"
@@ -4811,7 +4811,7 @@ const MAPS = [
         "tech": "原地左键",
         "land": {
           "x": 0.445,
-          "y": 0.595
+          "y": 0.602
         },
         "nadesImg": "assets/nades/mirage__t-smoke-juncon-underpass.jpg",
         "nadesPage": "https://csnades.gg/mirage/smokes/jungle-and-connector-from-underpass"
@@ -4927,7 +4927,7 @@ const MAPS = [
     "note": "纯原地左键直扔！侧道墙角遮挡链接/A 长（3月 1,377× 热门落点，占回合 7.7%），侧道/二楼控图常用。",
     "tech": "原地左键",
     "land": {
-      "x": 0.68,
+      "x": 0.689,
       "y": 0.545
     },
     "nadesImg": "assets/nades/inferno__a-long-smoke-t.jpg",
@@ -5219,8 +5219,8 @@ const MAPS = [
     "note": "香蕉道石阶安全位纯左键直扔（占回合 7.5%），直接逼退车位架枪 CT 抢下香蕉道。",
     "tech": "原地左键",
     "land": {
-      "x": 0.48,
-      "y": 0.355
+      "x": 0.491,
+      "y": 0.36
     },
     "nadesImg": "assets/nades/inferno__molly-car-banana-t.jpg",
     "nadesPage": "https://nades.ai/zh/inferno/molotov/car-from-t-stairs-t"
@@ -5623,7 +5623,7 @@ const MAPS = [
         "tech": "原地跳投",
         "land": {
           "x": 0.47,
-          "y": 0.315
+          "y": 0.285
         },
         "nadesImg": "assets/nades/inferno__ct-smoke-bentrance-moto.jpg",
         "nadesPage": "https://csnades.gg/inferno/smokes/b-entrance-from-moto"
@@ -5650,7 +5650,7 @@ const MAPS = [
         "note": "侧道蓝牌下方墙角站定，瞄阳台门框右上角红花盆旁原地跳投，完整封死 A 点书房 / 图书馆门洞，打 A 配合马棚/链接烟切断大狙与回防。教程点位，无职业使用统计。",
         "tech": "原地跳投",
         "land": {
-          "x": 0.905,
+          "x": 0.894,
           "y": 0.605
         },
         "nadesImg": "assets/nades/inferno__t-smoke-library-altmid.jpg",
@@ -5788,8 +5788,8 @@ const MAPS = [
         "note": "侧道红木门右侧墙角紧贴门框站定，瞄粉色墙屋角边缘黑点处原地跳投，零暴露严密封死拱门 A 链接，配合马棚或书房烟稳夹 A。教程点位，无职业使用统计。",
         "tech": "原地跳投",
         "land": {
-          "x": 0.718,
-          "y": 0.508
+          "x": 0.717,
+          "y": 0.522
         },
         "nadesImg": "assets/nades/inferno__t-smoke-arches-altmid.jpg",
         "nadesPage": "https://csnades.gg/inferno/smokes/arches-from-alt-mid"
@@ -5815,8 +5815,8 @@ const MAPS = [
         "note": "香蕉道中段红色店棚下方石台墙角卡死，瞄黄墙壁画字母 MACCHERONI 中 H 左下角原地跳投，零暴露烧空 B 包深处暗角死点，进 B 不吃背身。教程点位，无职业使用统计。",
         "tech": "原地跳投",
         "land": {
-          "x": 0.402,
-          "y": 0.125
+          "x": 0.418,
+          "y": 0.126
         },
         "nadesImg": "assets/nades/inferno__t-molly-dark-sandbags.jpg",
         "nadesPage": "https://csnades.gg/inferno/molotovs/dark-from-sandbags"
@@ -5890,7 +5890,7 @@ const MAPS = [
     ],
     "fromZone": "T外场卡车旁",
     "zh": "T 外场一线秘道远烟（卡车旁固定点）",
-    "shortLabel": "外场秘道烟",
+    "shortLabel": "外场一线远烟",
     "en": "Outside Close Secret Smoke (Beside Truck)",
     "proCount": 1597,
     "statsSource": "nades.ai",
@@ -6744,8 +6744,8 @@ const MAPS = [
         "note": "T 外场两段铁丝网立柱夹缝正中站定，瞄蓝铁箱左下底角接地面处原地跳投，外场零暴露烧出贴红箱近点蹲守的 CT，配合一线烟安全下秘道。教程点位，无职业使用统计。",
         "tech": "原地跳投",
         "land": {
-          "x": 0.535,
-          "y": 0.735
+          "x": 0.538,
+          "y": 0.728
         },
         "nadesImg": "assets/nades/nuke__t-molly-tred-undersilo.jpg",
         "nadesPage": "https://csnades.gg/nuke/molotovs/behind-t-red-from-under-silo"
@@ -6926,7 +6926,7 @@ const MAPS = [
     ],
     "fromZone": "A外04墙角",
     "zh": "🎯 一位多用：A 外「04 墙角」双烟爆弹（A 跳台 + A 包后点）",
-    "shortLabel": "04墙角双烟",
+    "shortLabel": "A外04双烟",
     "en": "Outside A 04 Corner 2-in-1 Execute (Catwalk + Back Site)",
     "proCount": 723,
     "statsSource": "nades.ai",
@@ -6953,14 +6953,14 @@ const MAPS = [
     ],
     "fromZone": "中路车库",
     "zh": "T 车库封警家白箱 Highway 烟（控中第一核心）",
-    "shortLabel": "车库白箱烟",
+    "shortLabel": "警家白箱烟",
     "en": "Highway Smoke (Garage)",
     "proCount": 1594,
     "statsSource": "nades.ai",
     "note": "死城 T 方第一常用烟！中路车库固定点原地跳投封警家白箱（3月 1,594×，占 T 回合 27%！）。",
     "tech": "原地跳投",
     "land": {
-      "x": 0.39,
+      "x": 0.346,
       "y": 0.435
     },
     "nadesImg": "assets/nades/cache__highway-smoke-t.jpg",
@@ -7032,7 +7032,7 @@ const MAPS = [
     ],
     "fromZone": "连接栏杆",
     "zh": "CT 连接封 B 厅口烟（挡车库后院通 B 厅的门）",
-    "shortLabel": "CT连接B厅口烟",
+    "shortLabel": "连接B厅口烟",
     "en": "CT B Halls Door Smoke (Garbage from Connector)",
     "proCount": null,
     "statsSource": "csnades.gg",
@@ -7558,7 +7558,7 @@ const MAPS = [
     "tech": "原地左键",
     "land": {
       "x": 0.395,
-      "y": 0.355
+      "y": 0.348
     },
     "nadesImg": "assets/nades/cache__t-smoke-forklift-squeaky.jpg",
     "nadesPage": "https://csnades.gg/cache/smokes/forklift-from-outside-squeaky"
@@ -8184,7 +8184,7 @@ const MAPS = [
     ],
     "fromZone": "厕所/香蕉道",
     "zh": "厕所/香蕉道烧 A 车头火（原地跳投）",
-    "shortLabel": "车头清点火",
+    "shortLabel": "烧A车头火",
     "en": "Truck Molotov (Banana)",
     "proCount": null,
     "statsSource": "nades.ai",
@@ -8211,7 +8211,7 @@ const MAPS = [
     ],
     "fromZone": "CT B侧",
     "zh": "CT 警家/B 侧炸短管消耗雷（原地跳投）",
-    "shortLabel": "短管消耗雷",
+    "shortLabel": "炸短管雷",
     "en": "Pipe HE (CT)",
     "proCount": null,
     "statsSource": "nades.ai",
@@ -8272,7 +8272,7 @@ const MAPS = [
     "note": "B 包点走道贴栏杆原地左键直扔，直落怪物洞口全白快推 B 的 T，步枪/狙击反抢怪物洞极稳。教程点位，无职业使用统计。",
     "tech": "原地左键",
     "land": {
-      "x": 0.785,
+      "x": 0.797,
       "y": 0.375
     },
     "nadesImg": "assets/nades/overpass__ct-flash-monster-bsite.jpg",
@@ -8407,7 +8407,7 @@ const MAPS = [
     "tech": "原地左键",
     "land": {
       "x": 0.785,
-      "y": 0.445
+      "y": 0.461
     },
     "nadesImg": "assets/nades/overpass__t-flash-monster-out.jpg",
     "nadesPage": "https://csnades.gg/overpass/flashbangs/monster-from-outside-monster"
@@ -8758,7 +8758,7 @@ const MAPS = [
         "tech": "原地左键",
         "land": {
           "x": 0.625,
-          "y": 0.555
+          "y": 0.541
         },
         "nadesImg": "assets/nades/overpass__t-flash-water-alley.jpg",
         "nadesPage": "https://csnades.gg/overpass/flashbangs/water-from-alley"
@@ -8839,7 +8839,7 @@ const MAPS = [
         "tech": "原地左键",
         "land": {
           "x": 0.545,
-          "y": 0.492
+          "y": 0.502
         },
         "nadesImg": "assets/nades/overpass__ct-flash-connector-graffiti.jpg",
         "nadesPage": "https://tactician.it/nades/overpass/connector-flash-4-ac01c560"
@@ -8866,7 +8866,7 @@ const MAPS = [
         "note": "A 点银行后垃圾箱旁铁墙拐角卡死，瞄远处高楼左侧第二排小窗左上角原地跳投，A 主守无需转点即可跨图续封 B 怪物洞口。教程点位，无职业使用统计。",
         "tech": "原地跳投",
         "land": {
-          "x": 0.790,
+          "x": 0.806,
           "y": 0.425
         },
         "nadesImg": "assets/nades/overpass__ct-smoke-monster-bank.jpg",
