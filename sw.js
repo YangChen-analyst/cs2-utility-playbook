@@ -1,18 +1,27 @@
 // CS2 天梯手册 — lightweight offline cache (registered on HTTPS only)
-const CACHE = 'cs2-playbook-v78';
+const CACHE = 'cs2-playbook-v79';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
   './assets/data/maps.js',
+  './assets/data/playbooks.js',
   './assets/fonts/barlow-semi-condensed-500.woff2',
   './assets/fonts/barlow-semi-condensed-600.woff2',
-  './assets/icons/app-192.png'
+  './assets/icons/app-192.png',
+  './assets/icons/ancient.png',
+  './assets/icons/dust2.png',
+  './assets/icons/anubis.png',
+  './assets/icons/mirage.png',
+  './assets/icons/inferno.png',
+  './assets/icons/nuke.png',
+  './assets/icons/cache.png',
+  './assets/icons/overpass.webp'
 ];
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting())
   );
 });
 

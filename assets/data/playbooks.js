@@ -233,8 +233,8 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 650,
-          "y": 476,
+          "x": 659,
+          "y": 468,
           "label": "黑屋闪"
         },
         {
@@ -779,8 +779,8 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 650,
-          "y": 476,
+          "x": 659,
+          "y": 468,
           "label": "黑屋真闪"
         },
         {
@@ -1053,8 +1053,8 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 650,
-          "y": 476,
+          "x": 659,
+          "y": 468,
           "label": "黑屋闪"
         }
       ],
@@ -1334,8 +1334,8 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 440,
-          "y": 538,
+          "x": 452,
+          "y": 548,
           "label": "不白队友闪"
         }
       ],
@@ -1476,7 +1476,7 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 814,
+          "x": 826,
           "y": 543,
           "label": "B坡反清闪"
         }
@@ -1600,9 +1600,9 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 261,
-          "y": 358,
-          "label": "A CT自助闪"
+          "x": 252,
+          "y": 342,
+          "label": "A大自助闪"
         }
       ],
       "markers": [
@@ -1858,7 +1858,7 @@ const ANCIENT_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 814,
+          "x": 826,
           "y": 543,
           "label": "反清闪"
         },
@@ -4911,7 +4911,7 @@ const DUST2_TACTICS = [
         },
         {
           "type": "flash",
-          "x": 618,
+          "x": 625,
           "y": 362,
           "label": "A小闪"
         }
@@ -6841,7 +6841,7 @@ const ANUBIS_TACTICS = [
       "utils": [
         {
           "x": 782,
-          "y": 452,
+          "y": 462,
           "type": "he",
           "label": "A台炸A大雷"
         },
@@ -7092,7 +7092,7 @@ const ANUBIS_TACTICS = [
         {
           "type": "he",
           "x": 466,
-          "y": 558,
+          "y": 580,
           "label": "小黑屋雷"
         },
         {
@@ -8382,7 +8382,7 @@ const MIRAGE_TACTICS = [
         },
         {
           "x": 312,
-          "y": 415,
+          "y": 388,
           "type": "smoke",
           "label": "超市窗烟"
         },
@@ -8599,7 +8599,7 @@ const MIRAGE_TACTICS = [
         },
         {
           "x": 312,
-          "y": 415,
+          "y": 388,
           "type": "smoke",
           "label": "真打超市烟"
         },
@@ -9332,7 +9332,7 @@ const MIRAGE_TACTICS = [
       "utils": [
         {
           "type": "smoke",
-          "x": 682,
+          "x": 675,
           "y": 735,
           "label": "A1烟"
         },
@@ -10219,8 +10219,8 @@ const INFERNO_TACTICS = [
           "label": "半墙高爆闪"
         },
         {
-          "x": 488,
-          "y": 362,
+          "x": 503,
+          "y": 369,
           "type": "molotov",
           "label": "车位清点火"
         }
@@ -10480,7 +10480,7 @@ const INFERNO_TACTICS = [
       "utils": [
         {
           "x": 695,
-          "y": 555,
+          "y": 548,
           "type": "smoke",
           "label": "A长链接烟"
         },
@@ -10612,7 +10612,7 @@ const INFERNO_TACTICS = [
         },
         {
           "x": 695,
-          "y": 555,
+          "y": 548,
           "type": "smoke",
           "label": "A长烟"
         },
@@ -14632,7 +14632,7 @@ const CACHE_TACTICS = [
       ],
       "utils": [
         {
-          "x": 388,
+          "x": 354,
           "y": 438,
           "type": "smoke",
           "label": "白箱烟"
@@ -15026,7 +15026,7 @@ const CACHE_TACTICS = [
       ],
       "utils": [
         {
-          "x": 388,
+          "x": 354,
           "y": 438,
           "type": "smoke",
           "label": "白箱烟"
@@ -17174,8 +17174,8 @@ const OVERPASS_TACTICS = [
           "label": "B柱闪"
         },
         {
-          "x": 798,
-          "y": 420,
+          "x": 816,
+          "y": 410,
           "type": "flash",
           "label": "怪物洞出洞闪"
         }
@@ -17311,8 +17311,8 @@ const OVERPASS_TACTICS = [
           "label": "油桶火"
         },
         {
-          "x": 798,
-          "y": 420,
+          "x": 816,
+          "y": 410,
           "type": "flash",
           "label": "出洞闪"
         }
@@ -17418,8 +17418,8 @@ const OVERPASS_TACTICS = [
       ],
       "utils": [
         {
-          "x": 798,
-          "y": 420,
+          "x": 816,
+          "y": 410,
           "type": "flash",
           "label": "出洞高爆闪"
         },
@@ -17655,14 +17655,14 @@ const OVERPASS_TACTICS = [
       ],
       "utils": [
         {
-          "x": 805,
+          "x": 816,
           "y": 405,
           "type": "smoke",
           "label": "怪物洞双烟"
         },
         {
           "x": 785,
-          "y": 375,
+          "y": 367,
           "type": "flash",
           "label": "反清怪物洞闪"
         },
@@ -17780,8 +17780,8 @@ const OVERPASS_TACTICS = [
       ],
       "utils": [
         {
-          "x": 455,
-          "y": 645,
+          "x": 464,
+          "y": 663,
           "type": "smoke",
           "label": "喷泉坡烟"
         },
@@ -17798,7 +17798,7 @@ const OVERPASS_TACTICS = [
           "label": "银行回防闪"
         },
         {
-          "x": 805,
+          "x": 816,
           "y": 405,
           "type": "smoke",
           "label": "怪物洞烟"
@@ -17893,8 +17893,8 @@ const OVERPASS_TACTICS = [
       ],
       "utils": [
         {
-          "x": 445,
-          "y": 645,
+          "x": 429,
+          "y": 652,
           "type": "flash",
           "label": "厕所反清喷泉闪"
         }
@@ -17992,7 +17992,7 @@ const OVERPASS_TACTICS = [
       "utils": [
         {
           "x": 785,
-          "y": 375,
+          "y": 367,
           "type": "flash",
           "label": "反清怪物洞闪"
         },
@@ -18130,7 +18130,7 @@ const OVERPASS_TACTICS = [
         {
           "type": "flash",
           "x": 815,
-          "y": 465,
+          "y": 472,
           "label": "出洞闪"
         }
       ],

@@ -912,7 +912,7 @@
     let cardSourceOverride = {};
     let expandedExtra = {};
     const expandedPlays = new Set();
-    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', nadeType: 'all', spawn: null, favOnly: false, tacticId: null, playId: null, quizId: null, query: '', page: 0, pick: 0 };
+    const board = { side: storedRaw.v6BoardSide === 'ct' ? 'ct' : 't', view: 'fixed', area: 'all', nadeType: 'all', spawn: null, src: null, favOnly: false, tacticId: null, playId: null, quizId: null, query: '', page: 0, pick: 0 };
     const quizAnswers = (storedRaw.v6QuizAnswers && typeof storedRaw.v6QuizAnswers === 'object') ? { ...storedRaw.v6QuizAnswers } : {};
 
     function saveState() {
@@ -1496,7 +1496,12 @@
       rest = rest.replace(/(?<![a-z0-9])([ab])(包点|区|点|包)?(?=\s)/, (_, area) => { out.area = area.toUpperCase(); return ' '; });
       rest = rest.replace(/(^|\s)([ab])点(?=[\u4e00-\u9fff])/, (_, sp, area) => { out.area = area.toUpperCase(); return sp; });
       const filler = /^(点|点位|位|位置|区|处|口|通道|的|打|进|封|烧|炸)$/;
+      const allowBareSpawn = !out.spawn && (!out.type || out.type === 'insta-smoke') && Boolean(out.map || out.type === 'insta-smoke');
       for (const w of rest.split(' ').filter(Boolean)) {
+        if (allowBareSpawn && !out.spawn && /^(?:[1-9]|1[0-5])$/.test(w)) {
+          out.spawn = Number(w);
+          continue;
+        }
         if (!(filler.test(w) && (out.places.length || out.others.length || out.type || out.spawn))) out.others.push({ word: w, test: wordTest(w) });
       }
       return out;
@@ -2233,8 +2238,9 @@
         const ownerMap = mapPrefix ? (MAPS.find(m => m.utilities.includes(u)) || getCurrentMap()) : getCurrentMap();
         const pickIdx = Math.max(0, getBoardItems(ownerMap, u.side).insta.findIndex(x => x.id === u.id));
         const pickParam = pickIdx > 0 ? `&pick=${pickIdx + 1}` : '';
+        const srcParam = canSwapSource(u) ? `&src=${activeSrc}` : '';
         metaHtml = (spawns.length
-          ? '<span>出生位</span>' + spawns.map(s => `<a class="spawn-chip${wantSpawn === s ? ' hit' : ''}" data-open-spawn="${esc(u.id)}" data-src="${activeSrc}" href="#board=${esc(ownerMap.slug)}-${u.side}-insta${pickParam}&spawn=${s}" title="看板高亮 ${s} 号出生位">${s}</a>`).join('')
+          ? '<span>出生位</span>' + spawns.map(s => `<a class="spawn-chip${wantSpawn === s ? ' hit' : ''}" data-open-spawn="${esc(u.id)}" data-src="${activeSrc}" href="#board=${esc(ownerMap.slug)}-${u.side}-insta${pickParam}&spawn=${s}${srcParam}" title="看板高亮 ${s} 号出生位${canSwapSource(u) ? `（${activeSrc}）` : ''}">${s}</a>`).join('')
           : '<span>开局出生位</span>') + (u.tech ? `<span>${esc(u.tech)}</span>` : '');
       } else {
         // The throw is already printed on the picture of a single-spot card
@@ -3268,7 +3274,7 @@
     // Runs after the frame is in the page, because it measures that space.
     function fillBoardSheet(u, paged) {
       const col = document.querySelector('.board-col'), area = document.querySelector('.board-panels');
-      const wantSpawn = u.type === 'insta-smoke' ? (board.spawn || (board.query ? parseQuery(board.query).spawn : null)) : null;
+      const wantSpawn = u.type === 'insta-smoke' ? board.spawn : null;
       const img = getImg(u), sheet = getSheet(img), title = getCardText(u).title;
       const w = area.clientWidth, h = area.clientHeight, gap = parseFloat(getComputedStyle(area).columnGap) || 0;
       const link = (cls, style, label, inner) =>
@@ -3334,7 +3340,8 @@
       }
       if (board.view === 'fixed' && board.page > 0) h += `&p=${board.page + 1}`;
       if (board.view !== 'fixed' && board.pick > 0) h += `&pick=${board.pick + 1}`;
-      if (board.view === 'insta' && board.spawn) h += `&spawn=${board.spawn}`;
+      if ((board.view === 'insta' || board.query) && board.spawn) h += `&spawn=${board.spawn}`;
+      if ((board.view === 'insta' || board.query) && board.src) h += `&src=${board.src}`;
       return h;
     }
 
@@ -3445,20 +3452,24 @@
         const useThumb = !paged || tileW <= 540;
         body = `<div class="board-grid ${few ? 'few' : ''}" style="--cols:${cols};--rows:${rows}">${list.map((u, i) => renderBoardTile(u, useThumb, i, paged)).join('')}</div>`;
       } else {
-        const wantSpawn = sheetItem.type === 'insta-smoke' ? (board.spawn || (board.query ? parseQuery(board.query).spawn : null)) : null;
-        if (!cardSourceOverride[sheetItem.id] && wantSpawn && canSwapSource(sheetItem) && !getSpawns(sheetItem).includes(wantSpawn)) {
+        const wantSpawn = sheetItem.type === 'insta-smoke' ? board.spawn : null;
+        if (board.src && canSwapSource(sheetItem)) {
+          cardSourceOverride[sheetItem.id] = board.src;
+        } else if (!cardSourceOverride[sheetItem.id] && wantSpawn && canSwapSource(sheetItem) && !getSpawns(sheetItem).includes(wantSpawn)) {
           const alt = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
           if (getSpawns(sheetItem, alt).includes(wantSpawn)) cardSourceOverride[sheetItem.id] = alt;
         }
-        const other = getActiveSource(sheetItem) === 'nades' ? 'setpos' : 'nades';
+        const curSrc = getActiveSource(sheetItem);
+        const other = curSrc === 'nades' ? 'setpos' : 'nades';
         const swap = canSwapSource(sheetItem) ? `<button class="board-swap" data-bswap="${other}" title="按 S 切换 ${other} 图源"><span class="key" aria-hidden="true">S</span>换 ${other} 的图（${getSpawns(sheetItem, other).length} 个出生位）</button>` : '';
         const sFav = isFav(sheetItem.id);
         const sheetFavBtn = `<button class="board-swap board-sheet-fav ${sFav ? 'starred' : ''}" data-bsheetfav="${esc(sheetItem.id)}" aria-pressed="${sFav}">${icon('star')}<span>${sFav ? '已收藏，下次排在前面' : '收藏这张'}</span></button>`;
         const sheetSpawns = sheetItem.type === 'insta-smoke' ? getSpawns(sheetItem) : [];
         const activeSp = wantSpawn && sheetSpawns.includes(wantSpawn) ? wantSpawn : null;
+        const spLbl = canSwapSource(sheetItem) ? `${curSrc} 出生位` : '出生位';
         const spawnBar = sheetSpawns.length > 1 ? `
           <div class="board-spawns" role="group" aria-label="出生位高亮">
-            <span class="board-spawns-lbl">出生位</span>
+            <span class="board-spawns-lbl">${spLbl}</span>
             <button type="button" class="board-spawn-chip ${!activeSp ? 'on' : ''}" data-bspawn="0" aria-pressed="${!activeSp}">全部</button>
             ${sheetSpawns.map(s => `<button type="button" class="board-spawn-chip ${activeSp === s ? 'on' : ''}" data-bspawn="${s}" aria-pressed="${activeSp === s}">${s}</button>`).join('')}
           </div>` : '';
@@ -3484,17 +3495,19 @@
       root.querySelector('[data-btype]')?.addEventListener('click', cycleBoardType);
       root.querySelector('[data-bfavonly]')?.addEventListener('click', toggleBoardFav);
       root.querySelector('[data-btactic]')?.addEventListener('click', () => {
-        board.tacticId = null; board.playId = null; board.quizId = null; board.query = ''; board.spawn = null; board.page = 0; board.pick = 0;
+        board.tacticId = null; board.playId = null; board.quizId = null; board.query = ''; board.spawn = null; board.src = null; board.page = 0; board.pick = 0;
         replaceHash(boardHash()); renderBoard();
       });
-      root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); board.spawn = null; replaceHash(boardHash()); renderBoard(); }));
+      root.querySelectorAll('[data-bpick]').forEach(b => b.addEventListener('click', () => { board.pick = Number(b.dataset.bpick); board.spawn = null; board.src = null; replaceHash(boardHash()); renderBoard(); }));
       root.querySelectorAll('[data-bspawn]').forEach(b => b.addEventListener('click', () => {
         const s = Number(b.dataset.bspawn) || null;
         board.spawn = (s && board.spawn === s) ? null : s;
         replaceHash(boardHash()); renderBoard();
       }));
       root.querySelector('[data-bswap]')?.addEventListener('click', e => {
-        cardSourceOverride[sheetItem.id] = e.currentTarget.dataset.bswap;
+        const nextSrc = e.currentTarget.dataset.bswap;
+        cardSourceOverride[sheetItem.id] = nextSrc;
+        board.src = nextSrc;
         if (board.spawn && !getSpawns(sheetItem).includes(board.spawn)) board.spawn = null;
         replaceHash(boardHash()); renderBoard();
       });
@@ -3585,6 +3598,7 @@
       board.area = 'all';
       board.nadeType = 'all';
       board.spawn = null;
+      board.src = null;
       board.favOnly = false;
       board.page = 0; board.pick = 0;
       saveState();
@@ -3597,7 +3611,7 @@
       const { view, pages } = getBoardView();
       const cur = view === 'fixed' ? 'page' : 'pick';
       board[cur] = (board[cur] + dir + pages) % pages;
-      if (view !== 'fixed') board.spawn = null;
+      if (view !== 'fixed') { board.spawn = null; board.src = null; }
       replaceHash(boardHash());
       renderBoard();
       window.scrollTo({ top: 0 });
@@ -3652,7 +3666,9 @@
         } else {
           const curItem = items[view][board.pick];
           if (curItem && canSwapSource(curItem)) {
-            cardSourceOverride[curItem.id] = getActiveSource(curItem) === 'nades' ? 'setpos' : 'nades';
+            const nextSrc = getActiveSource(curItem) === 'nades' ? 'setpos' : 'nades';
+            cardSourceOverride[curItem.id] = nextSrc;
+            board.src = nextSrc;
             if (board.spawn && !getSpawns(curItem).includes(board.spawn)) board.spawn = null;
             replaceHash(boardHash());
             renderBoard();
@@ -3703,6 +3719,7 @@
         const area = ['A', 'Mid', 'B'].includes(bp.get('area')) ? bp.get('area') : 'all';
         const nadeType = ['smoke', 'flash', 'molotov', 'he'].includes(bp.get('type')) ? bp.get('type') : 'all';
         const spawn = parseInt(bp.get('spawn'), 10) || null;
+        const src = ['nades', 'setpos'].includes(bp.get('src')) ? bp.get('src') : null;
         const tid = bp.get('tactic');
         const hit = tid ? findTacticEntry(tid) : null;
         const tacticId = !playbooksReady() ? (tid || null) : ((hit && hit.pb.slug === b[1] && hit.tactic.side === b[2]) ? hit.tactic.id : null);
@@ -3716,7 +3733,7 @@
         const scoped = Boolean(tacticId || playId || quizId || bq);
         const page = Math.max(0, (parseInt(bp.get('p'), 10) || 1) - 1);
         const pick = Math.max(0, (parseInt(bp.get('pick'), 10) || 1) - 1);
-        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, nadeType: scoped ? 'all' : nadeType, spawn: (b[3] === 'insta') ? spawn : null, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId, quizId, query: bq, page, pick };
+        return { board: true, map: b[1], side: b[2], view: b[3] || 'fixed', area: scoped ? 'all' : area, nadeType: scoped ? 'all' : nadeType, spawn: (b[3] === 'insta' || bq) ? spawn : null, src: (b[3] === 'insta' || bq) ? src : null, favOnly: scoped ? false : bp.get('fav') === '1', tacticId, playId, quizId, query: bq, page, pick };
       }
       const p = new URLSearchParams(h);
       const hasList = p.has('map') || p.has('tab') || p.has('side') || p.has('q');
@@ -3804,7 +3821,8 @@
       if (req.map) state.activeMap = req.map;
       document.body.classList.toggle('board-mode', Boolean(req.board));
       if (req.board) {
-        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', nadeType: req.nadeType || 'all', spawn: req.spawn || null, favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, quizId: req.quizId || null, query: req.query || '', page: req.page || 0, pick: req.pick || 0 });
+        const initSpawn = req.spawn ?? (req.query ? parseQuery(req.query).spawn : null);
+        Object.assign(board, { side: req.side, view: req.view, area: req.area || 'all', nadeType: req.nadeType || 'all', spawn: initSpawn || null, src: req.src || null, favOnly: Boolean(req.favOnly), tacticId: req.tacticId || null, playId: req.playId || null, quizId: req.quizId || null, query: req.query || '', page: req.page || 0, pick: req.pick || 0 });
         saveState();
         renderBoard();
         return;
