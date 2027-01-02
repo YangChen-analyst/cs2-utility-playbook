@@ -1189,7 +1189,7 @@
       { q: ['vip', '中远', '远点', '局长位', '中路窗', '窗口', '窗户', '窗', 'nest', 'window'], hit: ['vip', '窗', 'window'] },
       { q: ['b窗'], hit: ['超市窗', 'market window'] },
       { q: ['a小'], hit: ['a小', '猫道', '叉车', 'short', 'catwalk'] },
-      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', '飞廊', '平台下', 'short', 'catwalk', 'cat'], hit: ['a小', 'b小', '栈道', '叉车', 'short', 'catwalk', 'cat'] },
+      { q: ['小道', '小路', '羊肠小道', '短道', '短路', 'a短', 'b短', '猫道', '栈道', '飞廊', '平台下', 'short', 'catwalk', 'cat'], hit: ['a小', 'b小', '猫道', '栈道', '叉车', 'short', 'catwalk', 'cat'] },
       { q: ['长道', '长路', '长廊', 'a长', 'b长', 'long'], hit: ['a大', 'a长', 'b长', '长廊', 'long'] },
       { q: ['大道'], hit: ['a大', 'a长', 'b长', 'long', 'main'] },
       { q: ['后巷', '厢房', '公寓', '公寓群', '居民楼', 'apps', 'apts', 'apartments'], hit: ['后巷', 'b二楼', 'back alley', 'apps', 'apts'] },
@@ -1208,7 +1208,7 @@
       { q: ['凹槽', 'cubby'] },
       { q: ['蓝布', '工地', '建设工地', '施工现场', '建筑物', 'construction'], hit: ['蓝布', '工地', 'construction'] },
       { q: ['大殿', '神庙', '神殿', '寺庙', 'temple', 'shenmiao', 'dadian'], hit: ['大殿', '神庙', 'temple'] },
-      { q: ['柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
+      { q: ['石柱', '柱子', '柱', 'pillar'], hit: ['柱', 'pillar'] },
       { q: ['废墟', '底线', 'ruins'], hit: ['废墟', '遗迹箱', 'b门', 'ruins'] },
       { q: ['小船', '船', 'boat'], hit: ['船', 'boat'] },
       { q: ['中桥', 'b桥', '天桥下', '天桥', '桥下', '桥', 'bridge'], hit: ['中桥', 'b桥', '桥', 'bridge', 'b二楼', 'heaven', '水下'] },
@@ -1238,14 +1238,15 @@
       { q: ['三箱', '新箱', '新盒子', 'new box', 'triple'], hit: ['三箱', 'new box', 'triple'] },
       { q: ['一箱', '二箱', '橙箱', '橙区', 'orange'], hit: ['一箱', '一二箱', 'orange'] },
       { q: ['大箱', '大盒子', 'big box'], hit: ['大箱', 'big box'] },
-      { q: ['车位', '蓝车', '黄车', '汽车', 'car'], hit: ['车位', '蓝车', 'car'] },
-      { q: ['白车', 'van'], hit: ['白车', '后巷', 'b二楼', '卡车', 'truck', 'van'] },
+      { q: ['车位', '蓝车', '黄车', '汽车', 'car'], hit: ['车位', '蓝车', '白车', 'car'] },
+      { q: ['白车', 'van'], hit: ['白车', '后巷', 'b二楼', '卡车', 'truck', 'van', 'car'] },
       { q: ['油桶', '桶子', 'barrels', 'youtong', 'yt'], hit: ['油桶', 'barrels'] },
       { q: ['怪物洞', '怪物房', '怪兽房', '怪兽洞', '怪兽东', '怪物东', '怪物', 'monster', 'guaiwudong', 'gwd'], hit: ['怪物洞', 'monster'] },
       { q: ['厕所', '卫生间', '浴室', 'publics', 'toilets', 'cesuo'], hit: ['厕所', 'toilets'] },
       { q: ['银行', 'bank', 'yinhang', 'yh'], hit: ['银行', 'bank'] },
       { q: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage', 'lajixiang', 'ljx'], hit: ['垃圾箱', '垃圾桶', '垃圾车', 'bins', 'dumpster', 'garbage'] },
       { q: ['短管', '水管', '水下短管', '阴沟', 'pipe', 'water tunnel', 'duanguan', 'dg'], hit: ['短管', '水下', 'pipe', 'water tunnel'] },
+      { q: ['涂鸦', '涂鸦墙', '涂鸦桥', 'graffiti', 'tuya'], hit: ['涂鸦', 'b桥', 'graffiti'] },
       { q: ['车库', '车苦', 'garage', 'cheku', 'ck'], hit: ['车库', 'garage'] },
       { q: ['卡车', '卡撤', '货车', '手拉车', '车头', '绿车', 'truck', 'cart', 'kache'], hit: ['卡车', '货车', '车头', 'truck', 'cart'] },
       { q: ['双架位', '双架', 'boost'], hit: ['双架', 'boost'] },
@@ -3879,6 +3880,7 @@
           e.preventDefault();
           searchInput.blur();
           window.location.hash = href;
+          return;
         }
       } else if (state.tab === 'tactic') {
         let hits = filterTactics({ map: getCurrentMap().slug });
@@ -3889,6 +3891,7 @@
           e.preventDefault();
           searchInput.blur();
           window.location.hash = `#tactic=${encodeURIComponent(hits[0].id)}`;
+          return;
         }
       } else if (state.tab === 'play') {
         const firstCard = document.querySelector('#workspace .play-card, #workspace .quiz-card');
@@ -3896,7 +3899,14 @@
           e.preventDefault();
           searchInput.blur();
           firstCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
         }
+      }
+      const jumpBtn = document.querySelector('#workspace [data-jump-tab]');
+      if (jumpBtn) {
+        e.preventDefault();
+        searchInput.blur();
+        jumpBtn.click();
       }
     });
 

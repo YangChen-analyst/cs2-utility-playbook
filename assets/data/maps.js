@@ -1294,6 +1294,62 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/ancient__t-molly-longalley-cat.jpg",
         "nadesPage": "https://csnades.gg/ancient/molotovs/long-alley-from-catwalk"
+      },
+      {
+        "id": "ancient-t-flash-asite-amain",
+        "type": "flash",
+        "subType": "进点高爆闪",
+        "side": "t",
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区"
+        ],
+        "fromZone": "A厅烛台",
+        "zh": "T A 厅蹲下左键进 A 包高爆闪（蹲下左键）",
+        "shortLabel": "A厅进A闪",
+        "en": "T A Site Pop-Flash (A Main)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A 厅左侧烛台墙角贴紧蹲下，瞄石拱顶横梁边缘纯左键直扔，零暴露高空瞬爆白死 A 包与大殿直架 CT。教程点位，无职业使用统计。",
+        "tech": "蹲下左键",
+        "flashMeta": {
+          "solo": "配合/单人切入均可",
+          "timing": "A 警家烟与甜甜圈烟落地进点瞬间",
+          "followUp": "爆闪瞬间出 A 厅先清包点近角与大殿"
+        },
+        "land": {
+          "x": 0.27,
+          "y": 0.27
+        },
+        "nadesImg": "assets/nades/ancient__t-flash-asite-amain.jpg",
+        "nadesPage": "https://csnades.gg/ancient/flashbangs/a-site-from-a-main"
+      },
+      {
+        "id": "ancient-t-molly-cave-cheetah",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "黑屋",
+          "B坡"
+        ],
+        "fromZone": "B坡墙角",
+        "zh": "T B 坡纯左键烧黑屋清点火（原地左键）",
+        "shortLabel": "B坡烧黑屋火",
+        "en": "T Cave Clear Molotov (B Ramp / Cheetah)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 坡入口右侧石墙角贴紧站定，瞄黑屋蓝绿木门竖缝交界原地左键直扔，零跳投烧空黑屋通道与近角。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.655,
+          "y": 0.44
+        },
+        "nadesImg": "assets/nades/ancient__t-molly-cave-cheetah.jpg",
+        "nadesPage": "https://tactician.it/nades/ancient/cave-molly-from-cheetah-84a15997"
       }
 ]
   },
@@ -2553,6 +2609,31 @@ const MAPS = [
     },
     "nadesImg": "assets/nades/dust2__t-smoke-bdoors-uppertun.jpg",
     "nadesPage": "https://csnades.gg/dust2/smokes/b-doors-from-upper-tunnels-a"
+  },
+  {
+    "id": "dust2-ct-molly-car-bdoors",
+    "type": "molotov",
+    "subType": "回防火",
+    "side": "ct",
+    "tier": "S",
+    "phase": "retake",
+    "zones": [
+      "B洞"
+    ],
+    "fromZone": "B门外小窗",
+    "zh": "CT B 门外纯左键烧白车回防火（原地左键）",
+    "shortLabel": "B门烧白车火",
+    "en": "CT B Car Retake Molotov (B Doors)",
+    "proCount": null,
+    "statsSource": "tactician.it",
+    "note": "B 门外黄墙小窗正中贴墙站定，瞄门洞上方木梁凹槽底沿原地左键直扔，回防前零暴露烧清 B 包白车死角。教程点位，无职业使用统计。",
+    "tech": "原地左键",
+    "land": {
+      "x": 0.205,
+      "y": 0.292
+    },
+    "nadesImg": "assets/nades/dust2__ct-molly-car-bdoors.jpg",
+    "nadesPage": "https://tactician.it/nades/dust-2/car-flame-from-outside-b-31f90c6c"
   }
 ]
   },
@@ -3685,6 +3766,31 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/anubis__ct-smoke-canals-ctspawn.jpg",
         "nadesPage": "https://csnades.gg/anubis/smokes/canals-from-ct-spawn"
+      },
+      {
+        "id": "anubis-t-molly-middoors-bridge",
+        "type": "molotov",
+        "subType": "控中清点火",
+        "side": "t",
+        "tier": "S",
+        "phase": "opening",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "中桥石栏",
+        "zh": "T 中桥纯左键烧中门清点火（原地左键）",
+        "shortLabel": "中桥烧中门火",
+        "en": "T Mid Doors Molotov (Bridge)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "中桥石栏杆内角贴紧站定，瞄蓝纹石塔右上凸起阶角原地左键直扔，零暴露烧退中门近架 CT 稳拿中路控制权。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.515,
+          "y": 0.485
+        },
+        "nadesImg": "assets/nades/anubis__t-molly-middoors-bridge.jpg",
+        "nadesPage": "https://csnades.gg/anubis/molotovs/mid-doors-from-bridge"
       }
 ]
   },
@@ -4815,6 +4921,58 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/mirage__t-smoke-juncon-underpass.jpg",
         "nadesPage": "https://csnades.gg/mirage/smokes/jungle-and-connector-from-underpass"
+      },
+      {
+        "id": "mirage-t-smoke-catwalk-topmid",
+        "type": "smoke",
+        "subType": "控中烟",
+        "side": "t",
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "中路",
+          "B小"
+        ],
+        "fromZone": "中路货车",
+        "zh": "T 中路货车纯左键封 B 小猫道烟（原地左键）",
+        "shortLabel": "货车封猫道烟",
+        "en": "T Catwalk / B Short Smoke (Top Mid Cart)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "中路货车木箱后安全贴紧，瞄木桶上方左侧铁架交点原地左键直扔，免跳投高容错严密封死 B 小猫道口，中路夹 A 头号刚需烟。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.515,
+          "y": 0.41
+        },
+        "nadesImg": "assets/nades/mirage__t-smoke-catwalk-topmid.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/catwalk-from-top-mid"
+      },
+      {
+        "id": "mirage-t-smoke-jungle-aramp",
+        "type": "smoke",
+        "subType": "爆弹烟",
+        "side": "t",
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "A区",
+          "拱门"
+        ],
+        "fromZone": "A1外木窗",
+        "zh": "T A1 外原地跳投单封 Jungle 烟（原地跳投）",
+        "shortLabel": "A1单封Jungle烟",
+        "en": "T Standalone Jungle Smoke (A Ramp)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "A1 外木窗门正中贴墙站定，瞄前方砂岩高墙右上尖角原地跳投，独立单封 Jungle 与跳台下通道，便于多人分烟齐爆 A。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.49,
+          "y": 0.642
+        },
+        "nadesImg": "assets/nades/mirage__t-smoke-jungle-aramp.jpg",
+        "nadesPage": "https://csnades.gg/mirage/smokes/jungle-from-a-ramp"
       }
 ]
   },
@@ -5820,6 +5978,94 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/inferno__t-molly-dark-sandbags.jpg",
         "nadesPage": "https://csnades.gg/inferno/molotovs/dark-from-sandbags"
+      },
+      {
+        "id": "inferno-t-flash-bsite-banana",
+        "type": "flash",
+        "subType": "进点高爆闪",
+        "side": "t",
+        "tier": "S",
+        "phase": "execute",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "香蕉道铁栅",
+        "zh": "T 香蕉道跳投进 B 包高爆闪（原地跳投）",
+        "shortLabel": "香蕉进B闪",
+        "en": "T B Site Entry Pop-Flash (Banana)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "香蕉道铁栅门框右侧墙角贴紧站定，瞄 B 字左侧墙体竖边中段原地跳投，高空翻越 B 口墙体全白棺材、一二箱与包点直架。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "flashMeta": {
+          "solo": "配合队友进点最佳",
+          "timing": "棺材烟与警家烟落地准备提速进 B",
+          "followUp": "高爆翻墙瞬间前排双拉清一二箱与三箱"
+        },
+        "land": {
+          "x": 0.48,
+          "y": 0.235
+        },
+        "nadesImg": "assets/nades/inferno__t-flash-bsite-banana.jpg",
+        "nadesPage": "https://tactician.it/nades/inferno/b-flash-from-banana-0fb01350"
+      },
+      {
+        "id": "inferno-ct-smoke-bentrance-coffins",
+        "type": "smoke",
+        "subType": "续封防守烟",
+        "side": "ct",
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "B棺材后",
+        "zh": "CT 棺材侧原地跳投补 B 口烟（原地跳投）",
+        "shortLabel": "棺材补B口烟",
+        "en": "CT B Entrance Re-Smoke (Coffins)",
+        "proCount": null,
+        "statsSource": "csnades.gg",
+        "note": "棺材后双木门墙角贴紧站定，瞄石拱上方阳台铁栏拐角原地跳投，B 点主守零暴露续封香蕉道 B 入口拖住爆弹节奏。教程点位，无职业使用统计。",
+        "tech": "原地跳投",
+        "land": {
+          "x": 0.492,
+          "y": 0.276
+        },
+        "nadesImg": "assets/nades/inferno__ct-smoke-bentrance-coffins.jpg",
+        "nadesPage": "https://csnades.gg/inferno/smokes/b-entrace-from-coffins"
+      },
+      {
+        "id": "inferno-ct-flash-banana-pillar",
+        "type": "flash",
+        "subType": "反清闪",
+        "side": "ct",
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "香蕉道",
+          "B区"
+        ],
+        "fromZone": "B包喷泉石柱",
+        "zh": "CT B 包石柱纯左键反清香蕉道闪（原地左键）",
+        "shortLabel": "石柱反香蕉闪",
+        "en": "CT Banana Pop-Flash (B Pillar)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "B 包喷泉石柱正面左侧砖沿站定，瞄阳台下脚手架横竖杆交叉处原地左键直扔，B 点主守无需退警家即可越墙瞬爆全白香蕉道推进 T。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "flashMeta": {
+          "solo": "单人/配合均可",
+          "timing": "B 口烟快散或听见车位/半墙推进声",
+          "followUp": "爆闪瞬间借石柱或花坛拉出反刷香蕉道"
+        },
+        "land": {
+          "x": 0.505,
+          "y": 0.355
+        },
+        "nadesImg": "assets/nades/inferno__ct-flash-banana-pillar.jpg",
+        "nadesPage": "https://tactician.it/nades/inferno/banana-flash-from-pillar-2aed8012"
       }
 ]
   },
@@ -6883,6 +7129,36 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/nuke__ct-molly-topmain-ctred.jpg",
         "nadesPage": "https://tactician.it/nades/nuke/top-main-molly-from-ct-red-72168af7"
+      },
+      {
+        "id": "nuke-t-flash-outside-silo",
+        "type": "flash",
+        "subType": "控外场高爆闪",
+        "side": "t",
+        "tier": "S",
+        "phase": "opening",
+        "zones": [
+          "外场"
+        ],
+        "fromZone": "外场大罐顶",
+        "zh": "T 大罐顶纯左键反清外场高爆闪（原地左键）",
+        "shortLabel": "大罐外场闪",
+        "en": "T Outside Pop-Flash (Silo)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "外场大罐顶白管交汇处站稳，瞄蓝白厂房屋顶阶梯拐角原地左键直扔，高空瞬爆白掉红箱、车库与正门外直架大狙。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "flashMeta": {
+          "solo": "单人/配合队友控外场",
+          "timing": "外场烟落地前或掩护队友强压红箱与正门",
+          "followUp": "高爆越顶瞬间队友拉出抢红箱或切正门下秘道"
+        },
+        "land": {
+          "x": 0.61,
+          "y": 0.675
+        },
+        "nadesImg": "assets/nades/nuke__t-flash-outside-silo.jpg",
+        "nadesPage": "https://tactician.it/nades/nuke/outside-flash-from-silo-9d56328a"
       }
 ]
   },
@@ -7930,6 +8206,36 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/cache__ct-he-bhalls-rafters.jpg",
         "nadesPage": "https://tactician.it/nades/cache/b-halls-he-from-rafters-0b6dfbfc"
+      },
+      {
+        "id": "cache-t-flash-mid-garage",
+        "type": "flash",
+        "subType": "抢中高爆闪",
+        "side": "t",
+        "tier": "S",
+        "phase": "opening",
+        "zones": [
+          "中路"
+        ],
+        "fromZone": "车库绿门",
+        "zh": "T 车库纯左键抢中路高爆闪（原地左键）",
+        "shortLabel": "车库抢中闪",
+        "en": "T Mid Entry Pop-Flash (Garage)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "车库左侧绿铁门框贴紧站定，瞄车库天花板钢梁十字交点原地左键直扔，出车库门高爆瞬闪不白队友、全白 Z 字连接与白箱直架。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "flashMeta": {
+          "solo": "单人/双人抢中极稳",
+          "timing": "中路 Z 侧烟或白箱烟落稳前压中路",
+          "followUp": "爆闪出车库门瞬间贴右清沙袋与白箱"
+        },
+        "land": {
+          "x": 0.47,
+          "y": 0.53
+        },
+        "nadesImg": "assets/nades/cache__t-flash-mid-garage.jpg",
+        "nadesPage": "https://tactician.it/nades/cache/mid-flash-from-garage-147019c7"
       }
 ]
   },
@@ -8898,6 +9204,31 @@ const MAPS = [
         },
         "nadesImg": "assets/nades/overpass__t-flash-uppertoilet-long.jpg",
         "nadesPage": "https://tactician.it/nades/overpass/upper-toilet-flash-from-long-75abff5b"
+      },
+      {
+        "id": "overpass-t-molly-graffiti-water",
+        "type": "molotov",
+        "subType": "清点火",
+        "side": "t",
+        "tier": "S",
+        "phase": "midround",
+        "zones": [
+          "B区"
+        ],
+        "fromZone": "水下管口",
+        "zh": "T 水下管口纯左键烧涂鸦桥火（原地左键）",
+        "shortLabel": "水下烧涂鸦火",
+        "en": "T Graffiti / B Bridge Molotov (Water)",
+        "proCount": null,
+        "statsSource": "tactician.it",
+        "note": "水下拱门混凝土斜坡角贴紧站定，瞄桥底混凝土横梁下沿中段原地左键直扔，零暴露烧清 B 桥涂鸦死角与短管连接协防。教程点位，无职业使用统计。",
+        "tech": "原地左键",
+        "land": {
+          "x": 0.585,
+          "y": 0.485
+        },
+        "nadesImg": "assets/nades/overpass__t-molly-graffiti-water.jpg",
+        "nadesPage": "https://tactician.it/nades/overpass/graffiti-molly-d0897486"
       }
 ]
   }
@@ -8915,11 +9246,11 @@ const CORE_SMOKE_IDS = new Set([
   'anubis-con-smokes-t', 'anubis-window-smokes-t',
   'anubis-t-stairs-bct-ct', 'anubis-b-main-ctcave-ct', 'anubis-ct-smoke-bmain-ctspawn', 'anubis-ct-smoke-amain-asite', 'anubis-ct-smoke-bridge-mid',
   // Mirage (6: T4 incl. A 3-exec & B 3-exec + CT2)
-  'mirage-a-ramp-3exec-t', 'mirage-b-backalley-3exec-t', 'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t',
+  'mirage-a-ramp-3exec-t', 'mirage-b-backalley-3exec-t', 'mirage-top-mid-regular-t', 'mirage-vip-cart-regular-t', 'mirage-t-smoke-catwalk-topmid', 'mirage-t-smoke-jungle-aramp',
   'mirage-ct-a-ramp-smoke', 'mirage-ct-a-palace-smoke', 'mirage-ct-smoke-bapts', 'mirage-ct-smoke-catwalk-bshort',
   // Inferno (9: T5 + CT4)
   'inferno-b-coffins-smoke-t', 'inferno-b-ct-boost-smoke-t', 'inferno-a-long-smoke-t', 'inferno-a-moto-smoke-t', 'inferno-t-smoke-pit-altmid',
-  'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid', 'inferno-ct-smoke-bentrance-moto',
+  'inferno-ct-deep-banana-smoke', 'inferno-ct-half-wall-smoke', 'inferno-ct-smoke-topmid', 'inferno-ct-smoke-bentrance-moto', 'inferno-ct-smoke-bentrance-coffins',
   // Nuke (9: T5 + CT4)
   'nuke-outside-tred-smoke-t', 'nuke-outside-secret-smoke-t', 'nuke-t-smoke-garage-outside', 'nuke-t-smoke-amain-troof', 'nuke-t-smoke-heaven-silo',
   'nuke-ct-squeaky-heaven', 'nuke-ct-squeaky-default', 'nuke-ct-smoke-trophy-ramp', 'nuke-ct-smoke-silo-ctspawn',
@@ -9275,7 +9606,21 @@ const CARD_COPY = {
   'nuke-ct-molly-topmain-ctred':        { title: '红箱烧蓝房顶火',    meta: '外场红箱墙角 · 原地跳投',  desc: '外场零暴露烧满 A 正门蓝房顶，逼退架枪并打断爆弹配合' },
   'overpass-ct-flash-connector-graffiti':{ title: '涂鸦反清连接闪',   meta: 'B 桥涂鸦木门 · 原地左键',  desc: '零暴露纯左键弹墙进连接楼梯，全白摸连接与转 A 土匪' },
   'overpass-ct-smoke-monster-bank':     { title: '银行远程怪物洞烟',  meta: 'A 银行后墙角 · 原地跳投',  desc: 'A 主守无需转点跨图续封 B 怪物洞口，极强保 B 拖延' },
-  'overpass-t-flash-uppertoilet-long':  { title: 'A 长闪上厕所',      meta: 'A 长石阶弯道 · 原地左键',  desc: 'A 长掩体后纯左键高抛飞进上厕所，配合中路抢厕所必会' }
+  'overpass-t-flash-uppertoilet-long':  { title: 'A 长闪上厕所',      meta: 'A 长石阶弯道 · 原地左键',  desc: 'A 长掩体后纯左键高抛飞进上厕所，配合中路抢厕所必会' },
+
+  // V8.0 High-Elo Premier Pure-Static Expansion across ALL 8 Maps (12 spots — 323 utilities / 346 sheets!)
+  'ancient-t-flash-asite-amain':        { title: 'A 厅进 A 包高爆闪',  meta: 'A 厅烛台角 · 蹲下左键',    desc: '填补遗迹 T 攻 A 高爆闪盲区，蹲角零暴露白死 A 包直架' },
+  'ancient-t-molly-cave-cheetah':       { title: 'B 坡烧黑屋火',       meta: 'B 坡石墙角 · 原地左键',    desc: '纯左键零跳投烧空黑屋深处，配合控中或夹 B 安全清近点' },
+  'dust2-ct-molly-car-bdoors':          { title: 'B 门烧白车回防火',   meta: 'B 门外小窗 · 原地左键',    desc: '回防 B 点前零暴露纯左键烤出白车死角，配大箱火清点极稳' },
+  'anubis-t-molly-middoors-bridge':     { title: '中桥烧中门火',       meta: '中桥石栏角 · 原地左键',    desc: '不露中门狙线纯左键烤退中门近架 CT，稳拿中路控制权' },
+  'mirage-t-smoke-catwalk-topmid':      { title: '货车封 B 小猫道烟',  meta: '中路货车箱后 · 原地左键',  desc: '中路夹 A 头号刚需烟，高容错纯左键隔断 B 小协防枪线' },
+  'mirage-t-smoke-jungle-aramp':        { title: 'A1 外单封 Jungle 烟',meta: 'A1 外木窗门 · 原地跳投',   desc: '独立单封 Jungle 与跳台下通道，搭配跳台烟与警家烟齐爆 A' },
+  'inferno-t-flash-bsite-banana':       { title: '香蕉道进 B 高爆闪',  meta: '香蕉道铁栅角 · 原地跳投',  desc: '补齐打 B 核心进点高爆闪，翻墙全白棺材、一二箱与包点直架' },
+  'inferno-ct-smoke-bentrance-coffins': { title: '棺材补 B 口烟',      meta: '棺材后双木门 · 原地跳投',  desc: 'B 点主守零暴露续封香蕉道 B 入口，稳拖 T 二波爆弹节奏' },
+  'inferno-ct-flash-banana-pillar':     { title: 'B 包石柱反清香蕉道闪', meta: 'B 包喷泉石柱 · 原地左键', desc: 'B 点单守无需退警家，纯左键越墙高爆全白推香蕉道 T' },
+  'nuke-t-flash-outside-silo':          { title: '大罐反清外场高爆闪', meta: '外场大罐顶 · 原地左键',    desc: '填补核子 T 外场闪盲区，纯左键全白红箱、车库与正门大狙' },
+  'cache-t-flash-mid-garage':           { title: '车库抢中路高爆闪',   meta: '车库绿铁门框 · 原地左键',  desc: '填补死城 T 中路闪盲区，纯左键不白队友清白箱与连接直架' },
+  'overpass-t-molly-graffiti-water':    { title: '水下烧涂鸦桥火',     meta: '水下混凝土管口 · 原地左键', desc: '纯左键清掉 B 桥涂鸦死角与短管协防，掩护水下安全推进夹 B' }
 };
 
 const ZONE_AREA_MAP = {

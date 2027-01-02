@@ -1,5 +1,5 @@
 // CS2 天梯手册 — lightweight offline cache (registered on HTTPS only)
-const CACHE = 'cs2-playbook-v79';
+const CACHE = 'cs2-playbook-v80';
 const CORE = [
   './',
   './index.html',

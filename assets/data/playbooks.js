@@ -191,7 +191,8 @@ const ANCIENT_TACTICS = [
       "ancient-cave-flashes-t",
       "ancient-b-short-smoke-t",
       "ancient-b-long-smoke-t",
-      "ancient-pillar-molotovs-t"
+      "ancient-pillar-molotovs-t",
+      "ancient-t-molly-cave-cheetah"
     ],
     "radar": {
       "routes": [
@@ -335,7 +336,8 @@ const ANCIENT_TACTICS = [
       "ancient-jaguar-smokes-t",
       "ancient-mid-flashes-t",
       "ancient-a-ct-smoke-t",
-      "ancient-a-donut-smoke-t"
+      "ancient-a-donut-smoke-t",
+      "ancient-t-flash-asite-amain"
     ],
     "radar": {
       "routes": [
@@ -475,7 +477,8 @@ const ANCIENT_TACTICS = [
       "ancient-t-molly-wood-bdoor",
       "ancient-t-molly-longalley-cat",
       "ancient-block-molly-heaven",
-      "ancient-t-flash-bsite-ruins"
+      "ancient-t-flash-bsite-ruins",
+      "ancient-t-molly-cave-cheetah"
     ],
     "radar": {
       "routes": [
@@ -612,7 +615,8 @@ const ANCIENT_TACTICS = [
       "ancient-a-ct-smoke-t",
       "ancient-a-donut-smoke-t",
       "ancient-t-smoke-temple-outa",
-      "ancient-redroom-tspawn-t"
+      "ancient-redroom-tspawn-t",
+      "ancient-t-flash-asite-amain"
     ],
     "radar": {
       "routes": [
@@ -2366,7 +2370,8 @@ const ANCIENT_PLAYSTYLES = [
     "retreat": "摸黑屋发现 2 人以上交叉或被反清闪白到，立刻沿着黑屋入口退回中路凹槽，改架黑屋反前压，绝不在狭窄通道 1 打 2。",
     "utilities": [
       "ancient-jaguar-smokes-t",
-      "ancient-cave-flashes-t"
+      "ancient-cave-flashes-t",
+      "ancient-t-molly-cave-cheetah"
     ],
     "sourceNote": "参考 B 站战术纸黑屋控制思路，强化单排防背身细节。",
     "sources": [
@@ -2457,7 +2462,8 @@ const ANCIENT_PLAYSTYLES = [
       "ancient-b-long-smoke-t",
       "ancient-a-ct-smoke-t",
       "ancient-a-donut-smoke-t",
-      "ancient-t-flash-bsite-ruins"
+      "ancient-t-flash-bsite-ruins",
+      "ancient-t-flash-asite-amain"
     ],
     "sourceNote": "天梯单排高胜率补位心法（全用站内纯静态单点烟，不挑身位）。",
     "sources": [
@@ -4368,7 +4374,8 @@ const DUST2_TACTICS = [
       "dust2-ct-molly-asite-ctspawn",
       "dust2-flash-aretake-ctspawn-ct",
       "dust2-ct-smoke-botmid-ctmid",
-      "dust2-ct-molly-platbox-bdoors"
+      "dust2-ct-molly-platbox-bdoors",
+      "dust2-ct-molly-car-bdoors"
     ],
     "radar": {
       "routes": [
@@ -5277,7 +5284,8 @@ const DUST2_PLAYSTYLES = [
       "dust2-ct-flash-bsite-ctmid",
       "dust2-ct-molly-backplat-bdoors",
       "dust2-mid-flashes-ct",
-      "dust2-mid-doors-hes-ct"
+      "dust2-mid-doors-hes-ct",
+      "dust2-ct-molly-car-bdoors"
     ],
     "sourceNote": "沙二单 B 主守天梯保命准则：拖够 8 秒 + 活下来就是胜利。",
     "sources": [
@@ -5765,7 +5773,8 @@ const ANUBIS_TACTICS = [
       "anubis-window-smokes-t",
       "anubis-conn",
       "anubis-con-smokes-t",
-      "anubis-mid-flashes-t"
+      "anubis-mid-flashes-t",
+      "anubis-t-molly-middoors-bridge"
     ],
     "radar": {
       "routes": [
@@ -7172,7 +7181,8 @@ const ANUBIS_PLAYSTYLES = [
     "utilities": [
       "anubis-mid",
       "anubis-window-smokes-t",
-      "anubis-mid-flashes-t"
+      "anubis-mid-flashes-t",
+      "anubis-t-molly-middoors-bridge"
     ],
     "sourceNote": "阿努比斯 T 方中路控图打法，全部使用纯静态固定点与快烟。",
     "sources": [
@@ -7953,7 +7963,8 @@ const MIRAGE_TACTICS = [
       "mirage-t-smoke-juncon-underpass",
       "mirage-flash-top-mid-cubby-t",
       "mirage-t-flash-con-topmid",
-      "mirage-t-he-jungle-underpass"
+      "mirage-t-he-jungle-underpass",
+      "mirage-t-smoke-catwalk-topmid"
     ],
     "radar": {
       "routes": [
@@ -8096,7 +8107,8 @@ const MIRAGE_TACTICS = [
       "mirage-molly-sandwich-troof-t",
       "mirage-molly-stairs-ramp-t",
       "mirage-a-ct-smoke-t",
-      "mirage-a-stairs-smoke-t"
+      "mirage-a-stairs-smoke-t",
+      "mirage-t-smoke-jungle-aramp"
     ],
     "radar": {
       "routes": [
@@ -8466,7 +8478,8 @@ const MIRAGE_TACTICS = [
       "mirage-t-he-jungle-underpass",
       "mirage-vip-cart-regular-t",
       "mirage-flash-ramp-lamp-t",
-      "mirage-a-ct-smoke-t"
+      "mirage-a-ct-smoke-t",
+      "mirage-t-smoke-catwalk-topmid"
     ],
     "radar": {
       "routes": [
@@ -9177,7 +9190,8 @@ const MIRAGE_TACTICS = [
       "mirage-a-stairs-troof-t",
       "mirage-a-ct-smoke-t",
       "mirage-flash-ramp-lamp-t",
-      "mirage-t-flash-con-topmid"
+      "mirage-t-flash-con-topmid",
+      "mirage-t-smoke-jungle-aramp"
     ],
     "radar": {
       "routes": [
@@ -9444,7 +9458,8 @@ const MIRAGE_PLAYSTYLES = [
     "utilities": [
       "mirage-flash-top-mid-cubby-t",
       "mirage-connector-tspawn-t",
-      "mirage-top-mid"
+      "mirage-top-mid",
+      "mirage-t-smoke-catwalk-topmid"
     ],
     "sourceNote": "迷城 T 中路单人控图核心，全部纯静态无跑跳。",
     "sources": [
@@ -9475,7 +9490,8 @@ const MIRAGE_PLAYSTYLES = [
       "mirage-a-ramp-3exec-t",
       "mirage-flash-ramp-lamp-t",
       "mirage-molly-sandwich-troof-t",
-      "mirage-molly-stairs-ramp-t"
+      "mirage-molly-stairs-ramp-t",
+      "mirage-t-smoke-jungle-aramp"
     ],
     "sourceNote": "围绕本站「A1 坡一点 3 爆」+ 1,925× 职业高频 A1 灯罩闪构建。",
     "sources": [
@@ -10316,7 +10332,8 @@ const INFERNO_TACTICS = [
       "inferno-molly-oranges-car-t",
       "inferno-t-he-firstorange-car",
       "inferno-t-molly-coffins-halfwall",
-      "inferno-t-molly-dark-sandbags"
+      "inferno-t-molly-dark-sandbags",
+      "inferno-t-flash-bsite-banana"
     ],
     "radar": {
       "routes": [
@@ -10917,7 +10934,9 @@ const INFERNO_TACTICS = [
       "inferno-ct-molly-boiler-minipit",
       "inferno-ct-flash-short-pit",
       "inferno-ct-molly-car-oranges",
-      "inferno-ct-smoke-bentrance-moto"
+      "inferno-ct-smoke-bentrance-moto",
+      "inferno-ct-smoke-bentrance-coffins",
+      "inferno-ct-flash-banana-pillar"
     ],
     "radar": {
       "routes": [
@@ -11274,7 +11293,8 @@ const INFERNO_TACTICS = [
       "inferno-ct-half-wall-smoke",
       "inferno-molly-halfwall-ct",
       "inferno-ct-he-banana-bsite",
-      "inferno-ct-molly-boiler-minipit"
+      "inferno-ct-molly-boiler-minipit",
+      "inferno-ct-smoke-bentrance-coffins"
     ],
     "radar": {
       "routes": [
@@ -11387,7 +11407,8 @@ const INFERNO_TACTICS = [
       "inferno-flash-halfwall-banana-t",
       "inferno-b-ct-boost-smoke-t",
       "inferno-b-coffins-smoke-t",
-      "inferno-t-he-firstorange-car"
+      "inferno-t-he-firstorange-car",
+      "inferno-t-flash-bsite-banana"
     ],
     "radar": {
       "routes": [
@@ -11524,7 +11545,8 @@ const INFERNO_TACTICS = [
       "inferno-ct-he-banana-bsite",
       "inferno-flash-car-ct",
       "inferno-ct-deep-banana-smoke",
-      "inferno-ct-flash-bentrance-ct"
+      "inferno-ct-flash-bentrance-ct",
+      "inferno-ct-flash-banana-pillar"
     ],
     "radar": {
       "routes": [
@@ -11692,7 +11714,8 @@ const INFERNO_PLAYSTYLES = [
       "inferno-b-ct-boost-smoke-t",
       "inferno-molly-newbox-car-t",
       "inferno-t-he-firstorange-car",
-      "inferno-t-molly-coffins-halfwall"
+      "inferno-t-molly-coffins-halfwall",
+      "inferno-t-flash-bsite-banana"
     ],
     "sourceNote": "小镇香蕉道全纯左键抢控与清点标准流程。",
     "sources": [
@@ -11918,7 +11941,9 @@ const INFERNO_PLAYSTYLES = [
       "inferno-flash-car-ct",
       "inferno-ct-deep-banana-smoke",
       "inferno-ct-half-wall-smoke",
-      "inferno-ct-molly-car-oranges"
+      "inferno-ct-molly-car-oranges",
+      "inferno-ct-smoke-bentrance-coffins",
+      "inferno-ct-flash-banana-pillar"
     ],
     "sourceNote": "小镇 B 区全纯左键/跳投防守工具箱。",
     "sources": [
@@ -12415,7 +12440,8 @@ const NUKE_TACTICS = [
       "nuke-outside-main",
       "nuke-t-he-tred-silo",
       "nuke-t-molly-tred-undersilo",
-      "nuke-outside"
+      "nuke-outside",
+      "nuke-t-flash-outside-silo"
     ],
     "radar": {
       "routes": [
@@ -12675,7 +12701,8 @@ const NUKE_TACTICS = [
       "nuke-t-molly-hutroof-silo",
       "nuke-outside-tred-smoke-t",
       "nuke-flash-asite-troof-t",
-      "nuke-t-molly-rafters-troof"
+      "nuke-t-molly-rafters-troof",
+      "nuke-t-flash-outside-silo"
     ],
     "radar": {
       "routes": [
@@ -13833,7 +13860,8 @@ const NUKE_PLAYSTYLES = [
       "nuke-outside-tred-smoke-t",
       "nuke-outside-secret-smoke-t",
       "nuke-t-smoke-garage-outside",
-      "nuke-t-he-tred-silo"
+      "nuke-t-he-tred-silo",
+      "nuke-t-flash-outside-silo"
     ],
     "sourceNote": "核子 T 方外场控图标准打法，固定点烟雷全部免身位稳扔。",
     "sources": [
@@ -14608,7 +14636,8 @@ const CACHE_TACTICS = [
       "cache-t-smoke-leftmid-garage",
       "cache-t-smoke-rightmid-garage",
       "cache-connector",
-      "cache-boost"
+      "cache-boost",
+      "cache-t-flash-mid-garage"
     ],
     "radar": {
       "routes": [
@@ -15003,7 +15032,8 @@ const CACHE_TACTICS = [
       "cache-t-molly-sandbags-garage",
       "cache-t-smoke-leftmid-garage",
       "cache-b-tree-smoke-t",
-      "cache-flash-bsite-sunroom-t"
+      "cache-flash-bsite-sunroom-t",
+      "cache-t-flash-mid-garage"
     ],
     "radar": {
       "routes": [
@@ -16076,7 +16106,8 @@ const CACHE_PLAYSTYLES = [
       "cache-highway-smoke-t",
       "cache-t-molly-sandbags-garage",
       "cache-t-smoke-leftmid-garage",
-      "cache-connector"
+      "cache-connector",
+      "cache-t-flash-mid-garage"
     ],
     "sourceNote": "死城 T 方中路标准控图打法，沙袋火与 Z 侧烟全为纯左键免跳投。",
     "sources": [
@@ -17127,7 +17158,8 @@ const OVERPASS_TACTICS = [
       "overpass-t-flash-pillar-water",
       "overpass-t-flash-water-alley",
       "overpass-t-flash-monster-out",
-      "overpass-t-molly-pit-water"
+      "overpass-t-molly-pit-water",
+      "overpass-t-molly-graffiti-water"
     ],
     "radar": {
       "routes": [
@@ -17270,7 +17302,8 @@ const OVERPASS_TACTICS = [
       "overpass-heaven",
       "overpass-t-molly-barrels-water",
       "overpass-t-flash-monster-out",
-      "overpass-t-molly-pit-water"
+      "overpass-t-molly-pit-water",
+      "overpass-t-molly-graffiti-water"
     ],
     "radar": {
       "routes": [
@@ -18402,7 +18435,8 @@ const OVERPASS_PLAYSTYLES = [
       "overpass-t-smoke-bridge-water",
       "overpass-t-molly-barrels-water",
       "overpass-t-flash-pillar-water",
-      "overpass-t-molly-pit-water"
+      "overpass-t-molly-pit-water",
+      "overpass-t-molly-graffiti-water"
     ],
     "sourceNote": "游乐园 T 方 B 区核心道具打法，四颗全纯左键零跳投。",
     "sources": [
